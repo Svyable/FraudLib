@@ -59,4 +59,56 @@ theorem intent_boundary :
         ∀ w : SyntheticWorld, classify w.observed = w.latentLabel :=
   ⟨syntheticReport_rejected, synthetic_label_not_identified⟩
 
+/-- Artificial 2-member table: all pairwise tables are locally valid,
+but the common triple is forced simultaneously above one and below zero. -/
+def crossTriangle : CrossTable := ⟨2, 1, 1, 1, 1, 0, 1⟩
+
+theorem crossTriangle_local : crossTriangle.LocallyValid := by
+  unfold crossTriangle CrossTable.LocallyValid
+  decide
+
+theorem crossTriangle_rejected :
+    crossTriangle.lower = 1 ∧ crossTriangle.upper = 0 ∧ crossTriangle.check = false ∧
+      ¬ crossTriangle.Possible := by
+  refine ⟨by decide, by decide, by decide, ?_⟩
+  exact (crossTriangle.rejected_impossible (by decide)).2
+
+/-- Synthetic count: both endpoints of the integer triple interval are feasible. -/
+def crossTwoWitnesses : CrossTable := ⟨4, 2, 2, 2, 1, 1, 1⟩
+
+theorem crossTwoWitnesses_interval :
+    crossTwoWitnesses.lower = 0 ∧ crossTwoWitnesses.upper = 1 ∧
+      crossTwoWitnesses.check = true := by
+  decide
+
+theorem crossTwoWitnesses_endpoints :
+    (∃ h : BinaryHistogram, h.Nonnegative ∧ crossTwoWitnesses.Matches h ∧ h.abc = 0) ∧
+    (∃ h : BinaryHistogram, h.Nonnegative ∧ crossTwoWitnesses.Matches h ∧ h.abc = 1) := by
+  exact ⟨(crossTwoWitnesses.triple_iff 0).mpr (by decide),
+    (crossTwoWitnesses.triple_iff 1).mpr (by decide)⟩
+
+theorem crossTwoWitnesses_explicit :
+    crossTwoWitnesses.witness = some ⟨0, 1, 1, 1, 0, 0, 0, 1⟩ := by
+  decide
+
+/-- Contradictory negative count is not silently truncated to a valid count. -/
+theorem crossNegativeCount :
+    (CrossTable.mk 2 (-1) 0 0 0 0 0).check = false := by decide
+
+/-- The minimum hypothetical discrepancy is one, and any one coordinate
+can pay it in the correcting direction. This is not record editing. -/
+theorem crossTriangle_distance :
+    crossTriangle.discrepancy = 1 ∧
+      (crossTriangle.correctingAllocation 1 0 0).check = true ∧
+      (crossTriangle.correctingAllocation 0 1 0).check = true ∧
+      (crossTriangle.correctingAllocation 0 0 1).check = true := by decide
+
+theorem crossTriangle_minimum :
+    ∀ k : CrossTable, crossTriangle.SameMargins k → k.Possible →
+      1 ≤ crossTriangle.pairDistance k := by
+  intro k hs hk
+  have ht := crossTriangle.discrepancy_le_distance k hs hk
+  rw [show crossTriangle.discrepancy = 1 by decide] at ht
+  exact ht
+
 end FraudLibTest
