@@ -26,9 +26,11 @@ jobs:
           node-version: '22'
       - name: Verify exact arithmetic controls
         run: |
-          node --test scripts/audit.test.cjs
+          node --test scripts/audit.test.cjs scripts/tables.test.cjs
           node --check docs/audit.js
           node --check docs/app.js
+          node --check docs/tables.js
+          node --check docs/tables-app.js
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
