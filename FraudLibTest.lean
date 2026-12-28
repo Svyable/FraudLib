@@ -111,4 +111,75 @@ theorem crossTriangle_minimum :
   rw [show crossTriangle.discrepancy = 1 by decide] at ht
   exact ht
 
+/-- A scaled synthetic triangle has discrepancy three, not merely a binary flag. -/
+def crossGapThree : CrossTable := ⟨6, 3, 3, 3, 3, 0, 3⟩
+def crossABBC : EditablePairs := ⟨true, false, true⟩
+def crossNoEdit : EditablePairs := ⟨false, false, false⟩
+
+theorem crossGapThree_local : crossGapThree.LocallyValid := by
+  unfold crossGapThree CrossTable.LocallyValid
+  decide
+
+theorem crossGapThree_exact : crossGapThree.discrepancy = 3 := by decide
+
+/-- Caps two and one on the two mutable pairs attain the gap. -/
+theorem crossGapThree_caps :
+    (∃ k : CrossTable, crossGapThree.SameMargins k ∧ k.Possible ∧
+      crossGapThree.WithinCaps k 2 0 1) ∧
+    ¬ (∃ k : CrossTable, crossGapThree.SameMargins k ∧ k.Possible ∧
+      crossGapThree.WithinCaps k 1 0 1) := by
+  constructor
+  · apply (crossGapThree.possible_with_caps_iff crossGapThree_local 2 0 1
+      (by decide) (by decide) (by decide)).mpr
+    decide
+  · intro h
+    have hf := (crossGapThree.possible_with_caps_iff crossGapThree_local 1 0 1
+      (by decide) (by decide) (by decide)).mp h
+    rw [crossGapThree_exact] at hf
+    omega
+
+/-- Two mutable coordinates require maximum absolute deviation two, not one. -/
+theorem crossGapThree_minimumRadius :
+    crossGapThree.minimumRadius crossABBC = 2 ∧
+    crossGapThree.RadiusFeasible crossABBC 2 ∧
+    ¬ crossGapThree.RadiusFeasible crossABBC 1 := by
+  have hc : 0 < crossABBC.count := by decide
+  have hmin : crossGapThree.minimumRadius crossABBC = 2 := by decide
+  refine ⟨hmin, (crossGapThree.radiusFeasible_iff_minimum crossGapThree_local crossABBC hc 2).mpr
+    (by omega), ?_⟩
+  intro hf
+  have h := (crossGapThree.radiusFeasible_iff_minimum crossGapThree_local crossABBC hc 1).mp hf
+  rw [hmin] at h
+  omega
+
+theorem crossGapThree_no_edit : ¬ crossGapThree.RadiusFeasible crossNoEdit 100 := by
+  intro hf
+  have h := (crossGapThree.radiusFeasible_no_edit_iff crossGapThree_local crossNoEdit (by decide) 100).mp hf
+  rw [crossGapThree_exact] at h
+  omega
+
+/-- The cheapest allowed weight is two even when an immutable field has
+weight zero. The exact hypothetical weighted distance is six. -/
+theorem crossGapThree_weighted :
+    (∃ k : CrossTable, crossGapThree.SameMargins k ∧ k.Possible ∧
+      crossGapThree.RespectsMask k crossABBC ∧ crossGapThree.weightedDistance k 5 0 2 = 6) ∧
+    ∀ k : CrossTable, crossGapThree.SameMargins k → k.Possible →
+      crossGapThree.RespectsMask k crossABBC → 6 ≤ crossGapThree.weightedDistance k 5 0 2 := by
+  have ht := crossGapThree.weightedMinimum crossGapThree_local crossABBC (by decide)
+    5 0 2 (by decide) (by decide) (by decide)
+  rw [show crossABBC.minWeight 5 0 2 * crossGapThree.discrepancy = 6 by decide] at ht
+  exact ht
+
+/-- Zero distance cost can coexist with positive discrepancy. Cost is not
+an arithmetic compatibility or authenticity verdict. -/
+theorem crossGapThree_zero_weight :
+    crossGapThree.discrepancy = 3 ∧
+    (∃ k : CrossTable, crossGapThree.SameMargins k ∧ k.Possible ∧
+      crossGapThree.RespectsMask k crossABBC ∧ crossGapThree.weightedDistance k 0 4 2 = 0) := by
+  refine ⟨crossGapThree_exact, ?_⟩
+  have ht := crossGapThree.weightedMinimum_attained crossGapThree_local crossABBC (by decide)
+    0 4 2 (by decide) (by decide) (by decide)
+  rw [show crossABBC.minWeight 0 4 2 * crossGapThree.discrepancy = 0 by decide] at ht
+  exact ht
+
 end FraudLibTest
