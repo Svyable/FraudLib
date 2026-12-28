@@ -15,7 +15,7 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 An inconsistent reported summary may result from rounding conventions, transcription, missing observations, different denominators, weighting, or other legitimate explanations. A compatible summary does not prove the underlying study is authentic. The same observed evidence can be consistent with both honest and dishonest latent histories.
 
-**Status:** founding public desk and roadmap. Lean proof candidates are labeled proposed until their exact-head build, standard-axiom audit and independent kernel replay pass. No real person or health data are included. The calculator uses exact BigInt arithmetic on synthetic or voluntarily supplied aggregate numbers, entirely in the browser; it is not itself a Lean kernel.
+**Status:** founding Lean proof core passed a full Std-only build, warning-fatal source/test, 29 named standard-only audits and fresh transitive kernel replay ([focused receipt](https://github.com/Svyable/FraudLib/actions/runs/52402672938), source `d7a9979e`). The proof covers the exact rounded-mean feasibility check for nonempty bounded nonnegative integer observations with half-up rounding, constructive attainable totals, and an observation-only intent non-identifiability result. No real person or health data are included. The calculator uses exact BigInt arithmetic on synthetic or voluntarily supplied aggregate numbers, entirely in the browser; it is not itself a Lean kernel.
 
 ## Contribute
 

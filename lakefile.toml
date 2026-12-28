@@ -1,0 +1,13 @@
+name = "FraudLib"
+version = "0.1.0"
+defaultTargets = ["FraudLib", "FraudLibTest"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "FraudLib"
+
+[[lean_lib]]
+name = "FraudLibTest"
