@@ -1,0 +1,80 @@
+name: FraudLib proof core
+on:
+  push:
+    branches:
+      - research/fraudlib-proof-core
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Full Std-only Lake build
+        run: lake build
+      - name: Explicit warning-fatal source and synthetic tests
+        run: |
+          set -euo pipefail
+          for src in FraudLib/CountConsistency.lean FraudLib/IntentBoundary.lean FraudLib.lean FraudLibTest.lean; do
+            lake env lean -DautoImplicit=false -DwarningAsError=true "$src"
+          done
+      - name: Named standard-only axiom audits
+        run: |
+          set -euo pipefail
+          cat > /tmp/FraudLibAudit.lean <<'LEAN'
+          import FraudLib
+          import FraudLibTest
+          #print axioms FraudLib.BoundedSample
+          #print axioms FraudLib.HalfUpMatches
+          #print axioms FraudLib.ReportPossible
+          #print axioms FraudLib.sum_bounds
+          #print axioms FraudLib.sampleFor
+          #print axioms FraudLib.sampleFor_correct
+          #print axioms FraudLib.reportPossible_iff_total
+          #print axioms FraudLib.ceilDiv
+          #print axioms FraudLib.ceilDiv_le_iff
+          #print axioms FraudLib.minimumTotal
+          #print axioms FraudLib.minimumTotal_le_iff
+          #print axioms FraudLib.checkReport
+          #print axioms FraudLib.checkReport_eq_true_iff
+          #print axioms FraudLib.accepted_report_witness
+          #print axioms FraudLib.rejected_report_impossible
+          #print axioms FraudLib.no_observation_only_classifier
+          #print axioms FraudLib.Report.compatible
+          #print axioms FraudLib.syntheticReport
+          #print axioms FraudLib.syntheticReport_rejected
+          #print axioms FraudLib.synthetic_label_not_identified
+          #print axioms FraudLibTest.impossible_one_point_one
+          #print axioms FraudLibTest.possible_one_point_three
+          #print axioms FraudLibTest.witness_one_point_three
+          #print axioms FraudLibTest.half_up_tie
+          #print axioms FraudLibTest.fixed_range_rejects
+          #print axioms FraudLibTest.fixed_range_accepts
+          #print axioms FraudLibTest.invalid_inputs
+          #print axioms FraudLibTest.binary_proportion
+          #print axioms FraudLibTest.intent_boundary
+          LEAN
+          lake env lean -DwarningAsError=true /tmp/FraudLibAudit.lean | tee /tmp/fraudlib-audit.log
+          python3 - <<'PY'
+          import re
+          text = open('/tmp/fraudlib-audit.log').read()
+          expected = ["FraudLib.BoundedSample","FraudLib.HalfUpMatches","FraudLib.ReportPossible","FraudLib.sum_bounds","FraudLib.sampleFor","FraudLib.sampleFor_correct","FraudLib.reportPossible_iff_total","FraudLib.ceilDiv","FraudLib.ceilDiv_le_iff","FraudLib.minimumTotal","FraudLib.minimumTotal_le_iff","FraudLib.checkReport","FraudLib.checkReport_eq_true_iff","FraudLib.accepted_report_witness","FraudLib.rejected_report_impossible","FraudLib.no_observation_only_classifier","FraudLib.Report.compatible","FraudLib.syntheticReport","FraudLib.syntheticReport_rejected","FraudLib.synthetic_label_not_identified","FraudLibTest.impossible_one_point_one","FraudLibTest.possible_one_point_three","FraudLibTest.witness_one_point_three","FraudLibTest.half_up_tie","FraudLibTest.fixed_range_rejects","FraudLibTest.fixed_range_accepts","FraudLibTest.invalid_inputs","FraudLibTest.binary_proportion","FraudLibTest.intent_boundary"]
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in expected:
+              m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", text, re.S)
+              if m is None:
+                  assert ("'"+name+"' does not depend on any axioms") in text, name
+              else:
+                  axioms = {x.strip() for x in m[1].split(',') if x.strip()}
+                  assert axioms <= allowed, (name, axioms)
+          print(f'{len(expected)} exact named standard-only declarations')
+          PY
+      - name: Independent fresh transitive kernel replay
+        run: lake env leanchecker --fresh --verbose FraudLibTest
