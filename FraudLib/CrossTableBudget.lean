@@ -120,6 +120,7 @@ theorem CrossTable.radiusFeasible_iff_product (m : CrossTable) (hv : m.LocallyVa
   have hc : 0 ≤ (if e.bc then (r : Int) else 0) := by split <;> omega
   rw [m.possible_with_caps_iff hv _ _ _ ha hb hc, e.radius_caps_sum r]
   rw [← Int.natCast_mul, ← Int.toNat_of_nonneg m.discrepancy_nonneg, Int.ofNat_le]
+  omega
 
 /-- The minimum integer maximum-deviation radius, for a nonempty allowed set. -/
 def CrossTable.minimumRadius (m : CrossTable) (e : EditablePairs) : Nat :=
