@@ -182,4 +182,61 @@ theorem crossGapThree_zero_weight :
   rw [show crossABBC.minWeight 0 4 2 * crossGapThree.discrepancy = 0 by decide] at ht
   exact ht
 
+
+/-- The same native F004 comparison drives the general budget interface. -/
+theorem crossTriangle_certificate_budget (B : Int) :
+    (∃ k : CrossTable, (crossTriangle.SameMargins k ∧ k.Possible) ∧
+      crossTriangle.pairDistance k ≤ B) ↔ 1 ≤ B := by
+  have h := (crossTriangle.exactDiscrepancy crossTriangle_local).budget_iff B
+  rw [show crossTriangle.discrepancy = 1 by decide] at h
+  exact h
+
+/-- A shared requirement costs one even when counted twice; two truly
+independent summaries instead cost two. This is a synthetic control. -/
+theorem overlap_not_additive :
+    ExactDiscrepancy (fun x : Int => 1 ≤ x ∧ 1 ≤ x) (fun x => x) 1 ∧
+    ¬ ExactDiscrepancy (fun x : Int => 1 ≤ x ∧ 1 ≤ x) (fun x => x) 2 := by
+  have h : ExactDiscrepancy (fun x : Int => 1 ≤ x) (fun x => x) 1 :=
+    ⟨by decide, fun _ hx => hx, ⟨1, by decide, rfl⟩⟩
+  have hi : ExactDiscrepancy (fun x : Int => 1 ≤ x ∧ 1 ≤ x) (fun x => x) 1 := by
+    have he := (h.intersection_exact_iff h).mpr ⟨1, by decide, by decide, by decide⟩
+    rw [show max (1 : Int) 1 = 1 by decide] at he
+    exact he
+  refine ⟨hi, ?_⟩
+  intro h₂
+  have he := hi.unique h₂
+  omega
+
+/-- Two genuinely independent F004 comparisons compose additively. -/
+theorem crossTriangle_product :
+    ExactDiscrepancy
+      (fun k : CrossTable × CrossTable =>
+        (crossTriangle.SameMargins k.1 ∧ k.1.Possible) ∧
+        (crossTriangle.SameMargins k.2 ∧ k.2.Possible))
+      (fun k => crossTriangle.pairDistance k.1 + crossTriangle.pairDistance k.2) 2 := by
+  have h := crossTriangle.exactDiscrepancy crossTriangle_local
+  have hp := h.product h
+  rw [show crossTriangle.discrepancy = 1 by decide] at hp
+  exact hp
+
+/-- A feasible intersection can require strictly more than its maximum
+individual bound; the two isolated minima are one and two. -/
+theorem overlap_strict_max :
+    ExactDiscrepancy (fun x : Int => x = 1 ∨ 3 ≤ x) (fun x => x) 1 ∧
+    ExactDiscrepancy (fun x : Int => x = 2 ∨ 3 ≤ x) (fun x => x) 2 ∧
+    ExactDiscrepancy (fun x : Int => (x = 1 ∨ 3 ≤ x) ∧ (x = 2 ∨ 3 ≤ x))
+      (fun x => x) 3 := by
+  refine ⟨⟨by decide, ?_, ⟨1, by decide, rfl⟩⟩,
+    ⟨by decide, ?_, ⟨2, by decide, rfl⟩⟩,
+    ⟨by decide, ?_, ⟨3, by decide, rfl⟩⟩⟩
+  · intro x hx
+    change x = 1 ∨ 3 ≤ x at hx
+    omega
+  · intro x hx
+    change x = 2 ∨ 3 ≤ x at hx
+    omega
+  · intro x hx
+    change (x = 1 ∨ 3 ≤ x) ∧ (x = 2 ∨ 3 ≤ x) at hx
+    omega
+
 end FraudLibTest

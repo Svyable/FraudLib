@@ -3,3 +3,5 @@ import FraudLib.IntentBoundary
 import FraudLib.CrossTable
 import FraudLib.CrossTableDistance
 import FraudLib.CrossTableBudget
+import FraudLib.ExactDiscrepancy
+import FraudLib.CrossTableCertificate
