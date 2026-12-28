@@ -2,3 +2,4 @@ import FraudLib.CountConsistency
 import FraudLib.IntentBoundary
 import FraudLib.CrossTable
 import FraudLib.CrossTableDistance
+import FraudLib.CrossTableBudget
