@@ -8,9 +8,15 @@ modeled. No records are reconstructed, attributed, altered or adjudicated.
 A nonnegative hypothetical histogram certifies mathematical possibility, not
 authenticity; contradictory bounds refute compatibility under the assumptions.
 
+The classical binary marginal-polytope triangle feasibility inequalities are
+presented in Wainwright and Jordan (2008), *Graphical Models, Exponential
+Families, and Variational Inference*, Example 42, (8.38a–d), author report
+https://statistics.berkeley.edu/tech-reports/649.
+
 The general local-to-global gluing problem and its limitations are discussed
 in Atserias and Kolaitis, ICDT 2026, DOI 10.4230/LIPIcs.ICDT.2026.16, and the
-Svyable/500 finite-measure gluing developments (#544, #547). This independent
+Svyable/500 finite-measure gluing developments
+https://github.com/Svyable/500/pull/544 and https://github.com/Svyable/500/pull/547. This independent
 three-binary-variable specialization uses only exact integer arithmetic;
 it neither duplicates the general gluing theorem nor claims mathematical
 priority.

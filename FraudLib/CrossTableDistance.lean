@@ -113,18 +113,18 @@ theorem CrossTable.correctingAllocation_valid (m : CrossTable) (hv : m.LocallyVa
       (m.correctingAllocation u v w).Triangles := by
   simp only [LocallyValid] at hv
   by_cases hA : 0 < m.excessA
-  · simp only [correctingAllocation, if_pos hA, LocallyValid, Triangles]
+  · simp only [correctingAllocation, ite_eq_left hA, LocallyValid, Triangles]
     simp only [discrepancy, excessA, excessB, excessC, excessN] at hbudget hA
     omega
   · by_cases hB : 0 < m.excessB
-    · simp only [correctingAllocation, if_neg hA, if_pos hB, LocallyValid, Triangles]
+    · simp only [correctingAllocation, ite_eq_right hA, ite_eq_left hB, LocallyValid, Triangles]
       simp only [discrepancy, excessA, excessB, excessC, excessN] at hbudget hA hB
       omega
     · by_cases hC : 0 < m.excessC
-      · simp only [correctingAllocation, if_neg hA, if_neg hB, if_pos hC, LocallyValid, Triangles]
+      · simp only [correctingAllocation, ite_eq_right hA, ite_eq_right hB, ite_eq_left hC, LocallyValid, Triangles]
         simp only [discrepancy, excessA, excessB, excessC, excessN] at hbudget hA hB hC
         omega
-      · simp only [correctingAllocation, if_neg hA, if_neg hB, if_neg hC, LocallyValid, Triangles]
+      · simp only [correctingAllocation, ite_eq_right hA, ite_eq_right hB, ite_eq_right hC, LocallyValid, Triangles]
         simp only [discrepancy, excessA, excessB, excessC, excessN] at hbudget hA hB hC
         omega
 
