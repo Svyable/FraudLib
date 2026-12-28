@@ -4,7 +4,7 @@
 
 FraudLib is an open Lean library for reproducible statistical and data-integrity checks. It is not a list of alleged wrongdoers, a clinical advice system, or an automated misconduct adjudicator. A kernel can certify a contradiction in a specified mathematical model; it cannot establish intent, data provenance, or clinical truth from arithmetic alone.
 
-[Public audit desk](https://svyable.github.io/FraudLib/) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
+[Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
 ## Founding scope
 
@@ -22,3 +22,7 @@ An inconsistent reported summary may result from rounding conventions, transcrip
 Choose an unclaimed task. Read existing Mathlib, MathEconLib, LibLib and public statistical audit tools before adding definitions. Include precise assumptions, one attaining case, one falsifier, source attribution, reproducible tests and a narrow reviewable PR. No names, unverified allegations, identifiable or confidential data, scraped patient information, or attempts to infer intent from a statistical anomaly. Human adjudication is outside the library's scope.
 
 [LibLib](https://svyable.github.io/LibLib/) · [Snowball](https://github.com/Svyable/snowball) · [Lightcone](https://github.com/Svyable/lightcone)
+
+## F004 — joint evidence and distance
+
+Three individually valid binary pair tables need not be jointly compatible. With a fixed, exact common population and fixed one-way margins, Lean proves an exact feasible triple-intersection interval, integer histogram witness, four triangle consistency inequalities, and an attaining minimum absolute pair-summary discrepancy. At most one global violation is positive under local feasibility. This is a diagnostic distance under assumptions, not a proposal to change observations. [Focused proof receipt](https://github.com/Svyable/FraudLib/actions/runs/52405772777); see [F004 verification](F004-VERIFICATION.md).
