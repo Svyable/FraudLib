@@ -24,10 +24,11 @@ size, rather than enumerating possible datasets. A constructive witness
 has exactly the requested sample length. A compatible witness demonstrates
 possibility only; it is not evidence that those observations actually occurred.
 
-Similar arithmetic scrutiny of published summary statistics is used in
-statcheck/GRIM-style consistency screening. The elementary finite interval
-proof here is independently implemented, with no copied software or claim
-of novelty.
+Arithmetic consistency screening for integer sample means is classically
+used in the GRIM test: Brown and Heathers (2017), Social Psychological and
+Personality Science 8(4), 363–369, DOI 10.1177/1948550616673876. The bounded
+interval proof here is independently implemented, with no copied software
+or claim of novelty.
 -/
 
 set_option autoImplicit false
