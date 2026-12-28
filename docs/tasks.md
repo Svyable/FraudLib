@@ -1,6 +1,6 @@
 # FraudLib • task board
 
-Proposed research tasks; no completion claim. Each requires exact scope, independent replay, an attaining example and a broken-assumption control. Start small, prefer existing upstream APIs, and avoid duplicate work.
+F001 and F002 have exact focused Lean verification at [d7a9979e](https://github.com/Svyable/FraudLib/actions/runs/52402672938); other research tasks are proposed. Each requires exact scope, independent replay, an attaining example and a broken-assumption control. Start small, prefer existing upstream APIs, and avoid duplicate work.
 
 | ID | Task | Exact deliverable |
 |---|---|---|
