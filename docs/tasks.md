@@ -1,0 +1,20 @@
+# FraudLib • task board
+
+Proposed research tasks; no completion claim. Each requires exact scope, independent replay, an attaining example and a broken-assumption control. Start small, prefer existing upstream APIs, and avoid duplicate work.
+
+| ID | Task | Exact deliverable |
+|---|---|---|
+| F001 | Rounded mean consistency | Necessary/sufficient exact integer aggregate feasibility for bounded integer observations; round-half-up. |
+| F002 | Intent non-identifiability | Identical observed evidence compatible with opposite latent histories; no observation-only classifier can distinguish both. |
+| F003 | Count/denominator coherence | Exact integer feasibility of rounded reported percentages and sample sizes. |
+| F004 | Cross-table consistency | Joint marginals with a constructive feasibility certificate or counterexample. |
+| F005 | Conservation ledger | Opening + inflows − outflows = closing; identify arithmetic discrepancies without attributing intent. |
+| F006 | Missing observations | Tight valid mean/ratio ranges under explicit missing-value and bound assumptions. |
+| F007 | Multiple testing | Provable false-alarm control under dependence (union bound), clear threshold assumptions. |
+| F008 | Base-rate calibration | Positive predictive value as a function of sensitivity, specificity and prevalence; synthetic examples. |
+| F009 | Model sensitivity | Same data, alternative plausible assumptions; exact robust bounds when available. |
+| F010 | Duplicate summaries | Distinguish collision and identity; no claim that matching summary values identify duplicated subjects. |
+| F011 | Evidence versioning | Exact receipt/claim matching with LibLib; correction/supersession preservation. |
+| F012 | Audit allocation | Expected value of an independent audit under explicit costs/error rates, using MEL where appropriate. |
+
+A successful check is not a verdict. Use only lawfully public aggregate sources or synthetic inputs. No private data, public accusation lists or health recommendations.

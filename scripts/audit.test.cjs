@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{audit}=require('../docs/audit.js');
+const a=(n,lo,hi,mean)=>audit({n:String(n),lo:String(lo),hi:String(hi),mean:String(mean)});
+test('3 samples, one decimal: impossible 1.1, compatible 1.3',()=>{assert.equal(a(3,0,5,'1.1').kind,'inconsistent');const x=a(3,0,5,'1.3');assert.equal(x.kind,'compatible');assert.equal(x.low,4n);assert.equal(x.high,4n)});
+test('half-up tie inclusive lower, exclusive upper',()=>{assert.equal(a(2,0,1,'1').low,1n);assert.equal(a(2,0,1,'0').high,0n);assert.equal(a(1,0,0,'0').count,1n)});
+test('clamps to physical totals, rejects invalid context',()=>{assert.equal(a(3,0,1,'2.0').kind,'inconsistent');assert.equal(a(3,2,2,'2.00').count,1n);assert.throws(()=>a(0,0,1,'1'));assert.throws(()=>a(3,2,1,'1'));assert.throws(()=>a(3,0,2,'1e0'))});
+test('BigInt exact when Number is unsafe',()=>{const x=a('999999999999999999','0','1','1.000000000');assert.equal(x.kind,'compatible');assert.equal(x.high,999999999999999999n)});
+test('exhaustive aggregate-domain cross-check',()=>{for(let n=1;n<=9;n++)for(let l=0;l<=3;l++)for(let u=l;u<=5;u++)for(let d of [1,10,100])for(let k=0;k<=6*d;k++){const s=d===1?String(k):(Math.floor(k/d)+'.'+String(k%d).padStart(d===10?1:2,'0'));const x=a(n,l,u,s);let allowed=[];for(let T=n*l;T<=n*u;T++)if((2*k-1)*n<=2*d*T&&2*d*T<(2*k+1)*n)allowed.push(T);assert.equal(x.count,BigInt(allowed.length));if(allowed.length){assert.equal(x.low,BigInt(allowed[0]));assert.equal(x.high,BigInt(allowed.at(-1)));}}});

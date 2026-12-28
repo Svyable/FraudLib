@@ -1,2 +1,24 @@
 # FraudLib
-A public Lean library for reproducible evidence audits, statistical consistency, and precise limits of inference. Verify claims, not accusations.
+
+**Make evidence inspectable. Make inconsistency provable. Never confuse a flag with a verdict.**
+
+FraudLib is an open Lean library for reproducible statistical and data-integrity checks. It is not a list of alleged wrongdoers, a clinical advice system, or an automated misconduct adjudicator. A kernel can certify a contradiction in a specified mathematical model; it cannot establish intent, data provenance, or clinical truth from arithmetic alone.
+
+[Public audit desk](https://svyable.github.io/FraudLib/) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
+
+## Founding scope
+
+- Exact arithmetic constraints: rounded integer-valued sample means, counts, denominators and conservation identities.
+- Reproducibility: immutable sources, assumptions, independently reproducible checks, correction history.
+- Statistical calibration: false positives, sensitivity, multiplicity, selection effects and uncertainty.
+- Inference boundaries: distinguish arithmetic inconsistency, missing evidence, honest error, and misconduct determinations.
+
+An inconsistent reported summary may result from rounding conventions, transcription, missing observations, different denominators, weighting, or other legitimate explanations. A compatible summary does not prove the underlying study is authentic. The same observed evidence can be consistent with both honest and dishonest latent histories.
+
+**Status:** founding public desk and roadmap. Lean proof candidates are labeled proposed until their exact-head build, standard-axiom audit and independent kernel replay pass. No real person or health data are included. The calculator uses exact BigInt arithmetic on synthetic or voluntarily supplied aggregate numbers, entirely in the browser; it is not itself a Lean kernel.
+
+## Contribute
+
+Choose an unclaimed task. Read existing Mathlib, MathEconLib, LibLib and public statistical audit tools before adding definitions. Include precise assumptions, one attaining case, one falsifier, source attribution, reproducible tests and a narrow reviewable PR. No names, unverified allegations, identifiable or confidential data, scraped patient information, or attempts to infer intent from a statistical anomaly. Human adjudication is outside the library's scope.
+
+[LibLib](https://svyable.github.io/LibLib/) · [Snowball](https://github.com/Svyable/snowball) · [Lightcone](https://github.com/Svyable/lightcone)
