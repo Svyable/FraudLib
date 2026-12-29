@@ -51,3 +51,5 @@ For a correction open a repository issue referencing only a dataset version, pap
 The [registry methods](registry), [published tables](tables), [crosswalk](paths) and [CMS receipts](a4) use different populations. A screen cannot adjudicate research misconduct. We publish registry results in aggregate and keep the individual review queue separate. The three selected published examples give source locators, explicit assumptions and possible explanations.
 
 Run `bash observatory/registry/verify.sh` to audit the seven named Lean theorems and replay the pooled-mean and count implications. The proof treats each interval as an independent rational band and includes both rounding ties. Actual participant membership, individual score distributions, variance bounds and empirical inputs remain outside those implications.
+
+[Check article and notice roles](notices/) using Federal Register references, PubMed and Retraction Watch. Review both directions before assigning a notice to an article.
