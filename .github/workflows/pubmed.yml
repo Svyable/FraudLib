@@ -5,22 +5,44 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: pubmed-26
+  cancel-in-progress: false
 jobs:
-  source-check:
+  inventory:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/ingest/pubmed-baseline-26'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify the first baseline file from NLM
+      - run: |
+          python3 -B observatory/pubmed/test_scan.py
+          python3 -B observatory/pubmed/ingest.py plan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nlm-inventory
+          path: inventory.json
+          overwrite: true
+          retention-days: 7
+  stage:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 190
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: nlm-inventory
+      - name: Verify NLM files and checkpoint the public projection
         run: |
           set -euo pipefail
-          python3 -B observatory/pubmed/test_scan.py
-          cd "$RUNNER_TEMP"
-          for suffix in .md5 ''; do
-            curl --retry 3 -fsSLO "https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/pubmed26n0001.xml.gz$suffix"
-          done
-          md5sum --check pubmed26n0001.xml.gz.md5
-          gzip -t pubmed26n0001.xml.gz
-          sha256sum pubmed26n0001.xml.gz
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror observatory/pubmed/stream.cpp -lexpat -lz -o "$RUNNER_TEMP/stream"
+          python3 -Bu observatory/pubmed/ingest.py stage ${{ matrix.lane }} "$RUNNER_TEMP/stream"
