@@ -122,6 +122,8 @@ def check_page(page, url, path, width):
         expect(page.locator("#verdict")).to_have_text("Compatible under assumptions")
         page.locator('[data-example="bad"]').click()
         expect(page.locator("#verdict")).to_have_text("Inconsistent under assumptions")
+        page.locator('[data-example="rule"]').click()
+        expect(page.locator("#verdict")).to_have_text("Depends on the rounding rule")
     else:
         page.locator('[data-example="forced"]').click()
         expect(page.locator("#result")).to_have_attribute("data-kind","compatible")
