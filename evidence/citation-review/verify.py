@@ -64,6 +64,7 @@ def replay():
         except Exception as e:
             print('Unavailable',name,str(e))
     pdf=fetch(root+'file?id='+doi+'&type=printable')
+    assert sha(pdf)=='de659555224f7608ea1880b354cb1643539790b196c81b1a32d6cd35e2404ba6'
     Path('study.pdf').write_bytes(pdf)
     subprocess.run(['pdfimages','-f','15','-l','20','-png','study.pdf','fig'],check=True)
     images=[]
@@ -87,9 +88,12 @@ def replay():
 
 
 def read_curves():
-    # First 13 post-baseline monthly steps. The late tails overlap.
+    # Months 1-12. At month 13 the sampling window intersects the legend.
     # Published at-risk rows, NEJMoa1504030 Fig 1A and 1C, N, I, N+I.
     counts=[[[316,292,271,177,170,160,147,136,132,124,106,86,50,38],[315,285,265,137,118,95,77,68,63,54,47,42,24,17],[314,293,275,219,208,191,173,164,163,151,137,116,65,54]],[[208,192,178,108,105,98,88,80,76,74,63,50,31,24],[202,183,166,82,72,59,44,39,35,31,26,22,12,8],[210,195,181,142,134,123,112,106,105,96,88,79,42,36]]]
+    page=Path('docs/survival.html').read_text()
+    record=json.loads(page.split('<script type="application/json" id="numbers">')[1].split('</script>')[0])
+    assert record['risk']==counts
     for g,group in enumerate(counts):
         url='https://journals.plos.org/plosone/article/figure/image?size=original&id=10.1371/journal.pone.0224137.g00'+str(8+g)
         t=fetch(url)
@@ -97,21 +101,28 @@ def read_curves():
         for label,im in [('TIFF',Image.open(io.BytesIO(t))),('PDF',Image.open(f'fig-00{2+g}.png'))]:
             x=np.asarray(im.convert('RGB')).astype(int)
             assert im.size==(1909,1229)
-            def bar(l,r,top,bottom):
-                line=x[top:bottom,l:r].mean((1,2))
-                idx=np.where(line<140)[0]
-                print('ANCHOR',label,top+idx)
-                return float(np.median(idx)+top)
-            one=bar(222,260,0,150)
-            zero=bar(1840,1880,1000,1110)
+            # Shared 100% and 0% anchors, in vertical pixel coordinates.
+            one,zero=27.5,1052.5
             for c,row in enumerate(group):
+                centers=[]
                 observed=[]
-                for m in range(1,14):
+                for m in range(1,13):
                     xc=round(201+81*(m+.5))
                     window=x[:1120,xc-12:xc+13]
                     ink=window[:,:,c]-np.delete(window,c,axis=2).max(2)>60
                     pos=np.where(ink.sum(1)>16)[0]
-                    observed.append(round((zero-np.median(pos))/(zero-one),5) if len(pos) else None)
+                    center=float(np.median(pos)) if len(pos) else None
+                    centers.append(center)
+                    observed.append((zero-center)/(zero-one) if center is not None else None)
+                assert centers==record['pixels'][6*g+(3 if label=='PDF' else 0)+c]
+                for month,o in enumerate(observed,1):
+                    if o is None:
+                        assert (g,c,month)==(0,2,11)
+                        continue
+                    shift = g==1 and c==1 and month>=9
+                    assert (abs(o-row[month]/row[0])>.003)==shift
+                    if shift:
+                        assert abs(o-row[month+1]/row[0])<.003
                 errors=[abs(o-n/row[0]) for o,n in zip(observed,row[1:]) if o is not None]
                 print('CURVE',g,label,c,observed,len(errors),max(errors,default=None))
 
