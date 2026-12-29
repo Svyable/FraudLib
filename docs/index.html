@@ -4,7 +4,7 @@
 <div><div class="kicker"><span></span> FRAUDLIB / INVESTIGATIONS</div>
 <h1>Follow the<br> <em>evidence.</em></h1>
 <p>Two papers in one federal finding had documented retractions. Each of our database checks found a different one. We traced both records back to the sources.</p>
-<div class="links"><a class="primary" href="#trace">See the two papers ↓</a><a class="quiet" href="#sim2">Compare 13 plots ↓</a></div></div>
+<div class="links"><a class="primary" href="#trace">See the two papers ↓</a><a class="quiet" href="sim2/">Prostate cancer figure audit ↗</a><a class="quiet" href="#desk">Audit a claim ↓</a></div></div>
 <div class="ledger"><div class="kicker">SEPARATE REVIEW · 3 U.S. NOTICES</div>
 <h2>9 papers traced</h2>
 <div class="segments" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -12,24 +12,6 @@
 <a href="#board" data-jump="Correction"><b>03</b> Papers with corrections ↘</a>
 <a href="#board" data-jump="Open"><b>04</b> Outcomes to verify ↘</a>
 <small>Selected actions · 29 Dec 2026 snapshot<br>An open outcome means our index check was inconclusive.</small></div>
-</section>
-<section class="board" id="sim2">
-<div class="kicker">IMAGE REVIEW / REPRODUCED · OPEN QUESTION / 29 DEC 2026</div>
-<h2>Two conditions, the same 13 plots</h2>
-<p>In a <a class="quiet" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0028837">prostate cancer study by Lu et al. ↗</a>, Figure 5 reports stable transfection and Figure 6 reports transient transfection. The discussion describes differences between the two. The bar heights, error bars and significance marks appear the same across both figures. Readers cannot recover separate results for these 13 genes from these charts.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px">
-<a class="quiet" href="https://doi.org/10.1371/journal.pone.0028837.g005">Fig. 5 · Stable ↗<img loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;margin-top:12px" alt="View Stable qRT-PCR chart at PLOS" src="https://journals.plos.org/plosone/article/figure/image?size=medium&amp;id=10.1371/journal.pone.0028837.g005"></a>
-<a class="quiet" href="https://doi.org/10.1371/journal.pone.0028837.g006">Fig. 6 · Transient ↗<img loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;margin-top:12px" alt="View Transient qRT-PCR chart at PLOS" src="https://journals.plos.org/plosone/article/figure/image?size=medium&amp;id=10.1371/journal.pone.0028837.g006"></a>
-</div>
-<small>Figures © 2011 Lu et al. · PLOS ONE · Creative Commons Attribution · Publisher previews above. Tests use the original TIFFs and PDF.</small>
-<details><summary>Compare the data marks and replay the check</summary>
-<p>The TIFFs have different hashes. Without alignment or resizing, 8,481,814 of 8,836,425 RGB channel values agree exactly. All differences are at most 4 on a 0–255 scale. Images extracted from <a class="quiet" href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0028837&amp;type=printable">PDF pages 6–7 ↗</a> also differ by at most 4. Both renditions come from one publication.</p>
-<p>We excluded titles and outer frames using 13 fixed 300 × 185 pixel windows. At grayscale cutoffs of 100, 160 and 220, only 15, 99 and 26 of 721,500 pixels changed sides of the cutoff. Moving the second window one pixel right gave 12,412, 13,279 and 9,054 changes respectively. This checks sensitivity to alignment. It gives no probability of misconduct.</p>
-<p>FraudLib repeated its OpenCV comparison using Pillow on fresh downloads. One team, two implementations. <a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/evidence/sim2/replay.py">Source hashes and executable replay ↗</a></p></details>
-<details><summary>Follow the $118,088 Defense Department award</summary>
-<p>The paper cites W81XWH-09-1-0626. <a class="quiet" href="https://www.usaspending.gov/award/ASST_NON_W81XWH0910626_097">USAspending ↗</a> lists Beth Israel Deaconess Medical Center, Inc. for SIM2 research in prostate cancer, August 2009 to February 2012. The <a class="quiet" href="https://api.usaspending.gov/api/v2/awards/ASST_NON_W81XWH0910626_097/">award record ↗</a> reports $118,088 in total obligations and no outlay figure. No amount is assigned to these charts or identified as a loss.</p>
-<p>The paper and <a class="quiet" href="https://pubmed.ncbi.nlm.nih.gov/22174909/">PubMed ↗</a> give UO1-CA11391 for NCI. We could not uniquely verify that identifier. The paper also acknowledges a Prostate Cancer Foundation award. Neither contributes to the figure above.</p></details>
-<p><strong>What would resolve this?</strong> Compare both sets of underlying measurements and plotting files with the submitted figures and production proofs. An assembly or production error remains possible. We found no linked correction or retraction in the publisher and index checks. This is an unresolved publication discrepancy. Intent, responsibility and priority of discovery remain unestablished.</p>
 </section>
 <section class="board" id="trace">
 <div class="kicker">FEATURED INVESTIGATION / 04 JUN 2024 FEDERAL NOTICE</div>
@@ -103,6 +85,7 @@
 </section>
 <section class="board">
 <div class="kicker">02 / FRAUDLIB REPRODUCTIONS</div><h2>What we checked ourselves</h2>
+<article class="action" id="figures"><h3><a href="sim2/">26 matching bars across two experimental conditions ↗</a></h3><p>Prostate cancer · NIH support indexed · Open figure question</p><p>In a SIM2 paper, the stable and transient charts match at every measured bar. Compare the figures and inspect the controls. A publication error remains possible.</p><a class="quiet" href="sim2/">Compare Figures 5 and 6 ↗</a></article>
 <div class="features"><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/paired-panels"><strong>32 of 32</strong>Figure positions matched ↗<p>Each image crop best matched the same position in a differently labeled grid, in two renderings. Original images are needed to explain the pattern.</p></a>
 <a href="observatory.html#variance"><strong>116 of 3,906</strong>Trial tables flagged ↗<p>Reported spreads still failed the pooling check with half a year of tolerance. Different populations or reporting conventions can explain a mismatch.</p></a></div>
 <p>These checks identify questions for review. Neither determines intent.</p>
