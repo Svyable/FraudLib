@@ -1,0 +1,409 @@
+{
+  "schema": "nsf-closeout-metadata-v1",
+  "accessed_utc_date": "2026-12-29",
+  "index_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?viewReport=false",
+  "observed_index_total": 3360,
+  "selection": "first 25 consecutive catalog entries, displayed order, no filters",
+  "pdf_verified_count": 0,
+  "rows": [
+    {
+      "rank": 1,
+      "report_id": 3370,
+      "close_date": "2026-12-08",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3370&viewReport=true",
+      "classifications": [
+        "SBIR",
+        "Grant Fraud"
+      ],
+      "actions": [
+        "Unsubstantiated"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "0cb998cd5c812e7134584d0099604a6790d14a13bfda058188cd2d3d8fd04c1f"
+    },
+    {
+      "rank": 2,
+      "report_id": 3367,
+      "close_date": "2026-12-03",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3367&viewReport=true",
+      "classifications": [
+        "Fabrication",
+        "Falsification"
+      ],
+      "actions": [
+        "Questionable Practice",
+        "Warning Letter"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "0bb193f60a57d72ce88f2793640eaa2c478a6f9392f95baedc100bc22e236d99"
+    },
+    {
+      "rank": 3,
+      "report_id": 3368,
+      "close_date": "2026-12-02",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3368&viewReport=true",
+      "classifications": [
+        "Fabrication",
+        "Falsification"
+      ],
+      "actions": [
+        "Questionable Practice",
+        "Warning Letter"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "8021bb4a5dc95b6d971c5d224713c3b066a15cad2d89cee0576440a307dcbca5"
+    },
+    {
+      "rank": 4,
+      "report_id": 3369,
+      "close_date": "2026-12-02",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3369&viewReport=true",
+      "classifications": [
+        "Fabrication",
+        "Falsification"
+      ],
+      "actions": [
+        "Questionable Practice",
+        "Warning Letter"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "eeb117e529cb2977171566a3ae547019f3d6991a8c99a418560efebe1e03cf3b"
+    },
+    {
+      "rank": 5,
+      "report_id": 3364,
+      "close_date": "2026-11-19",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3364&viewReport=true",
+      "classifications": [
+        "Retaliation"
+      ],
+      "actions": [
+        "Administrative Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "389a0600b29c97e8418e527a2f1655bb9ad0f285f5181e2834e27c086f40acfb"
+    },
+    {
+      "rank": 6,
+      "report_id": 3366,
+      "close_date": "2026-11-19",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3366&viewReport=true",
+      "classifications": [
+        "Applicant/Grantee/PI False Certification"
+      ],
+      "actions": [
+        "Monetary Recovery"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "49f5208fd333893a14d50c438bf8d0a11212f0527bc7bdfeda21a8499b86f596"
+    },
+    {
+      "rank": 7,
+      "report_id": 3365,
+      "close_date": "2026-10-22",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3365&viewReport=true",
+      "classifications": [
+        "Retaliation"
+      ],
+      "actions": [
+        "Unsubstantiated"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "8d8c19c8b306ddbb4096d95ce86f9fc676c8bd8fcbf0bebb8e95b4954217b642"
+    },
+    {
+      "rank": 8,
+      "report_id": 3363,
+      "close_date": "2026-09-30",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3363&viewReport=true",
+      "classifications": [
+        "Grant Fraud"
+      ],
+      "actions": [
+        "Criminal/Civil Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "6ed6470b30922cd0d4878a1074bf6ee1cfe1a5c5dc4c52895a42deed4f0d464c"
+    },
+    {
+      "rank": 9,
+      "report_id": 3357,
+      "close_date": "2026-09-09",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3357&viewReport=true",
+      "classifications": [
+        "Falsification",
+        "Plagiarism (Verbatim)"
+      ],
+      "actions": [
+        "Administrative Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "8cf04e29073c3480112f840f5329a007ce2f5cc2a911b63eb83fa259c1fc3655"
+    },
+    {
+      "rank": 10,
+      "report_id": 3359,
+      "close_date": "2026-09-09",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3359&viewReport=true",
+      "classifications": [
+        "Falsification"
+      ],
+      "actions": [
+        "Questionable Practice"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "eb3f2d745c581bf2a3edcc55d54465c64774595a6bc91e8fd8b54f26537e92c9"
+    },
+    {
+      "rank": 11,
+      "report_id": 3360,
+      "close_date": "2026-09-09",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3360&viewReport=true",
+      "classifications": [
+        "False Statements",
+        "SBIR"
+      ],
+      "actions": [
+        "Criminal/Civil Action",
+        "Monetary Recovery"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "99ad14fd0895fc280ac1ad80d748781308f7790e67f94dd14803c926233d87f9"
+    },
+    {
+      "rank": 12,
+      "report_id": 3355,
+      "close_date": "2026-09-02",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3355&viewReport=true",
+      "classifications": [
+        "Grant Fraud",
+        "False Statements",
+        "SBIR"
+      ],
+      "actions": [
+        "Monetary Recovery",
+        "Administrative Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "1dfce16a26f7b6f050b3eac09cfe927e8bb978123cb9036fdda37ee6ad3681a7"
+    },
+    {
+      "rank": 13,
+      "report_id": 3356,
+      "close_date": "2026-09-02",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3356&viewReport=true",
+      "classifications": [
+        "NSF Employee Misconduct",
+        "COI (NSF)"
+      ],
+      "actions": [
+        "Administrative Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "b159f48610af6bb730e4d057afb95c43c5cbdb93d8f2e9c7b5f1df6d550914b5"
+    },
+    {
+      "rank": 14,
+      "report_id": 3358,
+      "close_date": "2026-09-02",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3358&viewReport=true",
+      "classifications": [
+        "Antarctica"
+      ],
+      "actions": [
+        "Administrative Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "23bfe9781fbf503004c4cbe3e3ed5fb045893c7cb8c3a8a176b3f5706adcee73"
+    },
+    {
+      "rank": 15,
+      "report_id": 3354,
+      "close_date": "2026-09-01",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3354&viewReport=true",
+      "classifications": [
+        "Fabrication"
+      ],
+      "actions": [
+        "Research Misconduct Finding"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "8a09aba952f3d4494b15ae92edd5bcaf7a42b042c3c96bc35dd3b776af9225b6"
+    },
+    {
+      "rank": 16,
+      "report_id": 3353,
+      "close_date": "2026-07-31",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3353&viewReport=true",
+      "classifications": [
+        "NSF Employee Misconduct"
+      ],
+      "actions": [],
+      "detail_verified": true,
+      "metadata_sha256": "4e85fcfa2d284feed5092936906558866f0056dc28b3d594fbefe7b5bc84a2f7"
+    },
+    {
+      "rank": 17,
+      "report_id": 3348,
+      "close_date": "2026-06-04",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3348&viewReport=true",
+      "classifications": [
+        "NSF Employee Misconduct"
+      ],
+      "actions": [
+        "Unsubstantiated"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "58cb786ff79056ce0e1ada98a394a1c6fbb631a39d910c7306050d61eebb6f82"
+    },
+    {
+      "rank": 18,
+      "report_id": 3351,
+      "close_date": "2026-06-04",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3351&viewReport=true",
+      "classifications": [
+        "NSF Employee Misconduct",
+        "Research Security"
+      ],
+      "actions": [
+        "Administrative Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "5acb85a8dbb9bd9ac295560673b8175a718558c12ac8f91f270a6df6acc13e99"
+    },
+    {
+      "rank": 19,
+      "report_id": 3346,
+      "close_date": "2026-05-28",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3346&viewReport=true",
+      "classifications": [
+        "Administrative Financial Violations (PI/PS)",
+        "Applicant/Grantee/PI False Certification",
+        "Merit Review Violation"
+      ],
+      "actions": [
+        "Administrative Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "630be2b1a0e9f9ded3d0d32e0e6f346035ef16e971b28fe04670604691de551c"
+    },
+    {
+      "rank": 20,
+      "report_id": 3352,
+      "close_date": "2026-05-28",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3352&viewReport=true",
+      "classifications": [
+        "NSF Employee Misconduct"
+      ],
+      "actions": [
+        "Unsubstantiated"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "81cc590408b844ed9d38a1319a028e455792ea57db8899a32eda784291b42699"
+    },
+    {
+      "rank": 21,
+      "report_id": 3347,
+      "close_date": "2026-05-27",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3347&viewReport=true",
+      "classifications": [
+        "Embezzlement, Theft, or Diversion of Grant Funds"
+      ],
+      "actions": [
+        "Criminal/Civil Action",
+        "Monetary Recovery"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "4e7d664f963cd50ce0b1fe6c0daf16f99e4ef40824c8a996d31ee0783998ea2d"
+    },
+    {
+      "rank": 22,
+      "report_id": 3345,
+      "close_date": "2026-05-12",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3345&viewReport=true",
+      "classifications": [
+        "Grant Fraud"
+      ],
+      "actions": [
+        "Unsubstantiated"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "a6fb49a2cd2c7dad02ddf0821de34d826f0b935f93e1f5ab3f2d2fc4b42a5c00"
+    },
+    {
+      "rank": 23,
+      "report_id": 3350,
+      "close_date": "2026-05-08",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3350&viewReport=true",
+      "classifications": [
+        "False Statements"
+      ],
+      "actions": [
+        "Administrative Action"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "a015b862ef3dba9c9dd8b76cbee1dfbeb73c7c2b7d6664ae99ee06e439b4171b"
+    },
+    {
+      "rank": 24,
+      "report_id": 3343,
+      "close_date": "2026-05-05",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3343&viewReport=true",
+      "classifications": [
+        "Fabrication",
+        "Falsification"
+      ],
+      "actions": [
+        "Questionable Practice"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "a70f0bdccbf0df2c4f1e6347945eba0829df9a9f7cbd1a6cbd8c3a49b1e6dc02"
+    },
+    {
+      "rank": 25,
+      "report_id": 3344,
+      "close_date": "2026-05-05",
+      "source_url": "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?selectedReport=3344&viewReport=true",
+      "classifications": [
+        "Fabrication",
+        "Falsification"
+      ],
+      "actions": [
+        "Questionable Practice"
+      ],
+      "detail_verified": true,
+      "metadata_sha256": "b1a460b2d8c9eb84ef12354a1eef541c6ee74180c7a149af2a1a36cf1d6b9225"
+    }
+  ],
+  "summary": {
+    "rows": 25,
+    "classifications": {
+      "Administrative Financial Violations (PI/PS)": 1,
+      "Antarctica": 1,
+      "Applicant/Grantee/PI False Certification": 2,
+      "COI (NSF)": 1,
+      "Embezzlement, Theft, or Diversion of Grant Funds": 1,
+      "Fabrication": 6,
+      "False Statements": 3,
+      "Falsification": 7,
+      "Grant Fraud": 4,
+      "Merit Review Violation": 1,
+      "NSF Employee Misconduct": 5,
+      "Plagiarism (Verbatim)": 1,
+      "Research Security": 1,
+      "Retaliation": 2,
+      "SBIR": 3
+    },
+    "actions": {
+      "Administrative Action": 8,
+      "Criminal/Civil Action": 3,
+      "Monetary Recovery": 4,
+      "Questionable Practice": 6,
+      "Research Misconduct Finding": 1,
+      "Unsubstantiated": 5,
+      "Warning Letter": 3
+    },
+    "missing_action_field": 1
+  },
+  "rows_sha256": "cb9b41447ff2c53b14a5a12b39debdfe7d95824f9ec6bec017ed4067bf9f67b9"
+}
