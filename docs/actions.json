@@ -1,0 +1,292 @@
+{
+  "snapshot": "2026-12-29",
+  "groups": [
+    {
+      "federal": "34565929",
+      "source": "https://www.govinfo.gov/content/pkg/FR-2021-09-20/html/2021-20268.htm",
+      "sha256": "6a54bdd1d5fb380e7dba8029222d1b750c1ca8c1ec8a529724354356f30a31cf",
+      "action": 3,
+      "request": "Correction or retraction",
+      "papers": [
+        {
+          "pmid": "24457968",
+          "cite": "Cell Death & Disease · 2014 · e1024",
+          "label": "OCT4 and cell transformation",
+          "shared": [
+            "R01GM080771"
+          ],
+          "partial": null
+        },
+        {
+          "pmid": "22836756",
+          "cite": "Cancer Research · 2012 · 4707–13",
+          "label": "MicroRNA-21 and oxidative stress",
+          "shared": [
+            "R01GM080771"
+          ],
+          "partial": null
+        },
+        {
+          "pmid": "22237628",
+          "cite": "Cancer Research · 2012 · 1221–8",
+          "label": "RNA interference and DNA repair",
+          "shared": [],
+          "partial": "GM080771"
+        },
+        {
+          "pmid": "20869334",
+          "cite": "DNA Repair · 2010 · 1170–5",
+          "label": "MicroRNA-100 and ATM expression",
+          "shared": [
+            "R01GM080771"
+          ],
+          "partial": null
+        }
+      ]
+    },
+    {
+      "federal": "35444354",
+      "source": "https://www.govinfo.gov/content/pkg/FR-2022-04-11/html/2022-07632.htm",
+      "sha256": "587e03f9c07e4ea2bfdcc2bdd7973d2434d269d6f816f720477cc30eec2a43f4",
+      "action": 6,
+      "request": "Correction or retraction",
+      "papers": [
+        {
+          "pmid": "23951180",
+          "cite": "PLOS ONE · 2013 · e71518",
+          "label": "HER3 transactivation domains",
+          "shared": [
+            "P30CA014520",
+            "T32GM081061",
+            "U54TR000021"
+          ],
+          "partial": null
+        },
+        {
+          "pmid": "25136066",
+          "cite": "Cancer Research · 2014 · 5152–64",
+          "label": "AXL and cetuximab resistance",
+          "shared": [
+            "P30CA014520",
+            "T32GM081061"
+          ],
+          "partial": null
+        },
+        {
+          "pmid": "29440171",
+          "cite": "Cancer Research · 2018 · 2383–95",
+          "label": "HER3 and HPV16 signaling",
+          "shared": [
+            "R01DE023685",
+            "T32CA108462",
+            "U54CA209891"
+          ],
+          "partial": null
+        }
+      ]
+    },
+    {
+      "federal": "36561292",
+      "source": "https://www.govinfo.gov/content/pkg/FR-2022-12-16/html/2022-27316.htm",
+      "sha256": "d235f5bb48de3ffaf449bf807a279894c222764fccce43bffeea580eda3db559",
+      "action": 3,
+      "request": "Correction",
+      "papers": [
+        {
+          "pmid": "25840984",
+          "cite": "Cancer Research · 2015 · 2375–86",
+          "label": "Leptin signaling and breast cancer",
+          "shared": [
+            "P30CA023168"
+          ],
+          "partial": null
+        },
+        {
+          "pmid": "28218902",
+          "cite": "Oncogene · 2017 · 3193–206",
+          "label": "Retinoic acid and breast cancer",
+          "shared": [
+            "P30CA023168"
+          ],
+          "partial": null
+        }
+      ]
+    }
+  ],
+  "records": {
+    "20869334": {
+      "CommentIn": [
+        "34565929"
+      ],
+      "ErratumIn": [
+        "38217905"
+      ],
+      "doi": "10.1016/j.dnarep.2010.08.007",
+      "notice": false,
+      "retracted": false
+    },
+    "22237628": {
+      "CommentIn": [
+        "34565929"
+      ],
+      "doi": "10.1158/0008-5472.can-11-2785",
+      "notice": false,
+      "retracted": false
+    },
+    "22836756": {
+      "CommentIn": [
+        "34565929"
+      ],
+      "doi": "10.1158/0008-5472.can-12-0639",
+      "notice": false,
+      "retracted": false
+    },
+    "23951180": {
+      "CommentIn": [
+        "35444354"
+      ],
+      "RetractionIn": [
+        "35468166"
+      ],
+      "doi": "10.1371/journal.pone.0071518",
+      "notice": false,
+      "retracted": true
+    },
+    "24457968": {
+      "CommentIn": [
+        "34565929"
+      ],
+      "RetractionIn": [
+        "35264576"
+      ],
+      "doi": "10.1038/cddis.2013.563",
+      "notice": false,
+      "retracted": true
+    },
+    "25136066": {
+      "CommentIn": [
+        "35444354"
+      ],
+      "doi": "10.1158/0008-5472.can-14-0294",
+      "notice": false,
+      "retracted": false
+    },
+    "25840984": {
+      "CommentIn": [
+        "36561292"
+      ],
+      "doi": "10.1158/0008-5472.can-14-3076",
+      "notice": false,
+      "retracted": false
+    },
+    "28218902": {
+      "CommentIn": [
+        "36561292"
+      ],
+      "ErratumIn": [
+        "36869128"
+      ],
+      "doi": "10.1038/onc.2016.467",
+      "notice": false,
+      "retracted": false
+    },
+    "29440171": {
+      "CommentIn": [
+        "35444354"
+      ],
+      "ErratumIn": [
+        "36052495",
+        "36052496"
+      ],
+      "doi": "10.1158/0008-5472.can-17-1672",
+      "notice": false,
+      "retracted": false
+    },
+    "34565929": {
+      "CommentOn": [
+        "20869334",
+        "22237628",
+        "22836756",
+        "24457968",
+        "25210033"
+      ],
+      "doi": "",
+      "notice": false,
+      "retracted": false
+    },
+    "35264576": {
+      "RetractionOf": [
+        "24457968"
+      ],
+      "doi": "10.1038/s41419-022-04665-4",
+      "notice": true,
+      "retracted": false
+    },
+    "35444354": {
+      "CommentOn": [
+        "23830194",
+        "23951180",
+        "24634415",
+        "25136066",
+        "27986750",
+        "28049763",
+        "29440171"
+      ],
+      "doi": "",
+      "notice": false,
+      "retracted": false
+    },
+    "35468166": {
+      "RetractionOf": [
+        "23951180"
+      ],
+      "doi": "10.1371/journal.pone.0267745",
+      "notice": true,
+      "retracted": false
+    },
+    "36052495": {
+      "ErratumFor": [
+        "29440171"
+      ],
+      "doi": "10.1158/0008-5472.can-22-1307",
+      "notice": false,
+      "retracted": false
+    },
+    "36052496": {
+      "ErratumFor": [
+        "29440171"
+      ],
+      "doi": "10.1158/0008-5472.can-22-1308",
+      "notice": false,
+      "retracted": false
+    },
+    "36561292": {
+      "CommentOn": [
+        "25840984",
+        "28218902"
+      ],
+      "doi": "",
+      "notice": false,
+      "retracted": false
+    },
+    "36869128": {
+      "ErratumFor": [
+        "28218902"
+      ],
+      "doi": "10.1038/s41388-023-02616-7",
+      "notice": false,
+      "retracted": false
+    },
+    "38217905": {
+      "ErratumFor": [
+        "20869334"
+      ],
+      "doi": "10.1016/j.dnarep.2024.103631",
+      "notice": false,
+      "retracted": false
+    }
+  },
+  "editorNotes": [
+    "36052495"
+  ]
+}
