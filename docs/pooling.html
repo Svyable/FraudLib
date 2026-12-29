@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared review · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#102f35;font:16px/1.5 system-ui}main{max-width:1100px;margin:auto;padding:24px}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav,small,label{font-size:13px;font-weight:600}a{color:#00675c}h1{font:normal clamp(38px,6vw,70px)/1 Georgia;margin:40px 0 16px;letter-spacing:-.04em}p{max-width:75ch}section,form{display:grid;gap:18px;margin:22px 0;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}input,select,button{display:block;width:100%;padding:10px;background:white;color:inherit;border:1px solid #95aca8;border-radius:7px;font:16px system-ui;margin-top:6px}button{background:#104347;color:white;cursor:pointer;width:auto}article{border-radius:14px;padding:22px;background:white;min-width:0}strong{display:block;font:38px Georgia}#chart{background:#103b40;color:white}svg{width:100%;display:block;margin-top:22px}h2{font:26px Georgia;margin:0}summary{cursor:pointer;padding:10px 0}td,th{text-align:left;border-bottom:1px solid #dce3db;padding:9px 4px}table{width:100%;font-size:14px}td:first-child{overflow-wrap:anywhere}#bars div{display:grid;grid-template-columns:48px 1fr 38px;align-items:center;margin:7px 0;font-size:14px}i{height:12px;background:#098779;border-radius:2px}footer{margin:24px 0;font-size:14px} @media(min-width:780px){.panels{grid-template-columns:1.7fr 1fr}}@media(max-width:779px){.panels{grid-template-columns:1fr}main{padding:14px}article{padding:16px}section,form{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}label{min-width:0}table{font-size:12px}th{overflow-wrap:anywhere}table{table-layout:fixed}}
+</style>
+<main>
+<nav><a href="observatory.html">← FraudLib / Observatory</a><span>MEDICINE &nbsp; 2015–20 &nbsp; / &nbsp; 29 DEC 2026</span></nav>
+<h1>Check once, share the evidence</h1>
+<p>How much time could institutions save by sharing a bibliographic check? Explore flagged OpenAlex works in the education sample. A flag or affiliation establishes no misconduct or responsibility.</p>
+<div id="status" role="status">Checking the snapshot…</div>
+<div id="desk" hidden>
+<form id="controls">
+<label>Institution group<select id="group"><option value="">All codes</option></select></label>
+<label>Shared slots<input id="slots" type="number" min="0" max="10000" required value="100"></label>
+<label>Minutes per check<input id="minutes" type="number" min="0" max="10000" required value="30"></label>
+<label>Setup per work (min)<input id="setup" type="number" min="0" max="10000" required value="10"></label>
+<label>Per extra code (min)<input id="border" type="number" min="0" max="10000" required value="10"></label>
+</form>
+<small>Illustrative times. Each shared slot replaces separate checks with one check plus coordination.</small>
+<section id="stats" aria-live="polite"></section>
+<section class="panels">
+<article id="chart"><h2>Hours saved by capacity</h2>
+<svg id="plot" viewBox="0 0 460 210" role="img" aria-label="Maximum cumulative hours saved as shared work slots increase"></svg>
+<p id="caption"></p></article>
+<article><h2>Institutions per work</h2><small>Number of flagged works at each link count</small><div id="bars"></div><small id="cross"></small></article>
+</section>
+<article><div class="row"><h2>Shared checks</h2><button id="download">Export evidence · JSON</button></div>
+<p id="summary"></p>
+<table><thead><tr><th>OpenAlex</th><th>Institutions</th><th>Codes</th><th>Net min</th></tr></thead><tbody id="list"></tbody></table>
+<details><summary>How to read the result</summary>Each extra institution avoids one check. Subtract setup and the cost of each extra distinct group code. Select the largest positive savings first, breaking ties by work ID. Every unselected link retains its own check. Group filters rebuild the entire calculation within that code. Local adjudication and independent replication remain separate. <a href="https://github.com/Svyable/FraudLib/blob/main/observatory/pooling.md">Replication guide</a></details>
+</article></div>
+<footer>Selected education institutions only. Coverage, indexing and notice roles vary. Confirm the paper, notice direction and latest status before reuse. This model measures potential duplicated effort. It cannot estimate misconduct prevalence or actual expenditure.</footer>
+</main>
+<script src="pooling.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const hash='a95d4d21e444f038055209a3a96965e5b94739baafa30e3834024a0edcdcae8f'
+const hours=m=>(m/60).toLocaleString('en-US',{maximumFractionDigits:2})
+async function source(){
+  const res=await fetch('observatory-data.gz?v='+hash.slice(0,12))
+  const buf=await res.arrayBuffer()
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),v=>v.toString(16).padStart(2,'0')).join('')
+  if(digest!==hash) throw Error('Snapshot changed')
+  return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+}
+function start(data){
+  const codes=[...new Set(data.schools.map(s=>s.group))].sort()
+  for(const code of codes) el('group').add(new Option(code,code))
+  function draw(){
+    const valid=el('controls').checkValidity()
+    el('status').textContent=valid?'':'Enter whole numbers from 0 to 10,000.'
+    el('download').disabled=!valid
+    for(const node of document.querySelectorAll('section, #desk>article')) node.style.display=valid?'':'none'
+    if(!valid)return
+    const group=el('group').value
+    const options=Object.fromEntries(['minutes','setup','border','slots'].map(k=>[k,Number(el(k).value)]))
+    const rows=inventory(data,group)
+    const {links,shared,selected,curve,saved,next}=allocate(rows,options)
+    const stats=[['Institution links',links],['Distinct works',rows.length],['Shared candidates',shared.length],['Hours saved',hours(saved)]]
+    el('stats').innerHTML=stats.map(([k,v])=>'<article><small>'+k+'</small><strong>'+v.toLocaleString('en-US')+'</strong></article>').join('')
+    const max=curve.at(-1), x=i=>10+438*i/(shared.length||1), y=v=>170-133*v/(max||1)
+    const path=curve.map((v,i)=>x(i)+','+y(v)).join(' ')
+    const mark=x(Math.min(options.slots,shared.length))
+    el('plot').innerHTML=`<path d="M10 170H448" stroke="#89aaa8"/>
+      <polygon points="10,170 ${path} 448,170" fill="#155c5c"/>
+      <polyline points="${path}" stroke="#86eed2" stroke-width="3" fill="none"/>
+      <path d="M${mark} 170V${y(saved)}" stroke="#ffc381" stroke-dasharray="4 3"/>
+      <circle cx="${mark}" cy="${y(saved)}" r="6" fill="#ffc381"/>
+      <g fill="white" font-size="16"><text x="8" y="19">Ceiling · ${hours(max)} h</text><text x="8" y="198">0</text><text x="450" y="198" text-anchor="end">${shared.length} candidate slots</text></g>`
+    el('caption').textContent=selected.length+' slots used. One more available slot saves '+next+' min. Total effort falls from '+hours(links*options.minutes)+' to '+hours(links*options.minutes-saved)+' hours.'
+    const counts={}
+    for(const w of rows) counts[w.extra+1]=(counts[w.extra+1]||0)+1
+    el('bars').innerHTML=Object.entries(counts).map(([k,v])=>'<div>'+k+' ×<i style="width:'+94*v/Math.max(...Object.values(counts))+'%"></i>'+v+'</div>').join('')
+    el('cross').textContent=shared.filter(w=>w.groups>1).length+' works span multiple group codes.'
+    el('summary').textContent=selected.length?'Showing '+Math.min(8,selected.length)+' of '+selected.length+' checks by time saved. Export includes the full comparison.':'No shared checks selected under these assumptions.'
+    el('list').innerHTML=selected.slice(0,8).map(w=>`<tr><td><a href="https://openalex.org/${w.id}">${w.id}</a></td><td>${w.extra+1}</td><td>${w.groups}</td><td>${w.gain}</td></tr>`).join('')
+    el('download').onclick=()=>{
+      const receipt={model:'FraudLib pooling v1',source:'observatory-data.gz',sha256:hash,group,options,links,savedMinutes:saved,nextMinutes:next,rows,shared,selectedIDs:selected.map(w=>w.id),curveMinutes:curve,scope:'Bibliographic workload scenario only. Verify notice roles. No inference of misconduct.'}
+      const a=document.createElement('a')
+      a.href=URL.createObjectURL(new Blob([JSON.stringify(receipt)],{type:'application/json'}))
+      a.download='shared-checks.json'
+      a.click()
+      setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+    }
+  }
+  el('controls').oninput=draw
+  el('controls').onsubmit=e=>e.preventDefault()
+  draw()
+  el('desk').hidden=false
+}
+source().then(start).catch(()=>el('status').textContent='Could not verify the data. Use HTTPS or localhost and check the snapshot fingerprint.')
+</script></html>

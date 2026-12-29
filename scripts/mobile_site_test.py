@@ -204,6 +204,21 @@ def main():
                     check_page(page, f"http://127.0.0.1:{server.server_port}/", path, width)
                     page.close()
                     print(f"PASS: {path or 'home'} at {width}px")
+                page = context.new_page()
+                page.goto(f"http://127.0.0.1:{server.server_port}/pooling.html")
+                expect(page.locator("#caption")).to_contain_text("70 min")
+                assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+                with page.expect_download() as download:
+                    page.click("#download")
+                import json
+                assert json.loads(download.value.path().read_text())["savedMinutes"] == 10700
+                page.fill("#slots", "-1")
+                expect(page.locator("#stats")).to_be_hidden()
+                page.fill("#slots", "0")
+                page.select_option("#group", "US")
+                expect(page.locator("#list tr")).to_have_count(0)
+                expect(page.locator("#cross")).to_contain_text("0 works span")
+                print(f"PASS: pooling at {width}px")
                 context.close()
             browser.close()
         server.shutdown()
