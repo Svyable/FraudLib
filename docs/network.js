@@ -18,7 +18,7 @@ const action=(what,i,label,cl='textbutton')=>'<button class="'+cl+'" data-do="'+
 const options=xs=>xs.map(x=>'<option>'+esc(x)+'</option>').join('');
 let db,feeds,grants,rows,selected,filtered,pg=0,tab='fund',focus=null;
 let focusLabel='',selKind='award',slot=0,teamPage=0,paperPage=0,picked=new Set(),allow=true;
-let pubMap=new Map(), searchText,noticeMatches=[],noticePage=0,noticeText,bylines;
+let noticesByDoi=new Map(),pubMap=new Map(), searchText,noticeMatches=[],noticePage=0,noticeText,bylines;
 const byDoi = p=>bylines[p.doi];
 function searchTerms(g){
   let terms=[g.id,g.core,g.title,g.org,g.orgId,g.unit,g.start,g.key];
@@ -53,7 +53,7 @@ function refresh(prefer){
   const q=fold($('query').value.trim()),k=$('agency').value,m=$('mode').value;
   filtered=grants.filter(g=>(!focus||focus(g))&&(!k||k===g.key)&&(!q||searchText[g.index].includes(q))
     &&(!m||(m==='unit'?g.unit:m==='lab'?/\blaborator(?:y|ies)\b|\blabs?\b/i.test(g.unit):
-      m==='shared'?g.papers.some(p=>pubMap.get(p.doi).length>1):!g.papers.length)));
+      m==='notice'?g.papers.some(p=>noticesByDoi.has(p.doi)):m==='shared'?g.papers.some(p=>pubMap.get(p.doi).length>1):!g.papers.length)));
   const i=Math.max(0,filtered.findIndex(g=>g===prefer));
   pg=Math.floor(i/12)*12;
   $('context').textContent=focus?'Following '+focusLabel+' · '+num(filtered.length)+' award records. Reset to explore all.':'';
@@ -69,7 +69,11 @@ function select(g){
   selected=g; slot=paperPage=teamPage=0;selKind='award';allow=true;
   drawList();
   if(!g){$('selection').innerHTML='<p class="pad card">No awards match. Try a shorter search or reset the filters.</p>';return}
-  picked=new Set(g.papers.length?[0]:[]);
+  if($('mode').value==='notice'){
+    const pos=g.papers.findIndex(p=>noticesByDoi.has(p.doi));
+    if(pos>=0){slot=pos;selKind='paper';paperPage=4*Math.floor(pos/4)}
+  }
+  picked=new Set(g.papers.length?[selKind==='paper'?slot:0]:[]);
   $('selection').innerHTML='<div class="dark" id="map"></div><div class="split"><div class="pad card" id="inspector"></div><div class="pad card" id="bounds"></div></div>';
   drawGraph();inspect();bounds();
 }
@@ -98,7 +102,7 @@ function drawGraph(){
   if(g.people.length>3)left+=pageBar(g.people.length,teamPage,3,'team');
   let right=g.papers.slice(paperPage,paperPage+4).map((p,i)=>{
     const n=pubMap.get(p.doi).length;
-    return node('paper',paperPage+i,'Paper '+(paperPage+i+1)+(n>1?' · '+n+' awards':''),p.pmid?'PMID '+p.pmid:p.doi,p.pmid?p.doi:'DOI · inspect record');
+    return node('paper',paperPage+i,'Paper '+(paperPage+i+1)+(noticesByDoi.has(p.doi)?' · '+noticesByDoi.get(p.doi)[0][5]:'')+(n>1?' · '+n+' awards':''),p.pmid?'PMID '+p.pmid:p.doi,p.pmid?p.doi:'DOI · inspect record');
   }).join('')||'<small>No DOI-linked paper in this sample.</small>';
   if(g.papers.length>4)right+=pageBar(g.papers.length,paperPage,4,'papers');
   $('map').innerHTML='<div class="row"><div><span class="k">'+esc(basis[g.key])+'</span><h2>'+esc(g.title)+'</h2></div>'+link(g.url,g.key==='cihr'?'Workbook · row '+g.row:g.key==='nhmrc'?'Annual workbook':'Award record')+'</div>'+
@@ -140,6 +144,10 @@ function inspect(){
     if(selKind==='paper'){
       const p=g.papers[slot],b=byDoi(p);
       s+='<p>'+esc(b?.title||p.title||'')+'</p><p>'+link(doiURL(p.doi),'DOI')+' · '+link(p.url,'Source')+(p.pmid?' · '+link('https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/','PMID '+p.pmid):'')+'</p>';
+      for(const event of noticesByDoi.get(p.doi)||[]){
+        const [id,doi,pmid,notice,noticePmid,kind,date]=event;
+        s+='<div class="note"><b>'+esc(kind)+'</b> · '+(event[9].some(x=>/Date.*Unknown/i.test(x))?'Date uncertain':esc(date))+' · Crossref / Retraction Watch #'+esc(id)+'<br>Original DOI match. Check the event history before interpreting this record. '+action('record',id,'Inspect notice')+'</div>';
+      }
       if(p.grantTag)s+='<small>Acknowledged reference · '+esc(p.grantTag)+'</small>';
       const review=db.review?.find(t=>t.grant===g.id&&t.pmid===p.pmid);
       if(review)s+='<p class="note">Candidate only · '+esc(review.name)+' matches byline position '+esc(review.slot)+' by name and institution'+(review.unitConfirmed?' and research unit':'')+'. Identity has not been confirmed.</p>';
@@ -174,7 +182,7 @@ function bounds(){
 function initNotices(){
   const kinds=Array.from(new Set(rows.map(r=>r[5]))).sort();
   $('notices').innerHTML='<div class="card pad"><span class="k">Crossref / Retraction Watch · Health sciences</span><h2>Notice records worldwide</h2>'+
-    '<p>Filter by notice type. Each record can have multiple country and subject tags. These are counts of indexed events. A correction or retraction alone does not establish fraud. The awards above are a separate sample.</p>'+
+    '<p>Filter by notice type. Each record can have multiple country and subject tags. These are counts of indexed events. An exact original DOI match opens the funding record. A correction or retraction alone does not establish fraud. The awards above are a separate sample.</p>'+
     '<div class="tools"><input id="nquery" type="search" aria-label="Search notice records" placeholder="Country, subject, reason, DOI or PMID"><select aria-label="Notice type" id="nature"><option value="">All notice types</option>'+options(kinds)+'</select>'+
     '<button id="clearNotices">Clear</button></div><div id="nrows"></div></div>';
   $('nquery').oninput=$('nature').onchange=()=>findNotices();
@@ -197,7 +205,7 @@ function showNotices(){
     pageBar(noticeMatches.length,noticePage,15,'moreNotices')+
     noticeMatches.slice(noticePage,noticePage+15).map(([id,d,p,nd,np,t,date,c,s,r])=>
     '<div class="entry"><span class="k">'+esc(date+' · '+t+' · #'+id)+'</span><p>'+(d?link(doiURL(d),d):p?link('https://pubmed.ncbi.nlm.nih.gov/'+p+'/','PMID '+p):'No article identifier')+
-    ' · '+(nd?link(doiURL(nd),'Read notice'):np?link('https://pubmed.ncbi.nlm.nih.gov/'+np+'/','Read notice'):'No notice identifier')+'</p><p>'+esc(c.join(', ')+' · '+s.join(', '))+'</p><small>'+esc(r.join(' · '))+'</small></div>').join('');
+    ' · '+(nd?link(doiURL(nd),'Read notice'):np?link('https://pubmed.ncbi.nlm.nih.gov/'+np+'/','Read notice'):'No notice identifier')+(pubMap.has(d)?' · '+action('trace',id,'View linked awards'):'')+'</p><p>'+esc(c.join(', ')+' · '+s.join(', '))+'</p><small>'+esc(r.join(' · '))+'</small></div>').join('');
 }
 function sources(){
   const info={
@@ -244,6 +252,15 @@ document.addEventListener('click',event=>{
     return;
   }
   switch(what){
+    case 'record':{
+      show('notices');$('nquery').value=rows.find(r=>r[0]===i)[1];$('nature').value='';findNotices();$('notices').scrollIntoView();break;
+    }
+    case 'trace':{
+      const doi=rows.find(r=>r[0]===i)[1];
+      show('fund');clear();$('query').value=doi;refresh(pubMap.get(doi)[0]);
+      slot=selected.papers.findIndex(p=>p.doi===doi);paperPage=Math.floor(slot/4)*4;selKind='paper';
+      drawGraph();inspect();$('map').scrollIntoView();break;
+    }
     case 'moreNotices':noticePage=i;showNotices();break;
     case 'filter':clear();$('agency').value=keys[i];show('fund');refresh();break;
     case 'browse':pg=i;select(filtered[i]);$('result').scrollTo(0,0);break;
@@ -282,6 +299,10 @@ async function start(){
   db=await loadData();
   if(db.version!==1||(! $('snapshot')&&db.edition!=='public'))throw Error('Unexpected release');
   feeds=db.feeds;bylines=db.bylines||{};rows=feeds.rw.rows.slice().sort((a,b)=>b[6].localeCompare(a[6]));
+  for(const r of rows)if(r[1]){
+    if(!noticesByDoi.has(r[1]))noticesByDoi.set(r[1],[]);
+    noticesByDoi.get(r[1]).push(r);
+  }
   grants=keys.flatMap(key=>feeds[key].grants.map(g=>({...g,key})));
   // Keep the worked example in view on the first page of results.
   const sample=grants.findIndex(g=>g.key==='cihr'&&g.id==='178168_1');
@@ -304,6 +325,7 @@ async function start(){
   refresh(initial);
   let anchor='';try{anchor=decodeURIComponent(location.hash.slice(1))}catch{}
   if(['methods','notices'].includes(anchor))show(anchor);
+  else if(anchor==='linked'){$('mode').value='notice';refresh()}
   else if(anchor){const g=grants.find(a=>a.key+'-'+a.id===anchor);if(g)refresh(g)}
 }
 start().catch(e=>{$('stamp').textContent='Unable to load the network. Refresh or try a recent browser.';console.error(e)});

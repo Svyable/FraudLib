@@ -49,6 +49,11 @@ input[type=checkbox]{min-height:18px;width:17px;accent-color:var(--teal)}
 [hidden]{display:none!important}
 @media(max-width:1000px){.deck{grid-template-columns:1fr}#result{display:flex;max-height:150px;overflow:auto}#result .pick{flex:0 0 245px;border-right:1px solid var(--hair)}#totals{grid-template-columns:1fr 1fr}.pages{padding:7px 12px}}
 @media(max-width:650px){main,.wrap{padding-inline:13px}.split,.facets{grid-template-columns:1fr}.dark,.pad{padding:14px}#tabs button{padding:9px}#tabs{gap:3px}.tools{gap:7px}.wrap{font-size:14px}#totals{gap:7px}#totals button{padding:11px}#totals strong{font-size:15px}#totals small{font-size:12px}.title{margin-top:20px}#graph{grid-template-columns:1fr;gap:31px}#graph>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#graph .middle{grid-template-columns:1fr;width:74%;justify-self:center}.node{padding:9px}.node b{font-size:13px}.node .k{font-size:10px}.node:only-child{grid-column:1/-1}.dark h2{font-size:23px}.node[data-kind=award]{text-align:center}.title .primary{width:100%}}
+main,header,.wrap,.stack,.split,.deck,#graph,.card,.dark,.title,.row,nav,.tools,.pages,.facets,#totals{min-width:0;overflow-wrap:anywhere}
+main *,header *{min-width:0}
+.stack{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1000px){.deck{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.split,.facets,#graph{grid-template-columns:minmax(0,1fr)}#totals strong{font-size:clamp(12px,4.1vw,16px)}button,input,select{max-width:100%}nav{row-gap:3px}.tools select{flex:1 1 auto}}
 </style></head>
 <body>
 <header><div class="wrap"><a class="brand" href="https://svyable.github.io/FraudLib/"><span class="mark">F</span>FraudLib</a>
@@ -64,7 +69,7 @@ input[type=checkbox]{min-height:18px;width:17px;accent-color:var(--teal)}
 <section id="fund">
 <div class="tools"><input id="query" type="search" aria-label="Search awards" placeholder="Search award, university, unit, investigator ID, DOI or PMID">
 <select id="agency" aria-label="Funder"><option value="">All funders</option></select>
-<select id="mode" aria-label="Connection"><option value="">All awards</option><option value="unit">Has research unit</option><option value="lab">Lab term in unit</option><option value="shared">Shared paper</option><option value="missing">No linked paper</option></select>
+<select id="mode" aria-label="Connection"><option value="">All awards</option><option value="unit">Has research unit</option><option value="lab">Lab term in unit</option><option value="shared">Shared paper</option><option value="notice">Notice on file</option><option value="missing">No linked paper</option></select>
 <button id="reset">Reset</button></div>
 <div id="context" role="status"></div>
 <div class="deck"><div class="card"><div id="page"></div><div id="result"></div></div><div class="stack" id="selection"></div></div>

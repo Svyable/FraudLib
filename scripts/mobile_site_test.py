@@ -20,6 +20,8 @@ def check_page(page, url, path, width):
     page.goto(url + path)
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
+    if page.evaluate("document.documentElement.scrollWidth") > width + 1:
+        print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
     if path == "network.html":
         expect(page.locator("#graph")).to_contain_text("Human Performance Laboratory")
@@ -35,6 +37,13 @@ def check_page(page, url, path, width):
         for key in ("ukri","nhmrc","nih","cihr"):
             page.select_option("#agency",key)
             expect(page.locator("#map")).to_contain_text(key.upper())
+        page.select_option("#agency","")
+        page.select_option("#mode","notice")
+        page.locator('[data-kind="paper"]',has_text="Reinstatement").first.click()
+        expect(page.locator("#inspector")).to_contain_text("Reinstatement")
+        page.locator('[data-do="record"]').first.click()
+        page.locator('[data-do="trace"]').first.click()
+        expect(page.locator("#inspector")).to_contain_text("Reinstatement")
         page.locator('[data-tab="notices"]').click()
         page.select_option("#nature", "Correction")
         page.fill("#nquery", "Canada")
