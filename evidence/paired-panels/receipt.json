@@ -1,0 +1,113 @@
+{
+  "images": {
+    "ijms.png": {
+      "method": "grid",
+      "labels": [
+        "None",
+        "WT",
+        "K166E",
+        "R667A",
+        "K240/274N",
+        "R462Q",
+        "E265X",
+        "Y312A"
+      ],
+      "x": [
+        113,
+        312,
+        511,
+        710,
+        909,
+        1108,
+        1307,
+        1506
+      ],
+      "y": [
+        105,
+        232,
+        360,
+        488
+      ],
+      "dy": 602,
+      "size": [
+        172,
+        100
+      ],
+      "sha256": "fed5729526971c4b02300b0a2cfb07c35c3a94e43c47497a1600cc7e74714fc3",
+      "url": "https://pub.mdpi-res.com/ijms/ijms-18-00529/article_deploy/html/images/ijms-18-00529-g007.png"
+    },
+    "apmc.jpg": {
+      "method": "grid",
+      "labels": [
+        "None",
+        "WT",
+        "K166E",
+        "R667A",
+        "K240/274N",
+        "R462Q",
+        "E265X",
+        "Y312A"
+      ],
+      "x": [
+        29,
+        79,
+        129,
+        179,
+        229,
+        279,
+        329,
+        379
+      ],
+      "y": [
+        27,
+        59,
+        91,
+        123
+      ],
+      "dy": 150,
+      "size": [
+        40,
+        23
+      ],
+      "sha256": "cb7d55a07f3f7fdb2f1678ce7e90ea53dcf21345deb8c986d314df6b5e4e02b5",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/ijms-18-00529-g007.jpg"
+    },
+    "bpmc.jpg": {
+      "method": "mice",
+      "groups": {
+        "Vector": [
+          24,
+          54,
+          84,
+          114,
+          144
+        ],
+        "shRNA1": [
+          238,
+          266,
+          294
+        ],
+        "shRNA2": [
+          388,
+          417
+        ]
+      },
+      "weeks": {
+        "W0": 326,
+        "W6": 399
+      },
+      "offset": {
+        "Vector": 0,
+        "shRNA1": -1,
+        "shRNA2": 0
+      },
+      "size": [
+        80,
+        65
+      ],
+      "sha256": "de8b54e18b99655fd8332fc3ecf9a51a0bce35179c4750a495f2c349094e3634",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/13058_2017_853_Fig3_HTML.jpg"
+    }
+  },
+  "observed": "2026-12-29"
+}
