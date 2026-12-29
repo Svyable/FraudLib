@@ -47,3 +47,4 @@ print('19 named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Dispersion
 leanchecker --fresh --verbose Margins
+bash ../recovery/verify.sh

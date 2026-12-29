@@ -4,7 +4,7 @@
 <div><div class="kicker"><span></span> FRAUDLIB / INVESTIGATIONS</div>
 <h1>Follow the<br> <em>evidence.</em></h1>
 <p>Two papers in one federal finding had documented retractions. Each of our database checks found a different one. We traced both records back to the sources.</p>
-<div class="links"><a class="primary" href="#trace">See the two papers ↓</a><a class="quiet" href="sim2/">Prostate cancer figure audit ↗</a><a class="quiet" href="#desk">Audit a claim ↓</a></div></div>
+<div class="links"><a class="primary" href="#trace">See the two papers ↓</a><a class="quiet" href="sim2/">Compare 13 plots ↗</a><a class="quiet" href="recovery.html">Explore global corrections ↗</a><a class="quiet" href="#desk">Audit a claim ↓</a></div></div>
 <div class="ledger"><div class="kicker">SEPARATE REVIEW · 3 U.S. NOTICES</div>
 <h2>9 papers traced</h2>
 <div class="segments" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -33,6 +33,7 @@
 <details><summary>How a grant filter missed a paper</summary>
 <p>PubMed lists GM080771 on the DNA repair study, while the federal notice uses R01 GM080771. Requiring an exact grant code dropped the paper. Action 3 explicitly lists it on pages 1221–8, so we restored it by citation and kept the grant match partial.</p>
 <p>Shared codes indicate overlap with the entire notice. They do not allocate awards or establish financial loss. A request does not establish what a journal did. A linked correction may address a different issue. The four open records require publisher review.</p></details>
+<p><a href="award-timing.html">Award timing study ↗</a> · See how five publication links resolve to four application IDs in a separate NIH sample.</p>
 <div class="filters" role="group" aria-label="Filter papers"><button aria-pressed="true" data-view="All">All 9</button><button aria-pressed="false" data-view="Retraction">Retractions 2</button><button aria-pressed="false" data-view="Correction">Corrections 3</button><button aria-pressed="false" data-view="Open">Open 4</button></div>
 <div id="papers"><!-- ACTIONS -->
 <article class="action"><h3><a href="https://www.govinfo.gov/content/pkg/FR-2021-09-20/html/2021-20268.htm">2021-09-20 · Federal notice ↗</a></h3>
@@ -83,9 +84,35 @@
 <!-- END ACTIONS --></div>
 <div class="links"><a class="quiet" href="actions.json" download>Download source records ↓</a><a class="quiet" href="https://github.com/Svyable/FraudLib/tree/main/evidence/actions">Review the method ↗</a></div>
 </section>
+<section class="board" id="cancer-review">
+<div class="kicker">CANCER RESEARCH / 29 DEC 2026 · SEPARATE FROM FEDERAL FINDINGS</div>
+<h2>What changed after correction?</h2>
+<p><strong>Pancreatic cancer · corrected.</strong> Two colony images carrying different labels in Figures 5D and 7D had the strongest match of 12 pairs. Correlation dropped from 0.946 to 0.336 after the journal replaced both images in 2019. The authors reported unchanged conclusions.</p>
+<p><strong>Lung cancer · clarification needed.</strong> The Results count 10 of 18 mice. Figure 1A counts 8 of 20 lung tissues. Removing two observations alone cannot reconcile those numbers under one scoring rule. The specimens and endpoints may differ.</p>
+<p>These checks establish neither falsification nor financial loss.</p>
+<div class="links"><a class="quiet" href="https://github.com/Svyable/FraudLib/tree/main/evidence/cancer-review">Replay the checks and trace NIH awards ↗</a><a class="quiet" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6859923/">Read the correction ↗</a><a class="quiet" href="https://doi.org/10.1186/s12943-021-01418-3">Check Figure 1A ↗</a></div>
+</section>
+<section class="board">
+<article class="action" id="figures"><h3><a href="sim2/">26 matching bars across two experimental conditions ↗</a></h3><p>Prostate cancer · NIH support indexed · Open figure question</p><p>In a SIM2 paper, the stable and transient charts match at every measured bar. Compare the figures and inspect the controls. A publication error remains possible.</p><a class="quiet" href="sim2/">Compare Figures 5 and 6 ↗</a></article>
+</section>
+<section id="actin" class="board">
+<div class="kicker">FIGURE REVIEW / SHARED CONTROLS POSSIBLE / 29 DEC 2026</div>
+<h2>Which measurements share a control?</h2>
+<p>In <a class="quiet" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026615#pone-0026615-g001">Kim et al., PLOS ONE (2011), Figure 1 ↗</a>, ten pairs of actin strips closely match within the same cell line. None of the 30 corresponding comparisons of target proteins met the same threshold. The caption describes re-probing. A single membrane may supply a valid control for several targets.</p>
+<p><strong>Why it matters.</strong> Counting each displayed strip as independent evidence could overstate the number of separate loading checks. The original full blots and a map linking each target to its membrane would resolve which controls were shared. We found no basis here to infer falsification.</p>
+<details><summary>Explore the matching rows and controls</summary>
+<p>Number the six target rows from the top in each panel. They show cleaved Notch1, cleaved Notch2, Jagged1, Jagged2, Presenilin1 and Nicastrin. Compare the actin strip immediately beneath each target.</p>
+<p><strong>A · LNCaP</strong> — Rows 1 and 3 match. Rows 2, 4 and 5 form a second group. Four matching pairs out of 15.</p>
+<p><strong>B · PC-3</strong> — Rows 1, 4 and 5 match each other, as do 2, 3 and 6. Six matching pairs out of 15.</p>
+<p>We followed up a local image match with all 15 within-panel row pairs per cell line, separately for controls and targets. The ten control pairs had Pearson pixel correlations of 0.996–1.000 in the original TIFF and 0.992–0.998 in the PDF (rounded). No target pair exceeded 0.825. The descriptive cutoff of 0.99 in both versions was selected after screening. Pairs share rows. The two formats depict the same experiment.</p>
+<p>OpenCV template matching and a separate NumPy implementation agreed. The latter uses fixed 1,120 × 124 pixel interior strips in the TIFF and permits one vertical pixel of adjustment in the PDF. Panel C and cross-panel comparisons are outside this test.</p>
+<div class="links"><a class="quiet" href="https://journals.plos.org/plosone/article/figure/image?size=original&amp;id=10.1371/journal.pone.0026615.g001">Original TIFF ↗</a><a class="quiet" href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0026615&amp;type=printable#page=3">PDF page 3 ↗</a><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/evidence/actin/check.py">Replay all 60 comparisons ↗</a></div></details>
+<details><summary>Trace NCI award R01CA101753</summary>
+<p>The funding statement cites RO1 CA101753-08. <a class="quiet" href="https://www.usaspending.gov/award/ASST_NON_R01CA101753_075">USAspending ↗</a> lists the University of Pittsburgh for the corresponding prostate cancer project. Its <a class="quiet" href="https://api.usaspending.gov/api/v2/awards/ASST_NON_R01CA101753_075/">award record ↗</a> reports $3,631,784.21 in obligations over 2003–2020. This covers the entire award. The cost of this paper and figure is unknown. No loss is alleged.</p>
+<p><a class="quiet" href="https://pubmed.ncbi.nlm.nih.gov/22039516/">PubMed ↗</a> indexes NIH support. We found no linked retraction in the publisher and index checks. This is a computational reproduction within FraudLib. Priority of discovery is unknown.</p></details>
+</section>
 <section class="board">
 <div class="kicker">02 / FRAUDLIB REPRODUCTIONS</div><h2>What we checked ourselves</h2>
-<article class="action" id="figures"><h3><a href="sim2/">26 matching bars across two experimental conditions ↗</a></h3><p>Prostate cancer · NIH support indexed · Open figure question</p><p>In a SIM2 paper, the stable and transient charts match at every measured bar. Compare the figures and inspect the controls. A publication error remains possible.</p><a class="quiet" href="sim2/">Compare Figures 5 and 6 ↗</a></article>
 <div class="features"><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/paired-panels"><strong>32 of 32</strong>Figure positions matched ↗<p>Each image crop best matched the same position in a differently labeled grid, in two renderings. Original images are needed to explain the pattern.</p></a>
 <a href="observatory.html#variance"><strong>116 of 3,906</strong>Trial tables flagged ↗<p>Reported spreads still failed the pooling check with half a year of tolerance. Different populations or reporting conventions can explain a mismatch.</p></a></div>
 <p>These checks identify questions for review. Neither determines intent.</p>

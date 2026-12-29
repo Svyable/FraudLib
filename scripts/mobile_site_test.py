@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['sim2/', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -50,6 +50,24 @@ def check_page(page, url, path, width):
         page.locator("summary").click()
         expect(page.locator("tbody tr")).to_have_count(13)
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        assert not errors, errors
+        return
+    if path == "recovery.html":
+        expect(page.locator("#median")).to_have_text("273 days")
+        expect(page.locator("#auditResult")).to_contain_text("64 notice IDs")
+        page.select_option("#limit","All")
+        expect(page.locator("#auditResult")).to_contain_text("114 notice IDs")
+        page.check("#strict")
+        expect(page.locator("#median")).to_have_text("299 days")
+        for name in page.locator("#view option").all_text_contents():
+            page.select_option("#view",name)
+            assert page.locator("#rows article").count() > 0
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.select_option("#place","JP")
+        page.select_option("#year","2018")
+        expect(page.locator("#maptext")).to_contain_text("41,057")
+        page.fill("#find","CIHR")
+        expect(page.locator("#registry")).to_contain_text("CIHR")
         assert not errors, errors
         return
     if path == "review.html":
@@ -247,6 +265,13 @@ def main():
                 tab.goto(f"http://127.0.0.1:{server.server_port}/actions.html")
                 expect(tab.locator("#records article")).to_have_count(8)
                 assert tab.evaluate("document.documentElement.scrollWidth") <= width + 1
+                tab.click('[data-office="University of Pennsylvania"]')
+                expect(tab.locator("#records article")).to_have_count(1)
+                expect(tab.locator("#chain div")).to_have_count(5)
+                expect(tab.locator("#ledger")).to_contain_text("R21NS095321")
+                tab.click('[data-office="Rice University"]')
+                expect(tab.locator("#records article")).to_have_count(6)
+                tab.click('[data-office=""]')
                 tab.click("#all")
                 expect(tab.locator("#records article")).to_have_count(29)
                 tab.fill("#query", "27912253")

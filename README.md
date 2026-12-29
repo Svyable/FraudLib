@@ -6,6 +6,12 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 [Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
+## Open investigation · Award and notice timing
+
+[Interactive study](https://svyable.github.io/FraudLib/award-timing.html) · [Global sensitivity](https://svyable.github.io/FraudLib/sensitivity.html) · [Reproduce the analysis](observatory/economics/) · [Subfield and year methods](observatory/SENSITIVITY.md)
+
+Five publication links point to four distinct NIH application records. Counting a shared application twice adds $569,142. No paper-level spending or financial loss is established. A separate analysis compares federal publication dates with journal events. The two samples have no shared article PMID in the frozen wider NIH index.
+
 ## Founding scope
 
 - Exact arithmetic constraints: rounded integer-valued sample means, counts, denominators and conservation identities.
