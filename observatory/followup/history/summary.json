@@ -1,0 +1,24 @@
+{
+  "all_sd_numeric": 77,
+  "all_three_equal": 53,
+  "ambiguous": 0,
+  "archive": "2026-11-16",
+  "earlier_disp": 4,
+  "enrollment_diff": 33,
+  "first_period_diff": 24,
+  "has_other_flow_units": 2,
+  "has_sd": 78,
+  "later_update": 15,
+  "multiple_periods": 14,
+  "note_present": 42,
+  "parallel_subset": 27,
+  "role_or_age": 14,
+  "same_age_fields": 89,
+  "same_dates": 74,
+  "studies": 89,
+  "updated_since_archive": 2,
+  "version": {
+    "apiVersion": "2.0.5",
+    "dataTimestamp": "2026-12-29T10:00:05"
+  }
+}

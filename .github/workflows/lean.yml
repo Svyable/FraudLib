@@ -7,6 +7,24 @@ on:
 permissions:
   contents: read
 jobs:
+  dispersion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Check two-sided variance and six closed certificates with fresh kernel replay
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          bash observatory/followup/verify.sh
   pooling:
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -53,6 +53,15 @@ def check_page(page, url, path, width):
         assert not errors,errors
         return
     if path == "observatory.html":
+        page.locator("nav button", has_text="Follow-up").click()
+        expect(page.locator("#out")).to_contain_text("13 remain apart")
+        page.select_option("#reviewView", "funding")
+        expect(page.locator("#out")).to_contain_text("$8,467,644.53")
+        expect(page.locator("#out")).to_contain_text("$2,458,547,128")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.select_option("#reviewView", "variance")
+        expect(page.locator("#out")).to_contain_text("599 distinct records")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
         page.locator("nav button", has_text="Checks").click()
         expect(page.locator("#tally")).to_contain_text("415")
         page.select_option("#tol", "1")

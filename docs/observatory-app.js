@@ -5,7 +5,7 @@ const E=x=>String(x??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt
 const region={US:'United States',GB:'United Kingdom',CA:'Canada',AU:'Australia',NZ:'New Zealand',IE:'Ireland',ZA:'South Africa',SG:'Singapore',World:'Worldwide'},focus=['US','CA','AU','GB'],flag=x=>x[10].some(t=>t.startsWith('Falsification/Fabrication of ')),all=ar=>[...new Set(ar)].sort(),F=D.fields[0],P=Object.entries(D.papers),primary=P.filter(([d,x])=>x.role==='finding'),cats=['Both','PubMed only','RW only','Neither'],color=['#19786f','#ad5d27','#814669','#566b80'],ff=x=>F.fields.find(z=>z.id.endsWith('/'+x))?.name||x
 const countOf=(xs,k)=>xs.filter(z=>z[1].match===k).length,goBtn=(v,t=v)=>'<button class="link" onclick="go(\''+v+'\')">'+E(t)+' →</button>',tag=(s,b=false)=>'<span class="tag '+(b?'amber':'')+'">'+E(s)+'</span>',tiles=xs=>'<div class="tiles">'+xs.map(([s,v,t])=>'<div class="tile"><div class="key">'+s+'</div><div class="big">'+v+'</div><small>'+t+'</small></div>').join('')+'</div>',alertBox=t=>'<div class="alert">'+t+'</div>',table=(heads,rows)=>'<div class="sheet"><table><thead><tr>'+heads.map(k=>'<th class="'+(k.startsWith('#')?'right':'')+'">'+E(k.replace(/^#/,''))+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>',track=v=>'<span class="track"><i style="width:'+Math.max(0,Math.min(100,v))+'%"></i></span>'
 Object.assign(region,Object.fromEntries(D.global.countries.map(x=>[x.country,x.name])))
-const tabs=['Overview','Checks','Connections','Funding','Institutions','Subjects','Countries','Flag check','Notices',...(D.cases.length?['Findings','Paper audit','Money']:[]),'Methods']
+const tabs=['Overview','Checks','Follow-up','Connections','Funding','Institutions','Subjects','Countries','Flag check','Notices',...(D.cases.length?['Findings','Paper audit','Money']:[]),'Methods']
 let tab,pg=0,exportData=[],current=[],step=18
 function header(k,h,d){$('intro').innerHTML='<div class="key">'+k+'</div><h1>'+h+'</h1><p class="lead">'+d+'</p>'}
 function panel(h,t){return '<section class="box"><h2>'+h+'</h2>'+t+'</section>'}
@@ -15,7 +15,7 @@ function overview(){
  const coverage=primary.length?panel('Two indexes, 74 linked papers','<p class="muted">Retraction indicators for articles linked to selected official decisions. Each DOI counts once.</p><div class="stack">'+mix.map((z,i)=>'<span style="flex:'+z+';background:'+color[i]+'">'+(z>=5?z:'')+'</span>').join('')+'</div><div class="legend">'+mix.map((z,i)=>'<button onclick="go(\'Paper audit\',{match:\''+cats[i]+'\'})"><i class="dot" style="background:'+color[i]+'"></i><span class="grow">'+cats[i]+'</span><b>'+z+'</b></button>').join('')+'</div><p>For <b>'+n(mix[1]+mix[2])+' papers</b>, only one index showed a retraction. A missing label can reflect indexing lag, withdrawals or differences in coverage.</p>'+goBtn('Paper audit','Inspect the discrepancies')):fundingOverview()
  let html=tiles([['Medical articles',n(F.total),'OpenAlex worldwide'],['Retraction flags',n(F.count),f(r(F))+' per 10,000 articles'],['Institutions',n(D.schools.length),'Education · 110 country codes'],['Countries & territories',D.global.countries.length,'Across 42 medical subfields']])
  html+=alertBox('<b>Fraud prevalence is unknown.</b> Retractions include honest errors. Official findings can concern papers that were never retracted. Differences in detection and disclosure also affect these counts.')
- html+='<div class="edge" style="margin-bottom:18px">'+goBtn('Checks','Inspect 4,257 baseline age tables')+goBtn('Connections','Trace trial payments and NIH awards')+'</div>'
+ html+='<div class="edge" style="margin-bottom:18px">'+goBtn('Follow-up','Review 89 leads and 511 funding searches')+goBtn('Checks','Inspect 4,257 baseline age tables')+goBtn('Connections','Trace trial payments and NIH awards')+'</div>'
  html+='<div class="split">'+coverage+panel('Retractions per 10,000 articles','<p class="muted">Five highest rates among the 42 primary medical subfields, worldwide.</p>'+top.map(x=>'<div class="rank"><b>'+E(x.name)+'</b>'+track(100*r(x)/r(top[0]))+'<b class="right">'+f(r(x))+'</b></div>').join('')+goBtn('Subjects','Compare all subjects'))+'</div>'
  html+='<div class="edge"><h2>Four-country comparison</h2>'+goBtn('Institutions','Change the cutoff')+'</div><p class="muted">Highest observed share per country in the selected panel at a minimum of 5,000 articles. Small changes in counts can alter this order.</p>'
  const leaders=focus.map(g=>D.schools.filter(x=>x.group===g&&x.total>=5000).sort((a,b)=>r(b)-r(a))[0])
@@ -34,6 +34,7 @@ function go(which,preset={}){
  let h='',c=$('controls');c.innerHTML=''
  const min=choose('min','Minimum articles',[[0,'Any'],[1000,'1,000'],[5000,'5,000'],[10000,'10,000'],[20000,'20,000']],tab==='Institutions'?5000:0),sort=choose('sort','Sort by',[['rate','Per 10,000'],['count','Retractions'],['total','Articles'],['name','Name']],'rate')
  if(which==='Overview')return overview()
+ if(which==='Follow-up')return reviewPanel(preset.view)
  if(which==='Checks')return checkRecords()
  if(which==='Connections')return connections()
  if(which==='Methods')return methods()
@@ -368,7 +369,7 @@ function showTransfer(i){
  drawer('<p>'+a(x.url,'CMS record '+x.id)+' · '+E(x.date)+'</p><h2>'+moneyText(x.cents)+'</h2><p>'+E(bills[x.kind]||'Trial research')+' · '+E(x.category)+' · '+E(x.form)+'</p><h4>Payer</h4><p>'+E(x.payer)+'</p><h4>Reported recipient</h4><p>'+E(x.recipient)+' · '+E(x.recipientType)+(x.ccn?' · CCN '+E(x.ccn):'')+'</p><p>Disputed · '+E(x.disputed)+'</p>'+(x.thirdParty?'<p>Third party · '+E(x.thirdParty)+'</p>':'')+(x.npis||[]).map(k=>'<p>'+action('showProfile',k,clinician(k).person)+(x.recipientNpi===k?' · recipient':' · associated investigator')+'</p>').join('')+'<p>'+E(x.study)+'</p>'+(id?action('showTrial',id,id):'No exact trial identifier here.'))
 }
 
-const landing={'#checks':'Checks','#connections':'Connections','#a4':'Connections','#funding':'Funding','#countries':'Countries','#subjects':'Subjects','#institutions':'Institutions','#trials':'Funding'}
-go(landing[location.hash]||'Overview')
+const landing={'#review':'Follow-up','#review-funding':'Follow-up','#variance':'Follow-up','#checks':'Checks','#connections':'Connections','#a4':'Connections','#funding':'Funding','#countries':'Countries','#subjects':'Subjects','#institutions':'Institutions','#trials':'Funding'}
+go(landing[location.hash]||'Overview',{view:({'#review-funding':'funding','#variance':'variance'})[location.hash]})
 if(location.hash==='#a4')recordPanel('37458272')
 if(location.hash==='#trials')funding('trials')
