@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 import xml.etree.ElementTree as ET
 
 PMIDS = [16338411,17110166,17483313,17485325,19038361,19595465,25840984,30928388]
-PROJECTS = ['R01GM072614','P30CA023168','R01NS090998']
+PROJECTS = ['R01GM072614','P30CA023168','R01NS090998','R21NS095321']
 receipts = {}
 
 def capture(name, url, parse, body=None):
@@ -32,7 +32,7 @@ def awards(raw):
     if d['meta']['total']>len(d['results']):
         raise ValueError('incomplete page')
     return [{k:r.get(k) for k in ['appl_id','project_num','fiscal_year','award_amount','award_notice_date','subproject_id','core_project_num']} |
-            {'org':(r.get('organization') or {}).get('org_name')} for r in d['results'] if not r.get('subproject_id')]
+            {'org':(r.get('organization') or {}).get('org_name')} for r in d['results'] if r.get('subproject_id') in (None,0,'','0')]
 
 def articles(raw):
     return [{'pmid':a.findtext('MedlineCitation/PMID'),
@@ -53,6 +53,11 @@ if __name__=='__main__':
         time.sleep(2)
         capture(core,'https://api.reporter.nih.gov/v2/projects/search',awards,
                 {'criteria':{'project_nums':['*'+core+'*'],'fiscal_years':list(range(2005,2021))},'limit':500})
+    for pmid,doi in zip(PMIDS,["10.1016/j.str.2005.08.018","10.1016/j.bioeng.2006.09.004","10.1158/0008-5472.CAN-07-0345","10.2741/2338","10.1016/j.drudis.2008.10.008","10.1016/j.tips.2009.06.001","10.1158/0008-5472.CAN-14-3076","10.1016/j.expneurol.2019.03.015"]):
+        time.sleep(1)
+        capture('Crossref-'+str(pmid),'https://api.crossref.org/works/'+doi,
+            lambda raw:{k:v for k,v in json.loads(raw)['message'].items()
+                        if k in ('DOI','update-to','updated-by','relation','update-policy')})
     Path('outcome-receipts.json').write_text(json.dumps(receipts,indent=2)+'\n')
     if any('failure' in r or not r.get('result') for r in receipts.values()):
         print('Incomplete source coverage. Review receipts before use.')
