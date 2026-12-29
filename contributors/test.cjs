@@ -14,10 +14,10 @@ test('every credit has a source and known role',()=>{
 })
 test('neutral index and coverage reconciliation',()=>{
  const d=JSON.parse(z.gunzipSync(fs.readFileSync('docs/coverage.gz')))
- const ids=new Set(),fig=new Set();let s=0,u=0
+ const ids=new Set(),fig=new Set();let s=0,u=0,l=0
  for(const [k,title,topic,p,rows] of d.papers){
   ids.add(k);a.match(k,/^10\.1371\/journal\.[a-z]+\.\d+$/)
-  for(const x of rows){a.match(x,/^g\d+[PSU]$/);fig.add(k+x.slice(0,-1));s+=+x.endsWith('S');u+=+x.endsWith('U')}
+  for(const x of rows){a.match(x,/^g\d+[PSUL]$/);fig.add(k+x.slice(0,-1));s+=+x.endsWith('S');u+=+x.endsWith('U');l+=+x.endsWith('L')}
  }
- a.equal(ids.size,2904);a.equal(fig.size,18378);a.equal(d.count,fig.size);a.equal(d.scanned,s);a.equal(d.failed,u)
+ a.equal(ids.size,2904);a.equal(fig.size,18378);a.equal(d.count,fig.size);a.equal(d.scanned,s);a.equal(d.failed,u);a.equal(d.limited,l);a.equal(s+l+u,d.count)
 })
