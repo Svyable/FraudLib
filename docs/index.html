@@ -1,9 +1,97 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>FraudLib · The evidence desk</title><meta name="description" content="Open, exact consistency checks and Lean proof certificates for evidence integrity."><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg" type="image/svg+xml"></head><body>
 <header class="nav"><a class="brand" href="./"><img src="mark.svg" alt="">Fraud<span>Lib</span></a><nav><a href="#desk">Audit desk</a><a href="tables.html">Table desk</a><a href="#method">Method</a><a href="https://github.com/Svyable/FraudLib">GitHub ↗</a></nav></header>
-<main><section class="hero"><div class="kicker"><span></span> OPEN EVIDENCE INFRASTRUCTURE • 001</div><h1>Verify the claim.<br><em>Not the person.</em></h1><p>Reproducible statistical checks, explicit assumptions and Lean proof certificates. An arithmetic inconsistency is a reason to investigate, not a verdict of misconduct.</p><div class="links"><a class="primary" href="#desk">Open evidence desk ↓</a><a class="quiet" href="contributors.html">Contributor leaderboard ↗</a><a class="quiet" href="pubmed-index.html">PubMed index ↗</a><a class="quiet" href="observatory.html">Global observatory ↗</a><a class="quiet" href="review.html">Review planner ↗</a><a class="quiet" href="network.html">Funding network ↗</a><a class="quiet" href="record.html">Research record ↗</a><a class="quiet" href="tables.html">Cross-table evidence desk ↗</a><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/docs/tasks.md">Contribute to the library ↗</a></div></section>
+<main><section class="hero lead">
+<div><div class="kicker"><span></span> FRAUDLIB / INVESTIGATIONS</div>
+<h1>Follow the<br> <em>evidence.</em></h1>
+<p>Two papers in one federal finding had documented retractions. Each of our database checks found a different one. We traced both records back to the sources.</p>
+<div class="links"><a class="primary" href="#trace">See the two papers ↓</a><a class="quiet" href="#desk">Audit a claim ↓</a></div></div>
+<div class="ledger"><div class="kicker">SEPARATE REVIEW · 3 U.S. NOTICES</div>
+<h2>9 papers traced</h2>
+<div class="segments" aria-hidden="true"><i></i><i></i><i></i></div>
+<a href="#board" data-jump="Retraction"><b>02</b> Indexed retractions ↘</a>
+<a href="#board" data-jump="Correction"><b>03</b> Papers with corrections ↘</a>
+<a href="#board" data-jump="Open"><b>04</b> Outcomes to verify ↘</a>
+<small>Selected actions · 29 Dec 2026 snapshot<br>An open outcome means our index check was inconclusive.</small></div>
+</section>
+<section class="board" id="trace">
+<div class="kicker">FEATURED INVESTIGATION / 04 JUN 2024 FEDERAL NOTICE</div>
+<h2>Two retractions, two gaps</h2>
+<p>The <a class="quiet" href="https://www.govinfo.gov/content/pkg/FR-2024-06-04/html/2024-12167.htm">Office of Research Integrity finding ↗</a> describes reused micrographs. It cites an earlier retraction in cardiovascular research and an agreement to seek editorial action on a breast cancer study. The second retraction followed in 2025.</p>
+<div class="paircheck" role="table" aria-label="Retraction links found by exact lookup">
+<div role="row"><b role="columnheader">Original paper</b><b role="columnheader">PubMed link</b><b role="columnheader">Retraction Watch key</b></div>
+<div role="row"><a role="cell" href="https://pubmed.ncbi.nlm.nih.gov/16116342/">Thyroid hormone analogue · 2005 ↗</a><span role="cell">No match</span><strong role="cell">Matched</strong></div>
+<div role="row"><a role="cell" href="https://pubmed.ncbi.nlm.nih.gov/23448245/">Breast cancer nanomedicine · 2013 ↗</a><strong role="cell">Matched</strong><span role="cell">No match</span></div>
+</div>
+<p><a class="quiet" href="https://doi.org/10.1097/FJC.0000000000001471">2023 retraction cited by ORI ↗</a> &nbsp; · &nbsp; <a class="quiet" href="https://www.tandfonline.com/doi/full/10.1080/17435889.2025.2488633">2025 publisher statement ↗</a></p>
+<p>FraudLib compared reciprocal PubMed retraction links with original-paper PMID or DOI keys in the Retraction Watch snapshot. A missed match describes this lookup on 29 December 2026. Alternate identifiers and later updates may change the result.</p>
+<a class="quiet" href="trace.json" download>Download the cross-check ↓</a>
+</section>
+<section id="board" class="board">
+<div class="kicker">01 / FEDERAL FINDINGS &amp; JOURNAL RECORDS</div>
+<h2>The investigation board</h2>
+<p>In a separate review of three U.S. research misconduct findings, FraudLib matched each article listed in the selected agreements’ editorial clauses to PubMed and checked both directions of each notice link. The respondents neither admitted nor denied the findings concerning these papers.</p>
+<details><summary>How a grant filter missed a paper</summary>
+<p>PubMed lists GM080771 on the DNA repair study, while the federal notice uses R01 GM080771. Requiring an exact grant code dropped the paper. Action 3 explicitly lists it on pages 1221–8, so we restored it by citation and kept the grant match partial.</p>
+<p>Shared codes indicate overlap with the entire notice. They do not allocate awards or establish financial loss. A request does not establish what a journal did. A linked correction may address a different issue. The four open records require publisher review.</p></details>
+<div class="filters" role="group" aria-label="Filter papers"><button aria-pressed="true" data-view="All">All 9</button><button aria-pressed="false" data-view="Retraction">Retractions 2</button><button aria-pressed="false" data-view="Correction">Corrections 3</button><button aria-pressed="false" data-view="Open">Open 4</button></div>
+<div id="papers"><!-- ACTIONS -->
+<article class="action"><h3><a href="https://www.govinfo.gov/content/pkg/FR-2021-09-20/html/2021-20268.htm">2021-09-20 · Federal notice ↗</a></h3>
+<p>Action 3 · Agreement to request correction or retraction</p>
+<div class="paper" data-state="Retraction">
+<div><a href="https://doi.org/10.1038/cddis.2013.563">OCT4 and cell transformation ↗</a>
+<small>Cell Death &amp; Disease · 2014 · e1024 · <a href="https://pubmed.ncbi.nlm.nih.gov/24457968/">PMID 24457968</a></small>
+<small>Shared codes · R01GM080771</small></div>
+<div class="events"><a href="https://pubmed.ncbi.nlm.nih.gov/35264576/">Retraction ↗</a></div></div><div class="paper" data-state="Open">
+<div><a href="https://doi.org/10.1158/0008-5472.can-12-0639">MicroRNA-21 and oxidative stress ↗</a>
+<small>Cancer Research · 2012 · 4707–13 · <a href="https://pubmed.ncbi.nlm.nih.gov/22836756/">PMID 22836756</a></small>
+<small>Shared codes · R01GM080771</small></div>
+<div class="events"><span>Outcome open</span></div></div><div class="paper" data-state="Open">
+<div><a href="https://doi.org/10.1158/0008-5472.can-11-2785">RNA interference and DNA repair ↗</a>
+<small>Cancer Research · 2012 · 1221–8 · <a href="https://pubmed.ncbi.nlm.nih.gov/22237628/">PMID 22237628</a></small>
+<small>Partial code only · GM080771</small></div>
+<div class="events"><span>Outcome open</span></div></div><div class="paper" data-state="Correction">
+<div><a href="https://doi.org/10.1016/j.dnarep.2010.08.007">MicroRNA-100 and ATM expression ↗</a>
+<small>DNA Repair · 2010 · 1170–5 · <a href="https://pubmed.ncbi.nlm.nih.gov/20869334/">PMID 20869334</a></small>
+<small>Shared codes · R01GM080771</small></div>
+<div class="events"><a href="https://pubmed.ncbi.nlm.nih.gov/38217905/">Correction ↗</a></div></div></article>
+<article class="action"><h3><a href="https://www.govinfo.gov/content/pkg/FR-2022-04-11/html/2022-07632.htm">2022-04-11 · Federal notice ↗</a></h3>
+<p>Action 6 · Agreement to request correction or retraction</p>
+<div class="paper" data-state="Retraction">
+<div><a href="https://doi.org/10.1371/journal.pone.0071518">HER3 transactivation domains ↗</a>
+<small>PLOS ONE · 2013 · e71518 · <a href="https://pubmed.ncbi.nlm.nih.gov/23951180/">PMID 23951180</a></small>
+<small>Shared codes · P30CA014520, T32GM081061, U54TR000021</small></div>
+<div class="events"><a href="https://pubmed.ncbi.nlm.nih.gov/35468166/">Retraction ↗</a></div></div><div class="paper" data-state="Open">
+<div><a href="https://doi.org/10.1158/0008-5472.can-14-0294">AXL and cetuximab resistance ↗</a>
+<small>Cancer Research · 2014 · 5152–64 · <a href="https://pubmed.ncbi.nlm.nih.gov/25136066/">PMID 25136066</a></small>
+<small>Shared codes · P30CA014520, T32GM081061</small></div>
+<div class="events"><span>Outcome open</span></div></div><div class="paper" data-state="Correction">
+<div><a href="https://doi.org/10.1158/0008-5472.can-17-1672">HER3 and HPV16 signaling ↗</a>
+<small>Cancer Research · 2018 · 2383–95 · <a href="https://pubmed.ncbi.nlm.nih.gov/29440171/">PMID 29440171</a></small>
+<small>Shared codes · R01DE023685, T32CA108462, U54CA209891</small></div>
+<div class="events"><a href="https://pubmed.ncbi.nlm.nih.gov/36052495/">Editor’s note ↗</a> <a href="https://pubmed.ncbi.nlm.nih.gov/36052496/">Correction ↗</a></div></div></article>
+<article class="action"><h3><a href="https://www.govinfo.gov/content/pkg/FR-2022-12-16/html/2022-27316.htm">2022-12-16 · Federal notice ↗</a></h3>
+<p>Action 3 · Agreement to request correction</p>
+<div class="paper" data-state="Open">
+<div><a href="https://doi.org/10.1158/0008-5472.can-14-3076">Leptin signaling and breast cancer ↗</a>
+<small>Cancer Research · 2015 · 2375–86 · <a href="https://pubmed.ncbi.nlm.nih.gov/25840984/">PMID 25840984</a></small>
+<small>Shared codes · P30CA023168</small></div>
+<div class="events"><span>Outcome open</span></div></div><div class="paper" data-state="Correction">
+<div><a href="https://doi.org/10.1038/onc.2016.467">Retinoic acid and breast cancer ↗</a>
+<small>Oncogene · 2017 · 3193–206 · <a href="https://pubmed.ncbi.nlm.nih.gov/28218902/">PMID 28218902</a></small>
+<small>Shared codes · P30CA023168</small></div>
+<div class="events"><a href="https://pubmed.ncbi.nlm.nih.gov/36869128/">Correction ↗</a></div></div></article>
+<!-- END ACTIONS --></div>
+<div class="links"><a class="quiet" href="actions.json" download>Download source records ↓</a><a class="quiet" href="https://github.com/Svyable/FraudLib/tree/main/evidence/actions">Review the method ↗</a></div>
+</section>
+<section class="board">
+<div class="kicker">02 / FRAUDLIB REPRODUCTIONS</div><h2>What we checked ourselves</h2>
+<div class="features"><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/paired-panels"><strong>32 of 32</strong>Figure positions matched ↗<p>Each image crop best matched the same position in a differently labeled grid, in two renderings. Original images are needed to explain the pattern.</p></a>
+<a href="observatory.html#variance"><strong>116 of 3,906</strong>Trial tables flagged ↗<p>Reported spreads still failed the pooling check with half a year of tolerance. Different populations or reporting conventions can explain a mismatch.</p></a></div>
+<p>These checks identify questions for review. Neither determines intent.</p>
+<div class="links"><a class="quiet" href="contributors.html">Contributor leaderboard ↗</a><a class="quiet" href="pubmed-index.html">PubMed index ↗</a><a class="quiet" href="observatory.html">Global observatory ↗</a><a class="quiet" href="review.html">Review planner ↗</a><a class="quiet" href="network.html">Funding network ↗</a><a class="quiet" href="record.html">Research record ↗</a><a class="quiet" href="tables.html">Cross-table evidence desk ↗</a><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/docs/tasks.md">Contribute to the library ↗</a></div></section>
 <section class="rail"><div><b>01</b><span>Pin the source</span></div><div><b>02</b><span>State assumptions</span></div><div><b>03</b><span>Check the numbers</span></div><div><b>04</b><span>Separate inference</span></div></section>
 <section class="desk" id="desk"><div class="section-top"><div><p class="kicker">F001 / EXACT ARITHMETIC</p><h2>Rounded mean check</h2></div><span class="tag">Runs locally · no uploads</span></div><p>Can an aggregate mean rounded to the shown decimal places arise from <strong>n</strong> integer observations in a known interval? Change the synthetic example or enter non-sensitive aggregate numbers.</p><div class="grid"><form id="form"><label>Sample size <span>n</span><input name="n" type="text" inputmode="numeric" value="3" required></label><div class="split"><label>Minimum value<input name="lo" type="text" inputmode="numeric" value="0" required></label><label>Maximum value<input name="hi" type="text" inputmode="numeric" value="5" required></label></div><label>Reported mean <span>digits set rounding</span><input name="mean" type="text" inputmode="decimal" value="1.1" required></label><div class="examples"><button type="button" data-example="bad">Impossible example</button><button type="button" data-example="ok">Compatible example</button><button type="button" data-example="tie">Half-up tie</button></div><button class="primary check" type="submit">Evaluate exact constraints →</button><small>Nonnegative integer values; nonempty sample; unweighted mean; half-up rounding at the shown precision. Other rounding conventions or weights can change the result.</small></form>
 <div class="result" aria-live="polite" id="result"><p class="kicker">MATHEMATICAL STATUS</p><h3 id="verdict">Checking…</h3><p id="why"></p><dl><dt>Allowed totals from rounding</dt><dd id="rounded">—</dd><dt>Allowed totals from bounds</dt><dd id="bounds">—</dd><dt>Compatible integer totals</dt><dd id="overlap">—</dd></dl><p class="warning">No assessment of authenticity, intent, safety or efficacy is made. Missing context may explain a discrepancy.</p></div></div></section>
 <section id="method" class="method"><p class="kicker">THE EVIDENCE STANDARD</p><h2>Rigor has layers.</h2><div class="cards"><article><h3>Compatible</h3><p>A mathematical input exists under the specified constraints. This is not proof that the original data are authentic.</p></article><article><h3>Inconsistent</h3><p>No input satisfies the stated model. Before drawing conclusions, check population, missingness, units, weighting and rounding.</p></article><article><h3>Verified implication</h3><p>A pinned Lean statement passes the kernel and independent replay. It does not establish the truth of an input record or someone's intent.</p></article></div><p><strong>Proof status:</strong> The founding integer consistency and intent-boundary Lean source passed warning-fatal build, 29 named standard-only audits and fresh kernel replay at <a href="https://github.com/Svyable/FraudLib/actions/runs/52402672938">focused verification ↗</a>. This browser desk is independently tested BigInt code following the same stated mathematics, not extracted Lean code.</p><div class="links"><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/EVIDENCE.md">Evidence policy ↗</a><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/SOURCES.md">Source reconnaissance ↗</a></div></section>
-</main><footer><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a> · <a href="https://github.com/Svyable/snowball">Snowball</a> · <a href="https://svyable.github.io/lightcone/">Lightcone</a><p>Open science, reproducible evidence. Synthetic examples only. No publication, storage or transmission of entered values.</p></footer>
-<script src="audit.js"></script><script src="app.js"></script></body></html>
+</main><footer><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a> · <a href="https://github.com/Svyable/snowball">Snowball</a> · <a href="https://svyable.github.io/lightcone/">Lightcone</a><p>Open science, reproducible evidence. Calculator examples are synthetic. No publication, storage or transmission of entered values.</p></footer>
+<script src="audit.js"></script><script src="app.js"></script><script src="board.js"></script></body></html>

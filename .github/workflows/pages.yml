@@ -30,9 +30,10 @@ jobs:
       - name: Verify exact arithmetic controls
         run: |
           node --test scripts/audit.test.cjs scripts/tables.test.cjs scripts/review.test.cjs
-          node --test contributors/test.cjs
-          node --check docs/contributors.js
           node --check docs/review.js
+          node --check docs/board.js
+          python3 -B evidence/actions/build.py
+          python3 -B evidence/actions/test_actions.py
           node --check docs/audit.js
           node --check docs/app.js
           node --check docs/tables.js
@@ -44,6 +45,8 @@ jobs:
           python3 observatory/validate.py
           node --check docs/research.js
           node --check docs/research-data.js
+          node --test contributors/test.cjs
+          node --check docs/contributors.js
           python3 -B observatory/registry/audit.py
           python3 -B observatory/registry/test_audit.py
           python3 -B observatory/registry/variance.py
