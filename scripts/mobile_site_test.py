@@ -12,17 +12,43 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
+    if path == "pubmed-index.html":
+        import gzip, hashlib, json
+        raw = bytes([0,0,7,0]) + bytes(199996)
+        shot = dict(active=1, date="2026-01-29", through=1334, articles=1,
+                    abstracts=1, testable=1, roles=dict(retracted=0, retraction_notice=0,
+                    corrected=0, erratum=0, concern=0, concern_notice=0),
+                    events=dict(articles=1, books=0, replaced=0, removed=0, within=1, outside=0))
+        coverage = dict(format=1, width=100000, latest=shot, baseline=shot, snapshots=[shot],
+                        blocks={"0":hashlib.sha256(raw).hexdigest(),"1":"bad"},run="1")
+        def route_index(route):
+            headers = {"Access-Control-Allow-Origin":"*"}
+            if route.request.url.endswith("coverage.json"):
+                route.fulfill(body=json.dumps(coverage),headers=headers,content_type="application/json")
+            else:
+                route.fulfill(body=gzip.compress(raw),headers=headers,content_type="application/octet-stream")
+        page.route("https://raw.githubusercontent.com/Svyable/FraudLib/pubmed-index-26/*",route_index)
     page.goto(url + path)
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "pubmed-index.html":
+        expect(page.locator("#metrics")).to_contain_text("Live PMIDs")
+        for query,msg in [("1","eligible for checking"),("2","Absent in this snapshot"),
+                          ("100001","Could not verify this block")]:
+            page.fill("#pmid",query)
+            page.locator("#check button").click()
+            expect(page.locator("#result")).to_contain_text(msg)
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        assert not errors, errors
+        return
     if path == "pubmed.html":
         expect(page.locator("#metrics")).to_contain_text("166,320")
         page.select_option("#role","retracted")

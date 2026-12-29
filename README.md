@@ -50,3 +50,5 @@ Compare selected institutional affiliations, 220 country and territory codes and
 [Review and routing guide](referrals/) · Proof CI records a digest for independently replayed examples. Keep source review and recipient authorization private. A green run establishes only the encoded mathematical result.
 
 [PubMed update review](observatory/pubmed/README.md) · [Search official editorial records](docs/pubmed.html)
+
+[Annual PubMed coverage and PMID lookup](https://svyable.github.io/FraudLib/pubmed-index.html) · [Daily ingestion and replay](observatory/pubmed/ANNUAL.md)
