@@ -1,0 +1,15 @@
+{
+  "source": "ClinicalTrials.gov",
+  "dataTimestamp": "2026-12-29T10:00:05",
+  "mean_eligible": 4257,
+  "mean_incompatible": 415,
+  "sd_eligible": 3906,
+  "sd_excluded": 351,
+  "sd_eligible_with_mean_flag": 360,
+  "single_arm": 54,
+  "single_arm_and_mean": 18,
+  "summed_arms": 161,
+  "summed_arms_and_mean": 65,
+  "additional": 96,
+  "unique_review": 511
+}

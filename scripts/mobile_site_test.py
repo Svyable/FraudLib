@@ -22,6 +22,22 @@ def check_page(page, url, path, width):
     assert page.evaluate("document.documentElement.clientWidth") == width
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
     if path == "observatory.html":
+        page.locator("nav button", has_text="Checks").click()
+        expect(page.locator("#tally")).to_contain_text("415")
+        page.select_option("#tol", "1")
+        expect(page.locator("#tally")).to_contain_text("89")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.locator("nav button", has_text="Connections").click()
+        page.select_option("#links", "both")
+        assert page.locator("tbody tr").count() == 19
+        page.fill("#q", "37458272")
+        page.locator("tbody button").first.click()
+        expect(page.locator("#detail")).to_contain_text("34,332,513.83")
+        expect(page.locator("#detail")).to_contain_text("14 distinct")
+        page.locator("#detail button", has_text="PI ").first.click()
+        expect(page.locator("#detail")).to_contain_text("Shared NIH investigator")
+        page.locator(".close button").click()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
         page.locator("nav button", has_text="Funding").click()
         page.locator("button", has_text="PMID 38840027").click()
         expect(page.locator("#detail")).to_contain_text("Application 10411880")

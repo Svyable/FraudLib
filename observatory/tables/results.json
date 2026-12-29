@@ -1,0 +1,167 @@
+{
+  "PMC10553200": {
+    "doi": "10.1097/MS9.0000000000001185",
+    "pmid": 37811114,
+    "locator": "Eligibility, Figure 1 and Table 1, pp. 4853–4854",
+    "input": {
+      "baseline_min": 20,
+      "remission_max": 6,
+      "response_pct": 50,
+      "arms": {
+        "sertraline": {
+          "n": 372,
+          "remission": 267,
+          "response": 222,
+          "baseline": [
+            "29.70",
+            "0.46"
+          ],
+          "change": [
+            "-23.85",
+            "0.89"
+          ],
+          "change_sem": "0.05"
+        },
+        "escitalopram": {
+          "n": 372,
+          "remission": 232,
+          "response": 176,
+          "baseline": [
+            "28.2",
+            "0.47"
+          ],
+          "change": [
+            "-17.32",
+            "4.86"
+          ],
+          "change_sem": "0.04"
+        }
+      }
+    },
+    "result": {
+      "sertraline": {
+        "excess_remissions": 45,
+        "ordinary_sem_possible": true,
+        "z_mean_lower": "3597/400",
+        "z_sd_upper": "451/400",
+        "responses_at_least": 367
+      },
+      "escitalopram": {
+        "excess_remissions": 56,
+        "ordinary_sem_possible": false,
+        "z_mean_lower": "319/100",
+        "z_sd_upper": "2041/400",
+        "responses_at_least": 0,
+        "endpoint_gap_lower": "193/40",
+        "endpoint_sd_upper": "267/50",
+        "remissions_at_most": 204
+      },
+      "combined_excess": 101
+    }
+  },
+  "PMC9647561": {
+    "doi": "10.1001/jamapsychiatry.2022.3679",
+    "pmid": 36350591,
+    "locator": "Table 1, completed protocol, first three partitions",
+    "input": {
+      "n": [
+        102,
+        106
+      ],
+      "site": [
+        [
+          50,
+          50
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          34,
+          30
+        ]
+      ],
+      "severity": [
+        [
+          54,
+          55
+        ],
+        [
+          48,
+          52
+        ]
+      ],
+      "sex": [
+        [
+          74,
+          83
+        ],
+        [
+          28,
+          24
+        ]
+      ]
+    },
+    "result": {
+      "site": [
+        102,
+        107
+      ],
+      "severity": [
+        102,
+        107
+      ],
+      "sex": [
+        102,
+        107
+      ],
+      "mismatches_by_arm": [
+        0,
+        3
+      ]
+    }
+  },
+  "PMC5495528": {
+    "doi": "10.1542/peds.2016-3943",
+    "pmid": 28759400,
+    "locator": "Table 5, 8-month visit",
+    "input": {
+      "counts": [
+        17,
+        19,
+        18,
+        124
+      ],
+      "percents": [
+        10,
+        11,
+        10,
+        79
+      ]
+    },
+    "result": {
+      "count_sum": 178,
+      "percent_sum": 110,
+      "denominators": [
+        [
+          162,
+          178
+        ],
+        [
+          166,
+          180
+        ],
+        [
+          172,
+          189
+        ],
+        [
+          156,
+          157
+        ]
+      ],
+      "common_denominator_possible": false
+    }
+  }
+}

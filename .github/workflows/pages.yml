@@ -35,6 +35,15 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --check docs/observatory-app.js
           python3 observatory/validate.py
+          node --check docs/research.js
+          node --check docs/research-data.js
+          python3 -B observatory/registry/audit.py
+          python3 -B observatory/registry/test_audit.py
+          python3 -B observatory/registry/variance.py
+          python3 -B observatory/registry/test_variance.py
+          python3 -B observatory/tables/check.py
+          python3 -B observatory/a4/test_a4.py
+          python3 -B observatory/paths/build.py
       - name: Check mobile and desktop Pages controls
         if: github.event_name == 'pull_request'
         run: |

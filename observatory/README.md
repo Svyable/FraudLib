@@ -41,3 +41,11 @@ The full histories span FY 1985–2026 and count each of 1,958 application IDs o
 The [payment theorem](../bridge/payments/PaymentOverlap.lean) proves weighted inclusion–exclusion for a stable common record key with a single value. The [external verifier](../bridge/payments/verify_panel.py) needs private evidence inputs. The public CI verifies the released aggregates, replay of the conditional theorem and the browser interface. It does not independently resolve identities or certify source authenticity.
 
 For a correction open a repository issue referencing only a dataset version, paper or institution identifier, the disputed field and its authoritative source. Keep all personal allegations, identity tables, named case materials and individual financial histories out of the public repository.
+
+## Independent screens and funding crosswalk
+
+[Check baseline arithmetic](https://svyable.github.io/FraudLib/observatory.html#checks) · [Explore publication connections](https://svyable.github.io/FraudLib/observatory.html#connections) · [A4 research transfers](https://svyable.github.io/FraudLib/observatory.html#a4)
+
+The [registry methods](registry), [published tables](tables), [crosswalk](paths) and [CMS receipts](a4) use different populations. A screen cannot adjudicate research misconduct. We publish registry results in aggregate and keep the individual review queue separate. The three selected published examples give source locators, explicit assumptions and possible explanations.
+
+Run `bash observatory/registry/verify.sh` to audit the seven named Lean theorems and replay the pooled-mean and count implications. The proof treats each interval as an independent rational band and includes both rounding ties. Actual participant membership, individual score distributions, variance bounds and empirical inputs remain outside those implications.
