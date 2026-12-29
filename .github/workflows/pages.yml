@@ -36,6 +36,7 @@ jobs:
           node --check docs/tables-app.js
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --check docs/observatory-app.js
+          node --test scripts/pooling.test.cjs
           node --check docs/pubmed.js
           node --check docs/pubmed-index.js
           python3 observatory/validate.py
