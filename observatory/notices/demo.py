@@ -46,7 +46,7 @@ def render():
     info = aggregate(records)
     transitions = Counter((kind(r), classify(r)["role"]) for r in records)
     role_rows = "".join(f'<div class="barrow"><span>{escape(role.title())}</span>'
-                        f'<meter min="0" max="{info["records"]}" value="{count}">{count}</meter>'
+                        f'<meter aria-label="{escape(role.title())}: {count} of {info["records"]} fabricated records" min="0" max="{info["records"]}" value="{count}">{count}</meter>'
                         f'<b>{count}</b></div>'
                         for role, count in sorted(info["roles"].items()))
     action_rows = "".join(f'<li>{escape(action.replace("_", " ").title())}: <strong>{count}</strong></li>'
@@ -70,8 +70,8 @@ h1{{font-size:clamp(1.8rem,6vw,3.6rem);line-height:1.05;margin:.5rem 0}}h2{{font
 <section class="panel" aria-labelledby="roles"><h2 id="roles">Role evidence · one count per record</h2>{role_rows}
 <p>Uncertain means insufficient or multiple role candidates. It is not clearance.</p></section>
 <section class="panel" aria-labelledby="actions"><h2 id="actions">Original-side editorial action evidence</h2><ul>{action_rows}</ul><p>Counts can overlap; a published notice or a missing link is not evidence that its own citation has undergone that action. A request, title, or missing action is not a completed editorial action.</p></section>
-<section class="panel" aria-labelledby="transitions"><h2 id="transitions">Frozen v1 label → v2 role</h2><p>Reclassification of synthetic inputs only; not a longitudinal timeline or a correction to any real cohort.</p>{transition_rows}</section>
-<section class="panel"><h2>Confidence boundary</h2><p class="note">{info["missing_or_invalid_target_observations"]} missing or invalid editorial targets; {info["records_without_observed_type_list"]} unobserved type lists. Directional metadata with no valid target cannot establish a verified pair.</p>
+<section class="panel" aria-labelledby="transitions"><h2 id="transitions">Frozen v1 label → v2 role</h2><p>Reclassification of synthetic inputs only; Not a longitudinal timeline. This is not a correction to any real cohort.</p>{transition_rows}</section>
+<section class="panel"><h2>Confidence boundary</h2><p class="note">{info["missing_or_invalid_target_observations"]} missing or invalid editorial targets; {info["records_without_observed_type_list"]} record(s) without an observed publication type list. Directional metadata with no valid target cannot establish a verified pair.</p>
 <p>Multiple role evidence may be real historical complexity; it is held for review. Corrected republication and retracted republication are separate action categories. The shared replacement publication type alone cannot distinguish them.</p>
 <a href="https://www.nlm.nih.gov/bsd/policy/errata.html">NLM editorial linkage policy ↗</a><br>
 <a href="https://github.com/Svyable/FraudLib/tree/audit/notice-direction/observatory/notices">Read parent methodology ↗</a></section>
