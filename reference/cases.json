@@ -1,0 +1,96 @@
+{
+  "asOf": "2026-12-29",
+  "cases": [
+    {
+      "id": "FL-C01",
+      "doi": "10.1172/jci.insight.98921",
+      "pmc": "PMC6124398",
+      "item": "Figure 3C",
+      "topic": "Lung cancer · JCI Insight",
+      "where": "record.html#fl-c01",
+      "method": "evidence/PMC6124398/README.md",
+      "observed": "Two condition labels show very similar windows. They ranked first among 55 pairs in each of two renderings, with green-channel correlations of 0.9947 and 0.9945.",
+      "explanations": "The same field may have been placed twice during figure assembly, or a label may be wrong or incomplete. The windows were chosen after looking at the figure, and image compression affects the comparison.",
+      "settles": "Original fluorescence frames, condition keys and the figure assembly history.",
+      "notice": "No matching correction or notice found in the publisher record, Crossref or Retraction Watch data checked."
+    },
+    {
+      "id": "FL-C02",
+      "doi": "10.3390/ijms18030529",
+      "pmc": "PMC5372545",
+      "item": "Figure 7A and 7C",
+      "topic": "Prostate cancer · IJMS",
+      "where": "record.html#fl-c02",
+      "method": "evidence/paired-panels/README.md",
+      "observed": "All 32 matching positions in the two panels were each other's best match in both renderings.",
+      "explanations": "One image series may have been placed in both panels by mistake during assembly. The check cannot tell which panel, if either, is the intended one.",
+      "settles": "Original time series with cell line and well identifiers, the measurements and the assembly record.",
+      "notice": "No linked correction found in the Crossref or Europe PMC records checked."
+    },
+    {
+      "id": "FL-C03",
+      "doi": "10.1186/s13058-017-0853-2",
+      "pmc": "PMC5450112",
+      "item": "Figure 3c",
+      "topic": "Breast cancer · Breast Cancer Research",
+      "where": "record.html#fl-c03",
+      "method": "evidence/paired-panels/README.md",
+      "observed": "Three positions in two groups look alike at week 0 (correlation 0.988) and do not at week 6 (0.462). No pixel-identical windows were found.",
+      "explanations": "Positions in a figure do not identify animals. Similar baseline scans, or a baseline image reused by mistake or as a shared reference, are possible.",
+      "settles": "The animal-to-image mapping, imaging exports, exclusions and the normalization calculation.",
+      "notice": "No linked correction found in the Crossref or Europe PMC records checked."
+    },
+    {
+      "id": "FL-C04",
+      "doi": "10.1016/j.celrep.2018.10.101",
+      "pmc": "PMC6345402",
+      "item": "Figure 1B",
+      "topic": "Glioma · Cell Reports",
+      "where": "record.html#fl-c04",
+      "method": "evidence/PMC6345402/README.md",
+      "observed": "Two drug conditions show similar kymograph windows, first among ten comparisons, with correlations of 0.933 and 0.960 in two renderings. The interiors differ.",
+      "explanations": "Shared structure, resampling, compression or an assembly error could each produce this. The data plotted in panel C were not evaluated.",
+      "settles": "Original movies, kymograph exports, the condition mapping and the assembly history.",
+      "notice": "No linked correction found in the records checked."
+    },
+    {
+      "id": "FL-C05",
+      "doi": "10.1097/MS9.0000000000001185",
+      "pmc": "PMC10553200",
+      "item": "Table 1",
+      "topic": "Annals of Medicine and Surgery",
+      "where": "observatory.html#checks",
+      "method": "observatory/tables/README.md",
+      "observed": "Remissions (267 and 232) outnumber responses (222 and 176), although remission as defined there implies response at the same visit.",
+      "explanations": "The rows may describe different visits, populations or definitions, or a label may be wrong. The text mentions both 8 and 16 weeks.",
+      "settles": "The visit, population and definition behind each row.",
+      "notice": "No matching earlier report or correction found in the web searches recorded."
+    },
+    {
+      "id": "FL-C06",
+      "doi": "10.1001/jamapsychiatry.2022.3679",
+      "pmc": "PMC9647561",
+      "item": "Table 1, completed protocol",
+      "topic": "JAMA Psychiatry",
+      "where": "observatory.html#checks",
+      "method": "observatory/tables/README.md",
+      "observed": "Site, severity and sex counts in one column each add to 107, and the header says 106.",
+      "explanations": "The article describes one missed endpoint assessment, which could separate those who finished treatment from those analyzed.",
+      "settles": "Which 106 or 107 participants each row counts.",
+      "notice": "No matching earlier report or correction found in the web searches recorded."
+    },
+    {
+      "id": "FL-C07",
+      "doi": "10.1542/peds.2016-3943",
+      "pmc": "PMC5495528",
+      "item": "Table 5, month 8",
+      "topic": "Pediatrics",
+      "where": "observatory.html#checks",
+      "method": "observatory/tables/README.md",
+      "observed": "Counts of 17, 19, 18 and 124 are printed with 10, 11, 10 and 79 percent. No single denominator gives both the first and the last.",
+      "explanations": "A typing error in one percentage, or different denominators for different rows.",
+      "settles": "The denominator behind each percentage.",
+      "notice": "No matching earlier report or correction found in the web searches recorded."
+    }
+  ]
+}

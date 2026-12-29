@@ -1,0 +1,15 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "FraudLib",
+  "description": "A Lean library, browser tools and open data for checking whether published numbers can fit together under stated assumptions.",
+  "version": "0.1.0",
+  "author": [{"@type": "Person", "givenName": "Sven", "familyName": "Benson"}],
+  "codeRepository": "https://github.com/Svyable/FraudLib",
+  "url": "https://svyable.github.io/FraudLib/",
+  "issueTracker": "https://github.com/Svyable/FraudLib/issues",
+  "continuousIntegration": "https://github.com/Svyable/FraudLib/actions",
+  "license": "https://spdx.org/licenses/0BSD",
+  "programmingLanguage": ["Lean", "JavaScript", "Python"],
+  "keywords": ["research integrity", "statistical reporting", "GRIM test", "retractions", "formal verification", "Lean 4"]
+}

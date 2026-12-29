@@ -1,6 +1,6 @@
 # CC0 1.0 Universal
 
-To the extent permitted by law, the AgriLib copyright holder dedicates newly authored
+To the extent permitted by law, the FraudLib copyright holder dedicates newly authored
 documentation, educational prose, original illustrative data and original SVG artwork to
 the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 The full legal code is available at
@@ -11,5 +11,3 @@ under the Zero-Clause BSD license in LICENSE. For mixed HTML files, original pro
 data, and artwork are CC0-1.0 while the implementation code is 0BSD.
 
 Third-party material and dependencies retain their respective rights and license notices.
-The initial MIT grant remains valid for the material originally published under it; see
-LICENSE-MIT-INITIAL.

@@ -99,6 +99,11 @@ def check_page(page, url, path, width):
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
         assert not errors, errors
         return
+    if path == "record.html":
+        check_reference(page, path, width)
+        assert not errors, errors
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "overflow after controls")
+        return
     footer = page.locator("footer a.liblib-link")
     expect(footer).to_be_visible()
     expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
@@ -110,7 +115,9 @@ def check_page(page, url, path, width):
         expect(link).to_be_visible()
         if width < 500:
             assert link.bounding_box()["height"] >= 43, link.inner_text()
-    if path == "":
+    if path in REFERENCE_PAGES:
+        check_reference(page, path, width)
+    elif path == "":
         page.locator('[data-example="ok"]').click()
         expect(page.locator("#verdict")).to_have_text("Compatible under assumptions")
         page.locator('[data-example="bad"]').click()
@@ -126,6 +133,29 @@ def check_page(page, url, path, width):
     assert not errors, errors
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "overflow after controls")
 
+REFERENCE_PAGES = ['guides.html', 'methods.html', 'claims.html', 'corrections.html', 'cite.html', 'record.html']
+
+def check_reference(page, path, width):
+    if path == "record.html":
+        expect(page.locator("#sort")).to_have_value("n")
+        expect(page.locator("#result thead")).to_contain_text("95% interval")
+        page.evaluate("location.hash='fl-c04'")
+        expect(page.locator("#fl-c04")).to_contain_text("Ordinary explanations")
+        expect(page.locator("#fl-c04 a", has_text="Status and replies")).to_have_attribute("href", "corrections.html#FL-C04")
+        return
+    page.keyboard.press("Tab")
+    expect(page.locator(".skip")).to_be_focused()
+    expect(page.locator("h1")).to_have_count(1)
+    if path == "guides.html":
+        expect(page.locator("#answers")).to_be_hidden()
+        page.locator("summary").click()
+        expect(page.locator("#answers")).to_contain_text("27 percent")
+    if path == "cite.html":
+        expect(page.locator("#live tbody tr")).to_have_count(7)
+        expect(page.locator("pre + button").first).to_be_visible()
+    if path == "corrections.html":
+        expect(page.locator("#status ~ .entry")).to_have_count(7)
+
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "docs").resolve()
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root))) as server:
@@ -135,7 +165,7 @@ def main():
             browser = playwright.chromium.launch(executable_path=chrome) if chrome else playwright.chromium.launch()
             for width in (320, 390, 1280):
                 context = browser.new_context(viewport={"width":width,"height":850}, is_mobile=width<500, has_touch=width<500)
-                for path in PAGES:
+                for path in PAGES + REFERENCE_PAGES:
                     page = context.new_page()
                     check_page(page, f"http://127.0.0.1:{server.server_port}/", path, width)
                     page.close()

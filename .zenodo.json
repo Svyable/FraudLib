@@ -1,0 +1,14 @@
+{
+  "title": "FraudLib: exact consistency checks for published evidence",
+  "upload_type": "software",
+  "description": "<p>A Lean library, browser tools and open data for checking whether published numbers can fit together under stated assumptions. A failed check is a reason to ask a question. It is not a finding about intent, and a passed check does not show that a result is true.</p>",
+  "creators": [{"name": "Benson, Sven"}],
+  "license": "0bsd",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": ["research integrity", "statistical reporting", "GRIM test", "retractions", "formal verification", "Lean 4"],
+  "related_identifiers": [
+    {"identifier": "https://svyable.github.io/FraudLib/", "relation": "isDocumentedBy", "resource_type": "publication-softwaredocumentation"},
+    {"identifier": "10.1177/1948550616673876", "relation": "references", "resource_type": "publication-article"}
+  ]
+}

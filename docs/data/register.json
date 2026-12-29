@@ -1,0 +1,552 @@
+{
+ "asOf": "2026-12-29",
+ "site": "https://svyable.github.io/FraudLib/",
+ "revision": "67294764ba7df11b0ac908802f9e339458ce6922",
+ "theorems": [
+  {
+   "id": "FL-T01",
+   "name": "Rounded mean feasibility",
+   "says": "A mean rounded to the shown decimals is possible for n whole-number answers between lo and hi exactly when one whole-number total fits both the rounding interval and the range.",
+   "assumes": "Whole-number answers, one per participant, a known range, no weights, and rounding half up at the shown precision.",
+   "file": "FraudLib/CountConsistency.lean",
+   "declarations": [
+    "reportPossible_iff_total",
+    "checkReport_eq_true_iff",
+    "accepted_report_witness",
+    "rejected_report_impossible"
+   ],
+   "example": "Three answers from 0 to 5 with a reported mean of 1.3 are possible: the total 4 gives 1.333.",
+   "falsifier": "Three answers from 0 to 5 cannot give 1.1. Totals 3 and 4 give 1.0 and 1.3.",
+   "limit": "A report rounded half to even, as R and Python do by default, can be rejected here while being correct. Try a tie by hand before writing to anyone.",
+   "credit": "The question is the GRIM test of Brown and Heathers (2017)."
+  },
+  {
+   "id": "FL-T02",
+   "name": "Intent cannot be read from the numbers",
+   "says": "If two situations produce the same report but have different explanations, no rule that sees only the report can always tell them apart.",
+   "assumes": "Both situations are possible, and the rule sees the report and nothing else.",
+   "file": "FraudLib/IntentBoundary.lean",
+   "declarations": [
+    "no_observation_only_classifier",
+    "synthetic_label_not_identified"
+   ],
+   "example": "Two artificial worlds with the same impossible mean, one labelled honest and one not, defeat every classifier.",
+   "falsifier": "Extra evidence, such as original files, breaks the assumption. The theorem says nothing about a review that has it.",
+   "limit": "This is a limit on reports alone. It does not say that intent can never be established.",
+   "credit": "Non-identifiability, a classical idea in statistics."
+  },
+  {
+   "id": "FL-T03",
+   "name": "Three yes or no tables, one population",
+   "says": "Three pairwise tables that are each valid can come from one common population exactly when an interval for the triple overlap is nonempty, which is the same as four triangle conditions.",
+   "assumes": "The same N people in every table, identical coding, exact unweighted counts, nothing missing and no rounding.",
+   "file": "FraudLib/CrossTable.lean",
+   "declarations": [
+    "CrossTable.triple_iff",
+    "CrossTable.possible_iff",
+    "CrossTable.check_eq_true_iff",
+    "CrossTable.rejected_impossible",
+    "CrossTable.possible_iff_triangles"
+   ],
+   "example": "N = 2 with A = B = C = 1 and AB = AC = BC = 1 is possible: one person has all three.",
+   "falsifier": "N = 2 with A = B = C = 1, AB = BC = 1 and AC = 0 is impossible, although every pair looks fine.",
+   "limit": "Different populations, filters or missing answers make the check inapplicable.",
+   "credit": "Triangle inequalities of the marginal polytope, see Wainwright and Jordan (2008)."
+  },
+  {
+   "id": "FL-T04",
+   "name": "Smallest total mismatch",
+   "says": "When three tables cannot fit together, a closed formula gives the least total change in the pair counts that would make them fit, and some set of tables attains it.",
+   "assumes": "The assumptions of FL-T03, with the one-way counts held fixed.",
+   "file": "FraudLib/CrossTableDistance.lean",
+   "declarations": [
+    "CrossTable.discrepancy_zero_iff",
+    "CrossTable.correctingAllocation_attains",
+    "CrossTable.minimum_distance"
+   ],
+   "example": "For the impossible tables in FL-T03 the least change is 1.",
+   "falsifier": "A total change of 0 cannot repair them.",
+   "limit": "It measures distance. It does not say which published number is wrong, and it is never a reason to edit data.",
+   "credit": "An L1 projection onto the marginal polytope for three binary variables."
+  },
+  {
+   "id": "FL-T05",
+   "name": "Mismatch under limits and weights",
+   "says": "Tables can be reconciled within separate limits for each pair exactly when the least mismatch is at most the sum of the limits. The least equal limit and the least weighted change also have exact formulas.",
+   "assumes": "The assumptions of FL-T04, with nonnegative limits and weights.",
+   "file": "FraudLib/CrossTableBudget.lean",
+   "declarations": [
+    "CrossTable.possible_with_caps_iff",
+    "CrossTable.radiusFeasible_iff_minimum",
+    "CrossTable.minimumRadius_attained",
+    "CrossTable.weightedMinimum"
+   ],
+   "example": "For the impossible tables in FL-T03, a limit of 1 on any single pair is enough.",
+   "falsifier": "With every limit at 0 the tables stay impossible.",
+   "limit": "A limit is a what-if. It is not permission to change a record.",
+   "credit": "Budgeted feasibility in one dimension, by direct argument."
+  },
+  {
+   "id": "FL-T06",
+   "name": "Combining exact mismatch scores",
+   "says": "Least mismatches add when the choices are independent. When the choice is shared, the larger one is a lower bound, exact only if a single choice attains it.",
+   "assumes": "Each score is a true minimum that some choice attains.",
+   "file": "FraudLib/ExactDiscrepancy.lean",
+   "declarations": [
+    "ExactDiscrepancy.budget_iff",
+    "ExactDiscrepancy.product",
+    "ExactDiscrepancy.intersection_lower",
+    "ExactDiscrepancy.intersection_exact_iff"
+   ],
+   "example": "Two unrelated table sets with least mismatches 1 and 2 have a least combined mismatch of 3.",
+   "falsifier": "Adding the scores of two checks on the same table can double count one problem.",
+   "limit": "Independence of the choices has to be argued from the study, not assumed.",
+   "credit": "Elementary facts about sums and maxima of minima."
+  },
+  {
+   "id": "FL-T07",
+   "name": "Pooled means under rounding",
+   "says": "Rounded arm means can agree with a rounded overall mean exactly when the gap between them is at most the combined rounding allowance.",
+   "assumes": "The arms split the same people as the total, with ordinary unweighted means. Both rounding ties are allowed.",
+   "file": "observatory/registry/Pooling.lean",
+   "declarations": [
+    "attainable_iff",
+    "agrees_iff",
+    "nested",
+    "minimum",
+    "no_common_denominator",
+    "two_arm_cost"
+   ],
+   "example": "Arms of 10 and 10 with means 40.0 and 50.0 agree with an overall mean of 45.0.",
+   "falsifier": "The same arms cannot give 45.2. The gap is 0.2 and the allowance is 0.1.",
+   "limit": "Different participant sets in the arms and the total break the assumption, and that is common.",
+   "credit": "Interval arithmetic for a weighted sum."
+  },
+  {
+   "id": "FL-T08",
+   "name": "Two-sided spread bound",
+   "says": "If the arm sizes, means and standard deviations imply more or less total spread than the overall row allows, no list of observations fits all the printed rows.",
+   "assumes": "The assumptions of FL-T07. Each standard deviation may use n or n − 1.",
+   "file": "observatory/followup/Dispersion.lean",
+   "declarations": [
+    "enclose",
+    "necessary",
+    "impossible"
+   ],
+   "example": "Arms of 10 and 10, both 40.0 with standard deviation 10.0, are consistent with an overall 40.0 and 10.0.",
+   "falsifier": "The same arms cannot sit inside an overall row with standard deviation 1.0.",
+   "limit": "One direction only. A row that passes is not shown to be possible.",
+   "credit": "The decomposition of total variation into within and between parts."
+  },
+  {
+   "id": "FL-T09",
+   "name": "Joining two payment lists",
+   "says": "Merged value plus shared value equals the sum of the two lists. Adding the lists overstates the total exactly when a shared record has a positive amount.",
+   "assumes": "A frozen release, unique record keys and one amount for each key.",
+   "file": "bridge/payments/PaymentOverlap.lean",
+   "declarations": [
+    "total_merge",
+    "overstates_iff"
+   ],
+   "example": "1,029 and 966 records that share 2 make 1,993 records, not 1,995.",
+   "falsifier": "Shared records worth 0 do not inflate the money total, although they inflate the row count.",
+   "limit": "It says nothing about why a payment was made.",
+   "credit": "Weighted inclusion and exclusion."
+  },
+  {
+   "id": "FL-T10",
+   "name": "What an award can say about spending",
+   "says": "Given whole awards and the places each could be spent, the amounts that could have reached a chosen group form one interval, and every amount in it is possible.",
+   "assumes": "One currency, whole minor units, and each award fully spent among its allowed destinations.",
+   "file": "bridge/network/Funding.lean",
+   "declarations": [
+    "attainable_iff",
+    "identifiable_iff",
+    "ambiguous_iff"
+   ],
+   "example": "Budgets of 110 (inside only), 25 (either) and 40 (outside only) allow any amount from 110 to 135.",
+   "falsifier": "109 and 136 are impossible for that example.",
+   "limit": "A grant acknowledged in a paper does not show what the paper cost.",
+   "credit": "Partial identification in the sense of Manski, for sums of intervals."
+  },
+  {
+   "id": "FL-T11",
+   "name": "Comparing two groups with unresolved shared papers",
+   "says": "One group has a strictly higher share under every resolution of the unknown papers exactly when it does at two worst cases.",
+   "assumes": "A fixed review question, fixed groups, and one outcome for a paper that belongs to both.",
+   "file": "bridge/SharedCoverage.lean",
+   "declarations": [
+    "Pair.robust_iff",
+    "Pair.possible_iff",
+    "Pair.equal_sizes_iff",
+    "overlap_control"
+   ],
+   "example": "With 100 papers each, 5 against 4 confirmed and 20 shared unknowns, the first group is higher in every case.",
+   "falsifier": "Treating the 20 shared unknowns as separate would wrongly call that comparison open.",
+   "limit": "A comparison of counts. It says nothing about who caused them.",
+   "credit": "Worst case bounds in the sense of Manski, with shared unknowns."
+  }
+ ],
+ "figures": [
+  {
+   "id": "FL-N01",
+   "value": "21,500 of 52,189,056",
+   "says": "Articles published 2010 to 2019, all fields, that OpenAlex marked as retracted. That is 4.12 per 10,000.",
+   "where": "record.html",
+   "source": "OpenAlex, retrieved 29 December 2026",
+   "limit": "A retraction flag, not a misconduct finding. Flags can be missing, late or wrong."
+  },
+  {
+   "id": "FL-N02",
+   "value": "4,987 of 5,716,263",
+   "says": "Medical articles published 2015 to 2020 that OpenAlex marked as retracted. That is 8.72 per 10,000.",
+   "where": "observatory.html",
+   "source": "OpenAlex, retrieved 29 December 2026",
+   "limit": "A different field and period from FL-N01, so the two rates should not be compared directly."
+  },
+  {
+   "id": "FL-N03",
+   "value": "75,022",
+   "says": "Retraction Watch records: 69,523 retractions, 3,751 expressions of concern, 1,581 corrections and 167 reinstatements.",
+   "where": "record.html",
+   "source": "Crossref and Retraction Watch, snapshot of 28 December 2026",
+   "limit": "Corrections and concerns are covered less fully than retractions. A retraction can follow an honest error."
+  },
+  {
+   "id": "FL-N04",
+   "value": "415 of 4,257",
+   "says": "Trial age tables whose arm means and overall mean do not overlap at printed precision, among 4,257 that could be checked from 14,319 trials. With half a year of slack on every mean, 89 remain.",
+   "where": "observatory.html#checks",
+   "source": "ClinicalTrials.gov, processed 29 December 2026",
+   "limit": "Different participant sets, weighting and typing errors all produce this. It is not an error rate for trials, and the trials are not named."
+  },
+  {
+   "id": "FL-N05",
+   "value": "337 of 3,906",
+   "says": "Trial age tables whose standard deviations do not fit together. Together with FL-N04 that makes 599 distinct tables to look at.",
+   "where": "observatory.html#variance",
+   "source": "ClinicalTrials.gov, processed 29 December 2026",
+   "limit": "A standard error printed as a standard deviation is a common, innocent cause."
+  },
+  {
+   "id": "FL-N06",
+   "value": "1,993 rows, $19,112,521.00",
+   "says": "CMS Open Payments records in two overlapping selections, after removing 2 shared rows worth $13,167.00.",
+   "where": "observatory.html#funding",
+   "source": "CMS Open Payments, program years 2019 to 2025",
+   "limit": "Reported transfers, including non-cash items and research support to institutions. Not income, and not evidence of wrongdoing."
+  },
+  {
+   "id": "FL-N07",
+   "value": "3,693 of 4,987",
+   "says": "Flags in FL-N02 that match a retraction in the Retraction Watch snapshot by DOI. Another 12 match a correction, concern or reinstatement, 1,150 have no match and 132 have no DOI.",
+   "where": "observatory.html",
+   "source": "OpenAlex against Crossref and Retraction Watch",
+   "limit": "An unmatched flag can be a gap in either source. Open the paper's own page before relying on a flag."
+  },
+  {
+   "id": "FL-N08",
+   "value": "80 of 408",
+   "says": "Known duplicated image pairs that the automatic image screen caught in a public benchmark. It also raised 159 false alarms among 138,401 pairs without duplication.",
+   "where": "contributors.html",
+   "source": "BioFors test pairs with both images available",
+   "limit": "The screen misses most duplications and most of its alarms are false. No hit is published from it."
+  }
+ ],
+ "cases": [
+  {
+   "id": "FL-C01",
+   "doi": "10.1172/jci.insight.98921",
+   "pmc": "PMC6124398",
+   "item": "Figure 3C",
+   "topic": "Lung cancer · JCI Insight",
+   "where": "record.html#fl-c01",
+   "method": "evidence/PMC6124398/README.md",
+   "observed": "Two condition labels show very similar windows. They ranked first among 55 pairs in each of two renderings, with green-channel correlations of 0.9947 and 0.9945.",
+   "explanations": "The same field may have been placed twice during figure assembly, or a label may be wrong or incomplete. The windows were chosen after looking at the figure, and image compression affects the comparison.",
+   "settles": "Original fluorescence frames, condition keys and the figure assembly history.",
+   "notice": "No matching correction or notice found in the publisher record, Crossref or Retraction Watch data checked."
+  },
+  {
+   "id": "FL-C02",
+   "doi": "10.3390/ijms18030529",
+   "pmc": "PMC5372545",
+   "item": "Figure 7A and 7C",
+   "topic": "Prostate cancer · IJMS",
+   "where": "record.html#fl-c02",
+   "method": "evidence/paired-panels/README.md",
+   "observed": "All 32 matching positions in the two panels were each other's best match in both renderings.",
+   "explanations": "One image series may have been placed in both panels by mistake during assembly. The check cannot tell which panel, if either, is the intended one.",
+   "settles": "Original time series with cell line and well identifiers, the measurements and the assembly record.",
+   "notice": "No linked correction found in the Crossref or Europe PMC records checked."
+  },
+  {
+   "id": "FL-C03",
+   "doi": "10.1186/s13058-017-0853-2",
+   "pmc": "PMC5450112",
+   "item": "Figure 3c",
+   "topic": "Breast cancer · Breast Cancer Research",
+   "where": "record.html#fl-c03",
+   "method": "evidence/paired-panels/README.md",
+   "observed": "Three positions in two groups look alike at week 0 (correlation 0.988) and do not at week 6 (0.462). No pixel-identical windows were found.",
+   "explanations": "Positions in a figure do not identify animals. Similar baseline scans, or a baseline image reused by mistake or as a shared reference, are possible.",
+   "settles": "The animal-to-image mapping, imaging exports, exclusions and the normalization calculation.",
+   "notice": "No linked correction found in the Crossref or Europe PMC records checked."
+  },
+  {
+   "id": "FL-C04",
+   "doi": "10.1016/j.celrep.2018.10.101",
+   "pmc": "PMC6345402",
+   "item": "Figure 1B",
+   "topic": "Glioma · Cell Reports",
+   "where": "record.html#fl-c04",
+   "method": "evidence/PMC6345402/README.md",
+   "observed": "Two drug conditions show similar kymograph windows, first among ten comparisons, with correlations of 0.933 and 0.960 in two renderings. The interiors differ.",
+   "explanations": "Shared structure, resampling, compression or an assembly error could each produce this. The data plotted in panel C were not evaluated.",
+   "settles": "Original movies, kymograph exports, the condition mapping and the assembly history.",
+   "notice": "No linked correction found in the records checked."
+  },
+  {
+   "id": "FL-C05",
+   "doi": "10.1097/MS9.0000000000001185",
+   "pmc": "PMC10553200",
+   "item": "Table 1",
+   "topic": "Annals of Medicine and Surgery",
+   "where": "observatory.html#checks",
+   "method": "observatory/tables/README.md",
+   "observed": "Remissions (267 and 232) outnumber responses (222 and 176), although remission as defined there implies response at the same visit.",
+   "explanations": "The rows may describe different visits, populations or definitions, or a label may be wrong. The text mentions both 8 and 16 weeks.",
+   "settles": "The visit, population and definition behind each row.",
+   "notice": "No matching earlier report or correction found in the web searches recorded."
+  },
+  {
+   "id": "FL-C06",
+   "doi": "10.1001/jamapsychiatry.2022.3679",
+   "pmc": "PMC9647561",
+   "item": "Table 1, completed protocol",
+   "topic": "JAMA Psychiatry",
+   "where": "observatory.html#checks",
+   "method": "observatory/tables/README.md",
+   "observed": "Site, severity and sex counts in one column each add to 107, and the header says 106.",
+   "explanations": "The article describes one missed endpoint assessment, which could separate those who finished treatment from those analyzed.",
+   "settles": "Which 106 or 107 participants each row counts.",
+   "notice": "No matching earlier report or correction found in the web searches recorded."
+  },
+  {
+   "id": "FL-C07",
+   "doi": "10.1542/peds.2016-3943",
+   "pmc": "PMC5495528",
+   "item": "Table 5, month 8",
+   "topic": "Pediatrics",
+   "where": "observatory.html#checks",
+   "method": "observatory/tables/README.md",
+   "observed": "Counts of 17, 19, 18 and 124 are printed with 10, 11, 10 and 79 percent. No single denominator gives both the first and the last.",
+   "explanations": "A typing error in one percentage, or different denominators for different rows.",
+   "settles": "The denominator behind each percentage.",
+   "notice": "No matching earlier report or correction found in the web searches recorded."
+  }
+ ],
+ "datasets": [
+  {
+   "id": "FL-D01",
+   "path": "data/affiliation-rates-2010-2019.csv",
+   "name": "Retraction flags by country, field and institution, 2010 to 2019",
+   "source": "OpenAlex, retrieved 29 December 2026",
+   "termsName": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "Fixed snapshot",
+   "columns": [
+    [
+     "level",
+     "world, country, field or institution"
+    ],
+    [
+     "name",
+     "Display name in OpenAlex"
+    ],
+    [
+     "country_code",
+     "Two-letter code, empty for the world and for fields"
+    ],
+    [
+     "articles",
+     "Works of type article published 2010 to 2019"
+    ],
+    [
+     "flagged",
+     "Of those, works marked as retracted when retrieved"
+    ],
+    [
+     "per_10000",
+     "10,000 × flagged ÷ articles"
+    ],
+    [
+     "low_95, high_95",
+     "Wilson 95% interval for that rate. It covers counting noise only"
+    ],
+    [
+     "openalex_id",
+     "Identifier used in the query"
+    ]
+   ],
+   "sha256": "df79b7203d30a90b71462fece951327f56639c1c114a3388062062b8b93b1781"
+  },
+  {
+   "id": "FL-D02",
+   "path": "data/journal-notices.csv",
+   "name": "Notices by journal label",
+   "source": "Crossref and Retraction Watch, snapshot of 28 December 2026",
+   "termsName": "Source guide",
+   "terms": "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
+   "changes": "Fixed snapshot",
+   "columns": [
+    [
+     "journal",
+     "Journal label exactly as supplied, for labels with at least 50 retractions"
+    ],
+    [
+     "retractions, corrections, concerns, reinstatements",
+     "Distinct record IDs of each notice type"
+    ],
+    [
+     "image_duplication",
+     "Of the retractions, those carrying the image duplication reason"
+    ]
+   ],
+   "sha256": "30dda688b5970571c9f01e9dc236bfb8b2e4721b972c54dedcbb61ff9c2f88ce"
+  },
+  {
+   "id": "FL-D03",
+   "path": "observatory-data.gz",
+   "name": "Medical research observatory release",
+   "source": "OpenAlex, Europe PMC, Retraction Watch, NIH RePORTER and CMS Open Payments, 28 to 29 December 2026",
+   "termsName": "Source terms",
+   "terms": "https://github.com/Svyable/FraudLib/blob/main/observatory/README.md",
+   "changes": "Fixed snapshot",
+   "columns": [
+    [
+     "rows",
+     "24,890 health science notices: record ID, blank, original DOI, original PMID, notice DOI, notice PMID, type, date, countries, subjects, reasons"
+    ],
+    [
+     "works",
+     "4,987 flagged articles: OpenAlex ID, DOI, subfield ID, matched event type, matched notices"
+    ],
+    [
+     "global",
+     "World, 220 country codes and 42 subfields with yearly totals, and the 93 query receipts with SHA-256"
+    ],
+    [
+     "schools",
+     "1,420 institutions: name, country code, OpenAlex ID, ROR, articles, flagged, positions in works"
+    ],
+    [
+     "cohorts, fields",
+     "A second series from Europe PMC and the OpenAlex subfield counts, with the exact queries"
+    ],
+    [
+     "geo",
+     "Historical comparison adapted from Sebo and Sebo (2025), CC BY 4.0"
+    ],
+    [
+     "nih, cms",
+     "Award applications and payment totals. Payment data are aggregates by payer, year and class"
+    ]
+   ],
+   "sha256": "a95d4d21e444f038055209a3a96965e5b94739baafa30e3834024a0edcdcae8f"
+  },
+  {
+   "id": "FL-D04",
+   "path": "network.gz",
+   "name": "Funding network",
+   "source": "CIHR, UKRI, NHMRC, NIH RePORTER and Retraction Watch",
+   "termsName": "Source terms",
+   "terms": "https://github.com/Svyable/FraudLib/blob/main/observatory/ingest/README.md",
+   "changes": "Refreshed daily. Save the file and its hash if you cite it",
+   "columns": [
+    [
+     "built",
+     "When this release was built, UTC"
+    ],
+    [
+     "feeds",
+     "One entry for each source, with its own check time, scope, terms and receipts"
+    ],
+    [
+     "feeds.*.grants",
+     "Award reference, title, amount as a decimal string, currency, organization, unit, dates, roles and linked papers"
+    ],
+    [
+     "feeds.rw.rows",
+     "Health science notices: record ID, original DOI and PMID, notice DOI and PMID, type, date, countries, subjects, reasons"
+    ]
+   ]
+  },
+  {
+   "id": "FL-D05",
+   "path": "coverage.gz",
+   "name": "Papers looked at, whatever the result",
+   "source": "PLOS title search, December 2026",
+   "termsName": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "Fixed snapshot",
+   "columns": [
+    [
+     "papers",
+     "DOI, title, topic, PMC ID, and one entry per figure: figure ID followed by P pending, S screened or U unavailable"
+    ],
+    [
+     "count, scanned, failed",
+     "Totals for the index. No result, score or allegation is recorded"
+    ]
+   ],
+   "sha256": "ce14ca97955b0686ad65bb75b38cceee8427c9603fc830aab716273ecbc73209"
+  },
+  {
+   "id": "FL-D06",
+   "path": "credits.json",
+   "name": "Credit for checking work",
+   "source": "Public sources linked in each row",
+   "termsName": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "Grows by reviewed pull request",
+   "columns": [
+    [
+     "items",
+     "One row for each documented contribution, with role, person or team, work, date and source"
+    ],
+    [
+     "withdrawals",
+     "Credits taken back, with the reason"
+    ],
+    [
+     "benchmark",
+     "Pair classification test of the image screen"
+    ]
+   ]
+  },
+  {
+   "id": "FL-D07",
+   "path": "data/register.json",
+   "name": "This register, as data",
+   "source": "FraudLib",
+   "termsName": "CC0",
+   "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "changes": "Changes with the site. IDs are never reused",
+   "columns": [
+    [
+     "theorems, figures",
+     "Every entry on the claims page"
+    ],
+    [
+     "cases",
+     "Every published comparison, its ordinary explanations and its status"
+    ],
+    [
+     "datasets",
+     "This table"
+    ]
+   ]
+  }
+ ]
+}

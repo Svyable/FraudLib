@@ -1,0 +1,82 @@
+<div class="toc"><strong>On this page</strong><ul>
+<li><a href="#purpose">Purpose</a></li><li><a href="#proofs">What is proved</a></li><li><a href="#rounding">Rounding</a></li><li><a href="#cohorts">Published figures</a></li><li><a href="#intervals">Rates and intervals</a></li><li><a href="#images">Comparisons of named papers</a></li><li><a href="#infer">What you may conclude</a></li><li><a href="#limits">Limitations</a></li><li><a href="#reproduce">Reproduce it</a></li><li><a href="#references">References</a></li>
+</ul></div>
+
+<h2 id="purpose">Purpose</h2>
+<p>FraudLib offers exact checks for published numbers and open data about corrections to the research record. It has three separate parts, and they carry different weight:</p>
+<ol>
+<li><strong>Proved statements.</strong> Theorems about what a set of printed numbers allows, checked by the Lean proof assistant.</li>
+<li><strong>Counts from public databases.</strong> Retraction flags, notices, awards and payments, with the query or snapshot behind each one.</li>
+<li><strong>Selected comparisons.</strong> Seven tables or figures in named papers where printed values or displayed images raise a question. They were chosen by hand and estimate nothing about how common such cases are.</li>
+</ol>
+
+<h2 id="proofs">What is proved</h2>
+<p>The <a href="claims.html">claims page</a> lists each theorem with its assumptions, a case that meets it and a case that breaks it. The build treats warnings as errors, lists the axioms each named theorem uses and replays the proofs in a fresh kernel. No theorem uses an unproved placeholder.</p>
+<p>A proof covers the statement and nothing else. It does not show that the assumptions hold for a given study or that a number was copied correctly. The browser tools are separate JavaScript written to the same definitions and tested against them. They are not generated from the proofs.</p>
+<p>The ideas are older than this library. The rounded-mean check is the GRIM test {{cite:brown2017}}. Related tools cover standard deviations {{cite:anaya2016}}, reconstructed samples {{cite:heathers2018}}, yes or no data {{cite:heathers2019}} and reported test statistics {{cite:nuijten2016}}. The conditions for three yes or no tables are the triangle inequalities of the marginal polytope {{cite:wainwright2008}}, a special case of the wider question of when annotated relations fit together {{cite:atserias2026}}. For whole trials, reviewers use broader instruments such as INSPECT-SR {{cite:wilkinson2025}}. FraudLib adds machine-checked statements with exact conditions.</p>
+
+<h2 id="rounding">Rounding</h2>
+<p>Papers rarely state how they round. The mean theorem <a href="claims.html#FL-T01">FL-T01</a> uses half up, where 2.125 becomes 2.13. R and Python round an exact half to the even digit, which gives 2.12. The two rules differ only when a mean falls exactly halfway, and in that case a check that knows one rule can reject a correct report. The pooled-mean theorem <a href="claims.html#FL-T07">FL-T07</a> accepts both.</p>
+<p>The check also has a limit in the other direction. With two printed decimals and 100 or more whole-number answers, some total always fits the rounding. A pass there carries no information.</p>
+
+<h2 id="cohorts">Published figures</h2>
+<p>Two sets of articles appear on this site. They answer different questions and their rates should not be mixed.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="The two article cohorts"><table><thead><tr><th scope="col">Property</th><th scope="col">Research record</th><th scope="col">Medical observatory</th></tr></thead><tbody>
+<tr><th scope="row">Articles</th><td>OpenAlex type article, all fields, published 2010 to 2019</td><td>OpenAlex type article, primary field Medicine, published 2015 to 2020</td></tr>
+<tr><th scope="row">Marked retracted</th><td>21,500 of 52,189,056</td><td>4,987 of 5,716,263</td></tr>
+<tr><th scope="row">Per 10,000</th><td>4.12</td><td>8.72</td></tr>
+<tr><th scope="row">Institutions shown</th><td>136 from four countries, among the largest by output</td><td>1,420 from 110 country codes, chosen by output</td></tr>
+<tr><th scope="row">Retrieved</th><td>29 December 2026</td><td>29 December 2026</td></tr>
+</tbody></table></div>
+<p>The flag comes from OpenAlex {{cite:priem2022}}, which draws on the Retraction Watch data that Crossref now maintains {{cite:crossref}}. OpenAlex has mislabelled articles before {{cite:hauschke2024}}. The observatory therefore matches its flags to Retraction Watch records by DOI and shows how many match (<a href="claims.html#FL-N07">FL-N07</a>). An article with authors in several countries counts once in each, so the groups cannot be added up.</p>
+<p>A retraction is a correction of the literature. In one study of 2,047 retracted biomedical articles, 67.4 percent of the retractions were attributed to misconduct and 21.3 percent to error {{cite:fang2012}}. Shares differ by field and period. The guidance that journals follow says that retraction is meant “to correct the literature and ensure its integrity, not to punish the authors” {{cite:cope2025}}.</p>
+<p>The trial age checks use result tables posted on ClinicalTrials.gov and are reported in total only. The historical country comparison is adapted from Sebo and Sebo {{cite:sebo2025}} under CC BY 4.0. Collection steps for each source are in the <a href="https://github.com/Svyable/FraudLib/blob/main/observatory/README.md">observatory guide</a>.</p>
+
+<h2 id="intervals">Rates and intervals</h2>
+<p>A rate is 10,000 times flagged articles divided by all articles in the same group. The research record shows a 95 percent Wilson interval beside it. The interval covers counting noise alone, as if each article were flagged independently. In practice flags come in clusters, since one investigation can lead to many notices, so the real uncertainty is wider. The rates are not adjusted for subject, year, collaboration or how closely a field is watched.</p>
+
+<h2 id="images">Comparisons of named papers</h2>
+<p>Four figure comparisons and three table checks name a published paper by DOI. Authors are not named on the pages that show them. For images:</p>
+<ul>
+<li>The windows were chosen after someone noticed a resemblance. That choice makes high similarity more likely, so the correlations are not probabilities.</li>
+<li>Each paper was compared in two renderings. They come from the same published figure and are not independent.</li>
+<li>No false alarm rate was measured for these windows. The automatic screen used elsewhere has one, and most of its alarms are false (<a href="claims.html#FL-N08">FL-N08</a>).</li>
+<li>Compression, resizing, contrast changes and assembly mistakes can all make images look alike. A survey of 20,621 papers judged that simple duplications most likely come from honest error {{cite:bik2016}}.</li>
+</ul>
+<p>Each comparison has a <a href="corrections.html#status">status entry</a> with ordinary explanations, the records that would settle it and a route for the authors to reply.</p>
+
+<h2 id="infer">What you may conclude</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Permitted and unsupported conclusions"><table><thead><tr><th scope="col">The site shows</th><th scope="col">You may say</th><th scope="col">You may not say</th></tr></thead><tbody>
+<tr><td>Inconsistent under assumptions</td><td>No data meeting the stated assumptions print these numbers</td><td>The data were invented</td></tr>
+<tr><td>Compatible</td><td>At least one data set would print these numbers</td><td>The result is correct or genuine</td></tr>
+<tr><td>A retraction flag or notice</td><td>The record of this article changed, for the reason in its notice</td><td>The authors committed misconduct</td></tr>
+<tr><td>A rate for a group</td><td>This share of its listed articles carries the flag</td><td>The group is more or less honest than another</td></tr>
+<tr><td>Two similar image windows</td><td>The displayed windows look alike by the stated measure</td><td>Someone copied an image, or which panel is right</td></tr>
+<tr><td>An award or payment</td><td>A public record links these entities</td><td>The money influenced the result or was misused</td></tr>
+</tbody></table></div>
+
+<p>Whether an error is misconduct is a question for a proper inquiry under local rules. The United States rule, for example, excludes honest error and differences of opinion {{cite:cfr93}}.</p>
+
+<h2 id="limits">Limitations</h2>
+<ul>
+<li>The checks assume facts that papers often leave out, such as missing answers, weights, item averages and rounding.</li>
+<li>Statistical screens for trials have their own failure modes. A widely used method for baseline tables {{cite:carlisle2017}} can mislead when its assumptions are not met, and this site does not apply it.</li>
+<li>Database coverage is uneven across countries, languages and years. Corrections and expressions of concern are recorded less completely than retractions.</li>
+<li>The institution lists are samples of large producers. Absence from a list means nothing.</li>
+<li>The funding network refreshes daily, so its numbers move. The other snapshots are fixed and their hashes are on the <a href="cite.html#data">citation page</a>.</li>
+<li>No independent expert has reviewed this library or these pages yet.</li>
+<li>The authors of the seven named papers have not been contacted, as far as this repository records.</li>
+</ul>
+
+<h2 id="reproduce">Reproduce it</h2>
+<p>The proofs need the pinned Lean version. The data checks need Python 3 and Node, with no extra packages. From a copy of the repository:</p>
+<pre data-copy="commands">git clone https://github.com/Svyable/FraudLib.git
+cd FraudLib
+git checkout {{revision}}
+lake build
+node --test scripts/audit.test.cjs scripts/tables.test.cjs
+python3 observatory/validate.py</pre>
+<p>Public run logs expire. Running the commands at a named commit does not, so cite the commit. The <a href="https://github.com/Svyable/FraudLib/blob/main/.github/workflows/lean.yml">proof workflow</a> holds the full list of steps, including the axiom audit and the fresh replay.</p>
+
+<h2 id="references">References</h2>
+{{references}}

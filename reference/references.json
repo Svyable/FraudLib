@@ -1,0 +1,20 @@
+[
+ ["anaya2016","Anaya J. The GRIMMER test: a method for testing the validity of reported measures of variability. PeerJ Preprints 4:e2400v1, 2016.","https://doi.org/10.7287/peerj.preprints.2400v1"],
+ ["atserias2026","Atserias A, Kolaitis PG. Gamma acyclicity, annotated relations, and consistency witness functions. ICDT 2026, LIPIcs 365, 16:1–16:18.","https://doi.org/10.4230/LIPIcs.ICDT.2026.16"],
+ ["bik2016","Bik EM, Casadevall A, Fang FC. The prevalence of inappropriate image duplication in biomedical research publications. mBio 7(3):e00809-16, 2016.","https://doi.org/10.1128/mBio.00809-16"],
+ ["brown2017","Brown NJL, Heathers JAJ. The GRIM test: a simple technique detects numerous anomalies in the reporting of results in psychology. Social Psychological and Personality Science 8(4):363–369, 2017.","https://doi.org/10.1177/1948550616673876"],
+ ["carlisle2017","Carlisle JB. Data fabrication and other reasons for non-random sampling in 5087 randomised, controlled trials in anaesthetic and general medical journals. Anaesthesia 72(8):944–952, 2017.","https://doi.org/10.1111/anae.13938"],
+ ["cfr93","Public Health Service Policies on Research Misconduct, 42 CFR Part 93, as revised by the final rule of 17 September 2024 (89 FR 76280).","https://www.ecfr.gov/current/title-42/chapter-I/subchapter-H/part-93"],
+ ["cope2025","COPE Council. Retraction guidelines, version 3, August 2025.","https://doi.org/10.24318/cope.2019.1.4"],
+ ["crossref","Crossref. Retraction Watch data documentation.","https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/"],
+ ["fang2012","Fang FC, Steen RG, Casadevall A. Misconduct accounts for the majority of retracted scientific publications. PNAS 109(42):17028–17033, 2012.","https://doi.org/10.1073/pnas.1212247109"],
+ ["hauschke2024","Hauschke C, Nazarovets S. (Non-)retracted academic papers in OpenAlex. arXiv 2403.13339, 2024.","https://arxiv.org/abs/2403.13339"],
+ ["heathers2018","Heathers JA, Anaya J, van der Zee T, Brown NJL. Recovering data from summary statistics: Sample Parameter Reconstruction via Iterative TEchniques (SPRITE). PeerJ Preprints 6:e26968v1, 2018.","https://doi.org/10.7287/peerj.preprints.26968v1"],
+ ["heathers2019","Heathers JA, Brown NJL. DEBIT: a simple consistency test for binary data. 2019.","https://osf.io/5vb3u/"],
+ ["nuijten2016","Nuijten MB, Hartgerink CHJ, van Assen MALM, Epskamp S, Wicherts JM. The prevalence of statistical reporting errors in psychology (1985–2013). Behavior Research Methods 48:1205–1226, 2016.","https://doi.org/10.3758/s13428-015-0664-2"],
+ ["priem2022","Priem J, Piwowar H, Orr R. OpenAlex: a fully-open index of scholarly works, authors, venues, institutions, and concepts. arXiv 2205.01833, 2022.","https://arxiv.org/abs/2205.01833"],
+ ["sebo2025","Sebo P, Sebo M. Geographical disparities in research misconduct: analyzing retraction patterns by country. Journal of Medical Internet Research 27:e65775, 2025.","https://doi.org/10.2196/65775"],
+ ["smith2016","Smith AM, Katz DS, Niemeyer KE, FORCE11 Software Citation Working Group. Software citation principles. PeerJ Computer Science 2:e86, 2016.","https://doi.org/10.7717/peerj-cs.86"],
+ ["wainwright2008","Wainwright MJ, Jordan MI. Graphical models, exponential families, and variational inference. Foundations and Trends in Machine Learning 1(1–2):1–305, 2008.","https://doi.org/10.1561/2200000001"],
+ ["wilkinson2025","Wilkinson J, Heal C, Flemyng E, et al. INSPECT-SR: a tool for assessing trustworthiness of randomised controlled trials. medRxiv, 2025.","https://doi.org/10.1101/2025.09.03.25334905"]
+]

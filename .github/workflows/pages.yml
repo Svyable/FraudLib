@@ -55,6 +55,9 @@ jobs:
           python3 -B observatory/followup/nih/replay.py
           python3 -B observatory/followup/test_screen.py
           python3 -B observatory/followup/build.py
+          node --check docs/reference.js
+          node --test scripts/reference.test.cjs
+          python3 -B reference/build.py --check
       - name: Verify funding projections, replay safety and snapshot
         run: |
           node --check docs/network.js
@@ -78,6 +81,8 @@ jobs:
           path: docs/network.gz
           if-no-files-found: error
           retention-days: 90
+      - name: Record the size and hash of each published data file
+        run: python3 -B reference/build.py --manifest
       - name: Check mobile and desktop Pages controls
         if: github.event_name == 'pull_request'
         run: |

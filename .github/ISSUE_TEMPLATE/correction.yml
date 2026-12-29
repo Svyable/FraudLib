@@ -1,0 +1,26 @@
+name: Report an error
+description: A wrong number, a broken link, an unfair sentence or a missing notice.
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This page is public. Please leave out patient data, private messages and claims about anyone's conduct.
+  - type: input
+    id: where
+    attributes:
+      label: Page or claim ID
+      placeholder: FL-N01, or the address of the page
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What is wrong, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can that be checked?
+      placeholder: A DOI, a notice or an official page

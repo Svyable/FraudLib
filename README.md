@@ -4,7 +4,7 @@
 
 FraudLib is an open Lean library for reproducible statistical and data-integrity checks. It is not a list of alleged wrongdoers, a clinical advice system, or an automated misconduct adjudicator. A kernel can certify a contradiction in a specified mathematical model; it cannot establish intent, data provenance, or clinical truth from arithmetic alone.
 
-[Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
+[Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Guides by reader](https://svyable.github.io/FraudLib/guides.html) · [Methods and limitations](https://svyable.github.io/FraudLib/methods.html) · [Claims you can cite](https://svyable.github.io/FraudLib/claims.html) · [Corrections and replies](https://svyable.github.io/FraudLib/corrections.html) · [Cite](https://svyable.github.io/FraudLib/cite.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
 ## Founding scope
 
@@ -15,7 +15,11 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 An inconsistent reported summary may result from rounding conventions, transcription, missing observations, different denominators, weighting, or other legitimate explanations. A compatible summary does not prove the underlying study is authentic. The same observed evidence can be consistent with both honest and dishonest latent histories.
 
-**Status:** founding Lean proof core passed a full Std-only build, warning-fatal source/test, 29 named standard-only audits and fresh transitive kernel replay ([focused receipt](https://github.com/Svyable/FraudLib/actions/runs/52402672938), source `d7a9979e`). The proof covers the exact rounded-mean feasibility check for nonempty bounded nonnegative integer observations with half-up rounding, constructive attainable totals, and an observation-only intent non-identifiability result. No real person or health data are included. The calculator uses exact BigInt arithmetic on synthetic or voluntarily supplied aggregate numbers, entirely in the browser; it is not itself a Lean kernel.
+**Status:** founding Lean proof core passed a full Std-only build, warning-fatal source/test, 29 named standard-only audits and fresh transitive kernel replay ([focused receipt](https://github.com/Svyable/FraudLib/actions/runs/52402672938), source `d7a9979e`). The proof covers the exact rounded-mean feasibility check for nonempty bounded nonnegative integer observations with half-up rounding, constructive attainable totals, and an observation-only intent non-identifiability result. The library and the two desks use invented examples only. Other pages use public records about published papers, awards and payments, and contain no patient records. The calculator uses exact BigInt arithmetic on synthetic or voluntarily supplied aggregate numbers, entirely in the browser; it is not itself a Lean kernel.
+
+## Cite and correct
+
+Use [CITATION.cff](CITATION.cff) with the commit you used. Every theorem, figure, named comparison and data set has a [permanent ID](https://svyable.github.io/FraudLib/claims.html). Authors of a paper examined here can [reply or ask for a correction](https://svyable.github.io/FraudLib/corrections.html). The pages are built from [reference/](reference/).
 
 ## Contribute
 

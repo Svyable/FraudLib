@@ -1,0 +1,115 @@
+{
+  "datasets": [
+    {
+      "id": "FL-D01",
+      "path": "data/affiliation-rates-2010-2019.csv",
+      "name": "Retraction flags by country, field and institution, 2010 to 2019",
+      "source": "OpenAlex, retrieved 29 December 2026",
+      "termsName": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Fixed snapshot",
+      "columns": [
+        ["level", "world, country, field or institution"],
+        ["name", "Display name in OpenAlex"],
+        ["country_code", "Two-letter code, empty for the world and for fields"],
+        ["articles", "Works of type article published 2010 to 2019"],
+        ["flagged", "Of those, works marked as retracted when retrieved"],
+        ["per_10000", "10,000 × flagged ÷ articles"],
+        ["low_95, high_95", "Wilson 95% interval for that rate. It covers counting noise only"],
+        ["openalex_id", "Identifier used in the query"]
+      ],
+      "sha256": "df79b7203d30a90b71462fece951327f56639c1c114a3388062062b8b93b1781"
+    },
+    {
+      "id": "FL-D02",
+      "path": "data/journal-notices.csv",
+      "name": "Notices by journal label",
+      "source": "Crossref and Retraction Watch, snapshot of 28 December 2026",
+      "termsName": "Source guide",
+      "terms": "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
+      "changes": "Fixed snapshot",
+      "columns": [
+        ["journal", "Journal label exactly as supplied, for labels with at least 50 retractions"],
+        ["retractions, corrections, concerns, reinstatements", "Distinct record IDs of each notice type"],
+        ["image_duplication", "Of the retractions, those carrying the image duplication reason"]
+      ],
+      "sha256": "30dda688b5970571c9f01e9dc236bfb8b2e4721b972c54dedcbb61ff9c2f88ce"
+    },
+    {
+      "id": "FL-D03",
+      "path": "observatory-data.gz",
+      "name": "Medical research observatory release",
+      "source": "OpenAlex, Europe PMC, Retraction Watch, NIH RePORTER and CMS Open Payments, 28 to 29 December 2026",
+      "termsName": "Source terms",
+      "terms": "https://github.com/Svyable/FraudLib/blob/main/observatory/README.md",
+      "changes": "Fixed snapshot",
+      "columns": [
+        ["rows", "24,890 health science notices: record ID, blank, original DOI, original PMID, notice DOI, notice PMID, type, date, countries, subjects, reasons"],
+        ["works", "4,987 flagged articles: OpenAlex ID, DOI, subfield ID, matched event type, matched notices"],
+        ["global", "World, 220 country codes and 42 subfields with yearly totals, and the 93 query receipts with SHA-256"],
+        ["schools", "1,420 institutions: name, country code, OpenAlex ID, ROR, articles, flagged, positions in works"],
+        ["cohorts, fields", "A second series from Europe PMC and the OpenAlex subfield counts, with the exact queries"],
+        ["geo", "Historical comparison adapted from Sebo and Sebo (2025), CC BY 4.0"],
+        ["nih, cms", "Award applications and payment totals. Payment data are aggregates by payer, year and class"]
+      ],
+      "sha256": "a95d4d21e444f038055209a3a96965e5b94739baafa30e3834024a0edcdcae8f"
+    },
+    {
+      "id": "FL-D04",
+      "path": "network.gz",
+      "name": "Funding network",
+      "source": "CIHR, UKRI, NHMRC, NIH RePORTER and Retraction Watch",
+      "termsName": "Source terms",
+      "terms": "https://github.com/Svyable/FraudLib/blob/main/observatory/ingest/README.md",
+      "changes": "Refreshed daily. Save the file and its hash if you cite it",
+      "columns": [
+        ["built", "When this release was built, UTC"],
+        ["feeds", "One entry for each source, with its own check time, scope, terms and receipts"],
+        ["feeds.*.grants", "Award reference, title, amount as a decimal string, currency, organization, unit, dates, roles and linked papers"],
+        ["feeds.rw.rows", "Health science notices: record ID, original DOI and PMID, notice DOI and PMID, type, date, countries, subjects, reasons"]
+      ]
+    },
+    {
+      "id": "FL-D05",
+      "path": "coverage.gz",
+      "name": "Papers looked at, whatever the result",
+      "source": "PLOS title search, December 2026",
+      "termsName": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Fixed snapshot",
+      "columns": [
+        ["papers", "DOI, title, topic, PMC ID, and one entry per figure: figure ID followed by P pending, S screened or U unavailable"],
+        ["count, scanned, failed", "Totals for the index. No result, score or allegation is recorded"]
+      ],
+      "sha256": "ce14ca97955b0686ad65bb75b38cceee8427c9603fc830aab716273ecbc73209"
+    },
+    {
+      "id": "FL-D06",
+      "path": "credits.json",
+      "name": "Credit for checking work",
+      "source": "Public sources linked in each row",
+      "termsName": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Grows by reviewed pull request",
+      "columns": [
+        ["items", "One row for each documented contribution, with role, person or team, work, date and source"],
+        ["withdrawals", "Credits taken back, with the reason"],
+        ["benchmark", "Pair classification test of the image screen"]
+      ]
+    },
+    {
+      "id": "FL-D07",
+      "path": "data/register.json",
+      "name": "This register, as data",
+      "source": "FraudLib",
+      "termsName": "CC0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Changes with the site. IDs are never reused",
+      "columns": [
+        ["theorems, figures", "Every entry on the claims page"],
+        ["cases", "Every published comparison, its ordinary explanations and its status"],
+        ["datasets", "This table"]
+      ]
+    }
+  ]
+}
