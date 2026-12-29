@@ -27,6 +27,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        id: imaging
+        with:
+          python-version: '3.12'
+          update-environment: false
+      - name: Reproduce the dish matches with two image decoders
+        run: |
+          "${{ steps.imaging.outputs.python-path }}" -m venv "$RUNNER_TEMP/imaging"
+          "$RUNNER_TEMP/imaging/bin/python" -m pip install --quiet --only-binary=:all: numpy==2.2.6 opencv-python-headless==4.12.0.88 Pillow==11.3.0
+          "$RUNNER_TEMP/imaging/bin/python" -B evidence/figure-review/colonies.py
+          "$RUNNER_TEMP/imaging/bin/python" -B evidence/figure-review/reverse.py
       - name: Verify exact arithmetic controls
         run: |
           node --test scripts/audit.test.cjs scripts/tables.test.cjs scripts/review.test.cjs
@@ -41,8 +52,6 @@ jobs:
           node --check docs/tables.js
           node --check docs/tables-app.js
           python3 -B evidence/figure-review/verify.py
-          python3 -m pip install --quiet numpy==2.2.6 opencv-python-headless==4.12.0.88
-          python3 -B evidence/figure-review/colonies.py
           bash observatory/economics/verify.sh
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --check docs/observatory-app.js

@@ -37,3 +37,14 @@ Bar tops are the first rows with at least 17 of 20 interior pixels below intensi
 The receipt preserves the NLM and NIH lines emitted by capture.py, including response hashes. PAPER contains PMID, DOI, grant strings, linked comments and types. POINTER contains PMID, application ID and project core. APPLICATION contains ID, project, core, fiscal year, award dollars and organization. The audit joins on both ID and core. Across the selected 25 articles, 24 have 64 publication pointers to 62 distinct applications. Their full fiscal award amounts total $79,360,244 once per application. This is a selected publication portfolio including routine comparisons and shared infrastructure. It is not an estimate of funding for these experiments, questionable spending or losses. Fiscal years may postdate publication. Absence of a pointer does not exclude funding.
 
 The breast cancer article acknowledges GM59802. PubMed indexes R01 GM059802 and RePORTER links PMID 22911754 to FY2011 application 8130662, University of Texas at Austin, $323,320. No portion can be allocated to an individual image from these records.
+
+## Independent implementation check
+
+With Python 3.12, install numpy 2.2.6, opencv-python-headless 4.12.0.88 and Pillow 11.3.0. Run both scripts from the repository root.
+
+```sh
+python evidence/figure-review/colonies.py
+python evidence/figure-review/reverse.py
+```
+
+The second script uses Pillow and Python statistics. Holding crop locations fixed, it shrinks 7A to the 1D scale with Lanczos interpolation. Pearson correlations are 0.954 and 0.977. Counting dark pixels along separate single columns at cutoffs 80, 120 and 150 reproduces all four compared heights within one pixel. This checks the measurement implementation using the same published material. It cannot independently validate the underlying experiments.
