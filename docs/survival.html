@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Survival or follow-up? · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b171b;color:#ecf4ef;font:17px/1.55 system-ui}main{max-width:970px;margin:auto;padding:25px clamp(16px,5vw,50px) 80px}a,summary{color:#83e2c3}a{text-underline-offset:4px}header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid #43565a;padding-bottom:15px}small,header{font:13px/1.5 monospace;letter-spacing:.04em;color:#bad1cf}h1,h2{line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(36px,6vw,68px);margin:36px 0 20px}h2{margin:36px 0 12px}p{max-width:78ch;color:#c7d7d8}strong,b{color:#fff}section{border-top:1px solid #43565a;margin-top:28px}select{background:#15292e;color:white;font:inherit;padding:8px;width:100%;border:1px solid #719692;border-radius:5px}label{display:block;font-size:14px;color:#bad1cf}#controls,.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin:18px 0}.metrics div{padding:16px;background:#15292e;border-radius:6px}b{display:block;font-size:30px;letter-spacing:-.04em}#matrix{overflow:auto}table{width:100%;font:15px/1.6 monospace;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right}td,th{border-bottom:1px solid #34474c;padding:7px 4px}th{font-size:13px;color:#a6c3c1}td:first-child,th:first-child{text-align:left}.flag{color:#ffcc82}.ok{color:#87e7c1}summary{cursor:pointer;padding:12px 0}svg{width:100%;display:block}details{margin-top:16px}#key{font-size:15px}button{color:#132929;background:#8ee4c9;border:0;border-radius:5px;font:inherit;padding:8px 14px;cursor:pointer}
+</style></head><body><main>
+<header><a href="./#survival">← FRAUDLIB / BOARD</a><span>29 DEC 2026 · OPEN METHODS QUESTION</span></header>
+<h1>Survival or follow-up?</h1>
+<p>A 2019 statistical paper used melanoma trial results to study whether two drugs act independently. Its combination curves fall below 50% by month nine in both groups. The original trial reports median progression-free survival of <strong>11.5 and 11.2 months</strong>. Those readings cannot describe the same Kaplan–Meier estimates at the same data cutoff.</p>
+<div class="metrics"><div><small>MONTH 9 · FIGURE 8</small><b>48.15%</b>Combination curve</div><div><small>151 OF 314</small><b>48.09%</b>Still at risk</div><div><small>ORIGINAL TRIAL</small><b>11.5 months</b>Median in the overall group</div></div>
+<p>A patient can leave follow-up without recorded progression or death. Dividing the number still at risk by initial enrollment counts that departure in the decline. A Kaplan–Meier curve changes at observed events and accounts for censoring separately.</p>
+<section><h2>Compare the six curves</h2>
+<p>Across months 1–12, <strong>67 of 71 readable points</strong> lie within 0.3 percentage points of the trial’s at-risk fractions in both publisher formats. The remaining four are in the PD-L1-negative ipilimumab series at months 9–12. Each fits the next month’s count within the same tolerance. This shift was identified after examining the discrepancies.</p>
+<div id="controls"><label>Population<select id="group"><option>Overall · Fig. 8</option><option>PD-L1 negative · Fig. 9</option></select></label><label>Treatment<select id="arm"><option>Nivolumab</option><option>Ipilimumab</option><option selected>Combination</option></select></label><label>Rendering<select id="format"><option>Publisher TIFF</option><option>PDF image</option></select></label></div>
+<button id="exceptions">Show the four exceptions</button>
+<p id="key"><span class="ok">● Measured plot</span> &nbsp; ━ At risk ÷ baseline &nbsp; <span class="flag">● Outside tolerance</span></p>
+<svg viewBox="0 0 650 235" role="img" aria-label="Monthly plot readings compared with fractions at risk" id="plot"></svg>
+<p id="summary" aria-live="polite"></p>
+<div id="matrix"><table><thead><tr><th>Month</th><th>At risk</th><th>Fraction</th><th>Plot</th><th>Gap, pp</th></tr></thead><tbody id="body"></tbody></table></div>
+<p>Gaps are plot minus fraction, in percentage points. The blue step at month 11 in Figure 8 could not be isolated from overlapping marks. Missing readings stay blank.</p></section>
+<section><h2>What the images establish</h2>
+<p>The two plots have distinct curves. A perfect local similarity score led us to inspect them. The unresolved issue is how the curves were constructed. This matters for the paper’s drug independence tests, which report p-values of 0.58 and 0.37. We have not reproduced those tests. We need the data cutoff, event and censoring inputs, and plotting and testing code to resolve the question.</p>
+<p>This review concerns the secondary analysis. It makes no finding about misconduct, trial conduct or treatment effectiveness.</p>
+<details><summary>Measurement choices and limitations</summary>
+<p>We sampled fixed 25-pixel windows midway along each monthly step of the 1,909 × 1,229 images. A color must exceed both other channels by more than 60 levels in at least 17 pixels on that row. We took the median qualifying row. The 100% and 0% reference rows are 27.5 and 1052.5. At month 13 the legend contaminates the sampling window, so we stopped at month 12. We chose the tolerance after inspecting the data. The TIFF and PDF render the same study. These are descriptive checks without a sampling probability or a claim of first discovery.</p>
+<p><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/citation-review">Replay and manifest</a> · <a href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0224137&amp;type=printable#page=17">Demidenko and Miller, pp. 17–18</a> · <a href="https://doi.org/10.1056/NEJMoa1504030">Larkin et al., Figure 1A and 1C</a></p></details></section>
+<section><h2>Funding trace</h2><p>NIH RePORTER links <a href="https://pubmed.ncbi.nlm.nih.gov/31765385/">PMID 31765385</a> to two applications. USAspending reports the following obligations for the full projects across multiple years.</p>
+<p><a href="https://reporter.nih.gov/project-details/11362155">P30CA023108</a> · Trustees of Dartmouth College · <a href="https://www.usaspending.gov/award/ASST_NON_P30CA023108_075">$68,648,600.97</a><br>
+<a href="https://reporter.nih.gov/project-details/10253251">U01CA196386</a> · Baylor College of Medicine · <a href="https://www.usaspending.gov/award/ASST_NON_U01CA196386_075">$4,114,304</a></p>
+<p>The publication acknowledges additional support. We show only the two RePORTER links returned for this PMID. These links do not allocate costs to the article or establish financial loss. No linked retraction was located in the publication and indexing checks.</p></section>
+<script type="application/json" id="numbers">{"risk":[[[316,292,271,177,170,160,147,136,132,124,106,86,50,38],[315,285,265,137,118,95,77,68,63,54,47,42,24,17],[314,293,275,219,208,191,173,164,163,151,137,116,65,54]],[[208,192,178,108,105,98,88,80,76,74,63,50,31,24],[202,183,166,82,72,59,44,39,35,31,26,22,12,8],[210,195,181,142,134,123,112,106,105,96,88,79,42,36]]],"pixels":[[104.5,173,477,500.5,534,575.5,611,625.5,650.5,709,773,890],[123,189.5,606.5,669.5,742.5,802.5,831.5,848.5,877.5,898.5,915,973],[96,154.5,335.5,373,427,488,517,519,559,604,null,840],[104.5,173,477,500.5,534,575.5,611,625.5,650.5,709,773,890],[123,190,607,669.5,742,803,832,848,877.5,898,915,973],[96,154.5,335.5,373,427,488,517,519,559,604,null,840],[106.5,173.5,519,534,569,619.5,659,677.5,688,742,807,898],[123,209,635.5,685.5,752.5,827.5,854.5,873.5,919.5,940,990,1011],[100,168.5,359,398,452,505,533,538,584,623.5,665,848],[107,173.5,519,534,569,619,659,677.5,688,742,807,898],[123,209,636,686,753,827.5,855,873,919,940,990,1011],[100,168.5,359,398,452,505,533,538,584,623.5,665,848]]}</script>
+<script>
+const el=id=>document.getElementById(id),data=JSON.parse(el('numbers').textContent)
+function draw(){
+ const [g,c,f]=['group','arm','format'].map(k=>el(k).selectedIndex)
+ const a=data.risk[g][c],y=data.pixels[g*6+f*3+c]
+ let grid='',dots='',line='',rows='',seen=0,near=0
+ for(let i=0;i<=4;i++){const b=18+45*i;grid+='<path stroke="#40565c" d="M60 '+b+'H640"/><text x="0" y="'+(b+5)+'">'+(100-25*i)+'%</text>'}
+ y.forEach((value,i)=>{
+  const m=i+1,p=a[m]/a[0],q=value===null?null:(1052.5-value)/1025
+  const x=80+49*i,ok=q!==null&&Math.abs(q-p)<=.003
+  grid+='<text x="'+x+'" y="225" text-anchor="middle">'+m+'</text>'
+  line+=(i?' H'+(x-24.5)+' V'+(198-180*p):'M55 '+(198-180*p))+' H'+(x+24.5)
+  if(q!==null){seen++;if(ok)near++;dots+='<circle cx="'+x+'" cy="'+(198-180*q)+'" r="5" fill="'+(ok?'#87e7c1':'#ffcc82')+'"/>'}
+  rows+='<tr><td>'+m+'</td><td>'+a[m]+'/'+a[0]+'</td><td>'+(100*p).toFixed(2)+'%</td><td>'+(q===null?'—':(100*q).toFixed(2)+'%')+'</td><td class="'+(ok?'ok':'flag')+'">'+(q===null?'—':(100*(q-p)).toFixed(2))+'</td></tr>'
+ })
+ el('plot').innerHTML='<g fill="#c7d7d8" font-size="17">'+grid+'</g><path d="'+line+'" stroke="white" fill="none" stroke-width="2"/>'+dots
+ el('body').innerHTML=rows
+ el('summary').textContent=near+' of '+seen+' readable monthly points fall within 0.3 percentage points.'
+}
+for(const s of document.querySelectorAll('select'))s.onchange=draw
+el('exceptions').onclick=()=>{el('group').selectedIndex=1;el('arm').selectedIndex=1;draw()}
+draw()
+</script></main></body></html>
