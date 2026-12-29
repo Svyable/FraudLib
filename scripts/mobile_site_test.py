@@ -234,6 +234,13 @@ def main():
                 tab.goto(f"http://127.0.0.1:{server.server_port}/actions.html")
                 expect(tab.locator("#records article")).to_have_count(8)
                 assert tab.evaluate("document.documentElement.scrollWidth") <= width + 1
+                tab.click('[data-office="University of Pennsylvania"]')
+                expect(tab.locator("#records article")).to_have_count(1)
+                expect(tab.locator("#chain div")).to_have_count(5)
+                expect(tab.locator("#ledger")).to_contain_text("R21NS095321")
+                tab.click('[data-office="Rice University"]')
+                expect(tab.locator("#records article")).to_have_count(6)
+                tab.click('[data-office=""]')
                 tab.click("#all")
                 expect(tab.locator("#records article")).to_have_count(29)
                 tab.fill("#query", "27912253")

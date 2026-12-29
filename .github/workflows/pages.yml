@@ -41,6 +41,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --check docs/observatory-app.js
           node scripts/actions.test.cjs
+          node observatory/outcomes/build.cjs --check
           python3 -B observatory/test_actions.py
           node --check docs/pubmed.js
           node --check docs/pubmed-index.js
