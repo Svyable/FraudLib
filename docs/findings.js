@@ -26,8 +26,9 @@
   const update = () => {
     const atStart = track.scrollLeft <= epsilon;
     const atEnd = track.scrollLeft >= max() - epsilon;
-    prev.disabled = atStart;
-    next.disabled = atEnd;
+    // Keep a focused endpoint control in the tab order rather than dropping focus.
+    prev.setAttribute('aria-disabled', String(atStart));
+    next.setAttribute('aria-disabled', String(atEnd));
     const shown = visible();
     if (shown.length) {
       const first = shown[0] + 1, last = shown[shown.length - 1] + 1;
@@ -38,6 +39,7 @@
   const scrollTo = (left) => track.scrollTo({left: Math.min(max(), Math.max(0, left)), behavior: motion.matches ? 'auto' : 'smooth'});
   const move = direction => {
     const here = track.scrollLeft;
+    if ((direction > 0 && here >= max() - epsilon) || (direction < 0 && here <= epsilon)) return;
     if (direction > 0) {
       const card = cards.find(c => offset(c) > here + epsilon);
       scrollTo(card ? offset(card) : max());
@@ -46,8 +48,11 @@
       scrollTo(card ? offset(card) : 0);
     }
   };
-  prev.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
+  const activate = (button, direction) => {
+    if (button.getAttribute('aria-disabled') !== 'true') move(direction);
+  };
+  prev.addEventListener('click', () => activate(prev, -1));
+  next.addEventListener('click', () => activate(next, 1));
   track.addEventListener('keydown', event => {
     if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }

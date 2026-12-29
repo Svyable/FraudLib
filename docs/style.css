@@ -135,7 +135,7 @@ footer .liblib-link{display:inline-flex;align-items:center;min-height:44px;paddi
 .findings-position{font-variant-numeric:tabular-nums;color:var(--paper);font-weight:650}
 .findings-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
 .findings-controls button{min-height:44px;font:650 13px system-ui,sans-serif;color:var(--paper);background:#1b2d2a;border:1px solid #60736c;border-radius:8px;padding:9px 13px;cursor:pointer}
-.findings-controls button:disabled{opacity:.5;cursor:default}
+.findings-controls button[aria-disabled=true]{color:#a6b8b8;background:#172329;border-color:#435752;cursor:default}
 .findings-track{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-color:#617d71 #11191d;scrollbar-width:thin;padding:3px 0 12px;min-width:0}
 .findings-track:focus-visible{outline-offset:2px}
 .finding-card{--finding-accent:#9bdab6;min-width:0;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid #415651;border-top:3px solid var(--finding-accent);border-radius:12px;background:radial-gradient(ellipse at 100% 0,#243b36 0,transparent 55%),#111c22;overflow-wrap:anywhere}
