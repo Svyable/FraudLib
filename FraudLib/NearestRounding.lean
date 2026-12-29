@@ -139,11 +139,11 @@ theorem checkNearest_eq_true_iff (n scale k lo hi : Nat) :
       show NearestMatches n' d'
         (if n' = n ∧ d' = scale ∧ t = xs.sum then k else halfUpRound n' d' t) t
       by_cases h : n' = n ∧ d' = scale ∧ t = xs.sum
-      · rw [if_pos h, h.1, h.2.1, h.2.2]
+      · rw [ite_eq_left h, h.1, h.2.1, h.2.2]
         exact hr
-      · rw [if_neg h]
+      · rw [ite_eq_right h]
         exact halfUpRound_nearest n' d' t hn hd
-    · exact if_pos ⟨rfl, rfl, rfl⟩
+    · exact ite_eq_left ⟨rfl, rfl, rfl⟩
   · rintro ⟨r, hr, hn, hd, xs, hv, hk⟩
     refine ⟨xs, hv, ?_⟩
     rw [← hk]
