@@ -7,7 +7,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
-import requests
+from taxonomy import EDITORIAL_REFS, VERSION
 
 PIN = "8dba7893f97ff393b4920bb56395bc2cc54d3306"
 RW_HASH = "af6c0d02c4ad8cc617ed6445fb385183505ffeba05ca131e8840cfa6aa3bf777"
@@ -23,6 +23,7 @@ def need(condition, message):
 
 def download(path, url, params=None):
     if not path.exists():
+        import requests
         time.sleep(.6)
         response = requests.get(url, params=params, timeout=120)
         response.raise_for_status()
@@ -56,19 +57,34 @@ def doi(value):
 
 
 def compact(row):
-    tags = {x.text for x in row.findall(".//PublicationType")}
-    result = {"doi": doi(row.findtext(".//ArticleId[@IdType='doi']")),
+    # Scope the publication types, DOI and editorial relations to this primary
+    # citation (not secondary references). Preserve raw bytes separately.
+    citation = row.find("MedlineCitation")
+    article = citation.find("Article") if citation is not None else None
+    type_list = article.find("PublicationTypeList") if article is not None else None
+    tags = {x.text for x in type_list.findall("PublicationType") if x.text} if type_list is not None else set()
+    result = {"doi": doi(row.findtext("PubmedData/ArticleIdList/ArticleId[@IdType='doi']")),
               "notice": bool(tags & {"Retraction Notice", "Retraction of Publication"}),
-              "retracted": "Retracted Publication" in tags}
-    for x in row.findall(".//CommentsCorrections"):
-        field = x.attrib["RefType"]
-        if field in {"CommentOn", "CommentIn", "RetractionIn", "RetractionOf", "ErratumIn",
-                     "ErratumFor", "RetractedandRepublishedIn", "ExpressionOfConcernIn"}:
+              "retracted": "Retracted Publication" in tags,
+              "publication_types": sorted(tags),
+              "publication_types_observed": type_list is not None,
+              "missing_relation_targets": {}, "relation_observations": []}
+    selected = EDITORIAL_REFS | {"CommentOn", "CommentIn"}
+    if citation is not None:
+        for x in citation.findall("CommentsCorrectionsList/CommentsCorrections"):
+            field = x.attrib["RefType"]
+            if field not in selected:
+                continue
+            raw = x.findtext("PMID")
             values = result.setdefault(field, [])
-            if x.findtext("PMID"):
-                values.append(x.findtext("PMID"))
+            result["relation_observations"].append([field, raw])
+            target = pmid(raw or "")
+            if target:
+                values.append(target)
+            else:
+                missing = result["missing_relation_targets"]
+                missing[field] = missing.get(field, 0) + 1
     return result
-
 
 def fetch(ids, folder):
     rows = {}
@@ -85,6 +101,12 @@ def fetch(ids, folder):
     return rows
 
 
+def merge_records(db, rows):
+    for key, row in rows.items():
+        need(key not in db or db[key] == row, "record drift")
+        db[key] = row
+
+
 def build(root):
     gaps, nlm = root / "gaps", root / "nlm"
     raw = download(root / "epfr.json", "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
@@ -99,11 +121,10 @@ def build(root):
     db = {k: compact(x) for k, x in idx.items()}
     # Fetch links from all hits for QC. Exclude errata and policy hits as roots.
     articles = fetch({v for x in db.values() for v in x.get("CommentOn", [])}, nlm)
-    db.update({k: compact(x) for k, x in articles.items()})
-    follow = {v for a in articles.values() for x in a.findall(".//CommentsCorrections")
-              if x.attrib["RefType"] in {"RetractionIn", "ErratumIn", "ExpressionOfConcernIn",
-                                         "CorrectedandRepublishedIn"} and (v := x.findtext("PMID"))}
-    db.update({k: compact(x) for k, x in fetch(follow, nlm).items()})
+    merge_records(db, {k: compact(x) for k, x in articles.items()})
+    follow = {v for k in articles for ref in EDITORIAL_REFS
+              for v in db[k].get(ref, [])}
+    merge_records(db, {k: compact(x) for k, x in fetch(follow, nlm).items()})
     ids = set().union(*(notices(gaps, a, b) for a, b in YEARS))
     path = root / "rw.csv"
     url = f"https://gitlab.com/crossref/retraction-watch-data/-/raw/{PIN}/retraction_watch.csv"
@@ -127,10 +148,8 @@ def build(root):
     matches = {k: compact(x) for k, x in fetch(candidates, gaps).items()}
     targets = {v for a in matches.values() for v in a.get("RetractionOf", [])}
     for part in [matches, {k: compact(x) for k, x in fetch(targets, gaps).items()}]:
-        for k, record in part.items():
-            need(k not in db or db[k] == record, "record drift")
-            db[k] = record
-    return dict(findings=roots, notice_ids=sorted(candidates), notice_count=len(ids),
+        merge_records(db, part)
+    return dict(taxonomy_version=VERSION, findings=roots, notice_ids=sorted(candidates), notice_count=len(ids),
                 records=db, total=total, total_retractions=retractions, rw=rw)
 
 

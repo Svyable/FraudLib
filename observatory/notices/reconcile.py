@@ -1,6 +1,8 @@
 """Offline review of notice direction. Inputs contain public record identifiers only."""
 from collections import Counter, defaultdict
 import csv
+import hashlib
+from taxonomy import VERSION, aggregate, classify
 import json
 from pathlib import Path
 import sys
@@ -11,7 +13,7 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
-def direction(left, right, db):
+def direction(left, right, db, *, taxonomy_version=1):
     """left is the catalog's original, right is its retraction notice."""
     if left == right or not left or not right or left not in db or right not in db:
         return "hold"
@@ -22,16 +24,20 @@ def direction(left, right, db):
         return "cycle"
     if not normal and not reversed_pair:
         return "hold"
+    if taxonomy_version == VERSION:
+        expected = ("notice", "original") if reversed_pair else ("original", "notice")
+        if (classify(a)["role"], classify(b)["role"]) != expected:
+            return "role_hold"
     return "opposed" if reversed_pair else "aligned"
 
 
 def kind(record):
-    # Even a link without a numeric target establishes the relation type.
-    if "RetractionOf" in record or "ErratumFor" in record or record["notice"]:
+    # Frozen v1 classifier, only for historical replay/comparison. Even a link without a numeric target establishes the relation type.
+    if "RetractionOf" in record or "ErratumFor" in record or record.get("notice", False):
         return "notice"
     if "RetractedandRepublishedIn" in record:
         return "republished"
-    if "RetractionIn" in record or record["retracted"]:
+    if "RetractionIn" in record or record.get("retracted", False):
         return "retraction"
     if "ExpressionOfConcernIn" in record:
         return "concern"
@@ -51,8 +57,21 @@ def audit(data):
     edges = {(f, p) for f in roots for p in db[f].get("CommentOn", [])}
     require(all(f in db[p].get("CommentIn", []) for f, p in edges), "missing reverse comment")
     targets = sorted({p for f, p in edges})
-    record_types = Counter(kind(db[p]) for p in targets)
-    articles = [p for p in targets if kind(db[p]) != "notice"]
+    version = data.get("taxonomy_version", 1)
+    require(version in (1, VERSION), "unknown taxonomy version")
+    if version == VERSION:
+        required = {"publication_types", "publication_types_observed",
+                    "relation_observations", "missing_relation_targets"}
+        require(all(required <= row.keys() for row in db.values()),
+                "v2 requires complete capture fields; reproject preserved XML, not legacy compact data")
+        taxonomy = aggregate(db[p] for p in targets)
+        classifications = {p: classify(db[p]) for p in targets}
+        record_types = Counter(c["role"] for c in classifications.values())
+        articles = [p for p in targets if classifications[p]["role"] == "original"]
+        transitions = Counter((kind(db[p]), classifications[p]["role"]) for p in targets)
+    else:
+        record_types = Counter(kind(db[p]) for p in targets)
+        articles = [p for p in targets if kind(db[p]) != "notice"]
     rw = data["rw"]
     require(len(set(r[0] for r in rw)) == len(rw), "duplicate catalog ID")
     notice_ids = set(data["notice_ids"])
@@ -67,18 +86,21 @@ def audit(data):
             by_doi[d].add(rid)
         if a not in notice_ids:
             continue
-        state = direction(a, b, db)
-        if state in {"opposed", "cycle"}:
+        state = direction(a, b, db, taxonomy_version=version)
+        if state in {"opposed", "cycle", "role_hold"}:
             pairs.append([rid, a, b, d, e, state, dual_doi(row, db)])
     quarantine = {row[0] for row in pairs}
+    quarantine_endpoints = {p for row in pairs for p in row[1:3]}
     work = []
     for p in articles:
         r = db[p]
         via = sorted(f for f, v in edges if v == p)
         matches = by_id[p] | by_doi[r["doi"]]
-        back = sorted(n for n in r.get("RetractionIn", []) if direction(p, n, db) == "aligned")
-        work.append([p, r["doi"], kind(r), " ".join(via), " ".join(back),
-                     " ".join(sorted(matches)), bool(matches & quarantine)])
+        back = sorted(n for n in r.get("RetractionIn", []) if direction(p, n, db, taxonomy_version=version) == "aligned")
+        action = (" ".join(sorted(classifications[p]["editorial_action_evidence"])) or "unknown"
+                  if version == VERSION else kind(r))
+        work.append([p, r["doi"], action, " ".join(via), " ".join(back),
+                     " ".join(sorted(matches)), bool(matches & quarantine or (version == VERSION and p in quarantine_endpoints))])
     out = {
         "findings_titles": len(roots),
         "linked_titles": len({f for f, p in edges}),
@@ -97,6 +119,19 @@ def audit(data):
         "cycles": sum(x[5] == "cycle" for x in pairs),
         "two_distinct_dois": sum(x[5] == "opposed" and x[6] for x in pairs),
     }
+    if version == VERSION:
+        # The old scalar index-state label is now a space-separated action set.
+        # Do not interpret a missing action, a notice, or an uncertain role as
+        # clearance; no record-level outcome is determined here.
+        out["taxonomy_version"] = VERSION
+        out["taxonomy"] = taxonomy
+        out["role_transitions"] = [
+            dict(legacy=old, role=new, records=n)
+            for (old, new), n in sorted(transitions.items())
+        ]
+        out["role_holds"] = sum(x[5] == "role_hold" for x in pairs)
+        out["retraction_with_reverse"] = sum(bool(a[4]) for a in work if "retraction" in a[2].split())
+        out["retraction_no_catalog_key"] = sum(not a[5] for a in work if "retraction" in a[2].split())
     return out, sorted(pairs), work
 
 
@@ -120,7 +155,12 @@ def overlay(pairs, reviews):
 
 
 def write(source, output, reviewed=None):
-    result, pairs, works = audit(json.loads(source.read_bytes()))
+    raw = source.read_bytes()
+    result, pairs, works = audit(json.loads(raw))
+    if result.get("taxonomy_version") == VERSION:
+        require(not output.resolve().is_relative_to(Path(__file__).resolve().parents[2]),
+                "use private storage outside checkout")
+        result["input_sha256"] = hashlib.sha256(raw).hexdigest()
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     (output / "summary.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     if reviewed:

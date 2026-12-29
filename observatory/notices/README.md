@@ -4,7 +4,7 @@ A journal notice can itself be cited, corrected or withdrawn. A federal finding
 can cite a source of comparison material. Neither relationship licenses assigning
 that finding to a paper, everyone named on it or their institutions.
 
-## Two distinct checks, 29 December 2026
+## Historical v1: two distinct checks, 29 December 2026
 
 * **Federal Register references.** A [Europe PMC](https://europepmc.org/RestfulWebService)
   MED search for research misconduct in Federal Register supplied the input IDs.
@@ -33,6 +33,46 @@ link, in that priority order. The underlying links can overlap. Of the 229,
 or DOI match among the catalog's retraction rows. A miss may reflect different
 keys, timing or coverage. The two checks overlap and must not be added.
 No rate here measures misconduct.
+
+## V2 preview: publication role is not editorial status
+
+The historical snapshot and its figures above are frozen v1. The former compact
+projection omitted the reverse concern link, both corrected-republication links,
+the reverse retracted-republication link and several publication types. This
+can place an editorial notice itself among candidate articles. The new capture
+sets taxonomy_version=2, preserves primary publication types, all ten directional
+editorial fields, and raw selected relation/target observations. Missing or invalid
+numeric targets are counted separately; observed relation type is not a verified
+pair. Raw response files remain private and unchanged.
+
+The classification follows NLM's [editorial linkage policy](https://www.nlm.nih.gov/bsd/policy/errata.html)
+and [RefType documentation](https://dtd.nlm.nih.gov/ncbi/pubmed/doc/out/250101/att-RefType-c.html).
+Forward action evidence supports the original role; reverse links distinguish
+notices from replacements. Retraction Notice, Published Erratum, and Expression
+of Concern support the notice role; Corrected and Republished Article supports
+replacement only. The latter type alone cannot distinguish corrected from
+retracted republication. Those are separate original-side action categories.
+A notice's own action evidence is not inherited from what it refers to. Multiple
+role candidates are held, because a notice or replacement may itself receive an
+editorial action. No selected role evidence is uncertain, never clearance.
+
+V2 permits only single original-role evidence in the candidate table (not
+necessarily the subject of a government finding). The aggregate records role
+counts once per target and overlapping action-evidence counts, plus frozen-v1
+label → v2 role transitions, missing-target counts and role holds. Both endpoints
+of quarantined catalog pairs are held; a conflict cannot be removed merely by
+reversing the pair. The input SHA-256 binds the privately replayed projection.
+A publication type or link is metadata evidence, not proof of misconduct,
+completed investigation, or the outcome of a requested editorial action.
+
+The [synthetic methodology demo](../../docs/notice-roles.html) is generated
+exclusively from 18 fabricated XML fixtures. It is not a real cohort or an
+estimate of how many historical candidates would change. The actual archived
+cohort cannot be safely reclassified from v1 compact records alone: missing
+fields could be unobserved rather than absent. Reproject original private XML,
+if independently authorized and available, or perform a separately authorized
+fresh capture; never relabel old compact data as v2. This child draft does not
+update any real cohort, production record, or release.
 
 ## Replay privately
 

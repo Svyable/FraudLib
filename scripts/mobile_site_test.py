@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html', 'notice-roles.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,14 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "notice-roles.html":
+        expect(page.locator("main")).to_contain_text("18 fabricated records")
+        expect(page.locator("main")).to_contain_text("SYNTHETIC DEMONSTRATION")
+        expect(page.locator("main")).to_contain_text("not a correction to any real cohort")
+        expect(page.locator("footer a.liblib-link")).to_be_visible()
+        assert page.locator("meter").count() == 4
+        assert not errors, errors
+        return
     if path == "pubmed-index.html":
         expect(page.locator("#metrics")).to_contain_text("Live PMIDs")
         for query,msg in [("1","eligible for checking"),("2","Absent in this snapshot"),
