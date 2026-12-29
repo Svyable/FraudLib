@@ -1,0 +1,23 @@
+name: Recover selected open figure records
+on:
+  pull_request:
+    paths: ['evidence/figure-review/inputs.tsv', 'evidence/figure-review/capture.py', '.github/workflows/figure-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: python3 -u evidence/figure-review/capture.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-renderings
+          path: renderings/
+          retention-days: 7
