@@ -14,3 +14,7 @@ Public sources inspected at founding. This is a selective survey, not proof that
 | [LibLib](https://github.com/Svyable/LibLib) | Typed federated evidence and public registry | Link exact-source receipt identity rather than duplicate registry. |
 
 No donor source code was copied; licenses and provenance must be respected. Search results did not establish a like-for-like Lean library. No clinical or misconduct claim is made about any person or publication.
+
+## Operational coverage and gaps
+
+See the [versioned source coverage register](observatory/SOURCE-COVERAGE.md) and its [machine-readable source matrix](observatory/source-coverage.json). It separates actual source captures and rolling collectors from candidate sources, licensed and blocked access paths, and open pull request work.
