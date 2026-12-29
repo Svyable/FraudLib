@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'tables.html', 'observatory.html']
+PAGES = ['network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -20,7 +20,38 @@ def check_page(page, url, path, width):
     page.goto(url + path)
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
+    if page.evaluate("document.documentElement.scrollWidth") > width + 1:
+        print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "network.html":
+        expect(page.locator("#graph")).to_contain_text("Human Performance Laboratory")
+        expect(page.locator("#range")).to_contain_text("CAD 0.00 – CAD 999,090.00")
+        page.locator('[data-do="all"][data-i="1"]').click()
+        page.locator("#outside").uncheck()
+        expect(page.locator("#range")).to_have_text("CAD 999,090.00")
+        page.locator('[data-kind="paper"]',has_text="42418366").click()
+        expect(page.locator("#inspector")).to_contain_text("PJT-178168")
+        page.locator('[data-do="follow"]').click()
+        expect(page.locator("#context")).to_contain_text("Following")
+        page.locator("#reset").click()
+        for key in ("ukri","nhmrc","nih","cihr"):
+            page.select_option("#agency",key)
+            expect(page.locator("#map")).to_contain_text(key.upper())
+        page.select_option("#agency","")
+        page.select_option("#mode","notice")
+        page.locator('[data-kind="paper"]',has_text="Reinstatement").first.click()
+        expect(page.locator("#inspector")).to_contain_text("Reinstatement")
+        page.locator('[data-do="record"]').first.click()
+        page.locator('[data-do="trace"]').first.click()
+        expect(page.locator("#inspector")).to_contain_text("Reinstatement")
+        page.locator('[data-tab="notices"]').click()
+        page.select_option("#nature", "Correction")
+        page.fill("#nquery", "Canada")
+        page.locator('[data-tab="methods"]').click()
+        expect(page.locator("#methods")).to_contain_text("Australian BioCommons")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        assert not errors,errors
+        return
     if path == "observatory.html":
         page.locator("nav button", has_text="Checks").click()
         expect(page.locator("#tally")).to_contain_text("415")
