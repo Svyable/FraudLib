@@ -32,18 +32,24 @@ jobs:
           node --test scripts/audit.test.cjs scripts/tables.test.cjs scripts/review.test.cjs
           node --check docs/review.js
           node --check docs/board.js
+          node --check docs/sim2/view.js
+          python3 -B evidence/sim2/replay.py
           python3 -B evidence/actions/build.py
           python3 -B evidence/actions/test_actions.py
           node --check docs/audit.js
           node --check docs/app.js
           node --check docs/tables.js
           node --check docs/tables-app.js
+          bash observatory/economics/verify.sh
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --check docs/observatory-app.js
           node scripts/actions.test.cjs
+          node observatory/outcomes/build.cjs --check
           python3 -B observatory/test_actions.py
           node --check docs/pubmed.js
           node --check docs/pubmed-index.js
+          python3 -B observatory/recovery/build.py
+          node --check docs/recovery.js
           python3 observatory/validate.py
           node --check docs/research.js
           node --check docs/research-data.js

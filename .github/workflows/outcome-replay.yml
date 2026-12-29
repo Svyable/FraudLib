@@ -1,0 +1,22 @@
+name: Public outcome source replay
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['observatory/outcomes/refresh.py', '.github/workflows/outcome-replay.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: python3 observatory/outcomes/refresh.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: outcome-receipts
+          path: outcome-receipts.json
+          if-no-files-found: error
