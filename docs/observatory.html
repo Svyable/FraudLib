@@ -18,6 +18,8 @@ dialog,.sheet,.node{overflow-wrap:anywhere}
 <body><header><div class="wrap"><div class="bar"><div class="pair"><span class="mark">F</span><span class="brand">FraudLib</span><span class="subtitle">Medical research observatory</span></div><div class="stamp">Evidence snapshot · 29 Dec 2026</div></div><nav id="nav" aria-label="Explore"></nav></div></header>
 <main><div id="intro" role="status"><h1>Medical research integrity</h1><p>Loading publication and funding records…</p><noscript>Enable JavaScript to explore these records.</noscript></div><div id="controls" class="tools"></div><div id="out"></div><div class="foot">FraudLib &nbsp;·&nbsp; <a href="https://github.com/Svyable/LibLib" target="_blank" rel="noreferrer">LibLib</a> &nbsp;·&nbsp; Source snapshot, 29 December 2026. Funding and affiliation describe reported connections. Neither assigns responsibility. <button class="link" onclick="go('Methods')">Evidence rules</button></div></main>
 <dialog id="drawer"><div class="edge close"><b class="key">Evidence detail</b><button aria-label="Close details" onclick="$('drawer').close()">×</button></div><div id="detail"></div></dialog>
+<script src="research-data.js?v=34843959104c"></script>
+<script src="research.js?v=a6e24026b58b"></script>
 <script>
 async function loadRelease(){
  const res=await fetch('observatory-data.gz?v=a95d4d21e444')
@@ -27,7 +29,7 @@ async function loadRelease(){
  const stream=data[0]===31&&data[1]===139?blob.stream().pipeThrough(new DecompressionStream('gzip')):blob.stream()
  window.observatory=await new Response(stream).json()
  const script=document.createElement('script')
- script.src='observatory-app.js?v=b985f5a1470c'
+ script.src='observatory-app.js?v=1143f0d9449d'
  script.onerror=unavailable
  document.body.append(script)
 }

@@ -1,0 +1,131 @@
+{
+  "byRecipientType": {
+    "Covered Recipient Physician": {
+      "cents": 5138301,
+      "rows": 111
+    },
+    "Covered Recipient Teaching Hospital": {
+      "cents": 1268459861,
+      "rows": 239
+    },
+    "Non-covered Recipient Entity": {
+      "cents": 2159653221,
+      "rows": 612
+    }
+  },
+  "byYear": {
+    "2019": {
+      "cents": 1149117139,
+      "rows": 188
+    },
+    "2020": {
+      "cents": 750162364,
+      "rows": 190
+    },
+    "2021": {
+      "cents": 850233148,
+      "rows": 227
+    },
+    "2022": {
+      "cents": 355584700,
+      "rows": 210
+    },
+    "2023": {
+      "cents": 328154032,
+      "rows": 147
+    },
+    "2024": {
+      "cents": 0,
+      "rows": 0
+    },
+    "2025": {
+      "cents": 0,
+      "rows": 0
+    }
+  },
+  "catalog": {
+    "retrieved": "2026-12-29T17:00:05Z",
+    "sha256": "9de444808f75943c6b110fad5f1a0b2e215e92d4cd3018073bfc331f23dbe424",
+    "url": "https://openpaymentsdata.cms.gov/data.json"
+  },
+  "cents": 3433251383,
+  "control": {
+    "ccn": "390111",
+    "cents": 1316700,
+    "count": 2,
+    "nct": "NCT04124614",
+    "receipts": [
+      {
+        "dataset": "fdc3c773-018a-412c-8a81-d7b8a13a037b",
+        "retrieved": "2026-12-29T17:00:13Z",
+        "sha256": "48c977718293c940fc2efa5a80c75438a7de8aee27e6db42801037c4fcd58c37",
+        "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fdc3c773-018a-412c-8a81-d7b8a13a037b/0?conditions%5B0%5D%5Bproperty%5D=record_id&conditions%5B0%5D%5Bvalue%5D=933760271",
+        "year": 2022
+      },
+      {
+        "dataset": "ec9521bf-9d97-4603-814c-f4132d34bc4f",
+        "retrieved": "2026-12-29T17:00:13Z",
+        "sha256": "02d300148fc2ad97c091bfbdab3cf5eca27a955e2f5e14d10e9861681ce58976",
+        "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/ec9521bf-9d97-4603-814c-f4132d34bc4f/0?conditions%5B0%5D%5Bproperty%5D=record_id&conditions%5B0%5D%5Bvalue%5D=1014037305",
+        "year": 2023
+      }
+    ]
+  },
+  "count": 962,
+  "nct": "NCT02008357",
+  "payer": "Eli Lilly and Company",
+  "payerId": "100000000088",
+  "pmid": "37458272",
+  "publicationDate": "06/30/2026",
+  "receipts": [
+    {
+      "dataset": "713a6016-1930-4a0c-b7c2-3e3de4f244c5",
+      "retrieved": "2026-12-29T17:00:09Z",
+      "sha256": "876de8247054886eadecef972e5c17a9e6544a6bb067bb1c7debb6e2cf276141",
+      "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/713a6016-1930-4a0c-b7c2-3e3de4f244c5/0?conditions%5B0%5D%5Bproperty%5D=clinicaltrials_gov_identifier&conditions%5B0%5D%5Bvalue%5D=NCT02008357&limit=500",
+      "year": 2019
+    },
+    {
+      "dataset": "9c248e7e-7c7f-478b-ab84-ce0919d72c1c",
+      "retrieved": "2026-12-29T17:00:09Z",
+      "sha256": "d4af18bfa48ae1e54e9f136a90a89122aa6d771d9e300ea2a41c89f58678036a",
+      "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/9c248e7e-7c7f-478b-ab84-ce0919d72c1c/0?conditions%5B0%5D%5Bproperty%5D=clinicaltrials_gov_identifier&conditions%5B0%5D%5Bvalue%5D=NCT02008357&limit=500",
+      "year": 2020
+    },
+    {
+      "dataset": "ce1d28dd-0094-5060-a036-580329439600",
+      "retrieved": "2026-12-29T17:00:09Z",
+      "sha256": "7668b3dd4ce9a39b3f75d11519d97155a99067777f8f5df07d89c1679fabf32b",
+      "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/ce1d28dd-0094-5060-a036-580329439600/0?conditions%5B0%5D%5Bproperty%5D=clinicaltrials_gov_identifier&conditions%5B0%5D%5Bvalue%5D=NCT02008357&limit=500",
+      "year": 2021
+    },
+    {
+      "dataset": "fdc3c773-018a-412c-8a81-d7b8a13a037b",
+      "retrieved": "2026-12-29T17:00:11Z",
+      "sha256": "c0b3620e193edb3c99b224210e2929cc90f23dc418833a2333331d5b6a5bef27",
+      "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/fdc3c773-018a-412c-8a81-d7b8a13a037b/0?conditions%5B0%5D%5Bproperty%5D=clinicaltrials_gov_identifier&conditions%5B0%5D%5Bvalue%5D=NCT02008357&limit=500",
+      "year": 2022
+    },
+    {
+      "dataset": "ec9521bf-9d97-4603-814c-f4132d34bc4f",
+      "retrieved": "2026-12-29T17:00:11Z",
+      "sha256": "35df56aed2a685760afa87687d4dae9f9da03bb1622c3e0176bbfab3b1e02fb1",
+      "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/ec9521bf-9d97-4603-814c-f4132d34bc4f/0?conditions%5B0%5D%5Bproperty%5D=clinicaltrials_gov_identifier&conditions%5B0%5D%5Bvalue%5D=NCT02008357&limit=500",
+      "year": 2023
+    },
+    {
+      "dataset": "2f15cb85-8887-4dcc-a318-1f8ec1d815b3",
+      "retrieved": "2026-12-29T17:00:11Z",
+      "sha256": "253b97ce38f334c65d18498c9141275ad93475d47c372d68937b161bfd54d02b",
+      "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/2f15cb85-8887-4dcc-a318-1f8ec1d815b3/0?conditions%5B0%5D%5Bproperty%5D=clinicaltrials_gov_identifier&conditions%5B0%5D%5Bvalue%5D=NCT02008357&limit=500",
+      "year": 2024
+    },
+    {
+      "dataset": "f0d1de67-6852-4093-a036-c9328c256a05",
+      "retrieved": "2026-12-29T17:00:13Z",
+      "sha256": "2bdbbe6d4e6a774a1caafbf1231403c1c5c165ff814233c81977980a2ec94e33",
+      "url": "https://openpaymentsdata.cms.gov/api/1/datastore/query/f0d1de67-6852-4093-a036-c9328c256a05/0?conditions%5B0%5D%5Bproperty%5D=clinicaltrials_gov_identifier&conditions%5B0%5D%5Bvalue%5D=NCT02008357&limit=500",
+      "year": 2025
+    }
+  ]
+}

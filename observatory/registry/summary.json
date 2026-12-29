@@ -1,0 +1,18 @@
+{
+  "source": "ClinicalTrials.gov",
+  "dataTimestamp": "2026-12-29T10:00:05",
+  "trials": 14319,
+  "sites": 140,
+  "eligible_sites": 110,
+  "eligible": 4257,
+  "incompatible": 415,
+  "coarse": 89,
+  "exclusions": {
+    "age_measure": 3002,
+    "alternate_population_or_description": 3264,
+    "group_layout": 3758,
+    "missing_or_unsupported_mean": 5,
+    "nonadditive_counts": 1,
+    "subgroups": 32
+  }
+}
