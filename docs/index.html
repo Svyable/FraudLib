@@ -83,6 +83,22 @@
 <!-- END ACTIONS --></div>
 <div class="links"><a class="quiet" href="actions.json" download>Download source records ↓</a><a class="quiet" href="https://github.com/Svyable/FraudLib/tree/main/evidence/actions">Review the method ↗</a></div>
 </section>
+<section id="actin" class="board">
+<div class="kicker">FIGURE REVIEW / SHARED CONTROLS POSSIBLE / 29 DEC 2026</div>
+<h2>Which measurements share a control?</h2>
+<p>In <a class="quiet" href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026615#pone-0026615-g001">Kim et al., PLOS ONE (2011), Figure 1 ↗</a>, ten pairs of actin strips closely match within the same cell line. None of the 30 corresponding comparisons of target proteins met the same threshold. The caption describes re-probing. A single membrane may supply a valid control for several targets.</p>
+<p><strong>Why it matters.</strong> Counting each displayed strip as independent evidence could overstate the number of separate loading checks. The original full blots and a map linking each target to its membrane would resolve which controls were shared. We found no basis here to infer falsification.</p>
+<details><summary>Explore the matching rows and controls</summary>
+<p>Number the six target rows from the top in each panel. They show cleaved Notch1, cleaved Notch2, Jagged1, Jagged2, Presenilin1 and Nicastrin. Compare the actin strip immediately beneath each target.</p>
+<p><strong>A · LNCaP</strong> — Rows 1 and 3 match. Rows 2, 4 and 5 form a second group. Four matching pairs out of 15.</p>
+<p><strong>B · PC-3</strong> — Rows 1, 4 and 5 match each other, as do 2, 3 and 6. Six matching pairs out of 15.</p>
+<p>We followed up a local image match with all 15 within-panel row pairs per cell line, separately for controls and targets. The ten control pairs had Pearson pixel correlations of 0.996–1.000 in the original TIFF and 0.992–0.998 in the PDF (rounded). No target pair exceeded 0.825. The descriptive cutoff of 0.99 in both versions was selected after screening. Pairs share rows. The two formats depict the same experiment.</p>
+<p>OpenCV template matching and a separate NumPy implementation agreed. The latter uses fixed 1,120 × 124 pixel interior strips in the TIFF and permits one vertical pixel of adjustment in the PDF. Panel C and cross-panel comparisons are outside this test.</p>
+<div class="links"><a class="quiet" href="https://journals.plos.org/plosone/article/figure/image?size=original&amp;id=10.1371/journal.pone.0026615.g001">Original TIFF ↗</a><a class="quiet" href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0026615&amp;type=printable#page=3">PDF page 3 ↗</a><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/evidence/actin/check.py">Replay all 60 comparisons ↗</a></div></details>
+<details><summary>Trace NCI award R01CA101753</summary>
+<p>The funding statement cites RO1 CA101753-08. <a class="quiet" href="https://www.usaspending.gov/award/ASST_NON_R01CA101753_075">USAspending ↗</a> lists the University of Pittsburgh for the corresponding prostate cancer project. Its <a class="quiet" href="https://api.usaspending.gov/api/v2/awards/ASST_NON_R01CA101753_075/">award record ↗</a> reports $3,631,784.21 in obligations over 2003–2020. This covers the entire award. The cost of this paper and figure is unknown. No loss is alleged.</p>
+<p><a class="quiet" href="https://pubmed.ncbi.nlm.nih.gov/22039516/">PubMed ↗</a> indexes NIH support. We found no linked retraction in the publisher and index checks. This is a computational reproduction within FraudLib. Priority of discovery is unknown.</p></details>
+</section>
 <section class="board">
 <div class="kicker">02 / FRAUDLIB REPRODUCTIONS</div><h2>What we checked ourselves</h2>
 <div class="features"><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/paired-panels"><strong>32 of 32</strong>Figure positions matched ↗<p>Each image crop best matched the same position in a differently labeled grid, in two renderings. Original images are needed to explain the pattern.</p></a>
