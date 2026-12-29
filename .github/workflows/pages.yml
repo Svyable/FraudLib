@@ -53,6 +53,9 @@ jobs:
           node --check docs/tables-app.js
           python3 -B evidence/figure-review/verify.py
           bash observatory/economics/verify.sh
+          node --check docs/timelines/desk.mjs
+          node observatory/timelines/build.mjs
+          python3 -B observatory/timelines/audit.py
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --check docs/observatory-app.js
           node scripts/actions.test.cjs
@@ -110,6 +113,7 @@ jobs:
         run: |
           python3 -m pip install --quiet playwright==1.62.0
           python3 scripts/mobile_site_test.py docs
+          python3 observatory/timelines/browser.py
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
