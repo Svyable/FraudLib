@@ -21,7 +21,7 @@ def check_page(page, url, path, width):
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
-        print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
+        print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>!n.closest('.scroll')&&(n.getBoundingClientRect().right>innerWidth+1||n.scrollWidth>n.clientWidth+1)).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
     if path == "network.html":
         expect(page.locator("#graph")).to_contain_text("Human Performance Laboratory")
