@@ -1,0 +1,1419 @@
+{
+  "schema": "ori-fr-cohort-v1",
+  "observed_utc_date": "2026-12-29",
+  "ori": {
+    "url": "https://ori.hhs.gov/content/case-summary-dannenberg-andrew",
+    "sha256": "c9713793edb38525be3ca20e8d0ca92f232dd0a1f27c671c5d540665077c5b82"
+  },
+  "federal_register": [
+    {
+      "doc": "2023-19779",
+      "pmid": "37736073",
+      "pages": "62803-62807",
+      "date": "2023-09-13",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2023-09-13/pdf/2023-19779.pdf",
+      "sha256": "484ac9efa2b1f25d575dae291fed9d97d6ae59e27bd544e04916ab2ed74708c4"
+    },
+    {
+      "doc": "2023-19780",
+      "pmid": "37736072",
+      "pages": "62800-62803",
+      "date": "2023-09-13",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2023-09-13/pdf/2023-19780.pdf",
+      "sha256": "b38439f5a4440d6eb56a9c6e7a35d1e9d5664fdab53d2b047ca839055f3d9b6e"
+    }
+  ],
+  "pubmed": {
+    "search_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&retmax=50&term=%2210.1158%2F2159-8290.CD-11-0241%22%5BAID%5D+OR+%2210.1158%2F2159-8290.CD-21-0224%22%5BAID%5D+OR+%2210.1074%2Fjbc.M705409200%22%5BAID%5D+OR+%2210.1074%2Fjbc.W119.012140%22%5BAID%5D+OR+%2210.1074%2Fjbc.M808999200%22%5BAID%5D+OR+%2210.1074%2Fjbc.W119.012142%22%5BAID%5D+OR+%2210.1074%2Fjbc.M113.532523%22%5BAID%5D+OR+%2210.1074%2Fjbc.W119.012134%22%5BAID%5D+OR+%2210.1074%2Fjbc.M115.698902%22%5BAID%5D+OR+%2210.1074%2Fjbc.W119.012135%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-08-0149%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-22-0200%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-10-0381%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-22-0202%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-12-0002%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-22-0203%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-12-0201%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-22-0204%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-12-0467%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-22-0205%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-14-0051%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-22-0207%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-14-0411%22%5BAID%5D+OR+%2210.1158%2F1940-6207.CAPR-22-0208%22%5BAID%5D",
+    "search_sha256": "0b5cedb060f8a59a4919b9afe79dba069187adf196adb7c7f271fa93705a8b6e",
+    "fetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=35652231%2C35652230%2C35652229%2C35652226%2C35652225%2C35652224%2C35652223%2C33947719%2C31900379%2C31900377%2C31900372%2C31900371%2C27467582%2C25623217%2C24736433%2C24451373%2C23430756%2C22787115%2C22576212%2C22374940%2C21372033%2C19158084%2C19138996%2C18083712",
+    "fetch_sha256": "424a69eb2e8b983a33811fb5afef4b45fe49475071b097ca301db6d3a466dfa8",
+    "record_count": 24,
+    "additional_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id=31371325,37736072,37736073",
+    "additional_sha256": "4f5059ebcb890dbb130e0ed6bc5d336ddc9293bcc6b9cf536b5486b7c1e76656"
+  },
+  "rows": [
+    {
+      "original": {
+        "pmid": "22576212",
+        "doi": "10.1158/2159-8290.cd-11-0241",
+        "journal": "Cancer Discov",
+        "pubdate": {
+          "Year": "2012",
+          "Month": "Apr"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "ExpressionOfConcernIn",
+            "pmid": "31371325"
+          },
+          {
+            "type": "RetractionIn",
+            "pmid": "33947719"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "33947719",
+        "doi": "10.1158/2159-8290.cd-21-0224",
+        "journal": "Cancer Discov",
+        "pubdate": {
+          "Year": "2021",
+          "Month": "May"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "22576212"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1158/2159-8290.CD-21-0224",
+        "response_sha256": "9d38b325eb3ee0fa872c31f3c2aeda61b9cbc69b8f0927bcdfc3d2c161630c87",
+        "doi": "10.1158/2159-8290.cd-21-0224",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "publisher_resource": "https://aacrjournals.org/cancerdiscovery/article/11/5/1306/666433/Retraction-Increased-Levels-of-COX-2-and",
+        "issued": [
+          [
+            2021,
+            5,
+            1
+          ]
+        ],
+        "online": [
+          [
+            2021,
+            5,
+            4
+          ]
+        ],
+        "update_to": [
+          {
+            "target_doi": "10.1158/2159-8290.cd-11-0241",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2021,
+                5,
+                4
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/2159-8290.cd-11-0241",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2021,
+                5,
+                1
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/2159-8290.cd-11-0241",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2021,
+                5,
+                1
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "18083712",
+        "doi": "10.1074/jbc.m705409200",
+        "journal": "J Biol Chem",
+        "pubdate": {
+          "Year": "2008",
+          "Month": "Feb",
+          "Day": "08"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "31900377"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "31900377",
+        "doi": "10.1074/jbc.w119.012140",
+        "journal": "J Biol Chem",
+        "pubdate": {
+          "Year": "2020",
+          "Month": "Jan",
+          "Day": "03"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "18083712"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1074/jbc.W119.012140",
+        "response_sha256": "4a5a213942af5b567c26e05cdc9f1891c016664e2b47b81019207a8c1defa815",
+        "doi": "10.1074/jbc.w119.012140",
+        "publisher": "Elsevier BV",
+        "publisher_resource": "https://linkinghub.elsevier.com/retrieve/pii/S0021925817495755",
+        "issued": [
+          [
+            2020,
+            1
+          ]
+        ],
+        "online": null,
+        "update_to": [
+          {
+            "target_doi": "10.1074/jbc.m705409200",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2019,
+                12,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1074/jbc.m705409200",
+            "type": "withdrawal",
+            "source": "publisher",
+            "date": [
+              [
+                2020,
+                1,
+                3
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "19158084",
+        "doi": "10.1074/jbc.m808999200",
+        "journal": "J Biol Chem",
+        "pubdate": {
+          "Year": "2009",
+          "Month": "Mar",
+          "Day": "20"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "31900379"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "31900379",
+        "doi": "10.1074/jbc.w119.012142",
+        "journal": "J Biol Chem",
+        "pubdate": {
+          "Year": "2020",
+          "Month": "Jan",
+          "Day": "03"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "19158084"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1074/jbc.W119.012142",
+        "response_sha256": "e097827cce1495621a620615613d159b9a732077305ec196d36db3205ad2d97e",
+        "doi": "10.1074/jbc.w119.012142",
+        "publisher": "Elsevier BV",
+        "publisher_resource": "https://linkinghub.elsevier.com/retrieve/pii/S0021925817495779",
+        "issued": [
+          [
+            2020,
+            1
+          ]
+        ],
+        "online": null,
+        "update_to": [
+          {
+            "target_doi": "10.1074/jbc.m808999200",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2019,
+                12,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1074/jbc.m808999200",
+            "type": "withdrawal",
+            "source": "publisher",
+            "date": [
+              [
+                2020,
+                1,
+                3
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "24451373",
+        "doi": "10.1074/jbc.m113.532523",
+        "journal": "J Biol Chem",
+        "pubdate": {
+          "Year": "2014",
+          "Month": "Mar",
+          "Day": "07"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "31900371"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "31900371",
+        "doi": "10.1074/jbc.w119.012134",
+        "journal": "J Biol Chem",
+        "pubdate": {
+          "Year": "2020",
+          "Month": "Jan",
+          "Day": "03"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "24451373"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1074/jbc.W119.012134",
+        "response_sha256": "6320057697bb3848425d080614395050046571b24c230edfb3999beb29c30bcd",
+        "doi": "10.1074/jbc.w119.012134",
+        "publisher": "Elsevier BV",
+        "publisher_resource": "https://linkinghub.elsevier.com/retrieve/pii/S002192581749569X",
+        "issued": [
+          [
+            2020,
+            1
+          ]
+        ],
+        "online": null,
+        "update_to": [
+          {
+            "target_doi": "10.1074/jbc.m113.532523",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2019,
+                12,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1074/jbc.m113.532523",
+            "type": "withdrawal",
+            "source": "publisher",
+            "date": [
+              [
+                2020,
+                1,
+                3
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "27467582",
+        "doi": "10.1074/jbc.m115.698902",
+        "journal": "J Biol Chem",
+        "pubdate": {
+          "Year": "2016",
+          "Month": "Jul",
+          "Day": "29"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "31900372"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "31900372",
+        "doi": "10.1074/jbc.w119.012135",
+        "journal": "J Biol Chem",
+        "pubdate": {
+          "Year": "2020",
+          "Month": "Jan",
+          "Day": "03"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "27467582"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1074/jbc.W119.012135",
+        "response_sha256": "9d1799184118ba834883b356a217014851221da19d1478cb19e5a14000877443",
+        "doi": "10.1074/jbc.w119.012135",
+        "publisher": "Elsevier BV",
+        "publisher_resource": "https://linkinghub.elsevier.com/retrieve/pii/S0021925817495706",
+        "issued": [
+          [
+            2020,
+            1
+          ]
+        ],
+        "online": null,
+        "update_to": [
+          {
+            "target_doi": "10.1074/jbc.m115.698902",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2019,
+                12,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1074/jbc.m115.698902",
+            "type": "withdrawal",
+            "source": "publisher",
+            "date": [
+              [
+                2020,
+                1,
+                3
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "19138996",
+        "doi": "10.1158/1940-6207.capr-08-0149",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2008",
+          "Month": "Nov"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "35652225"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "35652225",
+        "doi": "10.1158/1940-6207.capr-22-0200",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2022",
+          "Month": "Jun",
+          "Day": "02"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "19138996"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1158/1940-6207.CAPR-22-0200",
+        "response_sha256": "474ee4a51fb8655cf1f54d20ef1cde107b488e938a607e5d9da21fa66fd4eae9",
+        "doi": "10.1158/1940-6207.capr-22-0200",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "publisher_resource": "https://aacrjournals.org/cancerpreventionresearch/article/15/6/415/698955/Retraction-HSP90-Inhibitors-Suppress-Aryl",
+        "issued": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "online": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "update_to": [
+          {
+            "target_doi": "10.1158/1940-6207.capr-08-0149",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-08-0149",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-08-0149",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "21372033",
+        "doi": "10.1158/1940-6207.capr-10-0381",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2011",
+          "Month": "Mar"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "35652231"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "35652231",
+        "doi": "10.1158/1940-6207.capr-22-0202",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2022",
+          "Month": "Jun",
+          "Day": "02"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "21372033"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1158/1940-6207.CAPR-22-0202",
+        "response_sha256": "7408b0c49e0e484947b5da8bc16b5d3c487ab0011c85d9471436b9bf99bc3882",
+        "doi": "10.1158/1940-6207.capr-22-0202",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "publisher_resource": "https://aacrjournals.org/cancerpreventionresearch/article/15/6/413/698961/Retraction-Obesity-Is-Associated-With-Inflammation",
+        "issued": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "online": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "update_to": [
+          {
+            "target_doi": "10.1158/1940-6207.capr-10-0381",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-10-0381",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-10-0381",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "22374940",
+        "doi": "10.1158/1940-6207.capr-12-0002",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2012",
+          "Month": "Apr"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "35652229"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "35652229",
+        "doi": "10.1158/1940-6207.capr-22-0203",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2022",
+          "Month": "Jun",
+          "Day": "02"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "22374940"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1158/1940-6207.CAPR-22-0203",
+        "response_sha256": "8c114e672c8bc1fd0dc1dd004e2d397321c5c91aebade4dcfbe4896f276ab145",
+        "doi": "10.1158/1940-6207.capr-22-0203",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "publisher_resource": "https://aacrjournals.org/cancerpreventionresearch/article/15/6/412/698959/Retraction-Carnosol-a-Constituent-of-Zyflamend",
+        "issued": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "online": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "update_to": [
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0002",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0002",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0002",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "22787115",
+        "doi": "10.1158/1940-6207.capr-12-0201",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2012",
+          "Month": "Oct"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "35652223"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "35652223",
+        "doi": "10.1158/1940-6207.capr-22-0204",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2022",
+          "Month": "Jun",
+          "Day": "02"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "22787115"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1158/1940-6207.CAPR-22-0204",
+        "response_sha256": "a48d2b4d8584e4401d20f4d6d8ae0d7d7ffeb15a4e0352b8f616fa4f9c4084c7",
+        "doi": "10.1158/1940-6207.capr-22-0204",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "publisher_resource": "https://aacrjournals.org/cancerpreventionresearch/article/15/6/411/698953/Retraction-Pioglitazone-a-PPAR-Agonist-Suppresses",
+        "issued": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "online": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "update_to": [
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0201",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0201",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0201",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "23430756",
+        "doi": "10.1158/1940-6207.capr-12-0467",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2013",
+          "Month": "Apr"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "35652226"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "35652226",
+        "doi": "10.1158/1940-6207.capr-22-0205",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2022",
+          "Month": "Jun",
+          "Day": "02"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "23430756"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1158/1940-6207.CAPR-22-0205",
+        "response_sha256": "5737729a60eebc5216d3c3daf4cdd8bcd0e25d43ea0c7f56513ef7b3635b46a3",
+        "doi": "10.1158/1940-6207.capr-22-0205",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "publisher_resource": "https://aacrjournals.org/cancerpreventionresearch/article/15/6/410/698956/Retraction-Caloric-Restriction-Reverses-Obesity",
+        "issued": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "online": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "update_to": [
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0467",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0467",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-12-0467",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "24736433",
+        "doi": "10.1158/1940-6207.capr-14-0051",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2014",
+          "Month": "Jun"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "35652230"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "35652230",
+        "doi": "10.1158/1940-6207.capr-22-0207",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2022",
+          "Month": "Jun",
+          "Day": "02"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "24736433"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1158/1940-6207.CAPR-22-0207",
+        "response_sha256": "ebb0053f0198ed81eb4ed72a249dbf071c233e99f66eeea1d0ca82eef1f5a147",
+        "doi": "10.1158/1940-6207.capr-22-0207",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "publisher_resource": "https://aacrjournals.org/cancerpreventionresearch/article/15/6/408/698960/Retraction-p53-Modulates-Hsp90-ATPase-Activity-and",
+        "issued": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "online": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "update_to": [
+          {
+            "target_doi": "10.1158/1940-6207.capr-14-0051",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-14-0051",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-14-0051",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "original": {
+        "pmid": "25623217",
+        "doi": "10.1158/1940-6207.capr-14-0411",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2015",
+          "Month": "Apr"
+        },
+        "types": [
+          "Retracted Publication"
+        ],
+        "links": [
+          {
+            "type": "RetractionIn",
+            "pmid": "35652224"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736072"
+          },
+          {
+            "type": "CommentIn",
+            "pmid": "37736073"
+          }
+        ]
+      },
+      "notice": {
+        "pmid": "35652224",
+        "doi": "10.1158/1940-6207.capr-22-0208",
+        "journal": "Cancer Prev Res (Phila)",
+        "pubdate": {
+          "Year": "2022",
+          "Month": "Jun",
+          "Day": "02"
+        },
+        "types": [
+          "Retraction Notice"
+        ],
+        "links": [
+          {
+            "type": "RetractionOf",
+            "pmid": "25623217"
+          }
+        ]
+      },
+      "publisher_metadata": {
+        "query_url": "https://api.crossref.org/works/10.1158/1940-6207.CAPR-22-0208",
+        "response_sha256": "84686c96dc7b1ac7849b33ebca5ad125cea8fbeb1477a4788284a6a1e5bc5305",
+        "doi": "10.1158/1940-6207.capr-22-0208",
+        "publisher": "American Association for Cancer Research (AACR)",
+        "publisher_resource": "https://aacrjournals.org/cancerpreventionresearch/article/15/6/407/698954/Retraction-Id1-Deficiency-Protects-Against-Tumor",
+        "issued": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "online": [
+          [
+            2022,
+            6,
+            2
+          ]
+        ],
+        "update_to": [
+          {
+            "target_doi": "10.1158/1940-6207.capr-14-0411",
+            "type": "retraction",
+            "source": "retraction-watch",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-14-0411",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          },
+          {
+            "target_doi": "10.1158/1940-6207.capr-14-0411",
+            "type": "retraction",
+            "source": "publisher",
+            "date": [
+              [
+                2022,
+                6,
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "other_records": [
+    {
+      "pmid": "31371325",
+      "doi": [
+        "10.1158/2159-8290.cd-19-0724"
+      ],
+      "journal": "Cancer Discov",
+      "pubdate": {
+        "Year": "2019",
+        "Month": "Aug"
+      },
+      "types": [
+        "Expression of Concern",
+        "Editorial"
+      ],
+      "links": [
+        {
+          "type": "ExpressionOfConcernFor",
+          "pmid": "22576212"
+        }
+      ]
+    },
+    {
+      "pmid": "37736072",
+      "doi": [],
+      "journal": "Fed Regist",
+      "pubdate": {
+        "Year": "2023",
+        "Month": "Sep",
+        "Day": "13"
+      },
+      "types": [
+        "Journal Article",
+        "Comment"
+      ],
+      "links": [
+        {
+          "type": "CommentOn",
+          "pmid": "18083712"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "19138996"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "19158084"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "21372033"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "22374940"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "22576212"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "22787115"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "23430756"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "24451373"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "24736433"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "25623217"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "27467582"
+        }
+      ]
+    },
+    {
+      "pmid": "37736073",
+      "doi": [],
+      "journal": "Fed Regist",
+      "pubdate": {
+        "Year": "2023",
+        "Month": "Sep",
+        "Day": "13"
+      },
+      "types": [
+        "Journal Article",
+        "Comment"
+      ],
+      "links": [
+        {
+          "type": "CommentOn",
+          "pmid": "18083712"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "19138996"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "19158084"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "21372033"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "22374940"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "22576212"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "22787115"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "23430756"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "24451373"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "24736433"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "25623217"
+        },
+        {
+          "type": "CommentOn",
+          "pmid": "27467582"
+        }
+      ]
+    }
+  ],
+  "grant_identifiers_per_official_notice": 9,
+  "unique_grant_identifiers": 9,
+  "scope": "Bibliographic concordance and source-verified published finding references; no independent misconduct or financial conclusion.",
+  "computed": {
+    "originals": 12,
+    "retraction_notices": 12,
+    "unique_original_notice_events": 12,
+    "retraction_directional_edges": 24,
+    "federal_notice_records": 2,
+    "federal_notice_original_association_edges": 24,
+    "reciprocal_federal_comment_links": 48,
+    "concern_events": 1,
+    "raw_update_rows": 32,
+    "publisher_rows": 20,
+    "retraction_watch_rows": 12,
+    "unique_update_source_type_date_rows": 24,
+    "duplicate_same_source_type_date_rows": 8,
+    "publisher_raw_labels": {
+      "retraction": 16,
+      "withdrawal": 4
+    },
+    "notice_issue_months": {
+      "2020-Jan": 4,
+      "2021-May": 1,
+      "2022-Jun": 7
+    }
+  },
+  "projection_sha256": "947d2ffdc5d68a29b87029c3346eb331d862c1037eeb36b44940a85f9d73aec1"
+}
