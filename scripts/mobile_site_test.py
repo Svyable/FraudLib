@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['sim2/', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,19 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "sim2/":
+        expect(page.locator("#detail")).to_contain_text("90 / 70")
+        page.locator("#gene").select_option("12")
+        expect(page.locator("#detail")).to_contain_text("8 / 70")
+        expect(page.locator("#detail")).to_contain_text("0 px")
+        page.locator("#split").fill("75")
+        assert page.locator("#divider").evaluate("e => e.style.left") == "75%"
+        assert page.evaluate("[...document.images].every(i=>i.naturalWidth===661)")
+        page.locator("summary").click()
+        expect(page.locator("tbody tr")).to_have_count(13)
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        assert not errors, errors
+        return
     if path == "review.html":
         import json
         expect(page.locator("#plan")).to_contain_text("100 checks across 37 groups")

@@ -47,3 +47,10 @@ if __name__=='__main__':
         trace(22174909)
     finally:
         status(22174909)
+
+if __name__=='__main__':
+    # Candidate context only. Do not impute a project from the truncated grant.
+    for a in nih('projects',project_nums=['U01CA113913'],fiscal_years=[2010,2011,2012],exclude_subprojects=True):
+        if a['core_project_num']=='U01CA113913' and a['subproject_id'] is None:
+            print('CONTEXT_ONLY',a['appl_id'],a['project_num'],a['fiscal_year'],
+                  a['award_amount'],a['organization']['org_name'],a['project_title'])
