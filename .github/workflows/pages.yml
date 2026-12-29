@@ -40,6 +40,7 @@ jobs:
           node --check docs/pubmed.js
           node --check docs/pubmed-index.js
           python3 observatory/validate.py
+          bash observatory/economics/verify.sh
           node --check docs/research.js
           node --check docs/research-data.js
           python3 -B observatory/registry/audit.py

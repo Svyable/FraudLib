@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>FraudLib · Award and notice review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#183342;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main,nav{width:min(1080px,93%);margin:auto}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#103340;color:#fff;padding:20px 0}header small{color:#adead6}h1,h2,strong{font:normal clamp(30px,5vw,54px)/1.12 Georgia}h2,strong{font-size:clamp(24px,3vw,32px)}h1,h2{margin:12px 0}p{max-width:82ch}section{padding:26px 0;border-bottom:1px solid #bdc8c6}article,.panel{background:white;padding:20px;border-radius:10px;margin:12px 0}small,label,summary{font-size:14px;font-weight:600}select,button{padding:10px;font:inherit;border:1px solid #96afad;border-radius:6px;background:white;color:inherit;max-width:100%;cursor:pointer}button{background:#103340;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}strong{display:block;margin:7px 0}.track{background:#efefec;height:11px;margin:10px 0}.track div{height:100%;background:#177569}
+.scroll{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #dee5e3}th{position:sticky;top:0;background:#e2ede9}a{color:#00675f}.badge{color:#146d60;letter-spacing:1px;font-weight:bold;font-size:13px}.note{border-left:4px solid #b36d35;background:#ffefd9;padding:14px}details{padding:12px 0;overflow-wrap:anywhere}summary{cursor:pointer}
+@media(max-width:700px){.grid{grid-template-columns:1fr;gap:0}article{padding:12px;margin:4px 0}strong{display:inline-block;margin:0 8px}select{width:100%}}
+</style>
+<header><nav><b>FraudLib / Research economics</b><small>Open investigation · 29 December 2026</small></nav></header>
+<main>
+<p><a href="observatory.html">Observatory</a> · <a href="sensitivity.html">Global sensitivity</a> · <a href="https://github.com/Svyable/FraudLib/tree/main/observatory/economics">Methods and evidence</a> · <a href="award-timing.json" download>Complete results</a></p>
+<section>
+<h1>When were awards announced?</h1>
+<p>Compare award notice dates with publication events. NIH RePORTER pointers describe a project association. Award dates do not establish payment dates, and application amounts cannot be assigned to papers or treated as losses.</p>
+<div class="note" id="boundary"></div>
+</section>
+<section>
+<div class="badge">01 / NIH PORTFOLIO</div>
+<h2>Count each application once</h2>
+<p>Five original article PMIDs in the wider RePORTER index match retraction rows in the health sciences catalog. One application appears on both sides of the date cutoff. Selecting a date rule filters links before counting unique applications.</p>
+<div class="flex"><label>Award notice relative to retraction <select id="rule"><option value="all">All dates</option><option value="early">On or before</option><option value="late">After</option></select></label><button id="export">Export filtered review ↓</button></div>
+<div class="grid" id="cards"></div>
+<div class="scroll" id="awards"></div>
+<p>Do not add the two date groups. The same application can qualify in both. Even a notice predating retraction could follow publication.</p>
+</section>
+<section>
+<div class="badge">02 / FEDERAL REFERENCES</div>
+<h2>Which event came first?</h2>
+<p>Signed days from Federal Register publication to the cataloged journal event. Each row pairs one federal document and one matched notice. The same paper can appear more than once. A negative value means editorial action came first. The intervals do not measure compliance or editorial response time.</p>
+<div class="flex"><select id="kind" aria-label="Editorial event"><option>Correction</option><option>Retraction</option></select><label><input id="shared" type="checkbox"> Require a shared grant code</label></div>
+<div class="panel" id="timing"></div>
+<div class="scroll" id="events"></div>
+<p>PubMed and Retraction Watch must agree on original and notice PMIDs. Missing links are excluded. A common grant code can occur elsewhere in the document. Read the specific finding and any amendments before interpreting a reference. A dagger marks an indexed federal correction. Follow the linked document to check its scope. For corrections, <a href="https://github.com/Svyable/FraudLib/issues/new">open an issue</a> with a record ID and authoritative source. Omit personal allegations and confidential information.</p>
+</section>
+<section>
+<div class="badge">03 / SENSITIVITY</div>
+<h2>How much could the matched gap move?</h2>
+<p>Hold the 2015–20 Medicine cohort fixed. Hypothetically remove the indexed flags in one matched set. We know their specialties, but the release lacks individual country memberships. The endpoints show all possible extremes allowed by the country–specialty counts alone. This is a stress test, with no evidence that any flag is wrong.</p>
+<div class="flex"><select id="country" aria-label="Affiliation"></select><select id="sample" aria-label="Scenario"><option value="funding">NIH-linked set</option><option value="federal">Federal reference set</option></select></div>
+<div class="panel" id="stress"></div>
+<p>Scenarios use the full matching sets regardless of the date and event filters above. Changes concern retraction flags per 10,000 articles after matching the reference to the selected specialty mix. Do not infer that a selected country received the awards.</p>
+<details><summary>Sources, exact calculation and limits</summary>
+<p>Frozen FraudLib observatory, NIH RePORTER wider index of 12,108 distinct PMIDs, OpenAlex Medicine, PubMed and GovInfo. Retraction Watch data courtesy of the Center for Scientific Integrity and Crossref, revision 8dba7893f97ff393b4920bb56395bc2cc54d3306. The health sciences subset is incomplete. The underlying federal documents establish only what their text states.</p>
+<p>For each specialty with n selected and m reference articles, k and h flagged, the gap in flag units is k − nh/m. Of s hypothetical flag removals, the selected number l lies between max(0,s−h) and min(s,k). The gap changes by −l + (s−l)n/m, decreasing in l. Sum the endpoint changes across specialties and scale by 10,000 divided by the full selected count. Endpoints are attainable within the separate two-group margins. Country scenarios need not be jointly attainable. Each flagged work must match the original DOI and catalog row ID.</p>
+<div id="hash"></div></details>
+</section></main>
+<script>
+const D=__DATA__;
+const $=id=>document.getElementById(id), money=n=>"$"+n.toLocaleString("en-US");
+const link=(url,text)=>'<a rel="noreferrer" target="_blank" href="'+url+'">'+text+'</a>';
+const pub=id=>link("https://pubmed.ncbi.nlm.nih.gov/"+id+"/",id);
+function table(id,heads,rows){
+ $(id).innerHTML="<table><thead><tr>"+heads.map(h=>"<th>"+h+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+}
+const T=D.timing;
+$("boundary").textContent=T.overlap+" shared article PMIDs between "+T.references+" federal reference candidates and the wider NIH index. The "+T.findings+" federal records describe specific findings. A citation alone does not establish misconduct by a paper’s authors or connect those findings to these awards. No determination of loss or responsibility is made.";
+$("hash").textContent="Observatory SHA-256 "+D.sha256+" · Public reference file SHA-256 "+D.audit;
+for(const [code,row] of Object.entries(D.funding.groups).sort((a,b)=>a[1][0].localeCompare(b[1][0])))$("country").add(new Option(row[0]+" ("+code+")",code));
+$("country").value="NG";
+function draw(){
+ const rule=$("rule").value, rows=D.awards.filter(a=>rule==="all"||(rule==="early"?a.days<=0:a.days>0));
+ const amounts=new Map(rows.map(a=>[a.application,a.usd])), gross=rows.reduce((s,a)=>s+a.usd,0),net=[...amounts.values()].reduce((a,b)=>a+b,0);
+ $("cards").innerHTML=[[rows.length+" links · repeated sum",gross],[amounts.size+" applications · unique",net],["Duplicate amount removed",gross-net]].map(([title,n])=>'<article><small>'+title+'</small><strong>'+money(n)+'</strong><div class="track"><div style="width:'+100*n/gross+'%"></div></div></article>').join("");
+ table("awards",["NIH ID","USD","Award notice","Article","Retraction","Notice PMID","Days"],rows.map(a=>[link("https://reporter.nih.gov/project-details/"+a.application,a.application),money(a.usd),a.award,pub(a.article),a.event,pub(a.notice),a.days]));
+ const kind=$("kind").value, shared=$("shared").checked;
+ const events=T.events.filter(e=>e.kind===kind&&(!shared||e.shared)).sort((a,b)=>a.days-b.days);
+ const before=events.filter(e=>e.days<0).length;
+ $("timing").innerHTML='<b>'+new Set(events.map(e=>e.article)).size+' distinct articles · '+events.length+' document pairs</b><div class="track" style="background:#b16b36"><div style="width:'+100*before/(events.length||1)+'%"></div></div><div class="flex"><span>'+before+' before publication</span><span>'+(events.length-before)+' on or after publication</span></div>';
+ table("events",["Days","Federal publication","Journal event","Article","Notice PMID","Shared code"],events.map(e=>[e.days,link(e.source,e.published+(e.amendment?" †":"")),e.date,pub(e.article),pub(e.notice),e.shared?"Yes":"Unmatched"]));
+ const sample=$("sample").value, code=$("country").value, group=D[sample], result=group.groups[code];
+ const [base,lo,hi]=result.slice(1).map(s=>{const [n,d=1]=s.split("/");return Number(n)/Number(d)});
+ $("stress").innerHTML='<small>'+group.works+' matched flagged work(s) worldwide · baseline '+base.toFixed(3)+'</small><strong>'+lo.toFixed(3)+' to '+hi.toFixed(3)+'</strong>'+(lo<=0&&hi>=0?'The bounds include zero.':'The bounds stay on one side of zero.');
+ $("export").onclick=()=>{
+ const output={warning:$("boundary").textContent+" Amounts are application values. Signed days use award minus retraction or editorial minus federal date.",rule,rows,gross,net,kind,shared,events,sample,code,exactGapAndBounds:result,source:D.sha256,audit:D.audit};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:"application/json"}));a.download="FraudLib-awards.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+}
+document.querySelectorAll("select,input").forEach(x=>x.onchange=draw);draw();
+</script></html>
