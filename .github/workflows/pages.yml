@@ -45,6 +45,8 @@ jobs:
           python3 observatory/validate.py
           node --check docs/research.js
           node --check docs/research-data.js
+          node --test contributors/test.cjs
+          node --check docs/contributors.js
           python3 -B observatory/registry/audit.py
           python3 -B observatory/registry/test_audit.py
           python3 -B observatory/registry/variance.py
@@ -90,6 +92,7 @@ jobs:
         run: |
           python3 -m pip install --quiet playwright==1.62.0
           python3 scripts/mobile_site_test.py docs
+          python3 contributors/test_ui.py
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
