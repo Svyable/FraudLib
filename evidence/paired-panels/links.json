@@ -1,0 +1,581 @@
+{
+  "scope": "Local author slots by DOI. Funding and authorship do not establish responsibility for a panel. Award amounts in USD are institution-wide project awards, not payments to authors or costs allocated to this article.",
+  "edges": [
+    {
+      "relation": "publication",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "PMC5372545.1",
+        "pmid:28257035",
+        "International Journal of Molecular Sciences",
+        "Multidisciplinary Digital Publishing Institute  (MDPI)",
+        "2017-03-01"
+      ]
+    },
+    {
+      "relation": "byline",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "10.3390/ijms18030529#author1",
+        "10.3390/ijms18030529#author2",
+        "10.3390/ijms18030529#author3",
+        "10.3390/ijms18030529#author4",
+        "10.3390/ijms18030529#author5",
+        "10.3390/ijms18030529#author6",
+        "10.3390/ijms18030529#author7",
+        "10.3390/ijms18030529#author8",
+        "10.3390/ijms18030529#author9",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "affiliation",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "University of Toledo",
+        "10.3390/ijms18030529#author1",
+        "10.3390/ijms18030529#author2",
+        "10.3390/ijms18030529#author3",
+        "10.3390/ijms18030529#author4",
+        "10.3390/ijms18030529#author5",
+        "10.3390/ijms18030529#author6",
+        "10.3390/ijms18030529#author7",
+        "10.3390/ijms18030529#author8",
+        "10.3390/ijms18030529#author9",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "corresponding author",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "design",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "10.3390/ijms18030529#author9",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "experiments",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "10.3390/ijms18030529#author1",
+        "10.3390/ijms18030529#author2",
+        "10.3390/ijms18030529#author3",
+        "10.3390/ijms18030529#author4",
+        "10.3390/ijms18030529#author5",
+        "10.3390/ijms18030529#author6",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "analysis",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "10.3390/ijms18030529#author8",
+        "10.3390/ijms18030529#author9",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "reagents",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "10.3390/ijms18030529#author7",
+        "10.3390/ijms18030529#author8"
+      ]
+    },
+    {
+      "relation": "writing",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "other support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "University of Toledo startup funds",
+        "internal grants",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "NIH:R21CA194776",
+        "10.3390/ijms18030529#author8"
+      ]
+    },
+    {
+      "relation": "project award",
+      "source": "https://reporter.nih.gov/project-details/9260795",
+      "members": [
+        "NIH:R21CA194776",
+        "5R21CA194776-02",
+        "UNIVERSITY OF TOLEDO"
+      ],
+      "fy": 2017,
+      "usd": 165327
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "NIH:R15AI119980",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "project award",
+      "source": "https://reporter.nih.gov/project-details/9098953",
+      "members": [
+        "NIH:R15AI119980",
+        "1R15AI119980-01A1",
+        "UNIVERSITY OF TOLEDO"
+      ],
+      "fy": 2016,
+      "usd": 442500
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "NIH:R15CA199101",
+        "10.3390/ijms18030529#author8"
+      ]
+    },
+    {
+      "relation": "project award",
+      "source": "https://reporter.nih.gov/project-details/9099158",
+      "members": [
+        "NIH:R15CA199101",
+        "1R15CA199101-01A1",
+        "UNIVERSITY OF TOLEDO"
+      ],
+      "fy": 2016,
+      "usd": 408722
+    },
+    {
+      "relation": "project award",
+      "source": "https://reporter.nih.gov/project-details/9096490",
+      "members": [
+        "NIH:R21CA194776",
+        "1R21CA194776-01A1",
+        "UNIVERSITY OF TOLEDO"
+      ],
+      "fy": 2016,
+      "usd": 165268
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "NIH:R15AI089518",
+        "10.3390/ijms18030529#author10"
+      ]
+    },
+    {
+      "relation": "project award",
+      "source": "https://reporter.nih.gov/project-details/7939177",
+      "members": [
+        "NIH:R15AI089518",
+        "1R15AI089518-01",
+        "UNIVERSITY OF TOLEDO"
+      ],
+      "fy": 2010,
+      "usd": 429675
+    },
+    {
+      "relation": "archived text/html",
+      "source": "https://web.archive.org/web/20210522042206/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5372545/",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:124ef590f08be4480f86b63dde81208be1215a226631bcc09aebb22bdd847ba6"
+      ]
+    },
+    {
+      "relation": "archived text/html",
+      "source": "https://web.archive.org/web/20250202234356/https://pmc.ncbi.nlm.nih.gov/articles/PMC5372545/",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:b65db64e12ed8f813b76344d5bc54c92ea39dcdb3ba19cbd5ea8a12ac9339b1c"
+      ]
+    },
+    {
+      "relation": "archived text/html",
+      "source": "https://web.archive.org/web/20250214170729/https://pmc.ncbi.nlm.nih.gov/articles/PMC5372545/",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:666ea53f1d04e91f259452fa38f1ccea6ec9cd26ec13172d883273c58c31e6b2"
+      ]
+    },
+    {
+      "relation": "archived image/jpeg",
+      "source": "https://web.archive.org/web/20250208182028im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/c656/5372545/9e137684b4c0/ijms-18-00529-g007.jpg",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:cb7d55a07f3f7fdb2f1678ce7e90ea53dcf21345deb8c986d314df6b5e4e02b5"
+      ]
+    },
+    {
+      "relation": "archived image/jpeg",
+      "source": "https://web.archive.org/web/20250216042343im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/c656/5372545/9e137684b4c0/ijms-18-00529-g007.jpg",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:cb7d55a07f3f7fdb2f1678ce7e90ea53dcf21345deb8c986d314df6b5e4e02b5"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.xml",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:e889b4ccc4a1d0b22dbc4f2c0eb7dc188e2f176e578f5a7d8140dd57d639d17b"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/PMC5372545.1.pdf",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:315d6ecd909f4348e6fc1080035ade40b57e4018ddda67b166b110863736ce88"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28257035&format=json&resultType=core",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:65c6565af4d79810a016d252967634666a3f1bcf17defe6f5c4156031ddb6a89"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://api.crossref.org/works/10.3390/ijms18030529",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:20261a00a36470a4dbf3db86cacab22f3c388bb49dcf834c6ec174ff30414e41"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5372545.1/ijms-18-00529-g007.jpg",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:cb7d55a07f3f7fdb2f1678ce7e90ea53dcf21345deb8c986d314df6b5e4e02b5"
+      ]
+    },
+    {
+      "relation": "publisher figure",
+      "source": "https://pub.mdpi-res.com/ijms/ijms-18-00529/article_deploy/html/images/ijms-18-00529-g007.png",
+      "members": [
+        "doi:10.3390/ijms18030529",
+        "sha256:fed5729526971c4b02300b0a2cfb07c35c3a94e43c47497a1600cc7e74714fc3"
+      ]
+    },
+    {
+      "relation": "publication",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "PMC5450112.1",
+        "pmid:28558830",
+        "Breast Cancer Research : BCR",
+        "BMC",
+        "2017-05-30"
+      ]
+    },
+    {
+      "relation": "byline",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "10.1186/s13058-017-0853-2#author1",
+        "10.1186/s13058-017-0853-2#author2",
+        "10.1186/s13058-017-0853-2#author3",
+        "10.1186/s13058-017-0853-2#author4",
+        "10.1186/s13058-017-0853-2#author5",
+        "10.1186/s13058-017-0853-2#author6",
+        "10.1186/s13058-017-0853-2#author7",
+        "10.1186/s13058-017-0853-2#author8",
+        "10.1186/s13058-017-0853-2#author9"
+      ]
+    },
+    {
+      "relation": "affiliation",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "Fox Chase Cancer Center",
+        "10.1186/s13058-017-0853-2#author1",
+        "10.1186/s13058-017-0853-2#author2",
+        "10.1186/s13058-017-0853-2#author3",
+        "10.1186/s13058-017-0853-2#author4",
+        "10.1186/s13058-017-0853-2#author5",
+        "10.1186/s13058-017-0853-2#author6",
+        "10.1186/s13058-017-0853-2#author7",
+        "10.1186/s13058-017-0853-2#author8",
+        "10.1186/s13058-017-0853-2#author9"
+      ]
+    },
+    {
+      "relation": "corresponding author",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "10.1186/s13058-017-0853-2#author9"
+      ]
+    },
+    {
+      "relation": "design",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "10.1186/s13058-017-0853-2#author3",
+        "10.1186/s13058-017-0853-2#author4",
+        "10.1186/s13058-017-0853-2#author5",
+        "10.1186/s13058-017-0853-2#author8",
+        "10.1186/s13058-017-0853-2#author9"
+      ]
+    },
+    {
+      "relation": "statistics",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "10.1186/s13058-017-0853-2#author3",
+        "10.1186/s13058-017-0853-2#author4",
+        "10.1186/s13058-017-0853-2#author5"
+      ]
+    },
+    {
+      "relation": "mouse experiments",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "10.1186/s13058-017-0853-2#author6",
+        "10.1186/s13058-017-0853-2#author7"
+      ]
+    },
+    {
+      "relation": "molecular genetics",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "10.1186/s13058-017-0853-2#author1"
+      ]
+    },
+    {
+      "relation": "cell culture",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "10.1186/s13058-017-0853-2#author2"
+      ]
+    },
+    {
+      "relation": "coordination",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "10.1186/s13058-017-0853-2#author9"
+      ]
+    },
+    {
+      "relation": "additional support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "Komen KG100274",
+        "Eileen Stein Jacoby Fund",
+        "10.1186/s13058-017-0853-2#author9"
+      ]
+    },
+    {
+      "relation": "center support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "Fox Chase Cancer Center",
+        "NIH:P30CA006927"
+      ]
+    },
+    {
+      "relation": "other support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "Pennsylvania appropriation"
+      ]
+    },
+    {
+      "relation": "data accessions",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "GEO:GSE79214",
+        "GenBank:KX352723"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "NIH:R21CA186853",
+        "10.1186/s13058-017-0853-2#author9"
+      ]
+    },
+    {
+      "relation": "project award",
+      "source": "https://reporter.nih.gov/project-details/9119787",
+      "members": [
+        "NIH:R21CA186853",
+        "5R21CA186853-03",
+        "RESEARCH INST OF FOX CHASE CAN CTR"
+      ],
+      "fy": 2016,
+      "usd": 271766
+    },
+    {
+      "relation": "project award",
+      "source": "https://reporter.nih.gov/project-details/8899480",
+      "members": [
+        "NIH:R21CA186853",
+        "5R21CA186853-02",
+        "RESEARCH INST OF FOX CHASE CAN CTR"
+      ],
+      "fy": 2015,
+      "usd": 271766
+    },
+    {
+      "relation": "project award",
+      "source": "https://reporter.nih.gov/project-details/8739018",
+      "members": [
+        "NIH:R21CA186853",
+        "1R21CA186853-01",
+        "RESEARCH INST OF FOX CHASE CAN CTR"
+      ],
+      "fy": 2014,
+      "usd": 232943
+    },
+    {
+      "relation": "archived text/html",
+      "source": "https://web.archive.org/web/20240412053857/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5450112/",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:0d4babb34f44350337a83ccc5f6a8014ecba77daf84e2aad6a7d9afcba72c4e6"
+      ]
+    },
+    {
+      "relation": "archived text/html",
+      "source": "https://web.archive.org/web/20250203053147/https://pmc.ncbi.nlm.nih.gov/articles/PMC5450112/",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:1d2753265e8a0d3a213d0ee25bf7f0e7f5f8bc35a3b052356a2d6ea17448b930"
+      ]
+    },
+    {
+      "relation": "archived text/html",
+      "source": "https://web.archive.org/web/20250204041337/https://pmc.ncbi.nlm.nih.gov/articles/PMC5450112/",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:f597910aae7e05bd027e56beb8119dae0adfdf0ba6c1b49de77c1908df54b666"
+      ]
+    },
+    {
+      "relation": "archived text/html",
+      "source": "https://web.archive.org/web/20250412024950/https://pmc.ncbi.nlm.nih.gov/articles/PMC5450112/",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:99bddd74b56377b010b4bae967c9e289459442c201bb4f8ddc0f24773f21b6b9"
+      ]
+    },
+    {
+      "relation": "archived text/html",
+      "source": "https://web.archive.org/web/20250412024952/https://pmc.ncbi.nlm.nih.gov/articles/PMC5450112/",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:5b63200ff1588fc415281cca68ce72c29c1d1d26f02ddda8d8e4da790bae5fff"
+      ]
+    },
+    {
+      "relation": "archived image/jpeg",
+      "source": "https://web.archive.org/web/20240423111018im_/https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5450112/bin/13058_2017_853_Fig3_HTML.jpg",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:de8b54e18b99655fd8332fc3ecf9a51a0bce35179c4750a495f2c349094e3634"
+      ]
+    },
+    {
+      "relation": "archived image/jpeg",
+      "source": "https://web.archive.org/web/20250425153125im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e7d8/5450112/3d50e72a8e01/13058_2017_853_Fig3_HTML.jpg",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:de8b54e18b99655fd8332fc3ecf9a51a0bce35179c4750a495f2c349094e3634"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.xml",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:14f78405d91d7054e556cace8b1ea3ae50281185673276c72bbced8469a82214"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/PMC5450112.1.pdf",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:1348f48a9b4467e2fd35607cf5d0ae93b54265c4cf670e83a242eddf29d24524"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28558830&format=json&resultType=core",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:63b7fc32ede293991d7568974accd22f6aee7dd8265fe6506d52fb7afa08aef2"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://api.crossref.org/works/10.1186/s13058-017-0853-2",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:b95a4fdc77c55cb2064facdcfb2baea55f2fa045c4b902af3b6f437beb13c51d"
+      ]
+    },
+    {
+      "relation": "retrieved source",
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5450112.1/13058_2017_853_Fig3_HTML.jpg",
+      "members": [
+        "doi:10.1186/s13058-017-0853-2",
+        "sha256:de8b54e18b99655fd8332fc3ecf9a51a0bce35179c4750a495f2c349094e3634"
+      ]
+    }
+  ]
+}

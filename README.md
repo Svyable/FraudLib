@@ -30,3 +30,5 @@ Three individually valid binary pair tables need not be jointly compatible. With
 ## F011 · Publication provenance
 
 [Figure and archive comparison](evidence/PMC6345402/README.md) includes a reproducible pixel comparison, Wayback CDX checks and source-linked publication, affiliation and funding records using paper-local author slots.
+
+[Repeated panels across labels](evidence/paired-panels/README.md) covers grid matching, row centering, time-specific controls, archive replay and NIH project reconciliation.
