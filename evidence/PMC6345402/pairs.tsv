@@ -1,0 +1,21 @@
+version	left	right	r	equal	pixels	identical
+full.jpg	DMSO	1 nM PTX	0.099482	853	49920	False
+full.jpg	DMSO	100 nM PTX	0.119042	783	49920	False
+full.jpg	DMSO	3 nM VBL	0.139778	524	49920	False
+full.jpg	DMSO	30 nM VBL	0.084714	220	49920	False
+full.jpg	1 nM PTX	100 nM PTX	0.297467	487	49920	False
+full.jpg	1 nM PTX	3 nM VBL	0.321112	390	49920	False
+full.jpg	1 nM PTX	30 nM VBL	0.136568	115	49920	False
+full.jpg	100 nM PTX	3 nM VBL	0.933129	2522	49920	False
+full.jpg	100 nM PTX	30 nM VBL	0.444751	346	49920	False
+full.jpg	3 nM VBL	30 nM VBL	0.452609	375	49920	False
+cdn	DMSO	1 nM PTX	0.17369	51	3696	False
+cdn	DMSO	100 nM PTX	0.110904	34	3696	False
+cdn	DMSO	3 nM VBL	0.122701	33	3696	False
+cdn	DMSO	30 nM VBL	0.100744	16	3696	False
+cdn	1 nM PTX	100 nM PTX	0.337403	27	3696	False
+cdn	1 nM PTX	3 nM VBL	0.365253	18	3696	False
+cdn	1 nM PTX	30 nM VBL	0.178462	3	3696	False
+cdn	100 nM PTX	3 nM VBL	0.959907	171	3696	False
+cdn	100 nM PTX	30 nM VBL	0.521889	21	3696	False
+cdn	3 nM VBL	30 nM VBL	0.521084	30	3696	False

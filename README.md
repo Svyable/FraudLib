@@ -26,3 +26,7 @@ Choose an unclaimed task. Read existing Mathlib, MathEconLib, LibLib and public 
 ## F004 — joint evidence and distance
 
 Three individually valid binary pair tables need not be jointly compatible. With a fixed, exact common population and fixed one-way margins, Lean proves an exact feasible triple-intersection interval, integer histogram witness, four triangle consistency inequalities, and an attaining minimum absolute pair-summary discrepancy. At most one global violation is positive under local feasibility. This is a diagnostic distance under assumptions, not a proposal to change observations. [Focused proof receipt](https://github.com/Svyable/FraudLib/actions/runs/52405772777); see [F004 verification](F004-VERIFICATION.md).
+
+## F011 · Publication provenance
+
+[Figure and archive comparison](evidence/PMC6345402/README.md) includes a reproducible pixel comparison, Wayback CDX checks and source-linked publication, affiliation and funding records using paper-local author slots.
