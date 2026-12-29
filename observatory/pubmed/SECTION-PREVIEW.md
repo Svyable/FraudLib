@@ -33,6 +33,14 @@ and [test updates](https://ftp.ncbi.nlm.nih.gov/pubmed/beta-pubmed-dump/updatefi
 still have 2026-style filenames. They are a separate preview dataset, not the
 released 2027 baseline, and must never be appended to production 2026.
 
+The official beta baseline file `pubmed26n0009.xml.gz` declares the encoding
+name `ascii` (lowercase); its observed NLM MD5 is
+`cf55aeee20c22754cd1548bed85fbb02`. Stock Expat rejects that name. Preview mode
+registers only this exact alias as strict seven-bit ASCII; non-ASCII bytes and
+other unknown encoding names still fail. The raw gzip and input checksums are
+unchanged. The existing entity-declaration and malformed-input guards remain
+active. The v1 parser does not register this new alias.
+
 Run the exact regression and isolated read-only probes:
 
     python3 -B observatory/pubmed/test_section_screen.py

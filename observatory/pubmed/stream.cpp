@@ -123,6 +123,17 @@ static void XMLCALL finish(void*,const char*){
 }
 static void XMLCALL noEntity(void*,const XML_Char*,int,const XML_Char*,int,
              const XML_Char*,const XML_Char*,const XML_Char*,const XML_Char*){require(false,"entity declaration");}
+// The official NLM beta file 26n0009 declares lowercase "ascii". Expat
+// does not recognize it. In preview mode only, enforce strict seven-bit ASCII;
+// numeric character references remain the XML parser's responsibility.
+static int XMLCALL previewEncoding(void*,const XML_Char *name,XML_Encoding *encoding){
+    if(string(name)!="ascii")return XML_STATUS_ERROR;
+    for(int i=0;i<256;++i)encoding->map[i]=i<128?i:-1;
+    encoding->data=nullptr;
+    encoding->convert=nullptr;
+    encoding->release=nullptr;
+    return XML_STATUS_OK;
+}
 int main(int argc,char **argv){
     sectionAware=argc==3 && string(argv[1])=="--section-aware";
     require(argc==2 || sectionAware,"arguments");
@@ -131,6 +142,7 @@ int main(int argc,char **argv){
     XML_SetElementHandler(xml,start,finish);
     XML_SetCharacterDataHandler(xml,chars);
     XML_SetEntityDeclHandler(xml,noEntity);
+    if(sectionAware)XML_SetUnknownEncodingHandler(xml,previewEncoding,nullptr);
     gzFile f=gzopen(argv[sectionAware?2:1],"rb");
     require(f!=nullptr && !gzdirect(f),"gzip header");
     char buf[65536];

@@ -99,6 +99,27 @@ class SectionScreen(unittest.TestCase):
         with self.assertRaises(ValueError):
             ingest.project_file(self.exe, broken, section_aware=True)
 
+    def test_exact_beta_encoding_alias_and_guards(self):
+        # NLM preview 26n0009 declares encoding="ascii". The bytes remain
+        # unmodified; an XML character reference supplies the middle dot.
+        article = citation(107, '<AbstractText>13&#183;1% (1/8)</AbstractText>')
+        xml = ('<?xml version="1.0" encoding="ascii"?><PubmedArticleSet>' +
+               article + '</PubmedArticleSet>').encode("ascii")
+        source = self.folder / "alias.xml.gz"
+        source.write_bytes(gzip.compress(xml))
+        data, counts = ingest.project_file(self.exe, source, section_aware=True)
+        self.assertEqual(counts["outside"], 1)
+        self.assertEqual(list(ingest.EVENT.iter_unpack(data)), [(107,7)])
+        self.assertEqual(next(scan.events(source, section_aware=True))["hits"],
+                         [[1,0,1,8,"13.1","outside"]])
+        for bad in (xml.replace(b"&#183;", b"\xc2\xb7"),
+                    xml.replace(b'encoding="ascii"', b'encoding="unregistered"'),
+                    xml.replace(b"<PubmedArticleSet>", b"<!DOCTYPE PubmedArticleSet "
+                                b"[<!ENTITY unused 'x'>]><PubmedArticleSet>")):
+            source.write_bytes(gzip.compress(bad))
+            with self.assertRaises(ValueError):
+                ingest.project_file(self.exe, source, section_aware=True)
+
     def test_real_window_entrypoint_and_isolation(self):
         # Production flags and records are never modified. Separate 27-series fixture
         # uses the actual CLI and must never share the v1 output directory.
