@@ -41,6 +41,9 @@ def check_page(page, url, path, width):
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
     if path == "recovery.html":
         expect(page.locator("#median")).to_have_text("273 days")
+        expect(page.locator("#auditResult")).to_contain_text("64 notice IDs")
+        page.select_option("#limit","All")
+        expect(page.locator("#auditResult")).to_contain_text("114 notice IDs")
         page.check("#strict")
         expect(page.locator("#median")).to_have_text("299 days")
         for name in page.locator("#view option").all_text_contents():

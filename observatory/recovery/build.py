@@ -119,6 +119,9 @@ def build():
         if r[2] and r[4]:
             lookup[r[2],r[4],r[5]].append(r[0])
     pairs = [[*k,len(v),lookup.get(k,[])] for k,v in sorted(links.items())]
+    concerns = Counter(p[1] for p in pairs if p[2]=='Expression of concern')
+    assert (len(concerns),sum(concerns.values())) == (114,293)
+    assert concerns.most_common(2) == [('39791244',115),('42033379',58)]
     # Independent relational calculation over the directed observations.
     db = sqlite3.connect(':memory:')
     for table,values in [('pub',raw),('rw',[(r[2],r[4],r[5]) for r in rows])]:

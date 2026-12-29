@@ -24,6 +24,12 @@
 <p>Move the date slider for exact counts. Start at first eligible date. Exclude uncertain and post-snapshot dates. These are action dates, independent of the map.</p></article></div>
 </section>
 <section id="ledger"><small>02 / Coverage leaderboard</small><h2>What can we verify?</h2>
+<article><small>Workload audit · PubMed update window</small><h3>Two notices account for 173 of 293 concern links.</h3>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/39791244/">One notice</a> links 115 papers and <a href="https://pubmed.ncbi.nlm.nih.gov/42033379/">another</a> links 58. Count a shared source once when retrieving documents. Check each paper’s scope separately.</p>
+<label>Action <select id="auditAction"><option>Expression of concern</option><option>Correction</option><option>Retraction</option></select></label>
+<label>First links <select id="limit"><option>50</option><option selected>100</option><option>All</option></select></label>
+<p id="auditResult" aria-live="polite"></p><small>Ordered by PMID as text · metadata audit only</small>
+<p>These overlapping checkpoints measure duplication and index coverage. Neither constitutes a second reader’s review. Actual review time and successful reuse remain unmeasured.</p></article>
 <label>View <select id="view"><option>Notice pairs</option><option>Timing</option><option>Reinstatements</option><option>Countries</option><option>Institutions</option><option>Journals</option><option>Contributors</option></select></label>
 <label>Filter <input id="query" type="search" placeholder="Identifier or label"></label>
 <p id="scope"></p><div class="line"><b id="total" aria-live="polite"></b><div><button id="prev">Previous</button> <button id="next">Next</button></div></div><div id="rows"></div>

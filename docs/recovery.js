@@ -53,6 +53,14 @@ async function start(){
   el('timing').textContent='Median across '+fmt(n)+' pairs from '+fmt(d.actions['Expression of concern'])+' concern rows. '+fmt(t.filter(r=>r[0]<=365).length)+' pairs were within 365 days.';
  }
  timing();
+ function checkpoint(){
+  const all=d.pairs.filter(r=>r[2]===el('auditAction').value);
+  const group=all.slice(0,Number(el('limit').value)||all.length);
+  const distinct=i=>new Set(group.map(r=>r[i])).size;
+  el('auditResult').textContent=group.length+' of '+all.length+' links · '+distinct(0)+' paper IDs · '+distinct(1)+' notice IDs · '+(group.length-distinct(1))+' repeated notice lookups · '+group.filter(r=>r[3]===2).length+' reciprocal links · '+group.filter(r=>r[4].length).length+' exact cross-source matches.';
+ }
+ el('auditAction').onchange=el('limit').onchange=checkpoint;
+ checkpoint();
  const lists={
  'Notice pairs':()=>['PubMed updates, 14–28 Dec 2026. Of 3,430 distinct paper / notice / action triples, 101 also appear in Retraction Watch. 159 link observations lack a target PMID. Two directions means reciprocal indexing in this window. No match can reflect missing IDs, scope or timing.',d.pairs.map(([p,n,k,v,ids])=>[k,p,n,v,ids.length?'Matched':'Unmatched',ids.join(', ')]).sort((x,y)=>x[4].localeCompare(y[4])),r=>esc(r[0])+' · Paper '+pm(r[1])+' → notice '+pm(r[2])+' · '+r[3]+' direction(s) · '+r[4]+' '+r[5]],
  'Timing':()=>['Days between indexed actions. Uses the PMID switch above. RW numbers identify the two source rows.',lags(),r=>r[0]+' days · '+doi(r[1])+'<br>'+r[4]+' → '+r[5]+' · RW '+r[2]+' / '+r[3]+' · '+doi(r[6])+' → '+doi(r[7])],
