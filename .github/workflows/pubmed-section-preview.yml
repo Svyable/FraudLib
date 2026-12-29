@@ -1,0 +1,30 @@
+name: Isolated PubMed section-aware preview
+on:
+  push:
+    branches: [research/pubmed-section-preview]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Frozen historical snapshot
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          python3 -B observatory/pubmed/verify.py
+      - name: Legacy and section-aware synthetic tests
+        run: |
+          set -euo pipefail
+          python3 -B observatory/pubmed/test_scan.py
+          python3 -B observatory/pubmed/test_ingest.py
+          python3 -B observatory/pubmed/test_section_screen.py
+      - name: Read-only NLM beta compatibility samples
+        run: |
+          set -euo pipefail
+          g++ -O2 -std=c++17 -Wall -Wextra -Werror observatory/pubmed/stream.cpp -lexpat -lz -o "$RUNNER_TEMP/pubmed-stream"
+          python3 -B observatory/pubmed/beta_probe.py "$RUNNER_TEMP/pubmed-stream"

@@ -1,0 +1,80 @@
+"""Read-only NLM beta probe. Test files are not the released 2027 baseline.
+
+The two small files are separate samples, not a contiguous annual sequence.
+Only aggregate event counts and immutable input/output digests are printed.
+Raw XML and derived events remain in a temporary private directory.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import subprocess
+
+import ingest
+import scan
+
+
+BETA_ROOT = "https://ftp.ncbi.nlm.nih.gov/pubmed/beta-pubmed-dump/"
+NAMESPACE = "nlm-beta-preview-section-v2"
+SAMPLES = (("baseline", "pubmed26n0009.xml.gz"), ("updatefiles", "pubmed26n1721.xml.gz"))
+
+
+def independent_projection(path):
+    """Independent ElementTree parser and direct event mask construction."""
+    data = bytearray()
+    counts = dict(articles=0, books=0, deletes=0, within=0, outside=0, context=0)
+    for row in scan.events(path, section_aware=True):
+        if row.get("deleted"):
+            mask = 0
+            counts["deletes"] += 1
+        elif row.get("book"):
+            mask = 2048
+            counts["books"] += 1
+        else:
+            counts["articles"] += 1
+            mask = 1 | (2 if row["abstract"] else 0)
+            for hit in row["hits"]:
+                counts[hit[-1]] += 1
+                if hit[-1] != "context":
+                    mask |= 4
+            for role in row["flags"]:
+                mask |= 8 << ingest.ROLES.index(role)
+        data.extend(ingest.EVENT.pack(int(row["pmid"]), mask))
+    return bytes(data), counts
+
+
+def probe(exe, folder, group, filename):
+    url = BETA_ROOT + group + "/" + filename
+    for suffix in (".md5", ""):
+        subprocess.run(["curl", "--fail", "--silent", "--show-error",
+                        "--retry", "1", "--connect-timeout", "20", "--max-time", "90",
+                        "--max-filesize", "30000000", "--output",
+                        str(folder / (filename + suffix)), url + suffix], check=True)
+    receipt = scan.capture(folder, filename)
+    data, counts = ingest.project_file(exe, folder / filename, section_aware=True)
+    expected, independent_counts = independent_projection(folder / filename)
+    if data != expected or counts != independent_counts:
+        raise ValueError("section-aware beta projection differs between independent parsers")
+    # Do not encode as annual v1 staging data or invoke the public reducer.
+    receipt.update(namespace=NAMESPACE, screen_format=2, source=url,
+                   records=len(data) // ingest.EVENT.size, aggregate=counts,
+                   events_sha256=hashlib.sha256(data).hexdigest())
+    return receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("exe", type=Path)
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory(prefix=NAMESPACE + "-") as temp:
+        for group, filename in SAMPLES:
+            # Separate source namespaces avoid same-name collisions across generations.
+            folder = Path(temp) / group
+            folder.mkdir(mode=0o700)
+            receipt = probe(args.exe.resolve(), folder, group, filename)
+            print(json.dumps(receipt, sort_keys=True), flush=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -68,31 +68,43 @@ def download(n, folder):
     return scan.capture(folder, name(n))
 
 
-def project(stream):
+def project(stream, *, section_aware=False):
     events = bytearray()
     totals = dict(articles=0, books=0, deletes=0, within=0, outside=0, context=0)
     for line in stream:
         pid, flags, abstract = line.rstrip(b'\n').split(b'\t',2)
         flags = int(flags)
+        if section_aware:
+            sections = scan.projection_sections(abstract)
+        else:
+            require(abstract != b'S2' and not abstract.startswith(b'S2\x1f'),
+                    'section protocol mismatch')
         if flags in (0, 2048):
+            if section_aware:
+                require(not sections, 'non-article section frame')
             totals['deletes' if not flags else 'books'] += 1
         else:
             totals['articles'] += 1
-            if abstract:
-                text = ' '.join(abstract.decode('utf8').split())
-                for *_, outcome in scan.extract(text):
-                    totals[outcome] += 1
-                    if outcome != 'context':
-                        flags |= 4
+            if section_aware:
+                # Unicode whitespace and section-local offsets use the same Python normalization.
+                flags = (flags & ~2) | (2 if any(s["text"] for s in sections) else 0)
+                hits = scan.extract_sections(sections)
+            else:
+                hits = scan.extract(' '.join(abstract.decode('utf8').split())) if abstract else ()
+            for *_, outcome in hits:
+                totals[outcome] += 1
+                if outcome != 'context':
+                    flags |= 4
         events.extend(EVENT.pack(int(pid),flags))
     require(events, 'Empty event file')
     return bytes(events), totals
 
 
-def project_file(exe, path):
-    with sp.Popen([str(exe),str(path)], stdout=sp.PIPE) as child:
+def project_file(exe, path, *, section_aware=False):
+    args = [str(exe)] + (['--section-aware'] if section_aware else []) + [str(path)]
+    with sp.Popen(args, stdout=sp.PIPE) as child:
         try:
-            data, counts = project(child.stdout)
+            data, counts = project(child.stdout, section_aware=section_aware)
         except BaseException:
             child.kill()
             raise
