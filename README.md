@@ -44,3 +44,7 @@ The [optional LibLib bridge](bridge/README.md) verifies the effect of duplicate 
 [Explore coverage](https://svyable.github.io/FraudLib/observatory.html) · [Trace funding](https://svyable.github.io/FraudLib/observatory.html#funding) · [Methods](observatory/README.md) · [Payment overlap proof](bridge/payments/README.md)
 
 Compare selected institutional affiliations, 220 country and territory codes and 42 medical subfields. Follow article identifiers to NIH RePORTER projects and compare CMS Open Payments totals by payer, year and payment class. These are bibliographic flags and reported financial relationships. They cannot measure hidden misconduct or infer responsibility.
+
+## Private review of proof receipts
+
+[Review and routing guide](referrals/) · Proof CI records a digest for independently replayed examples. Keep source review and recipient authorization private. A green run establishes only the encoded mathematical result.
