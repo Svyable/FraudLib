@@ -18,5 +18,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
           python -m pip install --quiet Pillow==11.3.0 numpy==2.2.6 requests==2.32.5
           python -u evidence/censoring/source.py

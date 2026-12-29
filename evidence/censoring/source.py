@@ -1,6 +1,5 @@
 """Recheck independently chosen low thresholds on trial Figure 1A and 1C."""
 import hashlib
-import io
 import subprocess
 import tempfile
 from pathlib import Path
@@ -14,6 +13,7 @@ r = requests.get(url,timeout=60)
 r.raise_for_status()
 digest = hashlib.sha256(r.content).hexdigest()
 print('Primary PDF',digest)
+assert digest=='23892fc13522a3d900badd0c60b9a55299ad1385be051a91ec506a825383ca28'
 with tempfile.TemporaryDirectory() as tmp:
     pdf = Path(tmp)/'source.pdf'
     pdf.write_bytes(r.content)
