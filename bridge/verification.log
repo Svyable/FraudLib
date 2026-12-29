@@ -1,0 +1,44 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+bef4e80b8fecf1455c0df719086c061b8a0872a09f798d8f0ad2ff9974ca10ce Registry.lean
+ea6227c7220a443288f8a76563be8252172d8f7cf4ec6b8d619c0b628ab5943f CountConsistency.lean
+36283ceb00c20fbe06496958f161c3218b61a7d961f956c8aa878661f1d4c452 IntentBoundary.lean
+aae8046407c34a47f079f14629b40b83dd996c1609ddd05424989f1091b59e7f Audit.lean
+6eac8c289641ce1364a08da78e3824bf5fcfbc379aff6311559c481cf72a04f9 FindingLedger.lean
+8172d12f52414f2cbb5f6060613d161613b7c4b09e872fe34fb1999e122b06b3 SharedCoverage.lean
+'LibLib.Ledger.mem_dedup' depends on axioms: [propext]
+'LibLib.Ledger.dedup_nodup' depends on axioms: [propext]
+'FraudLib.no_observation_only_classifier' does not depend on any axioms
+'FraudLib.PaperLedger.Key' does not depend on any axioms
+'FraudLib.PaperLedger.Event' does not depend on any axioms
+'FraudLib.PaperLedger.project' depends on axioms: [propext]
+'FraudLib.PaperLedger.papers' depends on axioms: [propext]
+'FraudLib.PaperLedger.papers_nodup' depends on axioms: [propext]
+'FraudLib.PaperLedger.mem_papers' depends on axioms: [propext, Quot.sound]
+'FraudLib.PaperLedger.mem_combined' depends on axioms: [propext, Quot.sound]
+'FraudLib.PaperLedger.perm_of_same_decisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.PaperLedger.replay_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.PaperLedger.batch_order_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.PaperLedger.observations_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.PaperLedger.ledger_not_label' depends on axioms: [propext]
+'FraudLib.PaperLedger.first' does not depend on any axioms
+'FraudLib.PaperLedger.second' does not depend on any axioms
+'FraudLib.PaperLedger.synthetic_controls' depends on axioms: [propext]
+'FraudLib.SharedCoverage.Pair' does not depend on any axioms
+'FraudLib.SharedCoverage.Pair.higher' does not depend on any axioms
+'FraudLib.SharedCoverage.Pair.robust' does not depend on any axioms
+'FraudLib.SharedCoverage.Pair.possible' does not depend on any axioms
+'FraudLib.SharedCoverage.Pair.private_mono' depends on axioms: [propext, Quot.sound]
+'FraudLib.SharedCoverage.Pair.shared_increase' depends on axioms: [propext]
+'FraudLib.SharedCoverage.Pair.shared_decrease' depends on axioms: [propext, Quot.sound]
+'FraudLib.SharedCoverage.Pair.robust_iff' depends on axioms: [propext, Quot.sound]
+'FraudLib.SharedCoverage.Pair.possible_iff' depends on axioms: [propext, Quot.sound]
+'FraudLib.SharedCoverage.Pair.equal_sizes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.SharedCoverage.overlap' does not depend on any axioms
+'FraudLib.SharedCoverage.overlap_control' depends on axioms: [propext, Quot.sound]
+'FraudLib.SharedCoverage.reversal' does not depend on any axioms
+'FraudLib.SharedCoverage.reversal_control' depends on axioms: [propext, Quot.sound]
+32 named declarations passed the axiom audit
+replaying FindingLedger
+replaying SharedCoverage
+replaying SharedCoverage with --fresh
+Both target replays and fresh transitive replay passed.

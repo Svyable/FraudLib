@@ -1,0 +1,34 @@
+import SharedCoverage
+
+#print axioms LibLib.Ledger.mem_dedup
+#print axioms LibLib.Ledger.dedup_nodup
+#print axioms FraudLib.no_observation_only_classifier
+#print axioms FraudLib.PaperLedger.Key
+#print axioms FraudLib.PaperLedger.Event
+#print axioms FraudLib.PaperLedger.project
+#print axioms FraudLib.PaperLedger.papers
+#print axioms FraudLib.PaperLedger.papers_nodup
+#print axioms FraudLib.PaperLedger.mem_papers
+#print axioms FraudLib.PaperLedger.mem_combined
+#print axioms FraudLib.PaperLedger.perm_of_same_decisions
+#print axioms FraudLib.PaperLedger.replay_count
+#print axioms FraudLib.PaperLedger.batch_order_count
+#print axioms FraudLib.PaperLedger.observations_inert
+#print axioms FraudLib.PaperLedger.ledger_not_label
+#print axioms FraudLib.PaperLedger.first
+#print axioms FraudLib.PaperLedger.second
+#print axioms FraudLib.PaperLedger.synthetic_controls
+#print axioms FraudLib.SharedCoverage.Pair
+#print axioms FraudLib.SharedCoverage.Pair.higher
+#print axioms FraudLib.SharedCoverage.Pair.robust
+#print axioms FraudLib.SharedCoverage.Pair.possible
+#print axioms FraudLib.SharedCoverage.Pair.private_mono
+#print axioms FraudLib.SharedCoverage.Pair.shared_increase
+#print axioms FraudLib.SharedCoverage.Pair.shared_decrease
+#print axioms FraudLib.SharedCoverage.Pair.robust_iff
+#print axioms FraudLib.SharedCoverage.Pair.possible_iff
+#print axioms FraudLib.SharedCoverage.Pair.equal_sizes_iff
+#print axioms FraudLib.SharedCoverage.overlap
+#print axioms FraudLib.SharedCoverage.overlap_control
+#print axioms FraudLib.SharedCoverage.reversal
+#print axioms FraudLib.SharedCoverage.reversal_control
