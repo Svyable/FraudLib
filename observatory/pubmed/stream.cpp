@@ -23,13 +23,17 @@ static void flattenLine(string &s) {
 static unsigned mask;
 static int fieldDepth;
 static bool seenRoot;
-static void require(bool ok) {
-    if (!ok) { fputs("Invalid PubMed stream\n", stderr); exit(2); }
+static void require(bool ok,const char *reason="validation") {
+    if (!ok) {
+        if(sectionAware)fprintf(stderr,"Invalid PubMed stream (%s)\n",reason);
+        else fputs("Invalid PubMed stream\n",stderr);
+        exit(2);
+    }
 }
 static void emit() {
     unsigned pmid=0;
     auto r=from_chars(id.data(), id.data()+id.size(), pmid);
-    require(r.ec==errc() && r.ptr==id.data()+id.size() && pmid && pmid<100000000);
+    require(r.ec==errc() && r.ptr==id.data()+id.size() && pmid && pmid<100000000,"primary PMID");
     if(sectionAware){
         // S2 is a separate transient protocol. XML 1.0 disallows 0x1f and 0x1e.
         printf("%u\t%u\tS2",pmid,mask);
@@ -66,9 +70,9 @@ static void XMLCALL start(void*,const char *tag,const char **attrs) {
     path.emplace_back(tag);
     auto n=path.size();
     const string &t=path.back();
-    if(n==1){require(t=="PubmedArticleSet");seenRoot=true;}
+    if(n==1){require(t=="PubmedArticleSet","root element");seenRoot=true;}
     if(n==2){
-        require(t=="PubmedArticle"||t=="DeleteCitation"||t=="PubmedBookArticle");
+        require(t=="PubmedArticle"||t=="DeleteCitation"||t=="PubmedBookArticle","record element");
         kind=t; mask=kind=="PubmedArticle"?1:(kind=="DeleteCitation"?0:2048);
         id.clear();abstractText.clear();sections.clear();abstractSize=0;
     }
@@ -90,13 +94,13 @@ static void XMLCALL start(void*,const char *tag,const char **attrs) {
         for(;*attrs;attrs+=2) if(string(attrs[0])=="RefType")setFlag(rel,attrs[1]);
 }
 static void XMLCALL chars(void*,const char *s,int n){
-    if(fieldDepth){require(field.size()+n<16000000);field.append(s,n);}
+    if(fieldDepth){require(field.size()+n<16000000,"field size");field.append(s,n);}
 }
 static void XMLCALL finish(void*,const char*){
     auto n=path.size();
     if(fieldDepth==int(n)){
         if(path.back()=="PMID"){
-            require(id.empty());id=field;
+            require(id.empty(),"duplicate primary PMID");id=field;
             if(kind=="DeleteCitation")emit();
         }else if(path.back()=="PublicationType"){
             setFlag(pt,field=="Retraction of Publication"?"Retraction Notice":field);
@@ -104,12 +108,12 @@ static void XMLCALL finish(void*,const char*){
             if(field.find_first_not_of(" \t\r\n")!=string::npos)mask|=2;
             if(sectionAware){
                 abstractSize+=field.size()+fieldLabel.size()+fieldCategory.size()+3;
-                require(abstractSize<16000000);
+                require(abstractSize<16000000,"section size");
                 sections.push_back({fieldLabel,fieldCategory,field});
             }else{
                 if(!abstractText.empty())abstractText+=' ';
                 abstractText+=field;
-                require(abstractText.size()<16000000);
+                require(abstractText.size()<16000000,"abstract size");
             }
         }
         fieldDepth=0;
@@ -118,23 +122,27 @@ static void XMLCALL finish(void*,const char*){
     path.pop_back();
 }
 static void XMLCALL noEntity(void*,const XML_Char*,int,const XML_Char*,int,
-             const XML_Char*,const XML_Char*,const XML_Char*,const XML_Char*){require(false);}
+             const XML_Char*,const XML_Char*,const XML_Char*,const XML_Char*){require(false,"entity declaration");}
 int main(int argc,char **argv){
     sectionAware=argc==3 && string(argv[1])=="--section-aware";
-    require(argc==2 || sectionAware);
+    require(argc==2 || sectionAware,"arguments");
     auto xml=XML_ParserCreate(nullptr);
-    require(xml!=nullptr);
+    require(xml!=nullptr,"XML allocation");
     XML_SetElementHandler(xml,start,finish);
     XML_SetCharacterDataHandler(xml,chars);
     XML_SetEntityDeclHandler(xml,noEntity);
     gzFile f=gzopen(argv[sectionAware?2:1],"rb");
-    require(f!=nullptr && !gzdirect(f));
+    require(f!=nullptr && !gzdirect(f),"gzip header");
     char buf[65536];
     for(;;){
         int n=gzread(f,buf,sizeof(buf));
-        require(n>=0 && XML_Parse(xml,buf,n,n==0)==XML_STATUS_OK);
+        require(n>=0,"gzip read");
+        if(XML_Parse(xml,buf,n,n==0)!=XML_STATUS_OK){
+            if(sectionAware)fprintf(stderr,"XML error: %s\n",XML_ErrorString(XML_GetErrorCode(xml)));
+            require(false,"XML parse");
+        }
         if(!n)break;
     }
-    require(gzclose(f)==Z_OK && seenRoot && path.empty() && fflush(stdout)==0);
+    require(gzclose(f)==Z_OK && seenRoot && path.empty() && fflush(stdout)==0,"stream finalization");
     XML_ParserFree(xml);
 }

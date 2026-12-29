@@ -6,6 +6,8 @@ Raw XML and derived events remain in a temporary private directory.
 """
 import argparse
 import hashlib
+import gzip
+import re
 import json
 from pathlib import Path
 import tempfile
@@ -52,6 +54,15 @@ def probe(exe, folder, group, filename):
                         "--max-filesize", "30000000", "--output",
                         str(folder / (filename + suffix)), url + suffix], check=True)
     receipt = scan.capture(folder, filename)
+    with gzip.open(folder / filename) as stream:
+        header = stream.read(65536)
+    declaration = re.search(rb"<!DOCTYPE\s+([A-Za-z0-9_:.-]+)", header)
+    root = re.search(rb"<(PubmedArticleSet|PubMedArticleSet)(?:\s|>)", header)
+    schema = dict(doctype=declaration.group(1).decode("ascii") if declaration else None,
+                  root_hint=root.group(1).decode("ascii") if root else None,
+                  entity_declaration=bool(re.search(rb"<!ENTITY\s", header)))
+    print(json.dumps(dict(receipt, namespace=NAMESPACE, source=url, schema=schema),
+                     sort_keys=True), flush=True)
     data, counts = ingest.project_file(exe, folder / filename, section_aware=True)
     expected, independent_counts = independent_projection(folder / filename)
     if data != expected or counts != independent_counts:
