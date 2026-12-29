@@ -21,6 +21,16 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Fetch the pinned LibLib registry
+        uses: actions/checkout@v4
+        with:
+          repository: Svyable/LibLib
+          ref: 1390d9e7af4d1d32acbee8493028eaf5631b1091
+          path: .pinned-liblib
+          persist-credentials: false
+          sparse-checkout: LibLib
+      - name: Verify exact funding allocation bounds and independent replay
+        run: LIBLIB_ROOT="$PWD/.pinned-liblib" bash bridge/network/verify.sh
       - name: Full Std-only Lake build
         run: lake build
       - name: Explicit warning-fatal source and synthetic tests
@@ -177,14 +187,6 @@ jobs:
           PY
       - name: Independent fresh transitive kernel replay
         run: lake env leanchecker --fresh --verbose FraudLibTest
-      - name: Fetch the pinned LibLib registry
-        uses: actions/checkout@v4
-        with:
-          repository: Svyable/LibLib
-          ref: 1390d9e7af4d1d32acbee8493028eaf5631b1091
-          path: .pinned-liblib
-          persist-credentials: false
-          sparse-checkout: LibLib
       - name: Verify LibLib bridge and snapshot at the exact revision
         run: |
           set -euo pipefail
