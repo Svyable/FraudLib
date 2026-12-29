@@ -7,6 +7,24 @@ on:
 permissions:
   contents: read
 jobs:
+  pooling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Check pooled means and endpoint logic with fresh kernel replay
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          bash observatory/registry/verify.sh
   proof:
     runs-on: ubuntu-latest
     timeout-minutes: 20
