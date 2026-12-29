@@ -31,9 +31,7 @@ def summarize():
         print('PAIR',json.dumps(v))
     b=''.join('\t'.join(map(str,r))+'\n' for r in manifest).encode()
     print('MANIFEST',sha(b))
-    encoded=base64.b64encode(zlib.compress(b,9)).decode()
-    for i in range(0,len(encoded),2000):
-        print('BATCH',i,encoded[i:i+2000])
+    assert sha(b)=='da26ae6486e1e5d4ed80e41ba6810548f143b67145223d8e43b834bd60a04882'
 
 def fetch(url):
     r=requests.get(url,timeout=40)
@@ -76,7 +74,7 @@ def replay():
             images.append(im)
     if len(images)>=2:
         check('PDF',*images[-2:])
-    for key in ['P30CA023108','U01CA196386','R01LM012371','R01CA200994']:
+    for key in ['P30CA023108','U01CA196386']:
         try:
             a=json.loads(fetch('https://api.usaspending.gov/api/v2/awards/ASST_NON_'+key+'_075/'))
             print('AWARD',key,a['description'][:100],a['recipient']['recipient_name'],a['total_obligation'],a['period_of_performance'])
@@ -85,9 +83,54 @@ def replay():
     r=requests.post('https://api.reporter.nih.gov/v2/publications/search',json={'criteria':{'pmids':[31765385]},'limit':500},timeout=45)
     print('NIH',r.status_code,r.text[:900])
     if r.ok:
-        print('LINKS',[(x.get('coreproject'),x.get('appl_id')) for x in r.json()['results']])
+        print('LINKS',[(x.get('coreproject'),x.get('applid')) for x in r.json()['results']])
+
+
+def read_curves():
+    # First 13 post-baseline monthly steps. The late tails overlap.
+    # Published at-risk rows, NEJMoa1504030 Fig 1A and 1C, N, I, N+I.
+    counts=[[[316,292,271,177,170,160,147,136,132,124,106,86,50,38],[315,285,265,137,118,95,77,68,63,54,47,42,24,17],[314,293,275,219,208,191,173,164,163,151,137,116,65,54]],[[208,192,178,108,105,98,88,80,76,74,63,50,31,24],[202,183,166,82,72,59,44,39,35,31,26,22,12,8],[210,195,181,142,134,123,112,106,105,96,88,79,42,36]]]
+    for g,group in enumerate(counts):
+        url='https://journals.plos.org/plosone/article/figure/image?size=original&id=10.1371/journal.pone.0224137.g00'+str(8+g)
+        t=fetch(url)
+        assert sha(t)==['f67d1c840666149572baff445e7c81b44d467d1a5fbfa321ecdb33cd809cf2da','7a3a0697319b00dbe0680746f9f4448b695caff36ef5e6dae90f9bb90e61d4c0'][g]
+        for label,im in [('TIFF',Image.open(io.BytesIO(t))),('PDF',Image.open(f'fig-00{2+g}.png'))]:
+            x=np.asarray(im.convert('RGB')).astype(int)
+            assert im.size==(1909,1229)
+            def bar(l,r,top,bottom):
+                line=x[top:bottom,l:r].mean((1,2))
+                idx=np.where(line<140)[0]
+                print('ANCHOR',label,top+idx)
+                return float(np.median(idx)+top)
+            one=bar(222,260,0,150)
+            zero=bar(1840,1880,1000,1110)
+            for c,row in enumerate(group):
+                observed=[]
+                for m in range(1,14):
+                    xc=round(201+81*(m+.5))
+                    window=x[:1120,xc-12:xc+13]
+                    ink=window[:,:,c]-np.delete(window,c,axis=2).max(2)>60
+                    pos=np.where(ink.sum(1)>16)[0]
+                    observed.append(round((zero-np.median(pos))/(zero-one),5) if len(pos) else None)
+                errors=[abs(o-n/row[0]) for o,n in zip(observed,row[1:]) if o is not None]
+                print('CURVE',g,label,c,observed,len(errors),max(errors,default=None))
+
+def audit():
+    data=zlib.decompress(base64.b64decode(Path(__file__).with_name('papers.tsv.zlib.b64').read_text()))
+    assert sha(data)=='da26ae6486e1e5d4ed80e41ba6810548f143b67145223d8e43b834bd60a04882'
+    records=[l.split('\t') for l in data.decode().splitlines()]
+    old={l.split()[0] for l in Path('evidence/nih-screen/cohort.tsv').read_text().splitlines()}
+    assert len(set(r[0] for r in records)-old)==len(records)==1200
+    assert sum(bool(r[4]) for r in records)==1143
+    assert sum(len(r[4].split(',')) for r in records if r[4])==6609
+    assert sum(int(r[5]) for r in records)==21523
+    for n in [50,100,250,500,1000]:
+        sub=[r for r in records if int(r[2])>=n and r[4]]
+        print('COVERAGE',n,len(sub),sum(len(r[4].split(',')) for r in sub))
 
 if __name__=='__main__':
+    audit()
     if Path('measurements/results.jsonl').exists():
         summarize()
     replay()
+    read_curves()
