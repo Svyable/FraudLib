@@ -62,6 +62,20 @@ def check_page(page, url, path, width):
         assert not errors, errors
         return
     if path == "recovery.html":
+        import json
+        expect(page.locator("#eligible")).to_contain_text("952 of 3,323")
+        expect(page.locator("#bounds")).to_contain_text("960 to 1,028")
+        page.check("#requirePM")
+        expect(page.locator("#eligible")).to_contain_text("486 of 2,084")
+        page.select_option("#horizon","730")
+        expect(page.locator("#eligible")).to_contain_text("695 of 2,005")
+        page.locator("#horizons summary").click()
+        with page.expect_download() as download:
+            page.click("#exportFollow")
+        receipt = json.loads(download.value.path().read_text())
+        assert receipt['strict'] and receipt['horizon'] == 730
+        assert len(receipt['selected']) == 2108
+        assert receipt['observed'] == 722 and receipt['unknown'] == 94
         expect(page.locator("#median")).to_have_text("273 days")
         expect(page.locator("#auditResult")).to_contain_text("64 notice IDs")
         page.select_option("#limit","All")
