@@ -1,0 +1,27 @@
+name: NIH figure reproducibility
+on:
+  pull_request:
+    paths: ['evidence/nih-screen/**', '.github/workflows/nih-screen.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet numpy==2.2.6 opencv-python-headless==4.12.0.88 requests==2.32.5
+      - run: python -u evidence/nih-screen/measure.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: measurements
+          path: measurements/
+          retention-days: 30
