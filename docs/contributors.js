@@ -21,7 +21,61 @@ function tally(data,role) {
  }
  return Array.from(groups,([name,works])=>({name,works})).sort((a,b)=>b.works.size-a.works.size||a.name.localeCompare(b.name,'en'))
 }
-if(typeof module!=='undefined')module.exports={roles,tally}
+// BioFors pair availability is not random sampling. These are sharp
+// identification bounds conditional on precision/recall being defined,
+// with no information about any missing pair's truth or prediction.
+const countKeys=['TP','FP','FN','TN','missing']
+function safeSum(values){
+ if(values.some(v=>!Number.isSafeInteger(v)||v<0))throw Error('Invalid benchmark counts')
+ const n=values.reduce((a,b)=>a+b,0)
+ if(!Number.isSafeInteger(n))throw Error('Benchmark count overflow')
+ return n
+}
+function fraction(num,den){return den===0?null:{num,den}}
+function metricBounds(tp,errors,missing){
+ const observedDen=safeSum([tp,errors]), fullDen=safeSum([observedDen,missing])
+ return {
+  observed:fraction(tp,observedDen),
+  lower:fraction(tp,fullDen),
+  upper:fraction(safeSum([tp,missing]),fullDen),
+  // When no observed denominator exists, some completions leave
+  // the metric undefined even if its conditional interval is [0,1].
+  mayBeUndefined:observedDen===0,
+ }
+}
+function summarizeBenchmark(benchmark){
+ if(!benchmark||typeof benchmark!=='object'||Array.isArray(benchmark)||!Object.hasOwn(benchmark,'All'))
+  throw Error('Missing benchmark aggregate')
+ const entries=Object.entries(benchmark)
+ const categories=entries.filter(([name])=>name!=='All')
+ if(!categories.length)throw Error('Missing benchmark categories')
+ for(const [name,row] of entries){
+  if(!name||!row||typeof row!=='object'||Array.isArray(row)||countKeys.some(k=>!Object.hasOwn(row,k)||!Number.isSafeInteger(row[k])||row[k]<0))
+   throw Error('Invalid benchmark counts')
+  safeSum(countKeys.map(k=>row[k]))
+ }
+ for(const k of countKeys)
+  if(safeSum(categories.map(([,row])=>row[k]))!==benchmark.All[k])throw Error('Benchmark categories do not reconcile')
+ const summary=([name,row])=>{
+  const observed=safeSum([row.TP,row.FP,row.FN,row.TN]), total=safeSum([observed,row.missing])
+  return {...row,name,observed,total,coverage:fraction(observed,total),missingFraction:fraction(row.missing,total),
+   precision:metricBounds(row.TP,row.FP,row.missing),recall:metricBounds(row.TP,row.FN,row.missing)}
+ }
+ return [summary(['All',benchmark.All]),...categories.map(summary)]
+}
+function percent(r){return r===null?'Unavailable':(100*r.num/r.den).toFixed(2)+'%'}
+function boundPercent(r,upper){
+ if(r===null)return 'Unavailable'
+ const den=BigInt(r.den), units=BigInt(r.num)*10000n
+ const rounded=(units+(upper?den-1n:0n))/den
+ return String(rounded/100n)+'.'+String(rounded%100n).padStart(2,'0')+'%'
+}
+function interval(metric){
+ if(metric.lower===null)return 'Unavailable (denominator zero in every completion)'
+ const bounds=boundPercent(metric.lower,false)+'–'+boundPercent(metric.upper,true)
+ return bounds+(metric.mayBeUndefined?' (if defined; some completions undefined)':'')
+}
+if(typeof module!=='undefined')module.exports={roles,tally,summarizeBenchmark,metricBounds,boundPercent,percent,interval}
 if(typeof document!=='undefined'){
  const $=id=>document.getElementById(id),root=$('main')
  const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -44,8 +98,23 @@ if(typeof document!=='undefined'){
  '<h2>Coverage &amp; amendments</h2><p>Named and community reports come from selected Frontiers notices. The 45 notices include 42 work groups after matching titles without leading correction and retraction prefixes. Other examples are documented individually. Names follow the publications. The sample is selective and does not measure worldwide performance.</p><p>Independent reproduction and preservation include disclosed project credits. Project and team credits are never silently assigned to individuals. No misconduct allegation, upload or screening flag earns a credit. A superseding record can withdraw specific credits without erasing their sources.</p><p>'+link('https://github.com/Svyable/FraudLib/blob/main/contributors/README.md','Submit a documented amendment')+'</p>'
  }
  function benchmark(){
- root.innerHTML='<h2>How well does the detector work?</h2><p>BioFors external duplication detection · available subset · pair classification. This task compares separate panels within source papers. It does not measure accuracy on the PLOS whole-figure collection.</p><div class=tile style="overflow:auto"><table><tr><th>Category</th><th>Pairs</th><th>Precision</th><th>Recall</th><th>Missing</th></tr>'+
- Object.entries(data.benchmark).map(([k,z])=>'<tr><td>'+esc(k)+'</td><td>'+fmt(z.TP+z.FP+z.FN+z.TN)+'</td><td>'+(100*z.TP/(z.TP+z.FP)).toFixed(1)+'%</td><td>'+(100*z.TP/(z.TP+z.FN)).toFixed(1)+'%</td><td>'+fmt(z.missing)+'</td></tr>').join('')+'</table></div><p class=note>80 true positives, 159 false positives and 328 missed positives. The archive download quota interrupted retrieval. Missing pairs were excluded. This partial test is neither random nor a pixel-level localization benchmark.</p><p>ORB feature matching and a geometric consistency test identify candidate overlaps. Letters, graphs and scale bars can match. Only source review can establish what was actually compared.</p>'+link('https://github.com/vimal-isi-edu/BioFors/tree/19a2b9b10471d4ca053a457978cfe03ea9c8c8eb','BioFors annotations, Sabir et al.')
+ let rows
+ try{rows=summarizeBenchmark(data.benchmark)}catch{
+  root.textContent='Benchmark unavailable: the source counts are missing, invalid or do not reconcile.'
+  return
+ }
+ const all=rows[0]
+ const coverageBar=r=>r.coverage===null?'': '<meter aria-label="'+esc(r.name)+' observed pair coverage" min="0" max="'+r.total+'" value="'+r.observed+'" style="display:block;width:100%;height:24px">'+percent(r.coverage)+'</meter>'
+ const metricCard=(name,metric)=>'<div class=tile><strong>'+name+'</strong><p>Observed: <b>'+percent(metric.observed)+'</b></p><p>Full-frame identification bounds: <b>'+interval(metric)+'</b></p>'+
+   (metric.lower===null?'':'<small>Exact endpoints: '+fmt(metric.lower.num)+' / '+fmt(metric.lower.den)+' and '+fmt(metric.upper.num)+' / '+fmt(metric.upper.den)+'</small>')+'</div>'
+ root.innerHTML='<h2>How well does the detector work?</h2><p>BioFors external duplication detection · pair classification. This task compares separate panels within source papers. It does not measure accuracy on the PLOS whole-figure collection.</p>'+
+ '<section class=tile aria-labelledby=coverage-heading><h3 id=coverage-heading>Coverage of the benchmark frame</h3><p><strong>'+fmt(all.observed)+' / '+fmt(all.total)+'</strong> pairs processed ('+percent(all.coverage)+')</p>'+coverageBar(all)+
+ '<p><b>'+fmt(all.missing)+' missing pairs ('+percent(all.missingFraction)+')</b> · missing is not negative.</p></section>'+
+ '<p class=note>Available images were not randomly sampled: archive retrieval was interrupted by quota. Observed accuracy measures only processed pairs. Full-frame bounds make no assumptions about labels or predictions for missing pairs; they are sharp identification bounds, not statistical confidence intervals. The percentages are rounded outward; exact fractions remain visible.</p>'+
+ rows.map(r=>'<section class=tile><h3>'+esc(r.name==='All'?'All categories (aggregate)':r.name)+'</h3><p>'+fmt(r.observed)+' observed · '+fmt(r.missing)+' missing · '+percent(r.coverage)+' coverage</p>'+coverageBar(r)+
+ '<p>True positives: <b>'+fmt(r.TP)+'</b> · False positives: <b>'+fmt(r.FP)+'</b> · Missed positives: <b>'+fmt(r.FN)+'</b> · True negatives: <b>'+fmt(r.TN)+'</b></p>'+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px">'+metricCard('Precision',r.precision)+metricCard('Recall',r.recall)+'</div></section>').join('')+
+ '<p class=note>All is the aggregate of the four categories, not another independent category. Each missing pair can be any of the four outcomes. Two extremes attain each metric separately; they need not be simultaneous. A zero observed denominator is unavailable, not 0%; full-frame bounds are conditional on the metric being defined.</p><p>ORB feature matching and a geometric consistency test identify candidate overlaps. Letters, graphs and scale bars can match. Only source review can establish what was actually compared.</p>'+link('https://github.com/vimal-isi-edu/BioFors/tree/19a2b9b10471d4ca053a457978cfe03ea9c8c8eb','BioFors annotations, Sabir et al.')
  }
  async function papers(){
  root.textContent='Opening the figure index…'

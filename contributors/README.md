@@ -18,4 +18,40 @@ The public paper file contains titles, article and figure identifiers, topics, P
 
 The ORB screen uses up to 300 features per image. It proposes pairs with at least four feature matches at Hamming distance at most 16 via four 16-bit bands, skipping buckets larger than 256. It fits a similarity transform to mutual matches within distance 34 and requires five inliers with at least 110 pixels of hull area on both sides. Overcrowded bins, textureless images, text and composite layouts limit transfer to published figures. The BioFors pair test uses only external duplication test pairs with both images available. Labels match either ordering. Missing images do not count as negative examples. This is a partial pair-classification test, not a segmentation benchmark. The 122 source folders were determined by availability and not randomly sampled.
 
-Run `node --test contributors/test.cjs` from the repository root.
+## Benchmark availability and sharp identification bounds
+
+The benchmark tab reconciles each confusion-matrix count in the aggregate
+`All` row with the sum of the four disjoint category rows. It reports processed
+pairs and missing pairs relative to their total, and observed precision and
+recall only when the respective denominator is positive. The aggregate is not
+an extra category.
+
+Let T be observed true positives, E the observed false positives (precision)
+or false negatives (recall), and M the number of unavailable pairs. If the
+missing outcomes and predictions are entirely unconstrained, every completion
+has the form (T+x)/(T+E+x+y), where x,y are nonnegative integers and x+y≤M.
+The remaining missing pairs may be in either non-denominator outcome.
+
+When T+E+M>0, conditional on a positive completed denominator, the exact bounds
+are T/(T+E+M) and (T+M)/(T+E+M). The lower bound follows by decreasing the
+numerator to T and increasing the denominator to T+E+M; all M relevant errors
+attain it. The upper bound follows by first removing y from the denominator,
+then increasing x to M (the resulting fraction increases weakly with x);
+all M true positives attain it. Precision and recall attain these endpoints
+separately, not necessarily jointly. The UI shows exact fractions and rounds
+lower percentages down and upper percentages up. If T+E=0, the observed
+metric is undefined; when M>0 the conditional identification interval is
+[0,1], and some completions also leave it undefined. If T+E+M=0, no completion
+defines the metric.
+
+These are worst-case identification bounds for finite-frame missingness, not
+confidence intervals, representative estimates, or performance guarantees on
+other corpora. The available images were selected by retrieval availability,
+not random sampling. Missing pairs are neither negative examples nor evidence
+of detection quality. The observed metric and bounds cannot authenticate
+individual images.
+
+Run `node --test contributors/test.cjs` and `python3 contributors/test_ui.py`
+(with Playwright and Chromium) from the repository root. Exhaustive small
+integer assignments independently check both endpoints and undefined
+completions, alongside reconciliation against the actual aggregate.
