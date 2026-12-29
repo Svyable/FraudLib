@@ -194,6 +194,13 @@ def check_page(page, url, path, width):
         if width < 500:
             assert link.bounding_box()["height"] >= 43, link.inner_text()
     if path == "":
+        page.locator('[data-jump="Open"]').click()
+        expect(page.locator(".paper:visible")).to_have_count(4)
+        page.locator('[data-view="Correction"]').click()
+        expect(page.locator(".paper:visible")).to_have_count(3)
+        expect(page.locator(".paper:visible .events a")).to_have_count(4)
+        page.locator('[data-view="All"]').click()
+        expect(page.locator(".paper:visible")).to_have_count(9)
         page.locator('[data-example="ok"]').click()
         expect(page.locator("#verdict")).to_have_text("Compatible under assumptions")
         page.locator('[data-example="bad"]').click()

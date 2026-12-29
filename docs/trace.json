@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-29",
+  "source": "https://www.govinfo.gov/content/pkg/FR-2024-06-04/html/2024-12167.htm",
+  "source_sha256": "546c0b17d942465bdc69098610acb1513cb79e636ddebd649d8d932348078fb7",
+  "catalog": "Crossref / The Center For Scientific Integrity, Retraction Watch",
+  "revision": "8dba7893f97ff393b4920bb56395bc2cc54d3306",
+  "screened": 69523,
+  "pubmed": {
+    "38854442": {
+      "CommentOn": [
+        "16116342",
+        "23448245"
+      ],
+      "doi": "",
+      "notice": false,
+      "retracted": false
+    },
+    "16116342": {
+      "CommentIn": [
+        "38854442"
+      ],
+      "doi": "10.1097/01.fjc.0000175438.94906.a0",
+      "notice": false,
+      "retracted": false
+    },
+    "23448245": {
+      "CommentIn": [
+        "38854442"
+      ],
+      "RetractionIn": [
+        "40178493"
+      ],
+      "doi": "10.2217/nnm.12.200",
+      "notice": false,
+      "retracted": true
+    },
+    "40178493": {
+      "RetractionOf": [
+        "23448245"
+      ],
+      "doi": "10.1080/17435889.2025.2488633",
+      "notice": true,
+      "retracted": false
+    }
+  },
+  "catalogHits": {
+    "16116342": [
+      "47728"
+    ],
+    "23448245": []
+  },
+  "noticeDOIs": {
+    "16116342": "10.1097/FJC.0000000000001471",
+    "23448245": "10.1080/17435889.2025.2488633"
+  }
+}
