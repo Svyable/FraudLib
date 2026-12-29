@@ -2,6 +2,8 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 import daily
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 class RefreshTests(unittest.TestCase):
     @classmethod
@@ -18,6 +20,34 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(after['failure'],'TimeoutError')
         self.assertNotIn('failure',before)
         self.assertNotIn('retained',daily.replace('cihr',after,lambda _:deepcopy(before)))
+
+    def test_staged_failure_and_recovery(self):
+        old=self.feeds['ukri']
+        state=dict(ukri=old,cihr=self.feeds['cihr'])
+        def source(key):
+            if key=='ukri':
+                raise TimeoutError('request body')
+            return self.feeds[key]
+        with TemporaryDirectory() as td:
+            root=Path(td)
+            with patch.object(daily,'fetch',side_effect=source):
+                result=dict(daily.stage(root,k) for k in state)
+            self.assertFalse((root/'ukri').exists())
+            daily.apply_staged(root,result,state)
+            self.assertEqual(state['ukri']['failure'],'TimeoutError')
+            self.assertEqual(state['ukri']['checked'],old['checked'])
+            self.assertEqual(state['ukri']['grants'],old['grants'])
+            self.assertNotIn('retained',state['cihr'])
+            with patch.object(daily,'fetch',return_value=old):
+                daily.apply_staged(root,dict([daily.stage(root,'ukri')]),state)
+            self.assertNotIn('retained',state['ukri'])
+            self.assertNotIn('failure',state['ukri'])
+
+    def test_staged_outage_stops_release(self):
+        with TemporaryDirectory() as td:
+            with self.assertRaisesRegex(ValueError,'all sources failed'):
+                daily.apply_staged(Path(td),dict.fromkeys(daily.FEEDS,'TimeoutExpired'),
+                                   self.feeds.copy())
 
     def test_bad_budget_and_roles(self):
         for key,val in [('amount','123.001'),('currency','GBP'),('people',[dict(id='P',name='Hidden',role='PI')])]:

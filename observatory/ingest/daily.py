@@ -112,9 +112,33 @@ def replace(k, prev, producer):
         new['previousCount'] = size
         return new
     except Exception as exc:
-        # Keep failures visible without leaking request bodies into the public report.
-        print('::warning::Retaining', k, 'after', type(exc).__name__, flush=True)
-        return dict(prev, retained=utc(), failure=type(exc).__name__)
+        return retain(k,prev,type(exc).__name__)
+
+def retain(k,prev,kind):
+    # Expose only the exception class. Bodies and private paths stay out of Pages.
+    print('::warning::Retaining',k,'after',kind,flush=True)
+    return dict(prev,retained=utc(),failure=kind)
+
+def stage(directory,k):
+    path=directory/k
+    try:
+        with path.open('w',encoding='utf-8') as dest:
+            json.dump(fetch(k),dest,ensure_ascii=False)
+        print(k,'staged',flush=True)
+        return k,None
+    except Exception as exc:
+        path.unlink(missing_ok=True)
+        # Do not retain tracebacks and their potentially large source buffers.
+        return k,type(exc).__name__
+
+def apply_staged(directory,results,previous):
+    def load(k):
+        with (directory/k).open(encoding='utf-8') as src:
+            return json.load(src)
+    for k,kind in results.items():
+        previous[k]=(retain(k,previous[k],kind) if kind else replace(k,previous[k],load))
+    require(any('retained' not in previous[k] for k in results),
+            'all sources failed, retain deployment')
 
 NCBI = Lock()
 BULK = Lock()
@@ -181,23 +205,13 @@ def main():
         # Collect before decoding the previous release. Bulk archive readers run one
         # at a time. Keep failures isolated and never write intermediate raw files to docs.
         with tempfile.TemporaryDirectory() as td:
-            def stage(k):
-                try:
-                    with (Path(td)/k).open('w') as dest:
-                        json.dump(fetch(k),dest,ensure_ascii=False)
-                    print(k,'staged',flush=True)
-                except Exception as error:
-                    (Path(td)/k).unlink(missing_ok=True)
-                    print('::warning::',k,type(error).__name__,flush=True)
-            def load(k):
-                with (Path(td)/k).open() as src:
-                    return json.load(src)
+            directory=Path(td)
+            order=('ukri','cihr','eu','nih','kaken','nhmrc','snsf','rw')
+            require(set(order)==set(FEEDS) and len(order)==len(FEEDS),'refresh order incomplete')
             with ThreadPoolExecutor(max_workers=5) as pool:
-                list(pool.map(stage,('ukri','cihr','eu','nih','kaken','nhmrc','snsf','rw')))
+                results=dict(pool.map(lambda k:stage(directory,k),order))
             updated=read(payload)['feeds']
-            for k in FEEDS:
-                updated[k]=replace(k,updated[k],load)
-            require(any('retained' not in d for d in updated.values()), 'all sources failed, retain deployment')
+            apply_staged(directory,results,updated)
             write(args.out, updated)
             del updated
     for k,d in read(args.out.read_bytes())['feeds'].items():
