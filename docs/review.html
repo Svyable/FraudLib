@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review planner · FraudLib</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:#112f3a;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main,nav{max-width:1160px;margin:auto;padding:0 5%}
+header{background:#112f3a;color:white;padding:18px 0}
+nav,.controls,.line{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+nav strong{font: bold 24px Georgia;margin-right:auto}
+nav a{color:#bcebdc}a{color:#006855;text-underline-offset:4px}
+main{padding-block:36px}
+small,label{font:bold 12px/1.5 system-ui;text-transform:uppercase;letter-spacing:.08em;color:#236a60}
+h1,h2{font:normal clamp(35px,5vw,60px)/1.08 Georgia;margin:10px 0;letter-spacing:-.035em}
+h2{font-size:30px}p{max-width:80ch;margin:12px 0;color:#445d65}
+select,input,button{font:16px system-ui;padding:11px;border:1px solid #abc1be;border-radius:7px;background:white;color:inherit;max-width:100%;display:block}
+label{min-width:0}input{width:135px}button{background:#086859;color:white;cursor:pointer}
+.controls{align-items:end;margin:24px 0}
+section{background:white;border:1px solid #d5dfdb;border-radius:14px;padding:clamp(14px,3vw,30px);margin:18px 0}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.line{justify-content:space-between}
+.track{height:13px;background:#eaf0ed;margin:5px 0 15px;border-radius:3px;overflow:hidden}
+i{display:block;height:100%;background:#137968}
+aside{border-left:3px solid #bf732a;padding-left:18px}
+aside strong{font:normal 34px Georgia}
+.scroll{overflow:auto;max-height:550px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid #e4ece8}
+th{position:sticky;top:0;background:#eef4f1;z-index:1}td:first-child,th:first-child{text-align:left;white-space:normal;min-width:150px}
+.spark{display:inline-block;width:112px;background:linear-gradient(to right,transparent 49.5%,#95aaa6 49.5% 50.5%,transparent 50.5%);height:13px;margin-right:10px}
+tbody tr:hover{background:#f5faf7}
+@media(max-width:740px){.grid{grid-template-columns:1fr}nav strong{width:100%}nav{font-size:14px}.controls label:first-child{width:100%}select{width:100%}}
+</style></head>
+<body><header><nav><strong>FraudLib</strong><a href="observatory.html">Observatory</a><a href="network.html">Funding network</a><a href="https://github.com/Svyable/FraudLib/tree/main/observatory/global">Methods</a></nav></header>
+<main><small>OpenAlex &nbsp; / &nbsp; Medicine &nbsp; / &nbsp; Published 2015–20</small>
+<h1>Where should review time go?</h1>
+<p>Compare indexed retraction flags with a worldwide benchmark. Then distribute limited checks across the flagged records to estimate how many have a matching publisher notice.</p>
+<div id="status" role="status">Reading the December 2026 snapshot…</div>
+<div id="desk" hidden>
+<div class="controls">
+<label>Affiliation<select id="place"></select></label>
+<label>Group by<select id="axis"><option value="field">Medical subfield</option><option value="year">Publication year</option></select></label>
+<label>Review slots<input id="slots" type="number" min="0" step="1" max="1000000" value="100"></label>
+<button id="save">Export analysis ↓</button></div>
+<section><small>01 &nbsp; / &nbsp; Benchmark</small><h2 id="title"></h2>
+<div class="grid"><div id="bars"></div><aside id="gap"></aside></div>
+<p>Each article counts in every affiliated country. Worldwide counts include the selected group. Coverage, reporting and follow-up differ. Neither the gap nor a flag establishes misconduct.</p></section>
+<section><small>02 &nbsp; / &nbsp; Review design</small><h2 id="plan"></h2>
+<p id="precision" aria-live="polite"></p>
+<p>Each slot buys one complete check at equal cost. Obtain a deduplicated list matching these counts first. Draw uniformly without replacement within each group, independently across groups. This snapshot contains aggregates only.</p></section>
+<section><small>03 &nbsp; / &nbsp; Evidence</small><h2>Which groups drive the gap?</h2>
+<p>Largest absolute differences first. Bars show fewer (teal) or more (ochre) flags than expected at worldwide group rates. Scroll for all columns.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Group counts and review targets"><table>
+<thead><tr><th id="group"></th><th>Articles</th><th>Flags</th><th>Expected</th><th>Flags − expected</th><th>Checks</th></tr></thead>
+<tbody id="rows"></tbody></table></div></section>
+<p>Frozen 29 December 2026. The JSON export includes counts, review targets and query receipts. Field and year are separate breakdowns. Small counts can produce unstable comparisons.</p>
+<a href="https://github.com/Svyable/FraudLib/blob/main/observatory/global/REVIEW.md">Read the design, assumptions and worked example ↗</a>
+</div></main><script src="review-model.js"></script><script src="review.js"></script></body></html>

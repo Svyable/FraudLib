@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,25 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "review.html":
+        import json
+        expect(page.locator("#plan")).to_contain_text("100 checks across 37 groups")
+        with page.expect_download() as download:
+            page.locator("#save").click()
+        result = json.loads(download.value.path().read_text())
+        assert sum(x["checks"] for x in result["rows"]) == 100
+        page.locator("#slots").fill("1")
+        expect(page.locator("#plan")).to_contain_text("At least")
+        page.locator("#axis").select_option("year")
+        expect(page.locator("tbody tr")).to_have_count(6)
+        page.locator("#place").select_option("World")
+        page.locator("#slots").fill("5000")
+        expect(page.locator("#precision")).to_contain_text("0.00 records")
+        page.locator("#slots").fill("-1")
+        expect(page.locator("#save")).to_be_disabled()
+        assert not errors, errors
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        return
     if path == "pubmed-index.html":
         expect(page.locator("#metrics")).to_contain_text("Live PMIDs")
         for query,msg in [("1","eligible for checking"),("2","Absent in this snapshot"),
