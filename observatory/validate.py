@@ -65,5 +65,5 @@ print('Verified global rates, institutional IDs, NIH crosswalk and CMS aggregate
 if __name__ == "__main__":
     import subprocess
     import sys
-    for script in ("test_scan.py", "verify.py"):
+    for script in ("test_scan.py", "test_ingest.py", "verify.py"):
         subprocess.run([sys.executable, "-B", str(root.parent/"observatory"/"pubmed"/script)], check=True)

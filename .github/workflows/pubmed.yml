@@ -1,7 +1,12 @@
 name: PubMed baseline and daily updates
 on:
   push:
-    branches: [ingest/pubmed-baseline-26]
+    branches: [main, ingest/pubmed-baseline-26]
+    paths:
+      - 'observatory/pubmed/**'
+      - '.github/workflows/pubmed.yml'
+  schedule:
+    - cron: '47 18 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +24,7 @@ jobs:
           persist-credentials: false
       - run: |
           python3 -B observatory/pubmed/test_scan.py
+          python3 -B observatory/pubmed/test_ingest.py
           python3 -B observatory/pubmed/ingest.py plan
       - uses: actions/upload-artifact@v4
         with:
@@ -46,3 +52,18 @@ jobs:
           set -euo pipefail
           g++ -O3 -std=c++17 -Wall -Wextra -Werror observatory/pubmed/stream.cpp -lexpat -lz -o "$RUNNER_TEMP/stream"
           python3 -Bu observatory/pubmed/ingest.py stage ${{ matrix.lane }} "$RUNNER_TEMP/stream"
+  replay:
+    needs: stage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: nlm-inventory
+      - name: Rebuild in NLM order and publish only a complete view
+        run: |
+          set -euo pipefail
+          python3 -Bu observatory/pubmed/replay.py | tee -a "$GITHUB_STEP_SUMMARY"
