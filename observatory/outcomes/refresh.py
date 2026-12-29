@@ -1,0 +1,58 @@
+"""Public source replay. Emit only selected bibliographic and award fields."""
+import hashlib
+import json
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from datetime import datetime, timezone
+import xml.etree.ElementTree as ET
+
+PMIDS = [16338411,17110166,17483313,17485325,19038361,19595465,25840984,30928388]
+PROJECTS = ['R01GM072614','P30CA023168','R01NS090998']
+receipts = {}
+
+def capture(name, url, parse, body=None):
+    entry = {'url':url,'query':body,'utc':datetime.now(timezone.utc).isoformat()}
+    receipts[name] = entry
+    try:
+        req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
+            headers={'User-Agent':'FraudLib/1.0 (https://github.com/Svyable/FraudLib)',
+                     'Content-Type':'application/json'})
+        with urllib.request.urlopen(req,timeout=30) as f:
+            raw=f.read()
+        entry['sha256']=hashlib.sha256(raw).hexdigest()
+        entry['result']=parse(raw)
+    except Exception as ex:
+        entry['failure']=type(ex).__name__+' '+str(ex)[:150]
+    print(name,json.dumps(entry.get('result',entry.get('failure')),ensure_ascii=True),flush=True)
+
+def awards(raw):
+    d=json.loads(raw)
+    if d['meta']['total']>len(d['results']):
+        raise ValueError('incomplete page')
+    return [{k:r.get(k) for k in ['appl_id','project_num','fiscal_year','award_amount','award_notice_date','subproject_id','core_project_num']} |
+            {'org':(r.get('organization') or {}).get('org_name')} for r in d['results'] if not r.get('subproject_id')]
+
+def articles(raw):
+    return [{'pmid':a.findtext('MedlineCitation/PMID'),
+             'doi':a.findtext("PubmedData/ArticleIdList/ArticleId[@IdType='doi']"),
+             'grants':[g.text for g in a.findall('.//Grant/GrantID')],
+             'links':[(c.get('RefType'),c.findtext('PMID'),c.findtext('RefSource')) for c in a.findall('.//CommentsCorrections')]}
+            for a in ET.fromstring(raw).iter('PubmedArticle')]
+
+def europe(raw):
+    return [{k:r.get(k) for k in ('id','doi','commentCorrectionList','grantsList','pubTypeList')}
+            for r in json.loads(raw)['resultList']['result']]
+
+if __name__=='__main__':
+    ids=','.join(map(str,PMIDS))
+    capture('PubMed','https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id='+ids,articles)
+    capture('EuropePMC','https://www.ebi.ac.uk/europepmc/webservices/rest/search?'+urllib.parse.urlencode(dict(query='SRC:MED AND ('+' OR '.join('EXT_ID:'+str(i) for i in PMIDS)+')',format='json',resultType='core')),europe)
+    for core in PROJECTS:
+        time.sleep(2)
+        capture(core,'https://api.reporter.nih.gov/v2/projects/search',awards,
+                {'criteria':{'project_nums':['*'+core+'*'],'fiscal_years':list(range(2005,2021))},'limit':500})
+    Path('outcome-receipts.json').write_text(json.dumps(receipts,indent=2)+'\n')
+    if any('failure' in r or not r.get('result') for r in receipts.values()):
+        print('Incomplete source coverage. Review receipts before use.')
