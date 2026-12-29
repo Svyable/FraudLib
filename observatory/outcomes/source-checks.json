@@ -1,0 +1,464 @@
+{
+  "run": 52606668444,
+  "PubMed": [
+    {
+      "pmid": "16338411",
+      "doi": "10.1016/j.str.2005.08.018",
+      "grants": [
+        "R01 GM072614",
+        "1R01 GM072614-01A1",
+        "R01 GM072614-01A1"
+      ],
+      "links": [
+        [
+          "CommentIn",
+          "42100796",
+          "Fed Regist. 2026 May 5;91(86):24247-24249."
+        ]
+      ]
+    },
+    {
+      "pmid": "17110166",
+      "doi": "10.1016/j.bioeng.2006.09.004",
+      "grants": [
+        "R01 GM072614",
+        "1R01 GM072614-01A1",
+        "R01 GM072614-02"
+      ],
+      "links": [
+        [
+          "CommentIn",
+          "42100796",
+          "Fed Regist. 2026 May 5;91(86):24247-24249."
+        ]
+      ]
+    },
+    {
+      "pmid": "17483313",
+      "doi": "10.1158/0008-5472.CAN-07-0345",
+      "grants": [
+        "R01 GM072614",
+        "R01-GM072614"
+      ],
+      "links": [
+        [
+          "ErratumIn",
+          null,
+          "Cancer Res. 2013 Oct 15;73(20):6375"
+        ],
+        [
+          "CommentIn",
+          "42100796",
+          "Fed Regist. 2026 May 5;91(86):24247-24249."
+        ]
+      ]
+    },
+    {
+      "pmid": "17485325",
+      "doi": "10.2741/2338",
+      "grants": [
+        "R01-GM072614"
+      ],
+      "links": [
+        [
+          "CommentIn",
+          "42100796",
+          "Fed Regist. 2026 May 5;91(86):24247-24249."
+        ]
+      ]
+    },
+    {
+      "pmid": "19038361",
+      "doi": "10.1016/j.drudis.2008.10.008",
+      "grants": [
+        "R01-GM 072614"
+      ],
+      "links": [
+        [
+          "CommentIn",
+          "42100796",
+          "Fed Regist. 2026 May 5;91(86):24247-24249."
+        ]
+      ]
+    },
+    {
+      "pmid": "19595465",
+      "doi": "10.1016/j.tips.2009.06.001",
+      "grants": [
+        "R01-GM 072614"
+      ],
+      "links": [
+        [
+          "CommentIn",
+          "42100796",
+          "Fed Regist. 2026 May 5;91(86):24247-24249."
+        ]
+      ]
+    },
+    {
+      "pmid": "25840984",
+      "doi": "10.1158/0008-5472.CAN-14-3076",
+      "grants": [
+        "P30 CA023168"
+      ],
+      "links": [
+        [
+          "CommentIn",
+          "36561292",
+          "Fed Regist. 2022 Dec 16;87(241):77128-77129."
+        ]
+      ]
+    },
+    {
+      "pmid": "30928388",
+      "doi": "10.1016/j.expneurol.2019.03.015",
+      "grants": [
+        "R01 NS090998",
+        "R21 NS095321"
+      ],
+      "links": [
+        [
+          "CommentIn",
+          "37434991",
+          "Fed Regist. 2023 Jul 7;88(129):43363-43364."
+        ]
+      ]
+    }
+  ],
+  "EuropePMC": [
+    {
+      "id": "30928388",
+      "doi": "10.1016/j.expneurol.2019.03.015",
+      "links": [
+        [
+          "Comment in",
+          "37434991"
+        ]
+      ]
+    },
+    {
+      "id": "25840984",
+      "doi": "10.1158/0008-5472.can-14-3076",
+      "links": [
+        [
+          "Comment in",
+          "36561292"
+        ]
+      ]
+    },
+    {
+      "id": "19595465",
+      "doi": "10.1016/j.tips.2009.06.001",
+      "links": [
+        [
+          "Comment in",
+          "42100796"
+        ]
+      ]
+    },
+    {
+      "id": "19038361",
+      "doi": "10.1016/j.drudis.2008.10.008",
+      "links": [
+        [
+          "Comment in",
+          "42100796"
+        ]
+      ]
+    },
+    {
+      "id": "17485325",
+      "doi": "10.2741/2338",
+      "links": [
+        [
+          "Comment in",
+          "42100796"
+        ]
+      ]
+    },
+    {
+      "id": "17483313",
+      "doi": "10.1158/0008-5472.can-07-0345",
+      "links": [
+        [
+          "Erratum in",
+          null
+        ],
+        [
+          "Comment in",
+          "42100796"
+        ]
+      ]
+    },
+    {
+      "id": "17110166",
+      "doi": "10.1016/j.bioeng.2006.09.004",
+      "links": [
+        [
+          "Comment in",
+          "42100796"
+        ]
+      ]
+    },
+    {
+      "id": "16338411",
+      "doi": "10.1016/j.str.2005.08.018",
+      "links": [
+        [
+          "Comment in",
+          "42100796"
+        ]
+      ]
+    }
+  ],
+  "Dependencies": [
+    [
+      "35802895",
+      "26741414"
+    ],
+    [
+      "35486829",
+      "26597684"
+    ],
+    [
+      "35486824",
+      "27912253"
+    ],
+    [
+      "38670006",
+      "28625390"
+    ],
+    [
+      "35978094",
+      "28355201"
+    ]
+  ],
+  "updates": {
+    "Crossref-16338411": [],
+    "Crossref-17110166": [],
+    "Crossref-17483313": [],
+    "Crossref-17485325": [],
+    "Crossref-19038361": [
+      {
+        "DOI": "10.1016/j.drudis.2013.09.006",
+        "type": "addendum",
+        "label": "Addendum",
+        "source": "publisher",
+        "updated": {
+          "date-parts": [
+            [
+              2014,
+              4,
+              1
+            ]
+          ],
+          "date-time": "2014-04-01T00:00:00Z",
+          "timestamp": 1396310400000
+        }
+      }
+    ],
+    "Crossref-19595465": [],
+    "Crossref-25840984": [],
+    "Crossref-30928388": []
+  },
+  "notices": [
+    {
+      "update-to": [
+        {
+          "DOI": "10.1016/j.drudis.2007.09.009",
+          "type": "addendum",
+          "label": "Addendum",
+          "source": "publisher",
+          "updated": {
+            "date-parts": [
+              [
+                2014,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2014-04-01T00:00:00Z",
+            "timestamp": 1396310400000
+          }
+        },
+        {
+          "DOI": "10.1016/j.drudis.2008.10.008",
+          "type": "addendum",
+          "label": "Addendum",
+          "source": "publisher",
+          "updated": {
+            "date-parts": [
+              [
+                2014,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2014-04-01T00:00:00Z",
+            "timestamp": 1396310400000
+          }
+        }
+      ],
+      "DOI": "10.1016/j.drudis.2013.09.006",
+      "title": [
+        "Addendum"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2014,
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "DOI": "10.1016/j.str.2006.05.006",
+      "title": [
+        "Incomplete Protein Packing as a Selectivity Filter in Drug Design"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2006,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "DOI": "10.1158/0008-5472.can-13-2601",
+      "title": [
+        "Correction: Rational Drug Redesign to Overcome Drug Resistance in Cancer Therapy: Imatinib Moving Target"
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2013,
+            10,
+            14
+          ]
+        ]
+      }
+    }
+  ],
+  "awards": [
+    {
+      "core": "R01GM072614",
+      "id": 7490397,
+      "number": "5R01GM072614-04",
+      "fy": 2008,
+      "usd": 275880,
+      "notice": "2008-08-26",
+      "org": "RICE UNIVERSITY"
+    },
+    {
+      "core": "R01GM072614",
+      "id": 7282361,
+      "number": "5R01GM072614-03",
+      "fy": 2007,
+      "usd": 284461,
+      "notice": "2007-08-28",
+      "org": "RICE UNIVERSITY"
+    },
+    {
+      "core": "R01GM072614",
+      "id": 7118204,
+      "number": "5R01GM072614-02",
+      "fy": 2006,
+      "usd": 294217,
+      "notice": "2006-08-29",
+      "org": "RICE UNIVERSITY"
+    },
+    {
+      "core": "R01GM072614",
+      "id": 6965896,
+      "number": "1R01GM072614-01A1",
+      "fy": 2005,
+      "usd": 309178,
+      "notice": "2005-08-29",
+      "org": "RICE UNIVERSITY"
+    },
+    {
+      "core": "P30CA023168",
+      "id": 8855792,
+      "number": "2P30CA023168-35",
+      "fy": 2015,
+      "usd": 1527821,
+      "notice": "2015-07-09",
+      "org": "PURDUE UNIVERSITY"
+    },
+    {
+      "core": "P30CA023168",
+      "id": 9119301,
+      "number": "3P30CA023168-35S1",
+      "fy": 2015,
+      "usd": 101513,
+      "notice": "2015-09-01",
+      "org": "PURDUE UNIVERSITY"
+    },
+    {
+      "core": "R01NS090998",
+      "id": 9757623,
+      "number": "5R01NS090998-05",
+      "fy": 2019,
+      "usd": 348918,
+      "notice": "2019-08-07",
+      "org": "UNIVERSITY OF PENNSYLVANIA"
+    },
+    {
+      "core": "R01NS090998",
+      "id": 9547542,
+      "number": "5R01NS090998-04",
+      "fy": 2018,
+      "usd": 348918,
+      "notice": "2018-08-06",
+      "org": "UNIVERSITY OF PENNSYLVANIA"
+    },
+    {
+      "core": "R01NS090998",
+      "id": 9331755,
+      "number": "5R01NS090998-03",
+      "fy": 2017,
+      "usd": 348918,
+      "notice": "2017-08-18",
+      "org": "UNIVERSITY OF PENNSYLVANIA"
+    },
+    {
+      "core": "R01NS090998",
+      "id": 9134894,
+      "number": "5R01NS090998-02",
+      "fy": 2016,
+      "usd": 348918,
+      "notice": "2016-08-12",
+      "org": "UNIVERSITY OF PENNSYLVANIA"
+    },
+    {
+      "core": "R01NS090998",
+      "id": 9027059,
+      "number": "1R01NS090998-01A1",
+      "fy": 2015,
+      "usd": 362043,
+      "notice": "2015-08-31",
+      "org": "UNIVERSITY OF PENNSYLVANIA"
+    },
+    {
+      "core": "R21NS095321",
+      "id": 9148197,
+      "number": "5R21NS095321-02",
+      "fy": 2016,
+      "usd": 211835,
+      "notice": "2016-08-03",
+      "org": "UNIVERSITY OF WASHINGTON"
+    },
+    {
+      "core": "R21NS095321",
+      "id": 9029235,
+      "number": "1R21NS095321-01",
+      "fy": 2015,
+      "usd": 249916,
+      "notice": "2015-09-23",
+      "org": "UNIVERSITY OF WASHINGTON"
+    }
+  ]
+}
