@@ -232,3 +232,20 @@ jobs:
           bash bridge/snapshot.sh
       - name: Recheck weighted payment union with fresh kernel replay
         run: bash bridge/payments/verify_payments.sh --fresh
+  referral-receipt:
+    needs: [dispersion, pooling, proof]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check release safeguards and record the reviewed proof inputs
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          python3 -B -m unittest discover -s referrals -v
+          python3 -B referrals/receipt.py "$REVISION" | tee -a "$GITHUB_STEP_SUMMARY"
