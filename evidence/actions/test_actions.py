@@ -7,6 +7,19 @@ class Board(unittest.TestCase):
     def setUp(self):
         self.d = json.loads((docs/'actions.json').read_text())
 
+    def test_complementary_coverage(self):
+        d = json.loads((docs/'trace.json').read_text())
+        r = d['pubmed']
+        linked = {i for i in r['38854442']['CommentOn']
+                  if any(i in r[j]['RetractionOf'] for j in r[i].get('RetractionIn', []))}
+        keyed = {i for i, ids in d['catalogHits'].items() if ids}
+        self.assertEqual(linked, {'23448245'})
+        self.assertEqual(keyed, {'16116342'})
+        self.assertEqual(linked | keyed, set(d['noticeDOIs']))
+        self.assertEqual(r['40178493']['doi'], d['noticeDOIs']['23448245'])
+        self.assertTrue((linked | keyed).isdisjoint(
+            p['pmid'] for g in self.d['groups'] for p in g['papers']))
+
     def test_scope(self):
         s = render(self.d)
         self.assertEqual(s.count('class="paper"'), 9)

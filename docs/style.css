@@ -51,3 +51,10 @@ footer .liblib-link{display:inline-flex;align-items:center;min-height:44px;paddi
 .features strong{font-size:34px;display:block;color:var(--gold);letter-spacing:-.04em}
 .features p{margin-bottom:0}
 @media(max-width:800px){.hero.lead,.features{grid-template-columns:1fr;gap:20px}.hero.lead{padding:30px 0}.lead h1{margin:14px 0}.filters button{font-size:14px}.paper small a{display:inline-block;padding:8px 0}}
+.paircheck{max-width:840px;margin:26px 0}
+.paircheck>div{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:stretch;gap:6px;margin:6px 0}
+.paircheck>div>*{display:flex;align-items:center;padding:14px 10px;border-radius:6px;overflow-wrap:anywhere}
+.paircheck a{background:#19262d;text-decoration:underline;text-underline-offset:4px}
+.paircheck span,.paircheck strong,.paircheck b:not(:first-child){justify-content:center;text-align:center}
+.paircheck span{background:#253139;color:#c3d1d8}.paircheck strong{background:#1b473b;color:#a9f0c8}
+@media(max-width:520px){.paircheck>div{grid-template-columns:1.35fr 1fr 1fr;gap:4px;font-size:13px}.paircheck>div>*{padding:10px 4px}}
