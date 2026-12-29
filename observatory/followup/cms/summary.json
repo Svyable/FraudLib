@@ -1,0 +1,57 @@
+{
+  "byRecipientType": {
+    "Covered Recipient Non-Physician Practitioner": {
+      "cents": 24427,
+      "rows": 2
+    },
+    "Covered Recipient Physician": {
+      "cents": 15734235,
+      "rows": 646
+    },
+    "Covered Recipient Teaching Hospital": {
+      "cents": 63109779,
+      "rows": 99
+    },
+    "Non-covered Recipient Entity": {
+      "cents": 767896012,
+      "rows": 575
+    }
+  },
+  "byYear": {
+    "2019": {
+      "cents": 0,
+      "rows": 0
+    },
+    "2020": {
+      "cents": 14267100,
+      "rows": 13
+    },
+    "2021": {
+      "cents": 86900121,
+      "rows": 141
+    },
+    "2022": {
+      "cents": 480363104,
+      "rows": 635
+    },
+    "2023": {
+      "cents": 249875046,
+      "rows": 485
+    },
+    "2024": {
+      "cents": 11100882,
+      "rows": 40
+    },
+    "2025": {
+      "cents": 4258200,
+      "rows": 8
+    }
+  },
+  "cents": 846764453,
+  "matched": 9,
+  "payerCount": 8,
+  "queries": 36,
+  "release": "06/30/2026",
+  "rows": 1322,
+  "trials": 511
+}

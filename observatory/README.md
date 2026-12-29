@@ -1,5 +1,7 @@
 # Global medical research observatory
 
+[Trial follow-up](followup/) · [View publication checks, funding and variance](https://svyable.github.io/FraudLib/observatory.html#review)
+
 [Open the site](https://svyable.github.io/FraudLib/observatory.html) · [Follow funding](https://svyable.github.io/FraudLib/observatory.html#funding) · [Coverage checks](validate.py) · [Payment overlap model](../bridge/payments/README.md)
 
 Frozen 29 December 2026. Serve the docs directory with a static HTTP server. The site reads its own compressed JSON data. No private input, external database credentials, live search or analytics are needed. Filtered exports retain source identifiers. Refresh the script and data fingerprints in the HTML together. From the repository root run the following checks.

@@ -1,0 +1,24 @@
+{
+  "studies": 89,
+  "registry_references": 40,
+  "unique_registry_pmids": 65,
+  "europe_pmc_nonempty": 69,
+  "europe_pmc_hits": 364,
+  "unique_europe_pmc_pmids": 349,
+  "review_categories": {
+    "another_registry": 1,
+    "background_or_protocol": 14,
+    "different_or_partial_sample": 11,
+    "no_comparable_ages": 6,
+    "no_verified_join": 26,
+    "overall_only": 4,
+    "reported_arm_means": 14,
+    "subpopulation": 13
+  },
+  "age_values_recorded": 44,
+  "complete_mean_profiles": 17,
+  "mean_intervals_overlap": 4,
+  "mean_intervals_disjoint": 13,
+  "related_notice_studies": 3,
+  "related_corrections": 5
+}

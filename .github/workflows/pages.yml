@@ -46,6 +46,15 @@ jobs:
           python3 -B observatory/tables/check.py
           python3 -B observatory/a4/test_a4.py
           python3 -B observatory/paths/build.py
+          node --check docs/followup-data.js
+          node --check docs/followup.js
+          python3 -B observatory/followup/history/history.py
+          python3 -B observatory/followup/history/test_history.py
+          python3 -B observatory/followup/cms/test_cms.py
+          python3 -B observatory/followup/papers/replay.py
+          python3 -B observatory/followup/nih/replay.py
+          python3 -B observatory/followup/test_screen.py
+          python3 -B observatory/followup/build.py
       - name: Verify funding projections, replay safety and snapshot
         run: |
           node --check docs/network.js
