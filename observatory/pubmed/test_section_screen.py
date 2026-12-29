@@ -112,6 +112,8 @@ class SectionScreen(unittest.TestCase):
         self.assertEqual(list(ingest.EVENT.iter_unpack(data)), [(107,7)])
         self.assertEqual(next(scan.events(source, section_aware=True))["hits"],
                          [[1,0,1,8,"13.1","outside"]])
+        with self.assertRaises(ValueError):
+            ingest.project_file(self.exe, source)
         for bad in (xml.replace(b"&#183;", b"\xc2\xb7"),
                     xml.replace(b'encoding="ascii"', b'encoding="unregistered"'),
                     xml.replace(b"<PubmedArticleSet>", b"<!DOCTYPE PubmedArticleSet "

@@ -38,7 +38,8 @@ name `ascii` (lowercase); its observed NLM MD5 is
 `cf55aeee20c22754cd1548bed85fbb02`. Stock Expat rejects that name. Preview mode
 registers only this exact alias as strict seven-bit ASCII; non-ASCII bytes and
 other unknown encoding names still fail. The raw gzip and input checksums are
-unchanged. The existing entity-declaration and malformed-input guards remain
+unchanged; the probe independently checks every decompressed raw byte for
+seven-bit ASCII and pins the observed compressed SHA-256 of both samples. The existing entity-declaration and malformed-input guards remain
 active. The v1 parser does not register this new alias.
 
 Run the exact regression and isolated read-only probes:

@@ -20,6 +20,10 @@ import scan
 BETA_ROOT = "https://ftp.ncbi.nlm.nih.gov/pubmed/beta-pubmed-dump/"
 NAMESPACE = "nlm-beta-preview-section-v2"
 SAMPLES = (("baseline", "pubmed26n0009.xml.gz"), ("updatefiles", "pubmed26n1721.xml.gz"))
+EXPECTED_SHA256 = {
+    "pubmed26n0009.xml.gz": "da3bc6d1da16c80694585c009b1d7fdf78206c14e2a8add1ba513cf29dd9b08a",
+    "pubmed26n1721.xml.gz": "c98605467862f44935a38ef1694e464af0e0bb6d0700c6633f849fb717f78776",
+}
 
 
 def independent_projection(path):
@@ -54,6 +58,8 @@ def probe(exe, folder, group, filename):
                         "--max-filesize", "30000000", "--output",
                         str(folder / (filename + suffix)), url + suffix], check=True)
     receipt = scan.capture(folder, filename)
+    if receipt["sha256"] != EXPECTED_SHA256[filename]:
+        raise ValueError("NLM preview sample changed; review the new bytes separately")
     with gzip.open(folder / filename) as stream:
         header = stream.read(65536)
     declaration = re.search(rb"<!DOCTYPE\s+([A-Za-z0-9_:.-]+)", header)
@@ -64,6 +70,12 @@ def probe(exe, folder, group, filename):
     schema = dict(encoding=encoding.group(1).decode("ascii") if encoding else None, doctype=declaration.group(1).decode("ascii") if declaration else None,
                   root_hint=root.group(1).decode("ascii") if root else None,
                   entity_declaration=bool(re.search(rb"<!ENTITY\s", header)))
+    if schema["encoding"] == "ascii":
+        with gzip.open(folder / filename) as stream:
+            for chunk in iter(lambda: stream.read(65536), b""):
+                if not chunk.isascii():
+                    raise ValueError("Non-ASCII raw bytes in declared ascii preview sample")
+        schema["raw_ascii_verified"] = True
     print(json.dumps(dict(receipt, namespace=NAMESPACE, source=url, schema=schema),
                      sort_keys=True), flush=True)
     data, counts = ingest.project_file(exe, folder / filename, section_aware=True)
