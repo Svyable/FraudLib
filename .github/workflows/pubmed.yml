@@ -1,0 +1,26 @@
+name: PubMed baseline and daily updates
+on:
+  push:
+    branches: [ingest/pubmed-baseline-26]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the first baseline file from NLM
+        run: |
+          set -euo pipefail
+          python3 -B observatory/pubmed/test_scan.py
+          cd "$RUNNER_TEMP"
+          for suffix in .md5 ''; do
+            curl --retry 3 -fsSLO "https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/pubmed26n0001.xml.gz$suffix"
+          done
+          md5sum --check pubmed26n0001.xml.gz.md5
+          gzip -t pubmed26n0001.xml.gz
+          sha256sum pubmed26n0001.xml.gz
