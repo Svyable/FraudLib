@@ -1,0 +1,214 @@
+{
+  "observed": "2026-12-29",
+  "projects": [
+    {
+      "appl_id": 10251845,
+      "project_num": "5R01AG056919-05",
+      "core_project_num": "R01AG056919",
+      "award_amount": 471991,
+      "fiscal_year": 2021,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 10268967,
+      "project_num": "5R01AR070752-05",
+      "core_project_num": "R01AR070752",
+      "award_amount": 342103,
+      "fiscal_year": 2021,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9928381,
+      "project_num": "5R01AG056919-04",
+      "core_project_num": "R01AG056919",
+      "award_amount": 471991,
+      "fiscal_year": 2020,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9924247,
+      "project_num": "5R01AR070752-04",
+      "core_project_num": "R01AR070752",
+      "award_amount": 352683,
+      "fiscal_year": 2020,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9853775,
+      "project_num": "5R01DK106394-05",
+      "core_project_num": "R01DK106394",
+      "award_amount": 422747,
+      "fiscal_year": 2020,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9687657,
+      "project_num": "5R01AR070752-03",
+      "core_project_num": "R01AR070752",
+      "award_amount": 352118,
+      "fiscal_year": 2019,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9743680,
+      "project_num": "5R01AG056919-03",
+      "core_project_num": "R01AG056919",
+      "award_amount": 471991,
+      "fiscal_year": 2019,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9645630,
+      "project_num": "5R01DK106394-04",
+      "core_project_num": "R01DK106394",
+      "award_amount": 422747,
+      "fiscal_year": 2019,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9473001,
+      "project_num": "5R01AR070752-02",
+      "core_project_num": "R01AR070752",
+      "award_amount": 350422,
+      "fiscal_year": 2018,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9548547,
+      "project_num": "5R01AG056919-02",
+      "core_project_num": "R01AG056919",
+      "award_amount": 471747,
+      "fiscal_year": 2018,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9521375,
+      "project_num": "5R01DK106394-03",
+      "core_project_num": "R01DK106394",
+      "award_amount": 530892,
+      "fiscal_year": 2018,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9215179,
+      "project_num": "1R01AR070752-01",
+      "core_project_num": "R01AR070752",
+      "award_amount": 349857,
+      "fiscal_year": 2017,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9365824,
+      "project_num": "1R01AG056919-01",
+      "core_project_num": "R01AG056919",
+      "award_amount": 471602,
+      "fiscal_year": 2017,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9270546,
+      "project_num": "5R01DK106394-02",
+      "core_project_num": "R01DK106394",
+      "award_amount": 530892,
+      "fiscal_year": 2017,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 9102545,
+      "project_num": "1R01DK106394-01A1",
+      "core_project_num": "R01DK106394",
+      "award_amount": 544392,
+      "fiscal_year": 2016,
+      "recipient": "OHIO STATE UNIVERSITY"
+    },
+    {
+      "appl_id": 10793789,
+      "project_num": "7R01HL116546-11",
+      "core_project_num": "R01HL116546",
+      "award_amount": 225340,
+      "fiscal_year": 2022,
+      "recipient": "INDIANA UNIVERSITY INDIANAPOLIS"
+    },
+    {
+      "appl_id": 11403830,
+      "project_num": "5P20GM103430-26",
+      "core_project_num": "P20GM103430",
+      "award_amount": 4090614,
+      "fiscal_year": 2026,
+      "recipient": "UNIVERSITY OF RHODE ISLAND"
+    },
+    {
+      "appl_id": 8072530,
+      "project_num": "5R01CA123544-05",
+      "core_project_num": "R01CA123544",
+      "award_amount": 231313,
+      "fiscal_year": 2011,
+      "recipient": "RHODE ISLAND HOSPITAL"
+    },
+    {
+      "appl_id": 8451488,
+      "project_num": "5T32DK060415-10",
+      "core_project_num": "T32DK060415",
+      "award_amount": 140885,
+      "fiscal_year": 2013,
+      "recipient": "RHODE ISLAND HOSPITAL"
+    },
+    {
+      "appl_id": 8465245,
+      "project_num": "5P20GM103430-13",
+      "core_project_num": "P20GM103430",
+      "award_amount": 3226535,
+      "fiscal_year": 2013,
+      "recipient": "UNIVERSITY OF RHODE ISLAND"
+    },
+    {
+      "appl_id": 8261897,
+      "project_num": "8P20GM103430-12",
+      "core_project_num": "P20GM103430",
+      "award_amount": 3374711,
+      "fiscal_year": 2012,
+      "recipient": "UNIVERSITY OF RHODE ISLAND"
+    }
+  ],
+  "publications": {
+    "34521423": [
+      {
+        "coreproject": "R01DK106394",
+        "pmid": 34521423,
+        "applid": 9853775
+      },
+      {
+        "coreproject": "R01AG056919",
+        "pmid": 34521423,
+        "applid": 10251845
+      },
+      {
+        "coreproject": "R01AR070752",
+        "pmid": 34521423,
+        "applid": 10268967
+      },
+      {
+        "coreproject": "R01HL116546",
+        "pmid": 34521423,
+        "applid": 10793789
+      }
+    ],
+    "25483102": [
+      {
+        "coreproject": "R01CA123544",
+        "pmid": 25483102,
+        "applid": 8072530
+      },
+      {
+        "coreproject": "T32DK060415",
+        "pmid": 25483102,
+        "applid": 8451488
+      },
+      {
+        "coreproject": "P20GM103430",
+        "pmid": 25483102,
+        "applid": 11403830
+      }
+    ]
+  }
+}
