@@ -82,6 +82,7 @@ class TaxonomyTests(unittest.TestCase):
         self.assertEqual(summary["target_types"], {"notice":2,"original":1,"replacement":1,"uncertain":1})
         self.assertEqual([a[0] for a in work], ["2"])
         self.assertEqual(pairs[0][5], "opposed")
+        self.assertEqual(direction("2","1",db,taxonomy_version=VERSION), "aligned")
         self.assertEqual(summary["retraction_with_reverse"], 1)
         self.assertEqual(sum(x["records"] for x in summary["role_transitions"]),5)
         db["1"]["ErratumIn"] = ["7"]  # notice itself corrected: role conflict
@@ -93,6 +94,21 @@ class TaxonomyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             overlay(pairs,[dict(rw_id="8",snapshot=row[1:],notice="1",evidence="https://example.org")])
         self.assertEqual(direction("1","2",db), "opposed")  # frozen v1
+        # Independent aligned pair is not accidentally held by the endpoint rule.
+        db["6"] = fixture(types=["Retracted Publication"], refs=[("RetractionIn","7")])
+        db["7"] = fixture(types=["Retraction Notice"], refs=[("RetractionOf","6")])
+        db["6"]["doi"] = "10.5555/unrelated"
+        db["7"]["doi"] = "10.5555/unrelated-notice"
+        db["6"]["CommentIn"] = ["9"]
+        db["9"]["CommentOn"].append("6")
+        data["rw"].append(["10","6","7",db["6"]["doi"],db["7"]["doi"]])
+        data["total"] = data["total_retractions"] = 2
+        summary, pairs, work = audit(data)
+        by_pmid = {a[0]: a for a in work}
+        self.assertTrue(by_pmid["2"][-1])
+        self.assertFalse(by_pmid["6"][-1])
+        self.assertEqual(by_pmid["6"][4], "7")
+        self.assertEqual(direction("6","7",db,taxonomy_version=VERSION), "aligned")
 
     def test_schema_and_drift_guards(self):
         old = dict(records={"9": {}}, findings=["9"], taxonomy_version=VERSION)
