@@ -53,7 +53,7 @@ def Split (b : Budget) (x y : Nat) : Prop :=
 
 theorem low_le_high (b : Budget) : low b ≤ high b := by
   rcases b.available with h|h
-  · simp [low, high, h]
+  · cases ho : b.outside <;> simp [low, high, h, ho]
   · simp [low, h]
 
 theorem split_iff (b : Budget) (x : Nat) :
