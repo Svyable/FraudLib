@@ -58,7 +58,10 @@ def probe(exe, folder, group, filename):
         header = stream.read(65536)
     declaration = re.search(rb"<!DOCTYPE\s+([A-Za-z0-9_:.-]+)", header)
     root = re.search(rb"<(PubmedArticleSet|PubMedArticleSet)(?:\s|>)", header)
-    schema = dict(doctype=declaration.group(1).decode("ascii") if declaration else None,
+    declaration_header = re.match(rb"(?:\xef\xbb\xbf)?<\?xml[^?]*\?>", header)
+    encoding = re.search(rb"encoding\s*=\s*['\"]([A-Za-z0-9_.-]+)['\"]",
+                         declaration_header.group(0)) if declaration_header else None
+    schema = dict(encoding=encoding.group(1).decode("ascii") if encoding else None, doctype=declaration.group(1).decode("ascii") if declaration else None,
                   root_hint=root.group(1).decode("ascii") if root else None,
                   entity_declaration=bool(re.search(rb"<!ENTITY\s", header)))
     print(json.dumps(dict(receipt, namespace=NAMESPACE, source=url, schema=schema),
