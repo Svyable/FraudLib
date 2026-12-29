@@ -40,6 +40,7 @@ jobs:
           node --check docs/pubmed-index.js
           python3 observatory/validate.py
           python3 -B -m unittest discover -s observatory/notices -v
+          python3 -B observatory/notices/demo.py --check
           node --check docs/research.js
           node --check docs/research-data.js
           python3 -B observatory/registry/audit.py
