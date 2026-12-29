@@ -48,3 +48,5 @@ Compare selected institutional affiliations, 220 country and territory codes and
 ## Private review of proof receipts
 
 [Review and routing guide](referrals/) · Proof CI records a digest for independently replayed examples. Keep source review and recipient authorization private. A green run establishes only the encoded mathematical result.
+
+[PubMed update review](observatory/pubmed/README.md) · [Search official editorial records](docs/pubmed.html)

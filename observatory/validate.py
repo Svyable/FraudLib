@@ -61,3 +61,9 @@ for k in ('byYear','byRecipientType'):
     assert sum(z['cents'] for z in t[k].values())==t['cents']==993437444
     assert sum(z['rows'] for z in t[k].values())==t['count']==966
 print('Verified global rates, institutional IDs, NIH crosswalk and CMS aggregates')
+
+if __name__ == "__main__":
+    import subprocess
+    import sys
+    for script in ("test_scan.py", "verify.py"):
+        subprocess.run([sys.executable, "-B", str(root.parent/"observatory"/"pubmed"/script)], check=True)

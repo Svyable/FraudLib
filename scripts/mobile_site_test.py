@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -23,6 +23,16 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "pubmed.html":
+        expect(page.locator("#metrics")).to_contain_text("166,320")
+        page.select_option("#role","retracted")
+        expect(page.locator("#range")).to_contain_text("of 396")
+        page.locator("#next").click()
+        expect(page.locator("#range")).to_contain_text("26–50")
+        page.locator("#query").fill("absent-test-query")
+        expect(page.locator("#range")).to_have_text("No matching records")
+        assert not errors, errors
+        return
     if path == "network.html":
         expect(page.locator("#graph")).to_contain_text("Human Performance Laboratory")
         expect(page.locator("#range")).to_contain_text("CAD 0.00 – CAD 999,090.00")
