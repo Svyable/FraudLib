@@ -52,3 +52,5 @@ Compare selected institutional affiliations, 220 country and territory codes and
 [PubMed update review](observatory/pubmed/README.md) · [Search official editorial records](docs/pubmed.html)
 
 [Annual PubMed coverage and PMID lookup](https://svyable.github.io/FraudLib/pubmed-index.html) · [Daily ingestion and replay](observatory/pubmed/ANNUAL.md)
+
+[Review planner](https://svyable.github.io/FraudLib/review.html) · [Comparison method, allocation proof and field protocol](observatory/global/REVIEW.md)

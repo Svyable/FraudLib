@@ -27,3 +27,5 @@ OpenAlex data are available under [CC0](https://help.openalex.org/access/pricing
 ## Frozen release checks
 
 All 93 decoded query responses passed digest replay. Among the 220 country and territory codes, 112 had one or more flagged works. There are 7,195 country and primary-subfield combinations with positive article denominators, and 1,275 nonempty country and publication-year combinations. All 378 pairs of denominators and flags from the earlier worldwide and eight-country panel agree with the new grouped queries. The largest country grouping returned 221 buckets including the unknown group. Two opposite 200-entry windows overlapped on 179 keys and agreed on every shared value after matching the years by key.
+
+[Plan a stratified review](REVIEW.md) · [Interactive planner](https://svyable.github.io/FraudLib/review.html)
