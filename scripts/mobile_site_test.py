@@ -65,7 +65,7 @@ def check_page(page, url, path, width):
         page.locator("#split").fill("75")
         assert page.locator("#divider").evaluate("e => e.style.left") == "75%"
         assert page.evaluate("[...document.images].every(i=>i.naturalWidth===661)")
-        page.locator("summary").click()
+        page.get_by_text("Inspect all 13 measurements", exact=True).click()
         expect(page.locator("tbody tr")).to_have_count(13)
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
         assert not errors, errors
