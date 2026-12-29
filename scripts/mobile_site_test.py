@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: 0BSD
+"""Smoke-test the exact static artifact, including narrow touch viewports.
+
+Run against a locally prepared Pages folder: python scripts/mobile_site_test.py DIRECTORY
+Requires Playwright and its installed Chromium (or Chrome on PATH).
+"""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import Thread
+import shutil
+import sys
+from playwright.sync_api import sync_playwright, expect
+
+PAGES = ['', 'tables.html']
+
+def check_page(page, url, path, width):
+    errors = []
+    page.on("pageerror", errors.append)
+    page.goto(url + path)
+    page.wait_for_load_state("networkidle")
+    assert page.evaluate("document.documentElement.clientWidth") == width
+    assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    footer = page.locator("footer a.liblib-link")
+    expect(footer).to_be_visible()
+    expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
+    expect(footer).to_have_text("Explore LibLib ↗")
+    assert footer.bounding_box()["height"] >= 43
+    links = page.locator("header nav a, .nav nav a")
+    assert links.count() >= 3
+    for link in links.all():
+        expect(link).to_be_visible()
+        if width < 500:
+            assert link.bounding_box()["height"] >= 43, link.inner_text()
+    if path == "":
+        page.locator('[data-example="ok"]').click()
+        expect(page.locator("#verdict")).to_have_text("Compatible under assumptions")
+        page.locator('[data-example="bad"]').click()
+        expect(page.locator("#verdict")).to_have_text("Inconsistent under assumptions")
+    else:
+        page.locator('[data-example="forced"]').click()
+        expect(page.locator("#result")).to_have_attribute("data-kind","compatible")
+        expect(page.locator("#witness")).to_be_visible()
+        page.locator('[data-example="bad"]').click()
+        expect(page.locator("#verdict")).to_have_text("Individually valid; jointly impossible")
+        page.locator('[name="capAB"]').fill("1")
+        expect(page.locator("#budgetStatus")).to_have_text("Within stated allowance")
+    assert not errors, errors
+    assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "overflow after controls")
+
+def main():
+    root = Path(sys.argv[1] if len(sys.argv) > 1 else "docs").resolve()
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root))) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        with sync_playwright() as playwright:
+            chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
+            browser = playwright.chromium.launch(executable_path=chrome) if chrome else playwright.chromium.launch()
+            for width in (320, 390, 1280):
+                context = browser.new_context(viewport={"width":width,"height":850}, is_mobile=width<500, has_touch=width<500)
+                for path in PAGES:
+                    page = context.new_page()
+                    check_page(page, f"http://127.0.0.1:{server.server_port}/", path, width)
+                    page.close()
+                    print(f"PASS: {path or 'home'} at {width}px")
+                context.close()
+            browser.close()
+        server.shutdown()
+
+if __name__ == "__main__":
+    main()
