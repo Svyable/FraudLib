@@ -45,6 +45,7 @@ function paperCard(p){
  const notes=p.notices.map(([kind,id])=>link(pub(id),kind+' · '+id)).join('<br>')
  return '<article class="'+(missing?'pending':'')+'"><small>'+esc(p.context)+'</small><h2>'+link(pub(p.pmid),'PMID '+p.pmid)+'</h2>'+
  link(doi(p.doi),p.doi)+'<p>'+sources(p).map(c=>link(c.source,c.key+' · '+c.year)).join(' / ')+'</p>'+
+ outcomeHtml(p)+
  (p.raw?'<p><b>'+p.role+' DOI check</b><br>ORI <code>'+esc(p.raw)+'</code><br>PubMed '+link(doi(p.repair),p.repair)+'</p>':'')+
  (p.prior?'<p>Earlier editorial material · '+link(doi(p.prior),p.prior)+'</p>':'')+
  '<p>'+(notes||'<b>Outcome unverified</b> · Check publisher history and correspondence.')+'</p>'+
@@ -58,18 +59,19 @@ function steps(p){
 function draw(){
  const dir=mode===-2
  const q=byId('query').value.trim().toLowerCase()
- const rows=(dir?cases:papers).filter(x=>mode<0||queues[mode][1](x)).filter(x=>JSON.stringify(dir?x:[x,...sources(x).map(c=>[c.key,c.tokens])]).toLowerCase().includes(q))
+ const rows=(dir?cases:papers).filter(x=>mode<0||queues[mode][1](x)).filter(x=>JSON.stringify(dir?x:[x,...sources(x).map(c=>[c.key,c.tokens]),caseRow(x),review.groups[caseRow(x)?.core]?.name]).toLowerCase().includes(q))
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',mode===i))
  byId('all').setAttribute('aria-pressed',mode===-1)
  byId('directory').setAttribute('aria-pressed',dir)
  byId('status').textContent=rows.length+(dir?' summaries · source order':' papers · '+(mode===-1?'All papers':queues[mode][0]))
  byId('task').textContent=dir?'Source tokens are leads for manual lookup. No award-to-paper link is inferred.':roles[byId('role').selectedIndex]
  byId('records').innerHTML=rows.map(dir?sourceCard:paperCard).join('')||'No matches. Clear the search or change queue.'
+ drawLedger(dir?[]:rows)
  byId('download').disabled=!rows.length
  byId('download').onclick=()=>{
   const packet={asOf:evidence.asOf,index:evidence.index,selection:byId('status').textContent,reviewFor:byId('role').value,
-   scope:'Private verification worksheet. No finding by FraudLib. Check current terms and amendments. Source tokens do not establish funding, responsibility, compliance, or loss.',
-   records:dir?rows:rows.map(p=>({...p,ori:sources(p).map(c=>c.source),article:pub(p.pmid),publisher:doi(p.doi),noticeURLs:p.notices.map(n=>pub(n[1])),steps:steps(p),worksheet:Object.fromEntries(fields.map(f=>[f,'']))}))}
+   scope:'Public source worksheet. No finding by FraudLib. Check current terms and amendments. Source tokens do not establish funding, responsibility, compliance, or loss.',
+   records:dir?rows:rows.map(p=>({...p,...packetDetail(p),ori:sources(p).map(c=>c.source),article:pub(p.pmid),publisher:doi(p.doi),noticeURLs:p.notices.map(n=>pub(n[1])),steps:steps(p),worksheet:Object.fromEntries(fields.map(f=>[f,'']))}))}
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}))
   a.download='FraudLib-action-review.json'
@@ -77,5 +79,15 @@ function draw(){
   setTimeout(()=>URL.revokeObjectURL(a.href),5000)
  }
 }
+byId('chain').innerHTML=[...review.dependencies].sort((a,b)=>a[2]-b[2]).map(([id,n,y])=>
+ '<div><small>'+y+' · RETRACTION</small>'+link(pub(id),'Study '+id)+link(pub(n),'Notice '+n)+'</div>').join('')
 byId('query').oninput=byId('role').onchange=draw
 draw()
+
+for(const button of document.querySelectorAll('[data-office]')){
+ button.onclick=()=>{
+  byId('query').value=button.dataset.office
+  choose(queues.findIndex(q=>q[0]==='Find outcome evidence'))
+  byId('status').scrollIntoView({block:'start'})
+ }
+}
