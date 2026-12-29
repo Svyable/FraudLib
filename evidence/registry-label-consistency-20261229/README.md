@@ -48,3 +48,7 @@ python3 verify.py --raw /path/to/archived-NCT01272037-20261229.json
 The exact raw source replay passed, including SHA-256, source field paths, arm identifiers, current result estimates and pairwise arithmetic. The negative control corrects only the labels and removes the mismatch; pooled totals cannot distinguish the cases. A successful test certifies this encoded reporting statement, not the underlying patient data.
 
 No external contact was made, no alteration to the source was requested, and no individual was named as responsible.
+
+## Historical follow-up
+
+See [the dated archive and secondary timing-label audit](followup.md), with a separate reproducible verifier.
