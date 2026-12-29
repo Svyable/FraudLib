@@ -14,7 +14,7 @@ The synthetic tests use budgets 110, 25 and 40. The first can only go inside, th
 
 This model cannot infer an historical allocation from an award, an agency pointer or an affiliation. Award values, name resolution, publication matching, API completeness and the browser implementation are external to Lean.
 
-Run bash bridge/network/verify.sh under Lean 4.36.0 from a FraudLib checkout with a sibling LibLib checkout, or set LIBLIB_ROOT to its absolute path. The script checks 18 named declarations and replays the compiled module and its dependencies.
+Run bash bridge/network/verify.sh under Lean 4.36.0 from a FraudLib checkout with a sibling LibLib checkout, or set LIBLIB_ROOT to its absolute path. The script checks 24 named declarations and replays both compiled modules and their dependencies.
 
 ## Comparing two journal selections
 

@@ -41,3 +41,11 @@ The schema is gzip-compressed UTF-8 JSON. Each grant represents one hyperedge fr
 Choose an exact label from the suggestions in the funding graph, or search by fragment. Journal, paper year and notice filters apply to the same publication within an award. NIH and UKRI labels use PubMed records with concordant PMID and DOI. Empty or ambiguous metadata may leave publications unlabelled. Journal names are source labels, so variants can split one title. The notice explorer counts records and shows the distinct original DOIs available. Selecting the paper year and selecting the notice year answer different questions.
 
 The comparison tab uses all awards for one selected funding system. Each publication in an award has at most one journal label. For two distinct labels, subtract the shared award value once when combining the separate maxima. The slider shows the entire attainable interval for the second group conditional on an allocation to the first. Other uses include unlabelled outputs and publications in third journals. By default every award also allows unobserved uses. See the [proof and assumptions](../../bridge/network/Journals.lean). The JavaScript test independently enumerates all integer allocations in 4,096 small portfolios.
+
+## Source reviews from 29 December 2026
+
+- [UKRI and a PNAS correction](https://svyable.github.io/FraudLib/network.html#notice-8073). The investigation found accidental image selection. The indexed grant reference is absent from the printed acknowledgments.
+- [NHMRC and an article reinstatement](https://svyable.github.io/FraudLib/network.html#notice-56862). The publisher restored the article after a temporary removal.
+- [Horizon Europe and a retraction](https://svyable.github.io/FraudLib/network.html#notice-70927). The reanalysis and the authors’ disagreement are recorded separately from the project link.
+
+Each dated review includes its sources in the inspector and is conditional on the award, record, event type and both DOI keys still matching. When a rolling sample loses a funding link the deep link falls back to the notice search. Read the current notice history before relying on a dated review.

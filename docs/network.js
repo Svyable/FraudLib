@@ -153,6 +153,43 @@ function connected(){
   if(selKind==='unit')return [a=>unitKey(a)===unitKey(g),g.unit];
   return [a=>orgKey(a)===orgKey(g),g.org];
 }
+// A dated source check applies only while the full event and award keys agree.
+const reviews={
+  8073:{
+    key:'ukri',award:'MR/L012618/1',event:'Correction',doi:'10.1073/pnas.1518634113',notice:'10.1073/pnas.1704696114',
+    finding:'PNAS reports that an independent university investigation found accidental image selection errors in figures 2 and 3. The original data were available and reviewers approved the replacement figures.',
+    funding:'UKRI and PubMed link MR/L012618/1. The printed acknowledgments list other MRC grants and omit this reference. Treat it as an indexed output. The institution that investigated the figures differs from the award recipient.',
+    sources:[['https://gtr.ukri.org/find-research-and-innovation/publication/3dd34100-321e-4bbb-ad51-251efd425056','UKRI output'],['https://pubmed.ncbi.nlm.nih.gov/26733682/','PubMed grants']]
+  },
+  56862:{
+    key:'nhmrc',award:'1194713',event:'Reinstatement',doi:'10.1016/j.drugalcdep.2024.112428',notice:'10.1016/j.drugalcdep.2024.112428',
+    finding:'Retraction Watch records a temporary removal after a publishing error. The article was restored. The exact removal and reinstatement dates are uncertain.',
+    funding:'The article acknowledges NHMRC APP1194713. The grant amount covers the entire project.',
+    sources:[['https://researchdata.edu.au/minimising-uptake-e-adolescents-adults/1778877','Grant record'],['https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/','Notice data']]
+  },
+  70927:{
+    key:'eu',award:'101069213',event:'Retraction',doi:'10.1038/s41467-022-34704-9',notice:'10.1038/s41467-026-73429-x',
+    finding:'The editors report that narrower time windows around daylight saving transitions did not reproduce the associations. The authors disagreed with the retraction.',
+    funding:'CORDIS lists this article. The paper acknowledges project 101069213 among several sources. Its share of the project budget is unknown.',
+    sources:[['https://cordis.europa.eu/project/id/101069213/results','CORDIS results']]
+  }
+};
+function sourceNote(g,r){
+  const a=reviews[r[0]];
+  if(!a||g.key!==a.key||g.id!==a.award||r[1]!==a.doi||r[3]!==a.notice||r[5]!==a.event)return '';
+  const refs=[[doiURL(a.doi),'Article'],...a.sources];
+  if(a.notice!==a.doi)refs.unshift([doiURL(a.notice),'Journal notice']);
+  return '<div class="entry"><span class="k">Source review · 29 Dec 2026</span><p>'+esc(a.finding)+'</p><p>'+esc(a.funding)+'</p>'+
+    '<small>These records establish neither misconduct nor a financial loss.</small><p>'+refs.map(([url,label])=>link(url,label)).join(' · ')+'</p></div>';
+}
+function traceEvent(i){
+  const r=rows.find(r=>r[0]===i),d=r?.[1],group=pubMap.get(d);
+  if(!group){show('notices');resetEvents();$('nquery').value=d||String(i);findNotices();return}
+  const g=group.find(g=>sourceNote(g,r))||group[0];
+  show('fund');clear();$('query').value=d;refresh(g);
+  slot=g.papers.findIndex(p=>p.doi===d);paperPage=Math.floor(slot/4)*4;selKind='paper';
+  picked=new Set([slot]);drawGraph();inspect();bounds();$('map').scrollIntoView();
+}
 function inspect(){
   const g=selected;
   let s='<span class="k">Record inspector · '+esc(selKind)+'</span>';
@@ -172,7 +209,7 @@ function inspect(){
       s+='<p>'+esc(b?.title||p.title||'')+'</p><p>'+link(doiURL(p.doi),'DOI')+' · '+link(p.url,'Source')+(p.pmid?' · '+link('https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/','PMID '+p.pmid):'')+'</p>';
       for(const event of noticesByDoi.get(p.doi)||[]){
         const [id,doi,pmid,notice,noticePmid,kind,date]=event;
-        s+='<div class="note"><b>'+esc(kind)+'</b> · '+(event[9].some(x=>/Date.*Unknown/i.test(x))?'Date uncertain':esc(date))+' · Crossref / Retraction Watch #'+esc(id)+'<br>Original DOI match. Check the event history before interpreting this record. '+action('record',id,'Inspect notice')+'</div>';
+        s+='<div class="note"><b>'+esc(kind)+'</b> · '+(event[9].some(x=>/Date.*Unknown/i.test(x))?'Date uncertain':esc(date))+' · Crossref / Retraction Watch #'+esc(id)+'<br>Original DOI match. Check the event history before interpreting this record. '+action('record',id,'Inspect notice')+'</div>'+sourceNote(g,event);
       }
       if(p.journal)s+='<p>'+action('journal',slot,p.journal)+' · '+esc(p.year||'Year unknown')+'</p>';
       if(p.source)s+='<p><small>'+esc(p.source)+'</small></p>';
@@ -406,12 +443,7 @@ document.addEventListener('click',event=>{
     case 'record':{
       show('notices');resetEvents();$('nquery').value=rows.find(r=>r[0]===i)[1];$('nature').value='';findNotices();$('notices').scrollIntoView();break;
     }
-    case 'trace':{
-      const doi=rows.find(r=>r[0]===i)[1];
-      show('fund');clear();$('query').value=doi;refresh(pubMap.get(doi)[0]);
-      slot=selected.papers.findIndex(p=>p.doi===doi);paperPage=Math.floor(slot/4)*4;selKind='paper';
-      drawGraph();inspect();$('map').scrollIntoView();break;
-    }
+    case 'trace':traceEvent(i);break;
     case 'moreNotices':noticePage=i;showNotices();break;
     case 'filter':clear();$('agency').value=keys[i];show('fund');refresh();break;
     case 'browse':pg=i;select(filtered[i]);$('result').scrollTo(0,0);break;
@@ -439,6 +471,9 @@ function download(){
     data.filters=Object.fromEntries(['query','agency','country','journal','paperYear','event','mode'].map(id=>[id,$(id).value]));
     data.matchedLinks=filtered.flatMap(g=>g.papers.filter(paperMatch).map(p=>[g.key,g.id,p.doi]));
   }
+  if(tab==='notices'||tab==='fund')data.sourceReviews=(tab==='notices'?noticeMatches:rows)
+    .filter(r=>reviews[r[0]]&&pubMap.get(r[1])?.some(g=>(tab==='notices'||filtered.includes(g))&&sourceNote(g,r)))
+    .map(r=>({reviewed:'2026-12-29',record:r[0],...reviews[r[0]]}));
   if(tab==='compare'&&pairState){
     const {matched,shared,...terms}=pairState;
     data.scenario=terms;data.awards=matched;data.sharedAwardIDs=shared.map(g=>g.id);
@@ -496,6 +531,7 @@ async function start(){
   refresh(initial);
   let anchor='';try{anchor=decodeURIComponent(location.hash.slice(1))}catch{}
   if(['methods','notices','compare'].includes(anchor))show(anchor);
+  else if(/^notice-\d+$/.test(anchor))traceEvent(Number(anchor.slice(7)));
   else if(anchor==='retractions'){show('fund');$('event').value='Retraction';refresh()}
   else if(anchor==='journals-2025'){show('notices');$('nature').value='Retraction';$('py').value='2025';findNotices()}
   else if(anchor==='linked'){$('mode').value='notice';refresh()}
