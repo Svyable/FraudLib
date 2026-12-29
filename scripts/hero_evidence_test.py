@@ -25,6 +25,8 @@ def check_keyboard_button_roundtrip(browser, origin, width):
 
     def focused_and_visible(button):
         expect(button).to_be_focused()
+        # The existing document smooth-scrolls a newly focused lower control into view.
+        expect(button).to_be_in_viewport(ratio=1)
         box = button.bounding_box()
         assert box is not None and box["width"]>0 and box["height"]>=43
         assert 0<=box["x"] and box["x"]+box["width"]<=width+1
