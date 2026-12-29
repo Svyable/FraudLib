@@ -192,3 +192,5 @@ jobs:
           LIBLIB_ROOT="$PWD/.pinned-liblib" bash bridge/verify.sh
           python3 bridge/crosscheck.py
           bash bridge/snapshot.sh
+      - name: Recheck weighted payment union with fresh kernel replay
+        run: bash bridge/payments/verify_payments.sh --fresh

@@ -38,3 +38,9 @@ Three individually valid binary pair tables need not be jointly compatible. With
 ## Versioned evidence and cross-institution comparisons
 
 The [optional LibLib bridge](bridge/README.md) verifies the effect of duplicate records, corrections and overlapping paper cohorts. Its [snapshot certificate](bridge/Snapshot.lean) checks arithmetic on encoded publication, notice and financial totals. Editorial status, identity and the scope of any decision require external source review.
+
+## Global medical research observatory
+
+[Explore coverage](https://svyable.github.io/FraudLib/observatory.html) · [Trace funding](https://svyable.github.io/FraudLib/observatory.html#funding) · [Methods](observatory/README.md) · [Payment overlap proof](bridge/payments/README.md)
+
+Compare selected institutional affiliations, 220 country and territory codes and 42 medical subfields. Follow article identifiers to NIH RePORTER projects and compare CMS Open Payments totals by payer, year and payment class. These are bibliographic flags and reported financial relationships. They cannot measure hidden misconduct or infer responsibility.

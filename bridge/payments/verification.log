@@ -1,0 +1,23 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+c77a74a9ba5b4e00181d610c3832d6c4c5d3c861863c9121b8c9324adff417ec  PaymentOverlap.lean
+06c771b5b49a903a4c554a5db21c99886191556348cae013cf635204d9ad56da  AuditPayments.lean
+'FraudLib.PaymentOverlap.Panel' does not depend on any axioms
+'FraudLib.PaymentOverlap.Panel.merge' depends on axioms: [propext, Quot.sound]
+'FraudLib.PaymentOverlap.Panel.shared' depends on axioms: [propext]
+'FraudLib.PaymentOverlap.Panel.mem_merge' depends on axioms: [propext, Quot.sound]
+'FraudLib.PaymentOverlap.Panel.mem_shared' depends on axioms: [propext]
+'FraudLib.PaymentOverlap.Panel.total' does not depend on any axioms
+'FraudLib.PaymentOverlap.Panel.merge_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.PaymentOverlap.Panel.total_merge' depends on axioms: [propext, Quot.sound]
+'FraudLib.PaymentOverlap.Panel.count_merge' depends on axioms: [propext, Quot.sound]
+'FraudLib.PaymentOverlap.Panel.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.PaymentOverlap.Panel.overstates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.PaymentOverlap.RecordKey' does not depend on any axioms
+'FraudLib.PaymentOverlap.CMS.overlap' does not depend on any axioms
+'FraudLib.PaymentOverlap.CMS.trial_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FraudLib.PaymentOverlap.CMS.duplicated_links' does not depend on any axioms
+All 15 named axiom checks passed.
+replaying PaymentOverlap
+PaymentOverlap rechecked.
+replaying PaymentOverlap with --fresh
+Fresh transitive replay passed.
