@@ -13,6 +13,50 @@
 <a href="#board" data-jump="Open"><b>04</b> Outcomes to verify ↘</a>
 <small>Selected actions · 29 Dec 2026 snapshot<br>An open outcome means our index check was inconclusive.</small></div>
 </section>
+<section class="findings-carousel" id="findings-carousel" aria-roledescription="carousel" aria-labelledby="findings-title">
+  <div class="findings-heading"><div><p class="kicker">SELECTED FINDINGS / SOURCE-BOUND</p><h2 id="findings-title">Five checks. Different outcomes.</h2><p class="findings-intro">Inspect a finding, its verification method and what is still unknown. These are not rankings or prevalence estimates.</p></div>
+    <div class="findings-controls" hidden><button type="button" data-finding-prev aria-label="Previous finding" aria-controls="findings-track">← Previous</button><button type="button" data-finding-next aria-label="Next finding" aria-controls="findings-track">Next →</button></div>
+  </div>
+  <p class="findings-position" id="findings-position" role="status" aria-live="polite">5 selected findings · scroll to explore.</p>
+  <div class="findings-track" id="findings-track" tabindex="0" aria-label="Five selected findings. Scroll horizontally or use the arrow keys." aria-describedby="findings-position">
+    <article class="finding-card" data-finding="conditional" aria-roledescription="slide" aria-label="1 of 5: Melanoma follow-up">
+      <span class="finding-kind">Conditional arithmetic bound</span>
+      <h3>What happened to the risk set?</h3><div class="finding-number">42 <small>of 198 departures</small></div>
+      <p>At least 42 must have been censorings in the trial's combination arm by month 11 under standard Kaplan–Meier accounting. A conditional lower bound, not a reconstruction of the secondary statistical tests.</p>
+      <p class="finding-status"><b>Verification:</b> source reconciliation and reproduced arithmetic.<br><b>Editorial outcome:</b> not established by this check.</p>
+      <div class="finding-links"><a href="censoring.html">Inspect the bound →</a><a href="https://doi.org/10.1056/NEJMoa1504030">Original trial ↗</a></div>
+    </article>
+    <article class="finding-card" data-finding="discrepancy" aria-roledescription="slide" aria-label="2 of 5: WAVE3 survival cutoff">
+      <span class="finding-kind">Reproduced reporting discrepancy</span>
+      <h3>Which cutoff defined the groups?</h3><div class="finding-number">170 <small>vs 212 reported</small></div>
+      <p>The published midpoint rule gives 170, whereas the reported cutoff is 212. The correct group definition remains unresolved; source verification cannot determine intent.</p>
+      <p class="finding-status"><b>Verification:</b> source comparison and arithmetic.<br><b>Editorial outcome:</b> not established by this check.</p>
+      <div class="finding-links"><a href="#wave3">Read the comparison →</a><a href="https://doi.org/10.1371/journal.pone.0042895">Original paper ↗</a></div>
+    </article>
+    <article class="finding-card" data-finding="corrected" aria-roledescription="slide" aria-label="3 of 5: Corrected colony figures">
+      <span class="finding-kind">Documented correction</span>
+      <h3>What changed after correction?</h3><div class="finding-number">0.946 <small>→ 0.336 correlation</small></div>
+      <p>Two colony images had the strongest match among 12 compared pairs. Correlation fell after the journal replaced both images in 2019. The authors reported unchanged conclusions.</p>
+      <p class="finding-status"><b>Verification:</b> reproduced comparison and published correction.<br><b>Editorial outcome:</b> correction, not a misconduct verdict.</p>
+      <div class="finding-links"><a href="#cancer-review">See the before and after →</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6859923/">Published correction ↗</a></div>
+    </article>
+    <article class="finding-card" data-finding="authority" aria-roledescription="slide" aria-label="4 of 5: Federal decision and editorial links">
+      <span class="finding-kind">External authoritative finding</span>
+      <h3>Two retractions, two index gaps</h3><div class="finding-number">2 <small>documented retractions</small></div>
+      <p>A June 2024 federal finding described reused micrographs and editorial actions. Our two database lookups found different retraction links; the published notices establish the editorial record.</p>
+      <p class="finding-status"><b>Verification:</b> source-checked authority decision and index links.<br><b>Editorial outcome:</b> documented retractions; the decision applies only to its stated scope.</p>
+      <div class="finding-links"><a href="#trace">Explore the trace →</a><a href="https://www.govinfo.gov/content/pkg/FR-2024-06-04/html/2024-12167.htm">Federal notice ↗</a></div>
+    </article>
+    <article class="finding-card" data-finding="lead" aria-roledescription="slide" aria-label="5 of 5: Possible shared actin controls">
+      <span class="finding-kind">Screening lead · interpretation open</span>
+      <h3>Could the controls be shared?</h3><div class="finding-number">10 <small>matching control pairs</small></div>
+      <p>Actin strips closely match within each cell line, but none of the 30 corresponding target-protein comparisons met the same threshold. Re-probing may explain shared controls. No basis to infer falsification was found.</p>
+      <p class="finding-status"><b>Verification:</b> image similarity reproduced, interpretation unresolved.<br><b>Editorial outcome:</b> not established by this comparison.</p>
+      <div class="finding-links"><a href="#actin">Explore the controls →</a><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0026615#pone-0026615-g001">Original figure ↗</a></div>
+    </article>
+  </div>
+  <p class="findings-hint">Swipe, scroll or use Previous / Next. Each card links to its source and the fuller evidence record. Nothing auto-advances.</p>
+</section>
 <section class="evidence-hero" aria-labelledby="evidence-hero-heading">
   <div class="evidence-hero-head"><span class="evidence-live"><span aria-hidden="true"></span> SOURCE-BOUND SNAPSHOT</span><time datetime="2026-12-28">28 Dec 2026</time></div>
   <h2 id="evidence-hero-heading">Research integrity at scale.</h2>
@@ -201,4 +245,4 @@
 <div class="result" aria-live="polite" id="result"><p class="kicker">MATHEMATICAL STATUS</p><h3 id="verdict">Checking…</h3><p id="why"></p><dl><dt>Allowed totals from rounding</dt><dd id="rounded">—</dd><dt>Allowed totals from bounds</dt><dd id="bounds">—</dd><dt>Compatible integer totals</dt><dd id="overlap">—</dd></dl><p class="warning">No assessment of authenticity, intent, safety or efficacy is made. Missing context may explain a discrepancy.</p></div></div></section>
 <section id="method" class="method"><p class="kicker">THE EVIDENCE STANDARD</p><h2>Rigor has layers.</h2><div class="cards"><article><h3>Compatible</h3><p>A mathematical input exists under the specified constraints. This is not proof that the original data are authentic.</p></article><article><h3>Inconsistent</h3><p>No input satisfies the stated model. Before drawing conclusions, check population, missingness, units, weighting and rounding.</p></article><article><h3>Verified implication</h3><p>A pinned Lean statement passes the kernel and independent replay. It does not establish the truth of an input record or someone's intent.</p></article></div><p><strong>Proof status:</strong> The founding integer consistency and intent-boundary Lean source passed warning-fatal build, 29 named standard-only audits and fresh kernel replay at <a href="https://github.com/Svyable/FraudLib/actions/runs/52402672938">focused verification ↗</a>. This browser desk is independently tested BigInt code following the same stated mathematics, not extracted Lean code.</p><div class="links"><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/EVIDENCE.md">Evidence policy ↗</a><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/SOURCES.md">Source reconnaissance ↗</a></div></section>
 </main><footer><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a> · <a href="https://github.com/Svyable/snowball">Snowball</a> · <a href="https://svyable.github.io/lightcone/">Lightcone</a><p>Open science, reproducible evidence. Calculator examples are synthetic. No publication, storage or transmission of entered values.</p></footer>
-<script src="audit.js"></script><script src="app.js"></script><script src="board.js"></script></body></html>
+<script src="audit.js"></script><script src="app.js"></script><script src="board.js"></script><script src="findings.js"></script></body></html>
