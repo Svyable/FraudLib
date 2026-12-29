@@ -7,15 +7,24 @@ appear to be paired with a percentage beginning another. Such a parser match
 is not evidence of a reporting discrepancy.
 
 The opt-in v2 scanner checks each primary `Article/Abstract/AbstractText`
-separately. Nested markup within one section is preserved as text. Section
+separately. Ordinary inline styling within one section is preserved as text. Section
 labels may repeat; boundaries are determined by XML elements, not labels.
 The private v2 hit layout is `[section ordinal, local normalized offset,
 numerator, denominator, percent, outcome]`. Section ordinals are one-based,
 including empty elements. The private row contains labels and NLM categories,
 and retains normalized text of sections containing an outside/context hit.
+
+The v2 preview also preserves normalized character spans of outermost `sub` and
+`sup` content. Flattening `1/8<sup>2</sup> (12%)` would falsely manufacture the
+denominator 82. A literal candidate whose arithmetic match depends on these
+script characters is tagged `markup_context`, not counted as within/outside or
+arithmetic-eligible. The original normalized section and candidate coordinates
+remain available privately. Bold/italic styling and separate script annotations
+which do not alter candidate matching remain eligible. This is conservative
+syntax triage, not semantic interpretation of scientific notation.
 Do not publish these records or interpret an arithmetic match as misconduct.
 
-Both parsers use the existing exact checker. The C++ reader's opt-in S2 pipe
+Both parsers use the existing exact checker. The C++ reader's opt-in S2M pipe
 frames each section with delimiters forbidden by XML 1.0; the Python consumer
 rejects mismatched/malformed frames. Its public-mask calculation retains
 eligibility only, never individual screen outcomes. Legacy v1 mode stays the
@@ -53,7 +62,7 @@ checks replacement and deletion accounting, and includes the new attribute.
 The beta probe downloads only one small baseline sample and one small update
 sample, checks their paired NLM MD5 and compressed SHA-256, compares every
 projected event against the independent ElementTree parser, and emits only
-aggregate counts and hashes. Samples are not contiguous; they are not treated
+aggregate counts and hashes, including script-span and markup-context counts. Samples are not contiguous; they are not treated
 as a complete baseline or applied to a live index. Temporary files are removed.
 
 A future cutover needs reviewed complete inventory and receipts, a fresh

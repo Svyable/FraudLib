@@ -87,17 +87,53 @@ class SectionScreen(unittest.TestCase):
         old, old_counts = ingest.project_file(self.exe, self.first)
         new, new_counts = ingest.project_file(self.exe, self.first, section_aware=True)
         self.assertEqual(old_counts["outside"], 3)
-        self.assertEqual(new_counts, dict(articles=5, books=1, deletes=0, within=1, outside=1, context=0))
+        self.assertEqual(new_counts, dict(articles=5, books=1, deletes=0, within=1, outside=1, context=0, markup_context=0))
         self.assertEqual(list(ingest.EVENT.iter_unpack(new)),
                          [(101,3),(102,7),(103,7),(104,3),(105,1),(111,2048)])
         self.assertEqual(list(ingest.EVENT.iter_unpack(old))[0], (101,7))
         second, counts = ingest.project_file(self.exe, self.second, section_aware=True)
-        self.assertEqual(counts, dict(articles=2, books=0, deletes=2, within=1, outside=1, context=0))
+        self.assertEqual(counts, dict(articles=2, books=0, deletes=2, within=1, outside=1, context=0, markup_context=0))
         self.assertEqual(list(ingest.EVENT.iter_unpack(second)), [(102,7),(106,7),(101,0),(999,0)])
         broken = self.folder / "truncated.xml.gz"
         broken.write_bytes(self.first.read_bytes()[:-8])
         with self.assertRaises(ValueError):
             ingest.project_file(self.exe, broken, section_aware=True)
+
+    def test_script_boundaries_preserve_evidence(self):
+        children = (
+            citation(201, '<AbstractText>1/8<sup>2</sup> (12%)</AbstractText>') +
+            citation(202, '<AbstractText>12% (1/8<sub>2</sub>)</AbstractText>') +
+            citation(203, '<AbstractText><sup>1</sup>2/80 (3%)</AbstractText>') +
+            citation(204, '<AbstractText><b>1</b>/<i>8</i> (12%)<sup>1</sup></AbstractText>') +
+            citation(205, '<AbstractText>12% (<b>1</b>/<i>8</i>)</AbstractText>') +
+            citation(206, '<AbstractText>1/8<sup><b>2</b></sup> (20%)</AbstractText>'
+                          '<AbstractText>1/8 (20%)</AbstractText>') +
+            citation(207, '<AbstractText>α    1/8<sub>2</sub> (12%)</AbstractText>')
+        )
+        sample = write_xml(self.folder, "pubmed27n0003.xml.gz", children)
+        data, counts = ingest.project_file(self.exe, sample, section_aware=True)
+        rows = list(scan.events(sample, section_aware=True))
+        self.assertEqual(rows[0]["hits"], [[1,0,1,82,"12","markup_context"]])
+        self.assertEqual(rows[0]["sections"][0]["text"], "1/82 (12%)")
+        self.assertEqual(rows[0]["sections"][0]["script_spans"], [[3,4]])
+        self.assertEqual(rows[1]["hits"][0][-1], "markup_context")
+        self.assertEqual(rows[2]["hits"][0][-1], "markup_context")
+        self.assertEqual(rows[3]["hits"], [[1,0,1,8,"12","within"]])
+        self.assertEqual(rows[4]["hits"], [[1,0,1,8,"12","within"]])
+        self.assertEqual([h[-1] for h in rows[5]["hits"]], ["markup_context", "outside"])
+        self.assertEqual(rows[6]["hits"], [[1,2,1,82,"12","markup_context"]])
+        self.assertEqual(rows[6]["sections"][0]["script_spans"], [[5,6]])
+        self.assertEqual(counts, dict(articles=7, books=0, deletes=0, within=2,
+                                      outside=1, context=0, markup_context=5))
+        self.assertEqual(list(ingest.EVENT.iter_unpack(data)),
+                         [(201,3),(202,3),(203,3),(204,7),(205,7),(206,7),(207,3)])
+        self.assertEqual(scan.report(rows)["totals"]["tested"], 3)
+        self.assertEqual(scan.report(rows)["tests"]["markup_context"], 5)
+        raw = subprocess.check_output([str(self.exe), "--section-aware", str(sample)])
+        sections = scan.projection_sections(raw.split(b"\n")[0].split(b"\t",2)[2])
+        self.assertEqual(sections, rows[0]["sections"])
+        with self.assertRaises(ValueError):
+            scan.projection_sections(b"S2M\x1f1\x1e\x1e\x1etext\x1d")
 
     def test_exact_beta_encoding_alias_and_guards(self):
         # NLM preview 26n0009 declares encoding="ascii". The bytes remain

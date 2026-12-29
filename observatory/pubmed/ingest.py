@@ -71,13 +71,15 @@ def download(n, folder):
 def project(stream, *, section_aware=False):
     events = bytearray()
     totals = dict(articles=0, books=0, deletes=0, within=0, outside=0, context=0)
+    if section_aware:
+        totals['markup_context'] = 0
     for line in stream:
         pid, flags, abstract = line.rstrip(b'\n').split(b'\t',2)
         flags = int(flags)
         if section_aware:
             sections = scan.projection_sections(abstract)
         else:
-            require(abstract != b'S2' and not abstract.startswith(b'S2\x1f'),
+            require(abstract not in (b'S2', b'S2M') and not abstract.startswith((b'S2\x1f', b'S2M\x1f')),
                     'section protocol mismatch')
         if flags in (0, 2048):
             if section_aware:
@@ -93,7 +95,7 @@ def project(stream, *, section_aware=False):
                 hits = scan.extract(' '.join(abstract.decode('utf8').split())) if abstract else ()
             for *_, outcome in hits:
                 totals[outcome] += 1
-                if outcome != 'context':
+                if outcome not in ('context', 'markup_context'):
                     flags |= 4
         events.extend(EVENT.pack(int(pid),flags))
     require(events, 'Empty event file')

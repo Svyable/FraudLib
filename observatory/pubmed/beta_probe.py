@@ -29,7 +29,8 @@ EXPECTED_SHA256 = {
 def independent_projection(path):
     """Independent ElementTree parser and direct event mask construction."""
     data = bytearray()
-    counts = dict(articles=0, books=0, deletes=0, within=0, outside=0, context=0)
+    counts = dict(articles=0, books=0, deletes=0, within=0, outside=0, context=0, markup_context=0)
+    structural = dict(sections_with_script_spans=0, script_spans=0)
     for row in scan.events(path, section_aware=True):
         if row.get("deleted"):
             mask = 0
@@ -40,14 +41,18 @@ def independent_projection(path):
         else:
             counts["articles"] += 1
             mask = 1 | (2 if row["abstract"] else 0)
+            for section in row["sections"]:
+                spans = section.get("script_spans", [])
+                structural["sections_with_script_spans"] += bool(spans)
+                structural["script_spans"] += len(spans)
             for hit in row["hits"]:
                 counts[hit[-1]] += 1
-                if hit[-1] != "context":
+                if hit[-1] not in ("context", "markup_context"):
                     mask |= 4
             for role in row["flags"]:
                 mask |= 8 << ingest.ROLES.index(role)
         data.extend(ingest.EVENT.pack(int(row["pmid"]), mask))
-    return bytes(data), counts
+    return bytes(data), counts, structural
 
 
 def probe(exe, folder, group, filename):
@@ -79,12 +84,12 @@ def probe(exe, folder, group, filename):
     print(json.dumps(dict(receipt, namespace=NAMESPACE, source=url, schema=schema),
                      sort_keys=True), flush=True)
     data, counts = ingest.project_file(exe, folder / filename, section_aware=True)
-    expected, independent_counts = independent_projection(folder / filename)
+    expected, independent_counts, structural = independent_projection(folder / filename)
     if data != expected or counts != independent_counts:
         raise ValueError("section-aware beta projection differs between independent parsers")
     # Do not encode as annual v1 staging data or invoke the public reducer.
     receipt.update(namespace=NAMESPACE, screen_format=2, source=url,
-                   records=len(data) // ingest.EVENT.size, aggregate=counts,
+                   records=len(data) // ingest.EVENT.size, aggregate=counts, structural=structural,
                    events_sha256=hashlib.sha256(data).hexdigest())
     return receipt
 

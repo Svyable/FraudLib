@@ -52,24 +52,78 @@ def normalized(text):
     return " ".join(text.split())
 
 
+SCRIPT_MARK = "\x1d"  # XML 1.0 forbids this private protocol delimiter.
+
+
+def marked_text(node):
+    """Preserve inline styling, but explicitly mark outermost sub/sup content."""
+    parts = [node.text or ""]
+    for child in node:
+        if child.tag in ("sub", "sup"):
+            # itertext excludes the child's own tail; append it below.
+            parts.extend((SCRIPT_MARK, "".join(child.itertext()), SCRIPT_MARK))
+        else:
+            parts.append(marked_text(child))
+        parts.append(child.tail or "")
+    return "".join(parts)
+
+
+def section_text(payload):
+    """Normalize display text and retain exact script spans in character coordinates."""
+    if SCRIPT_MARK not in payload:
+        return {"text": normalized(payload)}
+    parts = payload.split(SCRIPT_MARK)
+    if len(parts) % 2 != 1:
+        raise ValueError("unbalanced script frame")
+    raw = "".join(parts)
+    mask = [marked for i, part in enumerate(parts)
+            for marked in [bool(i % 2)] * len(part)]
+    words, spans, pos = [], [], 0
+    for m in re.finditer(r"\S+", raw):
+        if words:
+            pos += 1
+        words.append(m.group())
+        for i in range(m.start(), m.end()):
+            if mask[i]:
+                if spans and spans[-1][1] == pos:
+                    spans[-1][1] += 1
+                else:
+                    spans.append([pos, pos + 1])
+            pos += 1
+    result = {"text": " ".join(words)}
+    if spans:
+        result["script_spans"] = spans
+    return result
+
+
 def abstract_sections(art):
     """Keep primary AbstractText elements distinct, including empty sections."""
     return [dict(ordinal=i, label=t.get("Label", ""), category=t.get("NlmCategory", ""),
-                 text=normalized("".join(t.itertext())))
+                 **section_text(marked_text(t)))
             for i, t in enumerate(art.findall("Abstract/AbstractText"), 1)]
 
 
 def extract_sections(sections):
-    """Yield section ordinal followed by the existing hit, with section-local offset."""
+    """Keep literal hit provenance, but classify script-dependent pairs as ambiguous."""
     for section in sections:
-        for hit in extract(section["text"]):
+        display = section["text"]
+        spans = section.get("script_spans", [])
+        masked = list(display)
+        for start, end in spans:
+            masked[start:end] = "X" * (end - start)
+        ordinary = {tuple(h) for h in extract("".join(masked))} if spans else None
+        for hit in extract(display):
+            if ordinary is not None and tuple(hit) not in ordinary:
+                # Numeric superscripts/subscripts are not ordinary denominator
+                # digits. This is a parser-context exclusion, not a finding.
+                hit[-1] = "markup_context"
             yield [section["ordinal"], *hit]
 
 
 def projection_sections(payload):
     """Decode the section-aware transient C++ protocol. XML 1.0 excludes both delimiters."""
     marker, *parts = payload.split(b"\x1f")
-    if marker != b"S2":
+    if marker != b"S2M":
         raise ValueError("section protocol mismatch")
     sections = []
     for ordinal, part in enumerate(parts, 1):
@@ -78,7 +132,7 @@ def projection_sections(payload):
             raise ValueError("invalid section frame")
         label, category, text = (f.decode("utf8") for f in fields[1:])
         sections.append(dict(ordinal=ordinal, label=label, category=category,
-                             text=normalized(text)))
+                             **section_text(text)))
     return sections
 
 

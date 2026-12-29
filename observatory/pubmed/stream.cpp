@@ -21,7 +21,7 @@ static void flattenLine(string &s) {
     for(char &c:s) if(c=='\n'||c=='\t'||c=='\r') c=' ';
 }
 static unsigned mask;
-static int fieldDepth;
+static int fieldDepth, scriptDepth;
 static bool seenRoot;
 static void require(bool ok,const char *reason="validation") {
     if (!ok) {
@@ -36,7 +36,7 @@ static void emit() {
     require(r.ec==errc() && r.ptr==id.data()+id.size() && pmid && pmid<100000000,"primary PMID");
     if(sectionAware){
         // S2 is a separate transient protocol. XML 1.0 disallows 0x1f and 0x1e.
-        printf("%u\t%u\tS2",pmid,mask);
+        printf("%u\t%u\tS2M",pmid,mask);
         size_t ordinal=0;
         for(auto &section:sections){
             for(const string *s:{&section.label,&section.category,&section.text}){
@@ -90,6 +90,12 @@ static void XMLCALL start(void*,const char *tag,const char **attrs) {
             }
         }
     }
+    if(sectionAware && fieldDepth && n>size_t(fieldDepth) &&
+       path[size_t(fieldDepth)-1]=="AbstractText" && !scriptDepth &&
+       (t=="sub" || t=="sup")){
+        field+='\x1d';
+        scriptDepth=int(n);
+    }
     if(n==5 && path[2]=="MedlineCitation" && path[3]=="CommentsCorrectionsList" && t=="CommentsCorrections")
         for(;*attrs;attrs+=2) if(string(attrs[0])=="RefType")setFlag(rel,attrs[1]);
 }
@@ -98,6 +104,10 @@ static void XMLCALL chars(void*,const char *s,int n){
 }
 static void XMLCALL finish(void*,const char*){
     auto n=path.size();
+    if(sectionAware && scriptDepth==int(n)){
+        field+='\x1d';
+        scriptDepth=0;
+    }
     if(fieldDepth==int(n)){
         if(path.back()=="PMID"){
             require(id.empty(),"duplicate primary PMID");id=field;
