@@ -1,0 +1,309 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const num = v=>v.toLocaleString('en-US');
+const money = (c,v)=>c+' '+(v/100).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
+const cents = g=>Number(g.amount.replace('.',''));
+const link = (url,label)=>/^https:\/\/[^ \t\r\n]+$/i.test(url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>':esc(label);
+const doiURL = d=>'https://doi.org/'+d.split('/').map(encodeURIComponent).join('/');
+const fold = s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
+const extra = ['#07816d','#6273bc','#c88b44','#468ca0'];
+const funders = {cihr:'Canada',ukri:'United Kingdom',nhmrc:'Australia',nih:'United States'};
+const basis = {cihr:'CIHR full award · PubMed grant reference',ukri:'MRC full award · Gateway to Research output',nhmrc:'NHMRC annual round · Crossref reference',nih:'NIH fiscal year application · PubMed core project'};
+const keys = Object.keys(funders);
+const orgKey=g=>g.key+'|'+(g.orgId||'label:'+g.org);
+const unitKey=g=>orgKey(g)+'|'+g.unit;
+const personKey=(g,p)=>g.key+'|'+p.id;
+const action=(what,i,label,cl='textbutton')=>'<button class="'+cl+'" data-do="'+what+'" data-i="'+i+'">'+esc(label)+'</button>';
+const options=xs=>xs.map(x=>'<option>'+esc(x)+'</option>').join('');
+let db,feeds,grants,rows,selected,filtered,pg=0,tab='fund',focus=null;
+let focusLabel='',selKind='award',slot=0,teamPage=0,paperPage=0,picked=new Set(),allow=true;
+let pubMap=new Map(), searchText,noticeMatches=[],noticePage=0,noticeText,bylines;
+const byDoi = p=>bylines[p.doi];
+function searchTerms(g){
+  let terms=[g.id,g.core,g.title,g.org,g.orgId,g.unit,g.start,g.key];
+  for(const p of g.people) terms.push(p.name,p.role,p.id,p.orcid);
+  for(const p of g.papers){
+    terms.push(p.doi,p.pmid,p.grantTag,p.title);
+    for(const a of byDoi(p)?.authors||[]) terms.push(a[1],a[2],...a[3].map(x=>x[0]));
+  }
+  return fold(terms.join(' '));
+}
+function pageBar(n,start,limit,what){
+  return '<div class="pages">'+action(what,Math.max(0,start-limit),'‹','prev').replace('<button','<button aria-label="Previous" '+(!start?'disabled':''))+
+    '<small>'+(n?num(start+1)+'–'+num(Math.min(start+limit,n)):'0')+' of '+num(n)+'</small>'+
+    action(what,start+limit,'›','next').replace('<button','<button aria-label="Next" '+(start+limit>=n?'disabled':''))+'</div>';
+}
+const sum = arr=>arr.reduce((x,g)=>x+cents(g),0);
+function stats(){
+  $('totals').innerHTML=keys.map((key,i)=>{
+    const arr=filtered.filter(g=>g.key===key);
+    const count=new Set(arr.flatMap(g=>g.papers.map(p=>p.doi))).size;
+    return '<button style="--accent:'+extra[i]+'" class="'+($('agency').value===key?'active':'')+'" data-do="filter" data-i="'+i+'"><span class="row"><b>'+key.toUpperCase()+
+      '</b><small>'+funders[key]+'</small></span><strong>'+money(feeds[key].grants[0].currency,sum(arr))+'</strong><small>'+num(arr.length)+(key==='nih'?' applications':' awards')+' · '+num(count)+' DOIs</small></button>';
+  }).join('');
+  $('coverage').textContent=num(filtered.length)+' award records in selection · '+num(new Set(filtered.flatMap(g=>g.papers.map(p=>p.doi))).size)+' distinct DOIs · '+
+    num(filtered.reduce((n,g)=>n+g.papers.length,0))+' publication links · '+num(filtered.reduce((n,g)=>n+g.people.length,0))+' investigator roles · '+num(new Set(filtered.map(orgKey)).size)+' recipient keys across four sources';
+}
+function clear(){
+  $('query').value=$('agency').value=$('mode').value='';
+  focus=null;
+}
+function refresh(prefer){
+  const q=fold($('query').value.trim()),k=$('agency').value,m=$('mode').value;
+  filtered=grants.filter(g=>(!focus||focus(g))&&(!k||k===g.key)&&(!q||searchText[g.index].includes(q))
+    &&(!m||(m==='unit'?g.unit:m==='lab'?/\blaborator(?:y|ies)\b|\blabs?\b/i.test(g.unit):
+      m==='shared'?g.papers.some(p=>pubMap.get(p.doi).length>1):!g.papers.length)));
+  const i=Math.max(0,filtered.findIndex(g=>g===prefer));
+  pg=Math.floor(i/12)*12;
+  $('context').textContent=focus?'Following '+focusLabel+' · '+num(filtered.length)+' award records. Reset to explore all.':'';
+  stats();
+  select(filtered[i]);
+}
+function drawList(){
+  $('page').innerHTML=pageBar(filtered.length,pg,12,'browse');
+  $('result').innerHTML=filtered.slice(pg,pg+12).map(g=>
+    '<button data-do="grant" data-i="'+g.index+'" class="pick '+(selected===g?'active':'')+'"><span class="k">'+g.key.toUpperCase()+' · '+esc(g.id)+'</span><b>'+esc(g.org)+'</b><small>'+esc(g.unit||g.title)+'</small><small>'+money(g.currency,cents(g))+' · '+g.papers.length+' DOI'+(g.papers.length===1?'':'s')+'</small></button>').join('');
+}
+function select(g){
+  selected=g; slot=paperPage=teamPage=0;selKind='award';allow=true;
+  drawList();
+  if(!g){$('selection').innerHTML='<p class="pad card">No awards match. Try a shorter search or reset the filters.</p>';return}
+  picked=new Set(g.papers.length?[0]:[]);
+  $('selection').innerHTML='<div class="dark" id="map"></div><div class="split"><div class="pad card" id="inspector"></div><div class="pad card" id="bounds"></div></div>';
+  drawGraph();inspect();bounds();
+}
+function wires(){
+  const root=$('graph');
+  if(!root || tab!=='fund')return;
+  const svg=root.querySelector('svg'),box=root.getBoundingClientRect(),center=root.querySelector('[data-kind=award]').getBoundingClientRect();
+  const vert=matchMedia('(max-width:650px)').matches;
+  const cx=center.x+center.width/2-box.left,cy=center.y+center.height/2-box.top;
+  let lines='';
+  for(const node of root.querySelectorAll('.node:not([data-kind=award])')){
+    const b=node.getBoundingClientRect(),x=b.x+b.width/2-box.left,y=b.y+b.height/2-box.top;
+    const xx=(cx+x)/2,yy=(cy+y)/2;
+    const path=vert?[cx,yy,x,yy]:[xx,cy,xx,y];
+    lines+='<path d="M '+cx+' '+cy+' C '+path.join(' ')+' '+x+' '+y+'" fill="none" stroke="'+(node.classList.contains('active')?'#a4ecd3':'#628d98')+'" stroke-width="'+(node.classList.contains('active')?3:1.6)+'"/>';
+  }
+  svg.innerHTML=lines;
+}
+const sizeWatch=new ResizeObserver(wires);
+function drawGraph(){
+  const g=selected;
+  const node=(kind,i,h,b,d)=>'<button data-kind="'+kind+'" data-i="'+i+'" class="node '+(selKind===kind&&slot===i?'active':'')+'"><span class="k">'+esc(h)+'</span><b>'+esc(b)+'</b><small>'+esc(d)+'</small></button>';
+  let left=node('org',0,'Recipient',g.org,'Explore all awards ↗');
+  if(g.unit)left+=node('unit',0,'Research unit',g.unit,'As recorded on award');
+  left+=g.people.slice(teamPage,teamPage+3).map((p,i)=>node('person',teamPage+i,'Investigator',p.name||p.id,p.role)).join('');
+  if(g.people.length>3)left+=pageBar(g.people.length,teamPage,3,'team');
+  let right=g.papers.slice(paperPage,paperPage+4).map((p,i)=>{
+    const n=pubMap.get(p.doi).length;
+    return node('paper',paperPage+i,'Paper '+(paperPage+i+1)+(n>1?' · '+n+' awards':''),p.pmid?'PMID '+p.pmid:p.doi,p.pmid?p.doi:'DOI · inspect record');
+  }).join('')||'<small>No DOI-linked paper in this sample.</small>';
+  if(g.papers.length>4)right+=pageBar(g.papers.length,paperPage,4,'papers');
+  $('map').innerHTML='<div class="row"><div><span class="k">'+esc(basis[g.key])+'</span><h2>'+esc(g.title)+'</h2></div>'+link(g.url,g.key==='cihr'?'Workbook · row '+g.row:g.key==='nhmrc'?'Annual workbook':'Award record')+'</div>'+
+    '<div id="graph"><svg aria-hidden="true"></svg><div>'+left+'</div><div class="middle">'+node('award',0,g.key.toUpperCase()+' · '+g.id,money(g.currency,cents(g)),[g.start,g.end].filter(Boolean).join(' – '))+'</div><div>'+right+'</div></div>'+
+    '<small>Choose a node to inspect the evidence below. Each line joins an award to a record. It carries no payment amount.</small>';
+  sizeWatch.disconnect();sizeWatch.observe($('graph'));wires();
+}
+function follow(predicate,label){
+  clear();focus=predicate;focusLabel=label;refresh(selected);
+  $('context').scrollIntoView({block:'nearest'});
+}
+function neighbors(list){
+  return '<h3>'+num(list.length)+' connected award records</h3>'+action('follow',0,'Filter to this connection →')+
+    '<div class="list">'+list.filter(a=>a!==selected).map(a=>'<div class="entry">'+action('jump',a.index,a.key.toUpperCase()+' · '+a.id+' · '+a.org)+'<br><small>'+money(a.currency,cents(a))+'</small></div>').join('')+'</div>';
+}
+function connected(){
+  const g=selected;
+  if(selKind==='person'){
+    const p=g.people[slot];return [a=>a.people.some(r=>personKey(a,r)===personKey(g,p)),p.name||p.id];
+  }
+  if(selKind==='paper'){
+    const p=g.papers[slot];return [a=>pubMap.get(p.doi).includes(a),p.doi];
+  }
+  if(selKind==='unit')return [a=>unitKey(a)===unitKey(g),g.unit];
+  return [a=>orgKey(a)===orgKey(g),g.org];
+}
+function inspect(){
+  const g=selected;
+  let s='<span class="k">Record inspector · '+esc(selKind)+'</span>';
+  if(selKind==='award'){
+    s+='<h2>'+esc(g.key.toUpperCase()+' '+g.id)+'</h2><p>'+esc(g.org)+' · '+esc([g.start,g.end].filter(Boolean).join(' – '))+'</p><p>'+g.people.length+' investigator roles · '+g.papers.length+' distinct publication DOIs.</p>';
+    if(g.key==='nhmrc')s+='<p>Round '+esc(g.round)+', row '+esc(g.sourceRow)+' in the '+link(feeds.nhmrc.receipts[0].url,'pinned BioCommons extract')+'. The workbook link is reconstructed.</p>';
+    if(g.core)s+='<p>Core project '+esc(g.core)+' · '+action('core',0,'Show related applications')+'</p>';
+    if(g.key==='cihr')s+='<p>Funding reference from row '+esc(g.row)+' in the '+link(g.url,'Canadian investments workbook')+'.</p>';
+    s+='<p class="muted">Select an institution, investigator or paper in the graph to follow its other connections.</p>';
+  }else{
+    const [predicate,label]=connected();
+    s+='<h2>'+esc(label)+'</h2>';
+    if(selKind==='paper'){
+      const p=g.papers[slot],b=byDoi(p);
+      s+='<p>'+esc(b?.title||p.title||'')+'</p><p>'+link(doiURL(p.doi),'DOI')+' · '+link(p.url,'Source')+(p.pmid?' · '+link('https://pubmed.ncbi.nlm.nih.gov/'+p.pmid+'/','PMID '+p.pmid):'')+'</p>';
+      if(p.grantTag)s+='<small>Acknowledged reference · '+esc(p.grantTag)+'</small>';
+      const review=db.review?.find(t=>t.grant===g.id&&t.pmid===p.pmid);
+      if(review)s+='<p class="note">Candidate only · '+esc(review.name)+' matches byline position '+esc(review.slot)+' by name and institution'+(review.unitConfirmed?' and research unit':'')+'. Identity has not been confirmed.</p>';
+      if(b)s+='<details open><summary>'+b.authors.length+' PubMed byline positions</summary><div class="list">'+b.authors.map(([pos,name,id,labs])=>'<div class="entry">'+pos+' · '+esc(name)+(id?' · '+link('https://orcid.org/'+id,'ORCID')+' · <button data-author="'+esc(id)+'">Follow ID</button>':'')+labs.map(([lab,aff])=>'<p><button data-lab="'+esc(lab)+'">Follow label · '+esc(lab)+'</button></p><details><summary>Affiliation</summary>'+esc(aff)+'</details>').join('')+'</div>').join('')+'</div></details>';
+      if(p.labs?.length)s+='<p>Lab affiliations on the paper · '+esc(p.labs.join(' · '))+'</p>';
+    }else if(selKind==='person'){
+      const p=g.people[slot];
+      s+='<p>'+esc(p.role)+' · '+esc(p.id)+'</p><p>'+(p.url?link(p.url,'Source profile'):link(g.url,'Source award'))+(p.orcid?' · '+link('https://orcid.org/'+p.orcid,'ORCID'):'')+'</p><p class="muted">Role on this award. Authorship requires separate evidence. Role identifiers can be limited to one grant or snapshot.</p>';
+    }else{
+      s+='<p>'+esc(selKind==='unit'?g.org:(g.orgId?'Agency ID · '+g.orgId:'Exact label in this source'))+'</p><p class="muted">We use the organization and unit as reported. A department may cover many labs.</p>';
+    }
+    s+=neighbors(grants.filter(predicate));
+  }
+  $('inspector').innerHTML=s;
+}
+function measure(){
+  const g=selected;
+  const low=(!allow&&picked.size===g.papers.length&&picked.size)?cents(g):0, high=picked.size?cents(g):0;
+  $('range').textContent=money(g.currency,low)+(high===low?'':' – '+money(g.currency,high));
+  $('description').textContent=picked.size+' of '+g.papers.length+' papers selected. '+(low===high?'Only one amount is possible under this assumption.':'Every cent or penny in this range is possible under the model.');
+}
+function bounds(){
+  const g=selected;
+  $('bounds').innerHTML='<span class="k">Lean · allocation bounds</span><h2>What could reach these papers?</h2>'+
+    '<p class="muted">A hypothetical allocation of the full budget. The records do not tell us how much was spent.</p>'+
+    (g.papers.length?'<div class="range" id="range"></div><p id="description"></p><label class="check"><input type="checkbox" id="outside" checked>Allow other uses of the award</label>'+
+    '<div class="tools">'+action('all',1,'Select all')+action('all',0,'Clear selection')+'</div><div class="list">'+
+    g.papers.map((p,i)=>'<div class="paperrow"><input type="checkbox" aria-label="Include paper '+(i+1)+'" data-pick="'+i+'" '+(picked.has(i)?'checked':'')+'>'+action('paperLink',i,p.doi)+'</div>').join('')+'</div>':'<p>No publication destination in this sample. The whole budget remains outside the selection.</p>')+
+    '<p class="quiet">'+link('https://github.com/Svyable/FraudLib/blob/main/bridge/network/Funding.lean','Read the Lean theorem')+'</p>';
+  if(g.papers.length)measure();
+}
+function initNotices(){
+  const kinds=Array.from(new Set(rows.map(r=>r[5]))).sort();
+  $('notices').innerHTML='<div class="card pad"><span class="k">Crossref / Retraction Watch · Health sciences</span><h2>Notice records worldwide</h2>'+
+    '<p>Filter by notice type. Each record can have multiple country and subject tags. These are counts of indexed events. A correction or retraction alone does not establish fraud. The awards above are a separate sample.</p>'+
+    '<div class="tools"><input id="nquery" type="search" aria-label="Search notice records" placeholder="Country, subject, reason, DOI or PMID"><select aria-label="Notice type" id="nature"><option value="">All notice types</option>'+options(kinds)+'</select>'+
+    '<button id="clearNotices">Clear</button></div><div id="nrows"></div></div>';
+  $('nquery').oninput=$('nature').onchange=()=>findNotices();
+  $('clearNotices').onclick=()=>{$('nquery').value=$('nature').value='';findNotices()};
+  noticeText=rows.map(r=>fold(r.flat().join(' ')));
+}
+function facet(title,field){
+  const hits=new Map();
+  for(const row of noticeMatches)for(const label of row[field])hits.set(label,(hits.get(label)||0)+1);
+  const top=Array.from(hits).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  return '<div><h3>'+title+'</h3>'+top.map(([label,n])=>'<button class="facet" data-term="'+esc(label)+'" data-field="'+field+'"><span class="row"><span>'+esc(label)+'</span><b>'+num(n)+'</b></span><div class="bar"><span style="display:block;width:'+100*n/top[0][1]+'%"></span></div></button>').join('')+'</div>';
+}
+function findNotices(field){
+  const q=fold($('nquery').value.trim()),type=$('nature').value;
+  noticeMatches=rows.filter((r,i)=>(!type||type===r[5])&&(!q||(field?r[field].some(t=>fold(t)===q):noticeText[i].includes(q))));
+  noticePage=0;showNotices();
+}
+function showNotices(){
+  $('nrows').innerHTML='<div class="facets">'+facet('Country tags',7)+facet('Health subjects',8)+'</div>'+
+    pageBar(noticeMatches.length,noticePage,15,'moreNotices')+
+    noticeMatches.slice(noticePage,noticePage+15).map(([id,d,p,nd,np,t,date,c,s,r])=>
+    '<div class="entry"><span class="k">'+esc(date+' · '+t+' · #'+id)+'</span><p>'+(d?link(doiURL(d),d):p?link('https://pubmed.ncbi.nlm.nih.gov/'+p+'/','PMID '+p):'No article identifier')+
+    ' · '+(nd?link(doiURL(nd),'Read notice'):np?link('https://pubmed.ncbi.nlm.nih.gov/'+np+'/','Read notice'):'No notice identifier')+'</p><p>'+esc(c.join(', ')+' · '+s.join(', '))+'</p><small>'+esc(r.join(' · '))+'</small></div>').join('');
+}
+function sources(){
+  const info={
+    cihr:'The latest complete annual workbook supplies Canadian dollars over the full award, including administered partner funding. A rolling PubMed grant search screens up to 1,000 records plus two controls. The recipient is the paid institution.',
+    ukri:'Gateway to Research v3, MRC, up to eight per theme across cancer, dementia, cardiovascular research and depression. Includes awards with no matched output. Contains UKRI Gateway to Research metadata under the Open Government Licence v3.0.',
+    nih:'NIH RePORTER updates amounts for 157 applications. The source sample holds the publication links, institutions and investigator roles fixed. A core project can span several fiscal years. CMS disclosures remain in the separate Open Payments view.',
+    nhmrc:'Application-round values use the pinned 2013–25 Australian BioCommons extract. Up to 1,000 recent Crossref journal articles for each of three years are screened for explicit award references. Registry totals can differ from initial recommendations. Annual workbook URLs are reconstructed.',
+    rw:'Crossref / Retraction Watch Database. The global health-sciences filter uses HSC subject codes. Record IDs are unique, while articles can have multiple notices. Completeness varies by event type and country.'
+  };
+  $('methods').innerHTML='<div class="stack"><div class="pad card"><h2>How to read the graph</h2>'+
+    '<p>One grant connects a set of people, units and papers. Select a node, then follow its connections to filter the graph. DOIs match across funders. Investigator and organization IDs are local to the source. Missing organization IDs use the exact reported name. A lab term can describe a discipline or a department. No lab membership is inferred.</p>'+
+    '<p>Every matching award counts once, even if several papers refer to it. Keep currencies and reporting periods separate. Totals describe this sample only. Sampling windows change and records can drop out. The Lean proof assumes one consistent amount per award, split in integer minor units between selected papers and available alternatives. It checks the mathematics only.</p>'+
+    '<p>Daily refresh scheduled for 11:17 UTC. A retained feed shows its last successful check. '+link('https://github.com/Svyable/FraudLib/actions/workflows/pages.yml','Run history')+' · '+link('https://github.com/Svyable/FraudLib/tree/main/observatory/ingest','Methods and licenses')+'</p></div>'+
+    [...keys,'rw'].map(k=>{
+      const f=feeds[k],r=k==='rw'?[f]:f.receipts;
+      return '<div class="pad card"><span class="k">'+(k==='rw'?'Global notices':k.toUpperCase())+' · checked '+esc(f.checked)+'</span>'+
+       (f.retained?'<p class="note">Prior snapshot retained on '+esc(f.retained)+' · '+esc(f.failure)+'</p>':'')+'<p>'+info[k]+'</p>'+
+       '<p>'+[f.asOf||f.sourceDate||f.year, f.licence?link(f.licence,'Terms'):'',f.license?link(f.license,'Licence'):'',f.official?link(f.official,'Official annual outcomes'):'',k==='rw'?link('https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/','Source guide'):''].map((x,i)=>i?x:esc(x)).filter(Boolean).join(' · ')+'</p>'+
+       '<details><summary>'+r.length+' source receipts</summary><div class="list">'+r.map(t=>'<div class="entry">'+link(t.url,t.url)+'<br><small>SHA-256 · '+esc(t.sha256)+'</small></div>').join('')+'</div></details></div>';
+    }).join('')+'</div>';
+}
+function show(t){
+  tab=t;
+  for(const b of document.querySelectorAll('[data-tab]')){b.classList.toggle('active',b.dataset.tab===t);$(b.dataset.tab).hidden=b.dataset.tab!==t}
+  if(t==='notices'){if(!$('nquery')){initNotices();findNotices()}}
+  if(t==='methods')sources();
+  $('download').textContent=t==='notices'?'Export notices ↓':t==='methods'?'Export receipts ↓':'Export selection ↓';
+  if(t==='fund')wires();
+}
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button');if(!b)return;
+  const {tab:t,kind,do:what,term,field}=b.dataset, i=Number(b.dataset.i);
+  if(t){show(t);return}
+  if(b.dataset.author||b.dataset.lab){
+    const {author,lab}=b.dataset;
+    const matches=a=>author?a[2]===author:a[3].some(x=>x[0]===lab);
+    follow(g=>g.papers.some(p=>byDoi(p)?.authors.some(matches)),author?'byline ORCID '+author:'affiliation label '+lab);
+    return;
+  }
+  if(term){$('nquery').value=term;findNotices(+field);return}
+  if(kind){
+    selKind=kind;slot=i;drawGraph();inspect();
+    if(innerWidth<980)$('inspector').scrollIntoView({block:'nearest'});
+    return;
+  }
+  switch(what){
+    case 'moreNotices':noticePage=i;showNotices();break;
+    case 'filter':clear();$('agency').value=keys[i];show('fund');refresh();break;
+    case 'browse':pg=i;select(filtered[i]);$('result').scrollTo(0,0);break;
+    case 'grant':select(grants[i]);break;
+    case 'jump':clear();refresh(grants[i]);$('map').scrollIntoView({block:'nearest'});break;
+    case 'follow':follow(...connected());break;
+    case 'core':{const key=selected.core;follow(a=>a.key==='nih'&&a.core===key,key);break}
+    case 'team':teamPage=i;selKind='person';slot=i;drawGraph();inspect();break;
+    case 'papers':paperPage=i;selKind='paper';slot=i;drawGraph();inspect();break;
+    case 'paperLink':paperPage=4*Math.floor(i/4);slot=i;selKind='paper';drawGraph();inspect();$('inspector').scrollIntoView({block:'nearest'});break;
+    case 'all':picked=new Set(i?selected.papers.map((p,j)=>j):[]);for(const c of document.querySelectorAll('[data-pick]'))c.checked=!!i;measure();break;
+  }
+});
+document.addEventListener('change',event=>{
+  const b=event.target;
+  if(b.id==='outside'){allow=b.checked;measure()}
+  if(b.dataset.pick!==undefined){const i=+b.dataset.pick;if(b.checked)picked.add(i);else picked.delete(i);measure()}
+});
+function download(){
+  const sources=Object.fromEntries(Object.entries(feeds).map(([k,{grants,rows,...info}])=>[k,info]));
+  const data={built:db.built,edition:db.edition,sources};
+  if(tab==='notices'){data.rows=noticeMatches;data.fields=['id','doi','pmid','noticeDOI','noticePMID','nature','date','countries','subjects','reasons']}
+  if(tab==='fund'){data.awards=filtered;data.basis=basis}
+  const blob=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  const a=document.createElement('a');a.download='FraudLib-'+db.edition+'-'+tab+'.json';a.href=blob;a.click();setTimeout(()=>URL.revokeObjectURL(blob),30000);
+}
+async function loadData(){
+  if($('snapshot'))return JSON.parse($('snapshot').textContent);
+  const response=await fetch('network.gz',{cache:'no-cache'});
+  if(!response.ok)throw Error('Source unavailable');
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes[0]===31&&bytes[1]===139)return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+async function start(){
+  db=await loadData();
+  if(db.version!==1||(! $('snapshot')&&db.edition!=='public'))throw Error('Unexpected release');
+  feeds=db.feeds;bylines=db.bylines||{};rows=feeds.rw.rows.slice().sort((a,b)=>b[6].localeCompare(a[6]));
+  grants=keys.flatMap(key=>feeds[key].grants.map(g=>({...g,key})));
+  // Keep the worked example in view on the first page of results.
+  const sample=grants.findIndex(g=>g.key==='cihr'&&g.id==='178168_1');
+  if(sample>0)grants.unshift(grants.splice(sample,1)[0]);
+  grants.forEach((g,i)=>{
+    g.index=i;
+    for(const p of g.papers){if(!pubMap.has(p.doi))pubMap.set(p.doi,[]);pubMap.get(p.doi).push(g)}
+  });
+  searchText=grants.map(searchTerms);
+  for(const k of keys)$('agency').add(new Option(k.toUpperCase(),k));
+  const retained=Object.keys(feeds).filter(k=>feeds[k].retained);
+  $('stamp').textContent=(db.edition==='private'?'Private · named snapshot':'Public · role identifiers')+' · '+db.built.slice(0,10)+(retained.length?' · retained previous '+retained.join(', ').toUpperCase():'');
+  if(retained.length)$('stamp').classList.add('note');
+  $('query').oninput=$('mode').onchange=$('agency').onchange=()=>{focus=null;refresh()};
+  if(db.edition==='private')$('query').placeholder='Search by researcher, lab, university, award or paper';
+  const initial=grants.find(g=>g.key==='cihr'&&g.id==='178168_1')||grants.find(g=>g.unit&&g.papers.length);
+  $('reset').onclick=()=>{clear();refresh(initial)};
+  $('app').hidden=false;
+  $('download').disabled=false;$('download').onclick=download;
+  refresh(initial);
+  let anchor='';try{anchor=decodeURIComponent(location.hash.slice(1))}catch{}
+  if(['methods','notices'].includes(anchor))show(anchor);
+  else if(anchor){const g=grants.find(a=>a.key+'-'+a.id===anchor);if(g)refresh(g)}
+}
+start().catch(e=>{$('stamp').textContent='Unable to load the network. Refresh or try a recent browser.';console.error(e)});
