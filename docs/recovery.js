@@ -53,6 +53,39 @@ async function start(){
   el('timing').textContent='Median across '+fmt(n)+' pairs from '+fmt(d.actions['Expression of concern'])+' concern rows. '+fmt(t.filter(r=>r[0]<=365).length)+' pairs were within 365 days.';
  }
  timing();
+ function follow(){
+  const horizon=Number(el('horizon').value), strict=el('requirePM').checked;
+  const {cohort,cutoff}=d.followup;
+  const labels=['Retraction by deadline','Retraction after deadline','No linked retraction','Ambiguous linkage or dates'];
+  const colors=['#00695f','#748da6','#cfdbd6','#e7ac50'];
+  const selected=cohort.filter(x=>!strict||x.concern.pmid).map(x=>{
+   const status=!x.ends.length?2:x.lag===null||(strict&&!x.ends[0].pmid)?3:x.lag<=horizon?0:1;
+   const full=x.observed>=horizon;
+   const uncertain=status===3||(!full&&status!==0);
+   return {...x,full,uncertain,classification:labels[status]};
+  });
+  const tally=labels.map(label=>selected.filter(x=>x.full&&x.classification===label).length);
+  const n=sum(tally),all=selected.length;
+  const hits=selected.filter(x=>x.classification===labels[0]).length;
+  const unknown=selected.filter(x=>x.uncertain).length;
+  const pct=(num,den)=>(100*num/den).toFixed(1)+'%';
+  el('fraction').textContent=pct(tally[0],n);
+  el('eligible').textContent=fmt(tally[0])+' of '+fmt(n)+' starts have a linked retraction by day '+horizon+'. '+fmt(all-n)+' starts lack the full calendar window.';
+  el('segments').innerHTML=tally.map((v,i)=>'<span style="background:'+colors[i]+';width:'+100*v/n+'%"></span>').join('');
+  el('breakdown').innerHTML=labels.map((label,i)=>'<p><span aria-hidden="true" style="color:'+colors[i]+'">■</span> '+label+' · <b>'+fmt(tally[i])+'</b></p>').join('');
+  el('range').textContent=pct(hits,all)+' – '+pct(hits+unknown,all);
+  el('bounds').textContent=fmt(hits)+' observed by day '+horizon+' among '+fmt(all)+' starts, including '+fmt(hits-tally[0])+' early events from shorter windows. '+fmt(unknown)+' outcomes are uncertain. Counting none or all gives '+fmt(hits)+' to '+fmt(hits+unknown)+' events.';
+  el('exportFollow').onclick=()=>{
+   const data={cutoff,horizon,strict,source:d.feeds.rw,files:d.files,fullWindow:n,observed:hits,unknown,selected};
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+   link.download='concerns-'+cutoff+'-'+horizon+(strict?'-pmid':'')+'.json';
+   link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+  };
+ }
+ el('horizon').onchange=el('requirePM').onchange=follow;
+ follow();
  function checkpoint(){
   const all=d.pairs.filter(r=>r[2]===el('auditAction').value);
   const group=all.slice(0,Number(el('limit').value)||all.length);

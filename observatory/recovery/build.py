@@ -57,6 +57,89 @@ def recovery(rows):
     return result
 
 
+def followup(rows, cutoff):
+    """Index all concerns, retaining the reasons that a clock cannot start."""
+    start = 'Expression of concern'
+    groups = defaultdict(list)
+    for row in rows:
+        if row[5] in (start, 'Retraction'):
+            groups[row[1]].append(row)
+
+    def valid(row):
+        return 'Date of Article and/or Notice Unknown' not in row[9] and row[6] <= cutoff
+
+    def receipt(row):
+        return dict(id=row[0], pmid=row[2], notice=row[3], noticePMID=row[4],
+                    stamp=row[6], usable=valid(row))
+
+    excluded = []
+    cohort = []
+    for doi, group in sorted(groups.items()):
+        concerns = [r for r in group if r[5] == start]
+        if not concerns:
+            continue
+        reason = ('missing DOI' if not doi else 'repeated concern' if len(concerns)>1
+                  else 'uncertain start' if not valid(concerns[0]) else None)
+        if reason:
+            excluded.extend(dict(doi=doi, reason=reason, **receipt(r)) for r in concerns)
+            continue
+        a = concerns[0]
+        ends = [r for r in group if r[5] == 'Retraction']
+        lag = None
+        if not ends:
+            state = 'no linked retraction'
+        elif len(ends) > 1:
+            state = 'multiple candidates'
+        elif not valid(ends[0]):
+            state = 'uncertain end'
+        elif a[2] and ends[0][2] and a[2] != ends[0][2]:
+            state = 'PMID conflict'
+        elif a[6] > ends[0][6]:
+            state = 'reversed dates'
+        else:
+            state = 'paired'
+            lag = (date.fromisoformat(ends[0][6])-date.fromisoformat(a[6])).days
+        cohort.append(dict(doi=doi, concern=receipt(a), ends=list(map(receipt, ends)),
+                           state=state, lag=lag,
+                           observed=(date.fromisoformat(cutoff)-date.fromisoformat(a[6])).days))
+    return dict(cutoff=cutoff, cohort=cohort, excluded=excluded)
+
+
+def check_followup(data, lags):
+    cohort, excluded = data['cohort'], data['excluded']
+    assert len({x['id'] for x in excluded} | {x['concern']['id'] for x in cohort}) == 3751
+    assert len(excluded) + len(cohort) == 3751
+    assert Counter(x['reason'] for x in excluded) == {
+        'missing DOI':29, 'repeated concern':356, 'uncertain start':17}
+    assert Counter(x['state'] for x in cohort) == {
+        'paired':1663, 'no linked retraction':1635, 'multiple candidates':3,
+        'uncertain end':44, 'reversed dates':4}
+    assert {(x['doi'], x['lag']) for x in cohort if x['lag'] is not None} == {
+        (r[1],r[0]) for r in lags}
+    # Expected results computed separately from the compressed release with UTC timestamps.
+    for strict, expected in [
+        (False, [(3348,510,51,510,52),(3341,651,51,653,57),(3323,952,50,960,68),
+                 (3238,1383,50,1413,131),(2900,1488,42,1582,397),(2161,1274,36,1657,841)]),
+        (True, [(2107,130,19,130,20),(2101,244,19,246,24),(2084,486,18,494,34),
+                (2005,695,18,722,94),(1757,684,12,762,285),(1102,505,8,833,686)])]:
+        selected = [x for x in cohort if not strict or x['concern']['pmid']]
+        assert len(selected) == (2108 if strict else 3349)
+        for horizon, target in zip((90,180,365,730,1095,1825),expected,strict=True):
+            counts = Counter()
+            for x in selected:
+                complete = x['observed'] >= horizon
+                paired = x['lag'] is not None and (not strict or bool(x['ends'][0]['pmid']))
+                hit = paired and x['lag'] <= horizon
+                ambiguous = not paired and bool(x['ends'])
+                counts['full'] += complete
+                counts['full hits'] += complete and hit
+                counts['full ambiguous'] += complete and ambiguous
+                counts['hits'] += hit
+                counts['unknown'] += ambiguous or (not complete and not hit)
+            assert tuple(counts.values()) == target, (strict,horizon,counts)
+    print('Follow-up: 3751 concern rows conserved, 12 sensitivity frames passed.')
+
+
 def build():
     feeds = read('network.gz')['feeds']
     rw = feeds['rw']
@@ -89,6 +172,8 @@ def build():
                 continue
             days = (date.fromisoformat(b[6])-date.fromisoformat(a[6])).days
             out['lags'].append([days,doi,a[0],b[0],a[6],b[6],a[3],b[3],bool(a[2] and b[2])])
+    out['followup'] = followup(rows, rw['asOf'][:10])
+    check_followup(out['followup'],out['lags'])
     from statistics import median
     for strict in (False, True):
         lags = [r[0] for r in out['lags'] if not strict or r[-1]]

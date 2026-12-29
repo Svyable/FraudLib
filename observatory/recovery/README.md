@@ -25,3 +25,24 @@ Prioritize [NLM replacement links](https://www.nlm.nih.gov/bsd/policy/errata.htm
 ## Verification economics
 
 The existing [LibLib bridge](../../bridge/network) checks award allocation. This separate Std module follows the repository's integer proof workflow. For two unresolved lists with s shared, a and b exclusive records and k unit-cost slots, the maximum reduction in summed count-interval widths is min(s,k) + min(s+a+b,k). A shared check resolves both statuses by assumption. Greedily take shared items, then the first exclusive pool and then the second. Exclusive-first can sacrifice n units for n slots. The release exhausts 1,750 small frames. The exposure theorem permits freely divisible integer totals. Fixed award amounts can prevent intermediate overlaps. The bounds are deterministic identification intervals, not statistical confidence intervals.
+
+## Follow-up from all eligible concern starts
+
+The day-window analysis uses the same pinned 75,022-row Crossref / Retraction Watch projection as the timing panel. The cutoff is the calendar date 2026-12-28 UTC. Day zero and the last day count. The clock measures recorded editorial dates. It cannot measure how long an investigation took.
+
+Of 3,751 concern rows, exclude 29 missing a paper DOI, 356 from 43 multi-concern DOIs and 17 remaining unusable dates, in that order. Retain 3,349 distinct single starts. Among these, 1,663 have a unique usable retraction, 1,635 have no DOI-linked retraction and 51 remain indeterminate (44 unusable dates, four reverse order and three multiple candidates). The check requires identical pair sets to the separate SQL interval implementation. No publication text, case classification or person-level inference is added.
+
+| Days | Full window | Linked by deadline | Ambiguous within full cohort | Observed including short windows | Indeterminate including short windows |
+|---:|---:|---:|---:|---:|---:|
+|90|3348|510|51|510|52|
+|180|3341|651|51|653|57|
+|365|3323|952|50|960|68|
+|730|3238|1383|50|1413|131|
+|1095|2900|1488|42|1582|397|
+|1825|2161|1274|36|1657|841|
+
+Complete calendar windows include ambiguous endpoints in the denominator. The headline is the observed linked share. The second calculation keeps all eligible starts. For h days let H be observed hits and U the union of ambiguous outcomes and short windows without a hit. Then the range is H/N through (H+U)/N if the other indexed outcomes are fixed and each unknown can independently fall on either side. This applies the count completion result in Recovery.lean. The model does not bound source omissions or future revisions. Absent DOI links are treated as no recorded event through the cutoff. A paper may have another editorial outcome. Changing the horizon changes the calendar mix. Avoid interpreting the sequence as a survival curve.
+
+The optional PMID restriction selects 2,108 starts with paper PMIDs. Missing end PMIDs count as uncertain for DOI-matched candidates. At 365 days, 486 of 2,084 full windows have a confirmed link under this rule. The difference mixes selection and matching. The two cohorts are not exchangeable.
+
+The independent check read the gzip projection directly, verified the gzip checksum, grouped original DOIs in JavaScript and subtracted UTC calendar timestamps. The Python release builder uses date arithmetic and checks all twelve frames. The downloadable cohort identifies the cutoff, revision, horizon, filters and each contributing source row. All exclusions remain in recovery.json. Use the source identifiers to check the documents before interpreting a link.
