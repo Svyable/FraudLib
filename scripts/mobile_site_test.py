@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,15 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "colonies/":
+        expect(page.locator("#pairs svg")).to_have_count(4)
+        page.get_by_role("button", name="Show both in grayscale").click()
+        expect(page.locator("#pairs")).to_have_class("pairs mono")
+        page.locator("summary").click()
+        assert page.evaluate("[...document.images].map(i=>i.naturalWidth)") == [790,780]
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        assert not errors, errors
+        return
     if path == "sim2/":
         expect(page.locator("#detail")).to_contain_text("90 / 70")
         page.locator("#gene").select_option("12")
@@ -47,7 +56,7 @@ def check_page(page, url, path, width):
         page.locator("#split").fill("75")
         assert page.locator("#divider").evaluate("e => e.style.left") == "75%"
         assert page.evaluate("[...document.images].every(i=>i.naturalWidth===661)")
-        page.locator("summary").click()
+        page.get_by_text("Inspect all 13 measurements", exact=True).click()
         expect(page.locator("tbody tr")).to_have_count(13)
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
         assert not errors, errors
