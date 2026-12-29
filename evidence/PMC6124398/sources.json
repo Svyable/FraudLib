@@ -1,0 +1,98 @@
+{
+  "rw.csv": {
+    "url": "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv?ref_type=heads&inline=false",
+    "sha256": "af6c0d02c4ad8cc617ed6445fb385183505ffeba05ca131e8840cfa6aa3bf777"
+  },
+  "field0": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019&group_by=primary_topic.field.id&per_page=200",
+    "sha256": "d82b0995aa968f8635271eec0e8735d1f449b178acfd04616199600cc962f66c"
+  },
+  "field1": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,is_retracted:true&group_by=primary_topic.field.id&per_page=200",
+    "sha256": "b3b2150c082d1bd0b8393f2cfd495bae7380decaac4ebea075111cb5a5bae1ee"
+  },
+  "world0": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019&group_by=institutions.country_code&per_page=200",
+    "sha256": "8e5f9d75b24f90ac422ddabcf162cfea6f946047e845d84375e39bec35b463b7"
+  },
+  "world1": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,is_retracted:true&group_by=institutions.country_code&per_page=200",
+    "sha256": "356db50bc921ec14c99db9d8931b135b70d39df550a3f0fc63af68f558187291"
+  },
+  "US0": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:US&group_by=institutions.id&per_page=200",
+    "sha256": "7e4cc5a58a68b0a23cbc1ced5f476d3c3b68505c50d8846b26ec88eb2a8226be"
+  },
+  "US1": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:US,is_retracted:true&group_by=institutions.id&per_page=200",
+    "sha256": "d95ec0df0170df20a2962820a9e23b595b62cad5898836e78d41a02d340a3370"
+  },
+  "GB0": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:GB&group_by=institutions.id&per_page=200",
+    "sha256": "66bcd62809bc7788902db13a70b016427e0d385af586aafb5afa231a425dc813"
+  },
+  "GB1": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:GB,is_retracted:true&group_by=institutions.id&per_page=200",
+    "sha256": "6e1245108c7d18fe44099d5f0487a5f923386e985add3df7031053dc4da5baee"
+  },
+  "AU0": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:AU&group_by=institutions.id&per_page=200",
+    "sha256": "e14b4b876084f522a1110fff6b0f104d7da5a1f421a7bdce79bf6af71687ccb8"
+  },
+  "AU1": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:AU,is_retracted:true&group_by=institutions.id&per_page=200",
+    "sha256": "a99951c84810d279460ccadc0700a6e0e97316ef57c279769a7656350d74c1fd"
+  },
+  "CA0": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:CA&group_by=institutions.id&per_page=200",
+    "sha256": "5bb08e048d5a3a23abc56a74c378be4fd7f07dbc91e9fd29c8f4482355d2605c"
+  },
+  "CA1": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:CA,is_retracted:true&group_by=institutions.id&per_page=200",
+    "sha256": "554e0093261f7b835c095df42e0ab1cffda721fa33f1bacdbac924dc031d6cbc"
+  },
+  "USmeta": {
+    "url": "https://api.openalex.org/institutions?filter=openalex_id:I136199984|I27837315|I97018004|I145311948|I201448701|I161318765|I79576946|I130238516|I78577930|I33213144|I36258959|I32971472|I95457486|I135310074|I52357470|I130769515|I180670191|I114027177|I111979921|I1299303238|I63966007|I170201317|I84218800|I157725225|I1330342723|I4210087915|I1294671590|I204465549|I57206974|I86519309|I170897317|I91045830|I205783295|I1283280774|I1174212|I219193219|I150468666|I87216513|I66946132|I40347166|I102322142|I138006243|I223532165|I19820366|I111088046|I55732556|I204250578|I1312222531|I200719446|I130701444|I1343551460|I126307644|I188538660|I137902535|I39422238&per_page=100&select=id,display_name,country_code,type,ror",
+    "sha256": "daa246fcbd5b13855b725b54ea8729343e361041f9bd8af08ca9ed27d8e30a98"
+  },
+  "GBmeta": {
+    "url": "https://api.openalex.org/institutions?filter=openalex_id:I40120149|I45129253|I241749|I47508984|I28407311|I98677209|I183935753|I36234482|I142263535|I79619799|I43439940|I130828816|I91136226|I1294671590|I7882870|I84884186|I146655781|I79510175|I39555362|I166337079|I23923803|I190082696|I126231945|I52099693|I153648349|I4210089966|I195460627|I67415387|I16835326|I181647926|I136199984|I1118541|I51601045|I71052956|I28290843|I143804889|I162608824|I909854389|I124357947|I39586589|I154526488|I177639307|I19820366|I20581793|I59433898|I185261750|I124055696|I165779595|I204136569|I897542642|I129604602|I1286704778|I32062511|I134820265|I63098007&per_page=100&select=id,display_name,country_code,type,ror",
+    "sha256": "ffbc0a53406591c25fc0026c1e61756999f6d9e57245d8002d992361a80df675"
+  },
+  "CAmeta": {
+    "url": "https://api.openalex.org/institutions?filter=openalex_id:I185261750|I141945490|I5023651|I154425047|I168635309|I70931966|I98251732|I153718931|I125749732|I151746483|I43406934|I46247651|I129902397|I204722609|I32625721|I18014758|I79817857|I192455969|I1325899441|I212119943|I2801317318|I1294671590|I159129438|I67031392|I60158472|I135117807|I136199984|I130438778|I1297363086|I1331897569|I530967|I1323843004|I4210159778|I2801766832|I1291836623|I201448701|I45683168|I74413500|I106938459|I2802654988|I19820366|I4210142730|I40120149|I27837315|I1342547582|I97018004|I39481719|I45129253|I154526488|I186803428|I4388482656|I145311948|I241749|I79576946|I194028371&per_page=100&select=id,display_name,country_code,type,ror",
+    "sha256": "2c9e0d521744d24f2dde971690d9b40a273604bdc20ce7bdbd892641ca98bbf1"
+  },
+  "AUmeta": {
+    "url": "https://api.openalex.org/institutions?filter=openalex_id:I165779595|I129604602|I165143802|I56590836|I31746571|I177877127|I118347636|I5681781|I205640436|I11701301|I149704539|I1292875679|I160993911|I204824540|I99043593|I78757542|I114017466|I82951845|I129801699|I170239107|I196829312|I169541294|I63525965|I86467917|I57093077|I1294671590|I19820366|I12079687|I40120149|I176790772|I90745801|I4210150290|I153230381|I1321649718|I2801993434|I136199984|I1320473756|I45129253|I71270174|I86695891|I241749|I185261750|I2799732068|I188329596|I2803024705|I185523456|I2799393793|I154130895|I2800079252|I174025329|I141945490|I217937681|I4210087110|I2800555584|I47508984&per_page=100&select=id,display_name,country_code,type,ror",
+    "sha256": "9904b97e33dfaf42ce8d4128caae852bf5b1a58f7c254ed99b54a7de65bc4452"
+  },
+  "I188538660": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:US,is_retracted:true,institutions.id:I188538660&per_page=1&select=id",
+    "sha256": "fdc2fbc4027bbfcc9cfc5e68cd70714537c894fdbe51b9d7d3a1cab0765d1ff3"
+  },
+  "I190082696": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:GB,is_retracted:true,institutions.id:I190082696&per_page=1&select=id",
+    "sha256": "defb3d08f159b15fddb8aed62b1f21b7224198c34e05c03f6e082f1afd39804e"
+  },
+  "I4210089966": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:GB,is_retracted:true,institutions.id:I4210089966&per_page=1&select=id",
+    "sha256": "96c123674d4e6801fda14f08db28513a6a0df73c5137aa127120461d93e1ba13"
+  },
+  "I143804889": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:GB,is_retracted:true,institutions.id:I143804889&per_page=1&select=id",
+    "sha256": "cce5b2ae1089ba4eaf982614e9a9c5e4c4efc0126fef5683468a5efd6514dbaa"
+  },
+  "I909854389": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:GB,is_retracted:true,institutions.id:I909854389&per_page=1&select=id",
+    "sha256": "15ec6c8c7c6e4b4898849e5963c4e27fd6f4e8bb4d8c24680063c25313edebc1"
+  },
+  "I130438778": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:CA,is_retracted:true,institutions.id:I130438778&per_page=1&select=id",
+    "sha256": "661a639c2406ea9248a8cd2700500f2ad17e9bd7b4fff9e81905f421b22e2761"
+  },
+  "I169541294": {
+    "url": "https://api.openalex.org/works?filter=type:article,publication_year:2010-2019,authorships.institutions.country_code:AU,is_retracted:true,institutions.id:I169541294&per_page=1&select=id",
+    "sha256": "8fd997bf4ff8a1120119114730ed8f30ca9110e6f07646daaa69ebbe75a85536"
+  }
+}

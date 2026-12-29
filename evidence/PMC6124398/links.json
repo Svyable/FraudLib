@@ -1,0 +1,231 @@
+{
+  "scope": "Paper-level roles only. Names omitted. No panel responsibility inferred.",
+  "edges": [
+    {
+      "relation": "publication",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "JCI Insight",
+        "2018-06-07",
+        "PMID:29875309",
+        "PMC6124398"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "byline",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "10.1172/jci.insight.98921#author1",
+        "10.1172/jci.insight.98921#author2",
+        "10.1172/jci.insight.98921#author3",
+        "10.1172/jci.insight.98921#author4",
+        "10.1172/jci.insight.98921#author5",
+        "10.1172/jci.insight.98921#author6",
+        "10.1172/jci.insight.98921#author7",
+        "10.1172/jci.insight.98921#author8",
+        "10.1172/jci.insight.98921#author9"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "affiliation",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "Shanghai Key Laboratory of Regulatory Biology · East China Normal University",
+        "10.1172/jci.insight.98921#author1",
+        "10.1172/jci.insight.98921#author2",
+        "10.1172/jci.insight.98921#author3",
+        "10.1172/jci.insight.98921#author5",
+        "10.1172/jci.insight.98921#author6",
+        "10.1172/jci.insight.98921#author9"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "affiliation",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "Vanderbilt University School of Medicine",
+        "10.1172/jci.insight.98921#author4",
+        "10.1172/jci.insight.98921#author8"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "affiliation",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "Texas A&M University Health Science Center",
+        "10.1172/jci.insight.98921#author6"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "affiliation",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "Dana-Farber Cancer Institute · Harvard Medical School",
+        "10.1172/jci.insight.98921#author7"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "affiliation",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "Northeastern University",
+        "10.1172/jci.insight.98921#author7"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "affiliation",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "University of Texas Health Science Center at Houston",
+        "10.1172/jci.insight.98921#author8"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "affiliation",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "Vanderbilt-Ingram Cancer Center",
+        "10.1172/jci.insight.98921#author8"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "design",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "10.1172/jci.insight.98921#author2",
+        "10.1172/jci.insight.98921#author7",
+        "10.1172/jci.insight.98921#author8",
+        "10.1172/jci.insight.98921#author9"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "experiments and analysis",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "10.1172/jci.insight.98921#author1",
+        "10.1172/jci.insight.98921#author2",
+        "10.1172/jci.insight.98921#author3",
+        "10.1172/jci.insight.98921#author7"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "analysis",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "10.1172/jci.insight.98921#author4",
+        "10.1172/jci.insight.98921#author5",
+        "10.1172/jci.insight.98921#author6"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "interpretation and writing",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "10.1172/jci.insight.98921#author1",
+        "10.1172/jci.insight.98921#author2",
+        "10.1172/jci.insight.98921#author7",
+        "10.1172/jci.insight.98921#author8",
+        "10.1172/jci.insight.98921#author9"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "acknowledged support",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "NSFC 81672758",
+        "10.1172/jci.insight.98921#author9"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "acknowledged support",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "NSFC 81402482",
+        "10.1172/jci.insight.98921#author2"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "acknowledged support",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "Shanghai 16ZR1410400",
+        "10.1172/jci.insight.98921#author9"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "acknowledged support",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "China 2012CB910400",
+        "10.1172/jci.insight.98921#author6"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "acknowledged support",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "NIH:R01LM012806",
+        "10.1172/jci.insight.98921#author8"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "acknowledged support",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "NIH:K99HL138272",
+        "10.1172/jci.insight.98921#author7"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml"
+    },
+    {
+      "relation": "Figure 3",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "sha256:b28a8ec225e72650267dfe1bf5e6b2f27290d0724e0f39ff6e94fd0a646b09b5"
+      ],
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/jciinsight-3-98921-g003.jpg"
+    },
+    {
+      "relation": "Figure 3",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "sha256:15173fc82dee5e72ad8fc90779ef056d391fdedab4cbf7004ed15102a615d1ae"
+      ],
+      "source": "https://df6sxcketz7bb.cloudfront.net/manuscripts/98000/98921/large/jci.insight.98921.f3.jpg"
+    },
+    {
+      "relation": "Figure 3",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "sha256:b28a8ec225e72650267dfe1bf5e6b2f27290d0724e0f39ff6e94fd0a646b09b5"
+      ],
+      "source": "https://web.archive.org/web/20241030214109im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg"
+    },
+    {
+      "relation": "Figure 3",
+      "members": [
+        "doi:10.1172/jci.insight.98921",
+        "sha256:b28a8ec225e72650267dfe1bf5e6b2f27290d0724e0f39ff6e94fd0a646b09b5"
+      ],
+      "source": "https://web.archive.org/web/20250417004649im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg"
+    }
+  ]
+}
