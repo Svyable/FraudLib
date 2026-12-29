@@ -47,5 +47,27 @@ class RefreshTests(unittest.TestCase):
         old=self.feeds['cihr']
         self.assertIn('retained',daily.replace('cihr',old,lambda _:dict(old,grants=old['grants'][:16])))
 
+    def test_new_amounts(self):
+        for k,bad in [('eu',dict(coordinatorNet='9999999999999.00')),('kaken',dict(indirectJPY=-1))]:
+            d=deepcopy(self.feeds[k])
+            d['grants'][0].update(bad)
+            with self.assertRaises(ValueError):
+                daily.check(k,d)
+
+    def test_publication_doi_identity(self):
+        import journals
+        xml=b'<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>1</PMID><Article><Journal><Title>Outlet</Title></Journal></Article></MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType="doi">10.1234/A</ArticleId></ArticleIdList></PubmedData></PubmedArticle></PubmedArticleSet>'
+        self.assertFalse(journals.parse(xml,{'1':'10.1234/b'}))
+        self.assertEqual(journals.parse(xml,{'1':'10.1234/a'})['1']['journal'],'Outlet')
+
+    def test_event_projection(self):
+        rows=self.feeds['rw']['rows']
+        self.assertTrue(all(len(r)==15 for r in rows))
+        self.assertTrue(all(r[11] is None for r in rows if 'Date of Article and/or Notice Unknown' in r[9]))
+        kinds={r[0]:r[5] for r in rows}
+        self.assertEqual(kinds[70927],'Retraction')
+        self.assertEqual(kinds[56862],'Reinstatement')
+        self.assertEqual(kinds[8073],'Correction')
+
 if __name__=='__main__':
     unittest.main()

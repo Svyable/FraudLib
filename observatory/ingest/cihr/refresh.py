@@ -8,7 +8,7 @@ from pathlib import Path
 
 CAT='https://open.canada.ca/data/api/3/action/package_show?id=49edb1d7-5cb4-4fa7-897c-515d1aad5da3'
 PUB='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
-SEARCH=PUB+'esearch.fcgi?'+urllib.parse.urlencode(dict(db='pubmed',term='"Canadian Institutes of Health Research"[gr]',retmax=1000,retmode='json'))
+SEARCH=PUB+'esearch.fcgi?'+urllib.parse.urlencode(dict(db='pubmed',term='"Canadian Institutes of Health Research"[gr]',retmax=2000,retmode='json'))
 FETCH=PUB+'efetch.fcgi?db=pubmed&retmode=xml&id='
 CONTROLS=['39846741','40232800']
 X='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
@@ -138,7 +138,9 @@ def parse_papers(b,expected):
         doilist={safe(z.text).lower() for z in x.findall('PubmedData/ArticleIdList/ArticleId[@IdType="doi"]') if z.text}
         if len(doilist)!=1 or not re.fullmatch(r'10\.\d{4,9}/\S+',next(iter(doilist))):
             continue
-        result.append(dict(pmid=p,doi=next(iter(doilist)),url='https://pubmed.ncbi.nlm.nih.gov/'+p+'/',title=title,links=links))
+        j='MedlineCitation/Article/Journal/'
+        year=safe(x.findtext(j+'JournalIssue/PubDate/Year'))
+        result.append(dict(journal=safe(x.findtext(j+'Title')),issn=safe(x.findtext(j+'ISSN')),year=int(year) if year.isdigit() else None,pmid=p,doi=next(iter(doilist)),url='https://pubmed.ncbi.nlm.nih.gov/'+p+'/',title=title,links=links))
     require(seen==set(expected),'incomplete PubMed batch')
     return result
 
@@ -151,7 +153,7 @@ def attach(grants,papers,source):
                 require((key,p['pmid']) not in used,'duplicate paper reference')
                 used.add((key,p['pmid']))
                 g['url']=source
-                g['papers'].append(dict(pmid=p['pmid'],doi=p['doi'],url=p['url'],title=p['title'],grantTag=tag))
+                g['papers'].append(dict(journal=p.get('journal',''),year=p.get('year'),issn=p.get('issn',''),pmid=p['pmid'],doi=p['doi'],url=p['url'],title=p['title'],grantTag=tag))
     return sorted((x for x in grants.values() if x['papers']),key=lambda x:x['id'])
 
 # Only previously reviewed discipline and lab labels may leave the private projection.
@@ -218,7 +220,7 @@ def public(grants):
     # stay local. The role key identifies a slot in one grant, never a person across grants.
     return [dict(g,title='CIHR Project Grant · '+(g['institute'] or g['id']),unit=g['unit'] if g['unit'] in OPEN_UNITS else '',people=[dict(id=g['id']+':npi',name='Investigator slot 1',role='Nominated Principal Investigator')],papers=[dict(p,title='PMID '+p['pmid']) for p in g['papers']]) for g in grants]
 
-def refresh(limit=1000,cache=None):
+def refresh(limit=2000,cache=None):
     sess=Session(cache)
     year,url=newest(json.loads(sess.get(CAT,'catalogue.json')))
     grants=project(worksheet(sess.get(url,year+'.xlsx')),year)
@@ -240,7 +242,7 @@ def main():
     arg=argparse.ArgumentParser(description=__doc__)
     arg.add_argument('--out',type=Path,required=True)
     arg.add_argument('--public',action='store_true')
-    arg.add_argument('--limit',choices=range(100,1001,100),type=int,default=1000)
+    arg.add_argument('--limit',choices=range(100,2001,100),type=int,default=2000)
     args=arg.parse_args()
     data=refresh(args.limit)
     if args.public:
