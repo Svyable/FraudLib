@@ -34,3 +34,7 @@ Three individually valid binary pair tables need not be jointly compatible. With
 [Repeated panels across labels](evidence/paired-panels/README.md) covers grid matching, row centering, time-specific controls, archive replay and NIH project reconciliation.
 
 [International research record](docs/record.html) · [Figure 3C receipt and comparison methods](evidence/PMC6124398/README.md). The comparison distinguishes retraction flags, journal notices and image observations.
+
+## Versioned evidence and cross-institution comparisons
+
+The [optional LibLib bridge](bridge/README.md) verifies the effect of duplicate records, corrections and overlapping paper cohorts. Its [snapshot certificate](bridge/Snapshot.lean) checks arithmetic on encoded publication, notice and financial totals. Editorial status, identity and the scope of any decision require external source review.
