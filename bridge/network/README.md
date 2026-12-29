@@ -15,3 +15,15 @@ The synthetic tests use budgets 110, 25 and 40. The first can only go inside, th
 This model cannot infer an historical allocation from an award, an agency pointer or an affiliation. Award values, name resolution, publication matching, API completeness and the browser implementation are external to Lean.
 
 Run bash bridge/network/verify.sh under Lean 4.36.0 from a FraudLib checkout with a sibling LibLib checkout, or set LIBLIB_ROOT to its absolute path. The script checks 18 named declarations and replays the compiled module and its dependencies.
+
+## Comparing two journal selections
+
+[Journals.lean](Journals.lean) treats a portfolio as a partition of distinct, reconciled awards in one currency. Each amount is in integer minor units. An award can be eligible for A, B, other uses, or any nonempty combination. A and B are disjoint publication groups. The model imposes budget conservation and eligibility only.
+
+For each of A, B and their union, the minimum is the amount confined to that set and the maximum is the amount eligible for it. The six inequalities for x, y and x+y are necessary and sufficient for a simultaneous allocation. The constructive proof allocates the compulsory shared pool first, then uses amounts restricted to each side before the flexible pool. It disaggregates integer pool totals into conserving per-award splits.
+
+For any attainable allocation x to A, the conditional interval for B is
+
+    max(minB, minUnion − x) ≤ y ≤ min(maxB, maxUnion − x).
+
+Both endpoints and every integer between them are attainable. Both individual maxima can occur together exactly when no positive award is eligible for both. The proof assumes eligibility and amounts supplied by the user or application. It establishes no paper costs, personal payments or findings of misconduct.
