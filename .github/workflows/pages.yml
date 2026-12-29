@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 40
     permissions:
       contents: read
       pages: read
@@ -60,8 +60,9 @@ jobs:
       - name: Verify funding projections, replay safety and snapshot
         run: |
           node --check docs/network.js
+          node --test scripts/journals.test.cjs
           python3 -B observatory/ingest/test_daily.py
-          for feed in cihr ukri nhmrc; do
+          for feed in cihr ukri nhmrc snsf eu kaken; do
             python3 -B -m unittest discover -s "observatory/ingest/$feed"
           done
       - name: Restore deployed data and refresh daily or on dispatch
