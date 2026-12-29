@@ -125,7 +125,7 @@ class SectionScreen(unittest.TestCase):
         self.assertEqual(records["106"]["sections"][0]["text"], "13·1% (1/8)")
         self.assertEqual(records["104"]["hits"], [])
         self.assertEqual(summary["sources"][0]["sha256"], hashlib.sha256(self.first.read_bytes()).hexdigest())
-        with self.assertRaises(ValueError):
+        with self.assertRaises(FileExistsError):
             scan.run(self.folder, 27, 1, 2, False, section_aware=True)
         with self.assertRaises(ValueError):
             scan.run(self.folder, 27, 1, 2, True, section_aware=True)
