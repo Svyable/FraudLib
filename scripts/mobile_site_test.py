@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,21 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "recovery.html":
+        expect(page.locator("#median")).to_have_text("273 days")
+        page.check("#strict")
+        expect(page.locator("#median")).to_have_text("299 days")
+        for name in page.locator("#view option").all_text_contents():
+            page.select_option("#view",name)
+            assert page.locator("#rows article").count() > 0
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.select_option("#place","JP")
+        page.select_option("#year","2018")
+        expect(page.locator("#maptext")).to_contain_text("41,057")
+        page.fill("#find","CIHR")
+        expect(page.locator("#registry")).to_contain_text("CIHR")
+        assert not errors, errors
+        return
     if path == "review.html":
         import json
         expect(page.locator("#plan")).to_contain_text("100 checks across 37 groups")
@@ -194,6 +209,13 @@ def check_page(page, url, path, width):
         if width < 500:
             assert link.bounding_box()["height"] >= 43, link.inner_text()
     if path == "":
+        page.locator('[data-jump="Open"]').click()
+        expect(page.locator(".paper:visible")).to_have_count(4)
+        page.locator('[data-view="Correction"]').click()
+        expect(page.locator(".paper:visible")).to_have_count(3)
+        expect(page.locator(".paper:visible .events a")).to_have_count(4)
+        page.locator('[data-view="All"]').click()
+        expect(page.locator(".paper:visible")).to_have_count(9)
         page.locator('[data-example="ok"]').click()
         expect(page.locator("#verdict")).to_have_text("Compatible under assumptions")
         page.locator('[data-example="bad"]').click()
