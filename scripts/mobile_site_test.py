@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'tables.html']
+PAGES = ['', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -21,6 +21,28 @@ def check_page(page, url, path, width):
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "observatory.html":
+        page.locator("nav button", has_text="Funding").click()
+        page.locator("button", has_text="PMID 38840027").click()
+        expect(page.locator("#detail")).to_contain_text("Application 10411880")
+        page.locator("#detail button", has_text="R01AG052510").click()
+        expect(page.locator("#detail")).to_contain_text("16,840,572")
+        page.locator(".close button").click()
+        page.locator("button", has_text="NCT04124614").click()
+        expect(page.locator("#detail")).to_contain_text("9,934,374.44")
+        page.locator(".close button").click()
+        page.select_option("#fmode", "awards")
+        page.select_option("#scope", "ptr")
+        expect(page.locator("#out")).to_contain_text("117,326,213")
+        page.locator("nav button", has_text="Countries").click()
+        page.select_option("#yr", "2019")
+        page.fill("#q", "Japan")
+        page.locator("tbody button").first.click()
+        page.locator("dialog button", has_text="View all subfields").click()
+        expect(page.locator("#country")).to_have_value("JP")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        assert not errors, errors
+        return
     footer = page.locator("footer a.liblib-link")
     expect(footer).to_be_visible()
     expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
