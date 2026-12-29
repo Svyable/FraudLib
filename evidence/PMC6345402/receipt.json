@@ -1,0 +1,223 @@
+{
+  "observed": "2026-12-29",
+  "doi": "10.1016/j.celrep.2018.10.101",
+  "pmid": "30485822",
+  "pmcid": "PMC6345402",
+  "journal": "Cell Reports",
+  "published": "2018-11-27",
+  "panel": "1B",
+  "images": {
+    "full.jpg": {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2211124718317236-gr1_lrg.jpg",
+      "sha256": "97e00da1b87f516d7dd6b0f7d13b777d4a4fb57130c3ae3bfb60dd1cae9f25f7",
+      "size": [
+        240,
+        208
+      ],
+      "centers": {
+        "DMSO": [
+          1487,
+          215
+        ],
+        "1 nM PTX": [
+          1290,
+          523
+        ],
+        "100 nM PTX": [
+          1291,
+          862
+        ],
+        "3 nM VBL": [
+          1774,
+          523
+        ],
+        "30 nM VBL": [
+          1773,
+          861
+        ]
+      }
+    },
+    "cdn": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+      "sha256": "ce9e0e4fc5c2b0d4758ae108b53a371d575632b2965e2484a3c10b8f83e7a520",
+      "size": [
+        66,
+        56
+      ],
+      "centers": {
+        "DMSO": [
+          408,
+          65
+        ],
+        "1 nM PTX": [
+          354,
+          149
+        ],
+        "100 nM PTX": [
+          355,
+          240
+        ],
+        "3 nM VBL": [
+          486,
+          149
+        ],
+        "30 nM VBL": [
+          485,
+          240
+        ]
+      }
+    }
+  },
+  "indexes": [
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=www.ncbi.nlm.nih.gov/pmc/articles/PMC6345402/&output=json",
+      "rows": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "gov,nih,nlm,ncbi)/pmc/articles/pmc6345402",
+          "20240603152938",
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6345402",
+          "text/html",
+          "301",
+          "HLNR6AWVWYCU3YAENY3HYHLIPNWN66X7",
+          "365"
+        ],
+        [
+          "gov,nih,nlm,ncbi)/pmc/articles/pmc6345402",
+          "20250112194347",
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6345402",
+          "text/html",
+          "301",
+          "5YUV3FOBEKRCV46HQNO22WHMMWGOV6V4",
+          "335"
+        ],
+        [
+          "gov,nih,nlm,ncbi)/pmc/articles/pmc6345402",
+          "20250508121447",
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/pmc6345402/",
+          "text/html",
+          "301",
+          "544FRYJ3JFHP2CWPVQQUJF757WYI5WD3",
+          "438"
+        ]
+      ]
+    },
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=pmc.ncbi.nlm.nih.gov/articles/PMC6345402/&output=json",
+      "rows": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "gov,nih,nlm,ncbi,pmc)/articles/pmc6345402",
+          "20250112194505",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402",
+          "text/html",
+          "301",
+          "3I42H3S6NNFQ2MSVX7XZKYAYSCX5QBYJ",
+          "381"
+        ],
+        [
+          "gov,nih,nlm,ncbi,pmc)/articles/pmc6345402",
+          "20250112201735",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+          "text/html",
+          "200",
+          "4CHZN6B5UDJD5C3FEFI7NGN6N2S6SYXQ",
+          "64209"
+        ],
+        [
+          "gov,nih,nlm,ncbi,pmc)/articles/pmc6345402",
+          "20250202084821",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+          "text/html",
+          "200",
+          "NZGECFQZ4AUUJYJBCNBWOQBTK4TCQ3I4",
+          "74260"
+        ],
+        [
+          "gov,nih,nlm,ncbi,pmc)/articles/pmc6345402",
+          "20250204041425",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+          "text/html",
+          "200",
+          "6LRW5WDGYLB2TBF7KHKA657BA2T5VEJ5",
+          "74257"
+        ]
+      ]
+    },
+    {
+      "query": "https://web.archive.org/cdx/search/cdx?url=https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg&output=json",
+      "rows": [
+        [
+          "urlkey",
+          "timestamp",
+          "original",
+          "mimetype",
+          "statuscode",
+          "digest",
+          "length"
+        ],
+        [
+          "gov,nih,nlm,ncbi,cdn)/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+          "20250112203038",
+          "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+          "image/jpeg",
+          "200",
+          "PJ3JT7Q27NSTLGSCKZVTEIRZ345GJSTT",
+          "273557"
+        ],
+        [
+          "gov,nih,nlm,ncbi,cdn)/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+          "20250206130814",
+          "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+          "image/jpeg",
+          "200",
+          "PJ3JT7Q27NSTLGSCKZVTEIRZ345GJSTT",
+          "275013"
+        ]
+      ]
+    }
+  ],
+  "replays": [
+    {
+      "url": "https://web.archive.org/web/20250112201735/https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+      "sha256": "599d48e8f79d66d56532cca048a1f32bd06e2c7c8c450160079dc4c2fa301581",
+      "bytes": 317067
+    },
+    {
+      "url": "https://web.archive.org/web/20250202084821/https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+      "sha256": "258c400d750a3e5bdb0488bbd3bb43bce9b1da6817e2e6a8664286f05966afdb",
+      "bytes": 318048
+    },
+    {
+      "url": "https://web.archive.org/web/20250204041425/https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+      "sha256": "a1662cb1fcc6ab724bc19cdce9bb1d1386560165b312976fe21070b48a80a2d3",
+      "bytes": 318048
+    },
+    {
+      "url": "https://web.archive.org/web/20250112203038im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+      "sha256": "ce9e0e4fc5c2b0d4758ae108b53a371d575632b2965e2484a3c10b8f83e7a520",
+      "bytes": 302155
+    },
+    {
+      "url": "https://web.archive.org/web/20250206130814im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+      "sha256": "ce9e0e4fc5c2b0d4758ae108b53a371d575632b2965e2484a3c10b8f83e7a520",
+      "bytes": 302155
+    }
+  ]
+}

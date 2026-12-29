@@ -1,0 +1,352 @@
+{
+  "scope": "Author slots and panel IDs local to DOI. Roles refer to entire paper. Acknowledgments do not establish awards paid to individuals or amounts. No attribution of responsibility.",
+  "source": "https://www.cell.com/article/S2211124718317236/pdf",
+  "edges": [
+    {
+      "relation": "published",
+      "source": "title page",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "journal:Cell Reports",
+        "publisher:Cell Press",
+        "pmid:30485822",
+        "pmcid:PMC6345402",
+        "nihms:1516185",
+        "pii:S2211124718317236"
+      ]
+    },
+    {
+      "relation": "ordered byline",
+      "source": "title page",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1",
+        "author:2",
+        "author:3",
+        "author:4",
+        "author:5",
+        "author:6",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "affiliation",
+      "source": "title page",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "org:University of Minnesota BME",
+        "author:1",
+        "author:2",
+        "author:4",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "affiliation",
+      "source": "title page",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "org:University of Minnesota PSOC",
+        "author:1",
+        "author:2",
+        "author:6",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "affiliation",
+      "source": "title page",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "org:MIT",
+        "author:3",
+        "author:5"
+      ]
+    },
+    {
+      "relation": "affiliation",
+      "source": "title page",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "org:University of Minnesota Mechanical Engineering",
+        "author:4"
+      ]
+    },
+    {
+      "relation": "affiliation",
+      "source": "title page",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "org:Cleveland Clinic",
+        "author:6"
+      ]
+    },
+    {
+      "relation": "present address at publication",
+      "source": "title page",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "org:Mayo Clinic",
+        "author:6"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "funder:NIH",
+        "award:T32ES007020",
+        "author:3"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "funder:NIH",
+        "award:U54CA210180",
+        "author:5"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "funder:NIH",
+        "award:R01NS073610",
+        "author:6"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "funder:NIH",
+        "award:R01CA172986",
+        "author:7",
+        "author:6"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "funder:NIH",
+        "award:U54CA210190",
+        "author:7",
+        "author:6"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "funder:NIH",
+        "award:R01GM076177",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "support:NSF GRFP 00039202",
+        "author:1"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "support:3M doctoral fellowship",
+        "author:1"
+      ]
+    },
+    {
+      "relation": "acknowledged support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "support:University of Minnesota UROP",
+        "author:2"
+      ]
+    },
+    {
+      "relation": "computing support",
+      "source": "Acknowledgments",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "allocation:MCB160194",
+        "infrastructure:XSEDE",
+        "infrastructure grant:NSF ACI-1053575"
+      ]
+    },
+    {
+      "relation": "conceptualization",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "methodology",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "software",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1"
+      ]
+    },
+    {
+      "relation": "validation",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1",
+        "author:2",
+        "author:4"
+      ]
+    },
+    {
+      "relation": "formal analysis",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1",
+        "author:2",
+        "author:3",
+        "author:4",
+        "author:5",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "original draft",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "review and editing",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1",
+        "author:2",
+        "author:3",
+        "author:4",
+        "author:5",
+        "author:6",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "visualization",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:1",
+        "author:3"
+      ]
+    },
+    {
+      "relation": "supervision",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:5",
+        "author:6",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "funding acquisition",
+      "source": "Author Contributions",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "author:5",
+        "author:6",
+        "author:7"
+      ]
+    },
+    {
+      "relation": "figure version",
+      "source": "https://ars.els-cdn.com/content/image/1-s2.0-S2211124718317236-gr1_lrg.jpg",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "panel:1B",
+        "sha256:97e00da1b87f516d7dd6b0f7d13b777d4a4fb57130c3ae3bfb60dd1cae9f25f7"
+      ]
+    },
+    {
+      "relation": "figure version",
+      "source": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "panel:1B",
+        "sha256:ce9e0e4fc5c2b0d4758ae108b53a371d575632b2965e2484a3c10b8f83e7a520"
+      ]
+    },
+    {
+      "relation": "archive replay",
+      "source": "https://web.archive.org/web/20250112201735/https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "sha256:599d48e8f79d66d56532cca048a1f32bd06e2c7c8c450160079dc4c2fa301581"
+      ]
+    },
+    {
+      "relation": "archive replay",
+      "source": "https://web.archive.org/web/20250202084821/https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "sha256:258c400d750a3e5bdb0488bbd3bb43bce9b1da6817e2e6a8664286f05966afdb"
+      ]
+    },
+    {
+      "relation": "archive replay",
+      "source": "https://web.archive.org/web/20250204041425/https://pmc.ncbi.nlm.nih.gov/articles/PMC6345402/",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "sha256:a1662cb1fcc6ab724bc19cdce9bb1d1386560165b312976fe21070b48a80a2d3"
+      ]
+    },
+    {
+      "relation": "archive replay",
+      "source": "https://web.archive.org/web/20250112203038im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "sha256:ce9e0e4fc5c2b0d4758ae108b53a371d575632b2965e2484a3c10b8f83e7a520"
+      ]
+    },
+    {
+      "relation": "archive replay",
+      "source": "https://web.archive.org/web/20250206130814im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/5d93/6345402/f793d630e70e/nihms-1516185-f0002.jpg",
+      "members": [
+        "doi:10.1016/j.celrep.2018.10.101",
+        "sha256:ce9e0e4fc5c2b0d4758ae108b53a371d575632b2965e2484a3c10b8f83e7a520"
+      ]
+    }
+  ]
+}
