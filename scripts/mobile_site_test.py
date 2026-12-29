@@ -230,6 +230,22 @@ def main():
                     check_page(page, f"http://127.0.0.1:{server.server_port}/", path, width)
                     page.close()
                     print(f"PASS: {path or 'home'} at {width}px")
+                tab = context.new_page()
+                tab.goto(f"http://127.0.0.1:{server.server_port}/actions.html")
+                expect(tab.locator("#records article")).to_have_count(8)
+                assert tab.evaluate("document.documentElement.scrollWidth") <= width + 1
+                tab.click("#all")
+                expect(tab.locator("#records article")).to_have_count(29)
+                tab.fill("#query", "27912253")
+                expect(tab.locator("#records article")).to_have_count(1)
+                with tab.expect_download() as receipt:
+                    tab.click("#download")
+                import json
+                assert json.loads(receipt.value.path().read_text())["records"][0]["pmid"] == 27912253
+                tab.fill("#query", "")
+                tab.click("#directory")
+                expect(tab.locator("#records article")).to_have_count(28)
+                print(f"PASS: actions at {width}px")
                 context.close()
             browser.close()
         server.shutdown()
