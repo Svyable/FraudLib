@@ -1,0 +1,111 @@
+file	left	right	green_r	green_equal	rgb_equal	pixels
+big.jpg	Control	Rapamycin	0.5915598	201	20	27520
+big.jpg	Control	Erlotinib 5	0.8170822	572	254	27520
+big.jpg	Control	Erlotinib 10	0.7659801	451	133	27520
+big.jpg	Control	Erlotinib 20	0.7774937	483	226	27520
+big.jpg	Control	Sertraline 5	0.5273875	611	196	27520
+big.jpg	Control	Sertraline 10	0.6007585	383	79	27520
+big.jpg	Control	Sertraline 20	0.5028935	3759	3443	27520
+big.jpg	Control	Er+Ser 5	0.6023728	219	10	27520
+big.jpg	Control	Er+Ser 10	0.7666754	3141	2875	27520
+big.jpg	Control	Er+Ser 20	0.6527911	2559	2074	27520
+big.jpg	Rapamycin	Erlotinib 5	0.7951628	325	44	27520
+big.jpg	Rapamycin	Erlotinib 10	0.753062	454	121	27520
+big.jpg	Rapamycin	Erlotinib 20	0.6572416	145	13	27520
+big.jpg	Rapamycin	Sertraline 5	0.5698631	146	15	27520
+big.jpg	Rapamycin	Sertraline 10	0.6977157	238	78	27520
+big.jpg	Rapamycin	Sertraline 20	0.6788873	121	4	27520
+big.jpg	Rapamycin	Er+Ser 5	0.6572696	661	183	27520
+big.jpg	Rapamycin	Er+Ser 10	0.6499308	99	13	27520
+big.jpg	Rapamycin	Er+Ser 20	0.5300785	249	14	27520
+big.jpg	Erlotinib 5	Erlotinib 10	0.8815071	1045	447	27520
+big.jpg	Erlotinib 5	Erlotinib 20	0.8560075	501	278	27520
+big.jpg	Erlotinib 5	Sertraline 5	0.7192089	1215	430	27520
+big.jpg	Erlotinib 5	Sertraline 10	0.7627555	2880	1849	27520
+big.jpg	Erlotinib 5	Sertraline 20	0.7103106	590	214	27520
+big.jpg	Erlotinib 5	Er+Ser 5	0.7583042	196	24	27520
+big.jpg	Erlotinib 5	Er+Ser 10	0.8482743	1086	945	27520
+big.jpg	Erlotinib 5	Er+Ser 20	0.4758296	570	101	27520
+big.jpg	Erlotinib 10	Erlotinib 20	0.8063556	2676	2393	27520
+big.jpg	Erlotinib 10	Sertraline 5	0.7021551	2933	2322	27520
+big.jpg	Erlotinib 10	Sertraline 10	0.7705781	1970	1178	27520
+big.jpg	Erlotinib 10	Sertraline 20	0.7697059	485	114	27520
+big.jpg	Erlotinib 10	Er+Ser 5	0.7968523	243	15	27520
+big.jpg	Erlotinib 10	Er+Ser 10	0.8141951	253	89	27520
+big.jpg	Erlotinib 10	Er+Ser 20	0.468495	397	143	27520
+big.jpg	Erlotinib 20	Sertraline 5	0.6937308	5252	4714	27520
+big.jpg	Erlotinib 20	Sertraline 10	0.8310894	497	183	27520
+big.jpg	Erlotinib 20	Sertraline 20	0.6363386	1401	873	27520
+big.jpg	Erlotinib 20	Er+Ser 5	0.7222138	129	7	27520
+big.jpg	Erlotinib 20	Er+Ser 10	0.9946666	316	153	27520
+big.jpg	Erlotinib 20	Er+Ser 20	0.4231801	579	228	27520
+big.jpg	Sertraline 5	Sertraline 10	0.7312082	1831	938	27520
+big.jpg	Sertraline 5	Sertraline 20	0.7121154	1195	641	27520
+big.jpg	Sertraline 5	Er+Ser 5	0.8927696	90	5	27520
+big.jpg	Sertraline 5	Er+Ser 10	0.6959074	439	180	27520
+big.jpg	Sertraline 5	Er+Ser 20	0.4069133	442	138	27520
+big.jpg	Sertraline 10	Sertraline 20	0.7490583	747	407	27520
+big.jpg	Sertraline 10	Er+Ser 5	0.7293916	139	2	27520
+big.jpg	Sertraline 10	Er+Ser 10	0.8392325	268	39	27520
+big.jpg	Sertraline 10	Er+Ser 20	0.3173863	279	48	27520
+big.jpg	Sertraline 20	Er+Ser 5	0.7838797	91	7	27520
+big.jpg	Sertraline 20	Er+Ser 10	0.6428002	4061	3632	27520
+big.jpg	Sertraline 20	Er+Ser 20	0.3986397	2976	2477	27520
+big.jpg	Er+Ser 5	Er+Ser 10	0.7236861	98	8	27520
+big.jpg	Er+Ser 5	Er+Ser 20	0.4908394	248	23	27520
+big.jpg	Er+Ser 10	Er+Ser 20	0.4020344	3515	2618	27520
+pmc.jpg	Control	Rapamycin	0.6035609	59	14	6880
+pmc.jpg	Control	Erlotinib 5	0.8274821	245	130	6880
+pmc.jpg	Control	Erlotinib 10	0.7667206	191	94	6880
+pmc.jpg	Control	Erlotinib 20	0.7792619	247	134	6880
+pmc.jpg	Control	Sertraline 5	0.5344759	236	96	6880
+pmc.jpg	Control	Sertraline 10	0.5987079	118	71	6880
+pmc.jpg	Control	Sertraline 20	0.5003157	1015	829	6880
+pmc.jpg	Control	Er+Ser 5	0.6206863	56	15	6880
+pmc.jpg	Control	Er+Ser 10	0.7645052	903	760	6880
+pmc.jpg	Control	Er+Ser 20	0.665587	664	523	6880
+pmc.jpg	Rapamycin	Erlotinib 5	0.7867243	225	19	6880
+pmc.jpg	Rapamycin	Erlotinib 10	0.7585873	211	23	6880
+pmc.jpg	Rapamycin	Erlotinib 20	0.6549576	35	7	6880
+pmc.jpg	Rapamycin	Sertraline 5	0.5533865	73	5	6880
+pmc.jpg	Rapamycin	Sertraline 10	0.68992	168	27	6880
+pmc.jpg	Rapamycin	Sertraline 20	0.6777649	48	6	6880
+pmc.jpg	Rapamycin	Er+Ser 5	0.6500061	111	18	6880
+pmc.jpg	Rapamycin	Er+Ser 10	0.6525515	41	7	6880
+pmc.jpg	Rapamycin	Er+Ser 20	0.5506384	71	4	6880
+pmc.jpg	Erlotinib 5	Erlotinib 10	0.882571	327	192	6880
+pmc.jpg	Erlotinib 5	Erlotinib 20	0.8596626	206	154	6880
+pmc.jpg	Erlotinib 5	Sertraline 5	0.7197144	445	219	6880
+pmc.jpg	Erlotinib 5	Sertraline 10	0.7580214	865	634	6880
+pmc.jpg	Erlotinib 5	Sertraline 20	0.6983985	229	126	6880
+pmc.jpg	Erlotinib 5	Er+Ser 5	0.7661383	47	10	6880
+pmc.jpg	Erlotinib 5	Er+Ser 10	0.8523969	330	284	6880
+pmc.jpg	Erlotinib 5	Er+Ser 20	0.4805126	275	157	6880
+pmc.jpg	Erlotinib 10	Erlotinib 20	0.8081071	735	610	6880
+pmc.jpg	Erlotinib 10	Sertraline 5	0.704456	755	517	6880
+pmc.jpg	Erlotinib 10	Sertraline 10	0.7687694	572	385	6880
+pmc.jpg	Erlotinib 10	Sertraline 20	0.7706809	232	124	6880
+pmc.jpg	Erlotinib 10	Er+Ser 5	0.8087118	52	7	6880
+pmc.jpg	Erlotinib 10	Er+Ser 10	0.8175484	225	81	6880
+pmc.jpg	Erlotinib 10	Er+Ser 20	0.4812911	118	52	6880
+pmc.jpg	Erlotinib 20	Sertraline 5	0.7043087	1277	1025	6880
+pmc.jpg	Erlotinib 20	Sertraline 10	0.8359363	174	85	6880
+pmc.jpg	Erlotinib 20	Sertraline 20	0.6383015	638	335	6880
+pmc.jpg	Erlotinib 20	Er+Ser 5	0.7391488	28	6	6880
+pmc.jpg	Erlotinib 20	Er+Ser 10	0.9944585	600	149	6880
+pmc.jpg	Erlotinib 20	Er+Ser 20	0.4299313	281	107	6880
+pmc.jpg	Sertraline 5	Sertraline 10	0.7444406	519	332	6880
+pmc.jpg	Sertraline 5	Sertraline 20	0.7132198	673	259	6880
+pmc.jpg	Sertraline 5	Er+Ser 5	0.8949456	19	2	6880
+pmc.jpg	Sertraline 5	Er+Ser 10	0.707849	362	104	6880
+pmc.jpg	Sertraline 5	Er+Ser 20	0.3970874	201	83	6880
+pmc.jpg	Sertraline 10	Sertraline 20	0.754983	216	43	6880
+pmc.jpg	Sertraline 10	Er+Ser 5	0.7388569	38	6	6880
+pmc.jpg	Sertraline 10	Er+Ser 10	0.8452401	127	64	6880
+pmc.jpg	Sertraline 10	Er+Ser 20	0.3178619	105	46	6880
+pmc.jpg	Sertraline 20	Er+Ser 5	0.7807454	16	3	6880
+pmc.jpg	Sertraline 20	Er+Ser 10	0.6467644	1170	1065	6880
+pmc.jpg	Sertraline 20	Er+Ser 20	0.3925627	819	704	6880
+pmc.jpg	Er+Ser 5	Er+Ser 10	0.7410868	31	8	6880
+pmc.jpg	Er+Ser 5	Er+Ser 20	0.4964573	39	5	6880
+pmc.jpg	Er+Ser 10	Er+Ser 20	0.4082771	975	785	6880

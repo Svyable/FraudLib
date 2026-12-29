@@ -1,0 +1,183 @@
+{
+  "observed": "2026-12-29",
+  "doi": "10.1172/jci.insight.98921",
+  "pmcid": "PMC6124398",
+  "pmid": 29875309,
+  "images": {
+    "big.jpg": {
+      "sha256": "15173fc82dee5e72ad8fc90779ef056d391fdedab4cbf7004ed15102a615d1ae",
+      "url": "https://df6sxcketz7bb.cloudfront.net/manuscripts/98000/98921/large/jci.insight.98921.f3.jpg",
+      "size": [
+        172,
+        160
+      ],
+      "origins": {
+        "Control": [
+          24,
+          1075
+        ],
+        "Rapamycin": [
+          24,
+          1310
+        ],
+        "Erlotinib 5": [
+          238,
+          1000
+        ],
+        "Erlotinib 10": [
+          238,
+          1195
+        ],
+        "Erlotinib 20": [
+          238,
+          1396
+        ],
+        "Sertraline 5": [
+          448,
+          1000
+        ],
+        "Sertraline 10": [
+          448,
+          1195
+        ],
+        "Sertraline 20": [
+          448,
+          1396
+        ],
+        "Er+Ser 5": [
+          653,
+          1000
+        ],
+        "Er+Ser 10": [
+          653,
+          1195
+        ],
+        "Er+Ser 20": [
+          653,
+          1396
+        ]
+      }
+    },
+    "pmc.jpg": {
+      "sha256": "b28a8ec225e72650267dfe1bf5e6b2f27290d0724e0f39ff6e94fd0a646b09b5",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/jciinsight-3-98921-g003.jpg",
+      "size": [
+        86,
+        80
+      ],
+      "origins": {
+        "Control": [
+          12,
+          531
+        ],
+        "Rapamycin": [
+          12,
+          647
+        ],
+        "Erlotinib 5": [
+          118,
+          493
+        ],
+        "Erlotinib 10": [
+          118,
+          590
+        ],
+        "Erlotinib 20": [
+          118,
+          689
+        ],
+        "Sertraline 5": [
+          222,
+          493
+        ],
+        "Sertraline 10": [
+          222,
+          590
+        ],
+        "Sertraline 20": [
+          222,
+          689
+        ],
+        "Er+Ser 5": [
+          323,
+          493
+        ],
+        "Er+Ser 10": [
+          323,
+          590
+        ],
+        "Er+Ser 20": [
+          323,
+          689
+        ]
+      }
+    }
+  },
+  "archive": [
+    [
+      "urlkey",
+      "timestamp",
+      "original",
+      "mimetype",
+      "statuscode",
+      "digest",
+      "length"
+    ],
+    [
+      "gov,nih,nlm,ncbi,cdn)/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg",
+      "20241030214109",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg",
+      "image/jpeg",
+      "200",
+      "JUXNVRRDZ2QXAUMW45UTZK75BJEWQHVK",
+      "124087"
+    ],
+    [
+      "gov,nih,nlm,ncbi,cdn)/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg",
+      "20250417004649",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg",
+      "image/jpeg",
+      "200",
+      "JUXNVRRDZ2QXAUMW45UTZK75BJEWQHVK",
+      "124592"
+    ]
+  ],
+  "sources": {
+    "paper.pdf": [
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.pdf",
+      "42581df37040f7dc563bc04f370862358bcfa9c875b26fdbc2fa9353c31f4aad"
+    ],
+    "paper.xml": [
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6124398.1/PMC6124398.1.xml",
+      "6941dd2bfe4d32071ccf0430d32a9abc4233b51c3b08152951413d70e6aa237a"
+    ],
+    "cross.json": [
+      "https://api.crossref.org/works/10.1172/jci.insight.98921",
+      "099b268c2b6831a41b72618ff69f77994bdbca85098044124081b6b9589fe523"
+    ],
+    "jci": [
+      "https://insight.jci.org/articles/view/98921",
+      "7f18d32121fc04eb4d0e7159996710e97cbbfa70b73a06eb3615896ce2e42354"
+    ],
+    "arch": [
+      "https://web.archive.org/web/20241030212905/https://pmc.ncbi.nlm.nih.gov/articles/PMC6124398/",
+      "541e1f7511fffaaa0cbe712674296cc9c0689c75b8bd5339c973215de3635305"
+    ],
+    "cdx": [
+      "https://web.archive.org/cdx/search/cdx?url=pmc.ncbi.nlm.nih.gov/articles/PMC6124398/&output=json",
+      "f555c3179b89353b16eb0bda3edddc512e0c3799b8f5f5354b26def12067fde3"
+    ],
+    "imgcdx": [
+      "https://web.archive.org/cdx/search/cdx?url=https://cdn.ncbi.nlm.nih.gov/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg&output=json",
+      "c73f4b4b67b1acc0272e7fc6ad5fff0deb2c7098f9c7ef572b93f30d46d2c03c"
+    ],
+    "20241030214109.jpg": [
+      "https://web.archive.org/web/20241030214109im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg",
+      "b28a8ec225e72650267dfe1bf5e6b2f27290d0724e0f39ff6e94fd0a646b09b5"
+    ],
+    "20250417004649.jpg": [
+      "https://web.archive.org/web/20250417004649im_/https://cdn.ncbi.nlm.nih.gov/pmc/blobs/04dc/6124398/9b1d26036da9/jciinsight-3-98921-g003.jpg",
+      "b28a8ec225e72650267dfe1bf5e6b2f27290d0724e0f39ff6e94fd0a646b09b5"
+    ]
+  }
+}
