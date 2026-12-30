@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://pub.orcid.org; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Institution monitor · FraudLib</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="portfolio.css">
+<link rel="alternate" type="application/atom+xml" title="FraudLib changes" href="feeds/all.atom">
+<script defer src="identities.js"></script><script defer src="accountability.js"></script>
+<script defer src="exposure.js"></script><script defer src="monitor.js"></script>
+<style>
+#watch{display:grid;grid-template-columns:minmax(265px,1fr) minmax(0,2fr);gap:18px;align-items:start}
+#watch aside{position:sticky;top:10px;max-height:94vh;overflow:auto}
+#watch aside button{width:100%;text-align:left;margin:6px 0}
+#watch h3,.panel h3,.panel label,.panel details,.panel .row,.panel h4{margin-top:18px}
+#watch aside button small{display:block;color:inherit}#watch aside button[aria-pressed=true]{background:var(--sea);color:white}
+#watch article,#watch details,.panel h3{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.panel button{display:inline-block;margin:6px 4px 3px 0}
+.panel h2{max-width:39ch}.panel p{max-width:84ch}.panel a{margin-right:8px}
+#feedback:not(:empty),#status:not(:empty){padding:12px 16px;background:#fff0d0;margin-bottom:12px;border-radius:8px}
+#watch .highlight{background:var(--mint);padding:14px;border-radius:10px;margin:14px 0}
+#watch article a{display:inline-block;margin-top:8px}
+#accountability>div:first-of-type{margin-top:12px}
+#accountability>div:last-of-type>p,#identities [data-id-result] p{padding:10px 0;border-bottom:1px solid var(--line)}
+#identities input,#identities select{max-width:33rem;margin-bottom:8px}
+#exposure .ex-status{font-weight:650;padding:12px;background:var(--mint);border-radius:8px}
+#coverage b{text-align:left;min-width:0}#coverage div{justify-content:space-between}
+footer{padding-bottom:32px}
+@media(max-width:760px){#watch{grid-template-columns:minmax(0,1fr)}#watch aside{position:static;max-height:none}#options{max-height:190px;overflow:auto}}
+@media print{#watch{display:block}#watch aside,button,.modes{display:none!important}}
+</style></head>
+<body><header><div class="wrap top"><a class="brand" href="./"><img src="mark.svg" width="34" height="34" alt="">Fraud<span>Lib</span></a>
+<nav><a href="world.html">ROR directory</a><a href="world.html#orcid">Publisher check</a><a href="portfolio.html#list">Check DOIs</a></nav></div></header>
+<main class="wrap"><div class="intro"><div>
+<div class="eyebrow">Global research records / Monitor</div>
+<h1>Follow <em>changes.</em></h1>
+<p>Check the institution, trace the source and follow later corrections. Affiliation and financial support alone establish no responsibility.</p>
+</div><aside id="coverage" aria-label="Public release"></aside></div>
+<nav class="modes" aria-label="Review tools"><a href="#watch">Subscriptions</a><a href="#identities">ORCID history</a><a href="#accountability">Public responses</a><a href="#exposure">Award exposure</a></nav>
+<noscript>Enable JavaScript to search or subscribe with an Atom reader below.</noscript>
+<div id="status" role="status">Opening the release…</div>
+<section id="watch" class="panel" hidden>
+<aside class="box"><label>Institution, ROR or funder<input id="query" type="search" autocomplete="off" placeholder="Search names or IDs"></label>
+<label>Show<select id="scope"><option value="all">All records</option><option value="saved">My subscriptions</option><option value="changes">With recorded changes</option><option value="tracked">With public feeds</option><option value="grant">Funding sources</option></select></label>
+<p id="hits" class="sub" role="status"></p><div id="options"></div><button id="more" hidden>More results</button>
+</aside>
+<div><div id="feedback" role="status"></div><div id="detail" class="box" tabindex="-1"></div>
+<details class="box"><summary>Subscriptions, retention and privacy</summary>
+<p>Watch on this device stores public topic IDs and the last read date in this browser. Anyone using this browser profile can see them. The page checks for a new release when opened, when you return to it and every 15 minutes while visible.</p>
+<p>For background updates, copy the Atom feed link to your feed reader. Each feed carries the latest 100 changes from up to 90 days of history. Subscription services may see which topics you follow. No email or automatic report is sent by FraudLib.</p>
+<p>Scheduled daily builds check selected sources. Index changes include metadata repairs, newly covered material and removals from a sample. A missing item does not establish clearance. Registry coverage exceeds publication coverage. A topic without a linked record can still be watched locally.</p>
+<div id="sources"></div></details></div></section>
+<section id="identities" class="panel box" hidden></section>
+<section id="accountability" class="panel box" hidden></section>
+<section id="exposure" class="panel box" hidden></section>
+<footer><p><a href="feeds/all.atom">Global Atom feed</a> · <a href="https://github.com/Svyable/FraudLib/tree/main/observatory/monitor">Methods and sources</a> · <a href="https://github.com/Svyable/FraudLib/issues/new">Correct a public record</a></p>
+<p>Confirm the exact identity, dates and scope with source documents. Seek a response before acting. Keep confidential material out of public issues.</p></footer>
+</main></body></html>

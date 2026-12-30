@@ -24,6 +24,8 @@ for (const {doi,source,sha256,slots} of cases) {
 }
 assert.equal(seed.size,55);
 const delay = ms=>new Promise(done=>setTimeout(done,ms));
+const counts=new Map();
+function tally(key){counts.set(key,(counts.get(key)||0)+1)}
 async function lookup(id) {
   const articles = seed.get(id);
   try {
@@ -31,7 +33,17 @@ async function lookup(id) {
       '--retry','1','--max-filesize','12582912','-H','Accept: application/vnd.orcid+json',
       '-A','FraudLib/1.0 (https://github.com/Svyable/FraudLib)',endpoint(id)],
       {encoding:'buffer',maxBuffer:12582912,timeout:34000});
-    const row = project(id,JSON.parse(stdout),articles,names);
+    const data=JSON.parse(stdout)
+    const summary=data['activities-summary']||{}
+    for(const group of summary.works?.group||[]) for(const w of group['work-summary']||[]){
+      tally('work-'+w.visibility)
+      for(const e of w['external-ids']?.['external-id']||[]) if(e['external-id-type']==='doi') tally('doi-'+e['external-id-relationship'])
+    }
+    for(const kind of ['education','employment']) for(const g of summary[kind+'s']?.['affiliation-group']||[]) for(const item of g.summaries||[]){
+      const a=item[kind+'-summary']
+      tally('org-'+a?.visibility+'-'+a?.organization?.['disambiguated-organization']?.['disambiguation-source'])
+    }
+    const row = project(id,data,articles,names);
     row.sha256 = createHash('sha256').update(stdout).digest('hex');
     return row;
   } catch {
@@ -51,6 +63,7 @@ async function build() {
   const labels = Object.fromEntries([...keys].map(key=>[key,names.get(key)]));
   const result = {checked,version:registry.version,directoryHash:registry.sha256,people,labels};
   writeFileSync(folder+'identities.json',JSON.stringify(result));
+  console.log('Public identity field coverage', JSON.stringify(Object.fromEntries(counts)));
   const matched = people.filter(row=>row.verified).length;
   console.log('Exact ORCID records',matched,'of',people.length,'public DOI confirmations',
     people.flatMap(row=>row.articles).filter(a=>a.listed).length,'direct ROR affiliations',affiliations.length);

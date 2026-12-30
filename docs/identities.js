@@ -33,9 +33,9 @@ const FraudIdentities = (() => {
       const works = new Set();
       for (const group of activity.works.group) {
         for (const item of group['work-summary'] || []) {
-          if (item.visibility !== 'PUBLIC') continue;
+          if (String(item.visibility).toUpperCase() !== 'PUBLIC') continue;
           for (const ref of item['external-ids']?.['external-id'] || []) {
-            if (ref['external-id-type'] === 'doi' && ref['external-id-relationship'] === 'self') {
+            if (String(ref['external-id-type']).toLowerCase() === 'doi' && String(ref['external-id-relationship']).toLowerCase() === 'self') {
               const value = doi(ref['external-id-value']);
               if (value) works.add(value);
             }
@@ -48,9 +48,9 @@ const FraudIdentities = (() => {
       for (const group of activity[type+'s']?.['affiliation-group'] || []) {
         for (const item of group.summaries || []) {
           const entry = item[type+'-summary'];
-          if (entry?.visibility !== 'PUBLIC') continue;
+          if (String(entry?.visibility).toUpperCase() !== 'PUBLIC') continue;
           const org = entry.organization?.['disambiguated-organization'];
-          if (org?.['disambiguation-source'] !== 'ROR') continue;
+          if (String(org?.['disambiguation-source']).toUpperCase() !== 'ROR') continue;
           const key = ror(org['disambiguated-organization-identifier']);
           if (!directory.has(key)) continue;
           const start = date(entry['start-date']), end = date(entry['end-date']);
