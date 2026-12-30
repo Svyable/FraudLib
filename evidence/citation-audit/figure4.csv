@@ -1,0 +1,8 @@
+row,ref,arm_events,arm_n,control_events,control_n,region,printed_rr,printed_lo,printed_hi,printed_weight
+1,36,8,40,11,40,general,0.73,0.33,1.62,14.5
+2,17,2,25,10,25,general,0.20,0.05,0.82,7.5
+3,17,6,25,5,25,general,1.20,0.42,3.43,11.0
+4,38,10,60,21,60,regional,0.48,0.25,0.92,16.8
+5,16,7,53,19,53,general,0.37,0.17,0.80,14.8
+6,15,9,80,10,40,general,0.45,0.20,1.02,14.2
+7,37,22,55,38,109,regional,1.15,0.76,1.73,21.3

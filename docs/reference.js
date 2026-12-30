@@ -33,6 +33,22 @@
   }
   addEventListener('hashchange', reveal)
   reveal()
+  const find = document.getElementById('find')
+  if (find) {
+    const entries = [...document.querySelectorAll('.entry')].map(node => [node, (node.id + ' ' + node.textContent + ' ' + (node.dataset.keys || '')).toLowerCase()])
+    const q = document.getElementById('q')
+    find.hidden = false
+    q.oninput = () => {
+      const words = q.value.toLowerCase().replace('https://doi.org/', '').split(/\s+/).filter(Boolean)
+      let n = 0
+      for (const [node, text] of entries) {
+        node.hidden = !words.every(w => text.includes(w))
+        if (!node.hidden) n++
+      }
+      document.getElementById('found').textContent = words.length ? n + ' of ' + entries.length + ' entries' : ''
+    }
+    addEventListener('hashchange', () => { if (q.value) { q.value = ''; q.oninput(); reveal() } })
+  }
   const live = document.getElementById('live')
   if (!live) return
   fetch('data/manifest.json').then(r => r.ok ? r.json() : Promise.reject()).then(m => {

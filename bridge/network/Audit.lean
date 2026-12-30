@@ -1,4 +1,5 @@
 import Funding
+import Journals
 #print axioms FraudLib.Funding.visible
 #print axioms FraudLib.Funding.visible_nodup
 #print axioms FraudLib.Funding.mem_visible
@@ -30,3 +31,16 @@ private def uk : Key := ⟨"A","1","GBP"⟩
 private def ca : Key := ⟨"B","1","CAD"⟩
 example : visible "CAD" (fun _ => true)
     [⟨ca,"paper"⟩,⟨ca,"lab"⟩,⟨uk,"paper"⟩] = [ca] := by decide
+
+#print axioms FraudLib.Journals.disaggregate
+#print axioms FraudLib.Journals.route
+#print axioms FraudLib.Journals.feasible_iff
+#print axioms FraudLib.Journals.conditional_iff
+#print axioms FraudLib.Journals.endpoints
+#print axioms FraudLib.Journals.maxima_iff
+
+open FraudLib.Journals
+private def shared : Portfolio := ⟨[],[],[],[3,7],[],[],[]⟩
+example : Feasible shared 4 6 := (feasible_iff _ _ _).mpr (by unfold Bounds; decide)
+example : ¬Feasible shared 10 10 := by rw [feasible_iff]; unfold Bounds; decide
+example : ceilingB shared 4 = 6 := by decide

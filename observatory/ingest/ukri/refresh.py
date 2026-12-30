@@ -16,7 +16,7 @@ import subprocess
 import time
 
 BASE = 'https://gtr.ukri.org'
-THEMES = ('depression', 'dementia', 'cancer', 'cardiovascular')
+THEMES = ('depression', 'dementia', 'cancer', 'cardiovascular', 'diabetes', 'malaria', 'infection', 'asthma')
 TYPES = ('Journal Article', 'Systematic review')
 UUID = re.compile(r'^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$', re.I)
 GRANT = re.compile(r'^[A-Z0-9_/-]{3,70}/1$')

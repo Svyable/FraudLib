@@ -1,4 +1,4 @@
-"""Crossref / Retraction Watch. Keep only public bibliographic identifiers and HSC facets."""
+"""Crossref / Retraction Watch. Keep only public bibliographic identifiers and journal, year and discipline facets."""
 import argparse,csv,hashlib,io,json,re,subprocess,time,datetime
 from pathlib import Path
 HEAD='https://gitlab.com/api/v4/projects/crossref%2Fretraction-watch-data/repository/commits?per_page=1'
@@ -12,16 +12,22 @@ def doi(x):
 def pmid(x):return str(int(x)) if x.isdigit() and int(x)>0 else ''
 def parse(raw):
     rows=[];seen=set()
-    for x in csv.DictReader(io.StringIO(raw.decode('utf-8-sig'),newline='')):
+    for x in csv.DictReader(io.TextIOWrapper(io.BytesIO(raw),encoding='utf-8-sig',newline='')):
         k=int(x['Record ID'])
         if k<=0 or k in seen:raise ValueError('record ID collision')
         seen.add(k)
         fields=[s.removeprefix('(HSC) ') for s in terms(x['Subject']) if s.startswith('(HSC) ')]
-        if not fields:continue
+        subjects=terms(x['Subject'])
+        paper_year=x['OriginalPaperDate'].split(' ')[0].split('/')[-1]
+        year=int(paper_year) if re.fullmatch(r'(18|19|20)\d{2}',paper_year) else None
+        if 'Date of Article and/or Notice Unknown' in x['Reason']:
+            year=None
+        groups=sorted(set(s.partition(')')[0][1:] for s in subjects if s.startswith('(')))
         date=datetime.datetime.strptime(x['RetractionDate'].split()[0],'%m/%d/%Y').date().isoformat()
         rows.append([k,doi(x['OriginalPaperDOI']),pmid(x['OriginalPaperPubMedID']),
                      doi(x['RetractionDOI']),pmid(x['RetractionPubMedID']),x['RetractionNature'],
-                     date,terms(x['Country']),fields,terms(x['Reason'])])
+                     date,terms(x['Country']),[re.sub(r'^\([A-Z]+\)\s*','',s) for s in subjects],
+                     terms(x['Reason']),x['Journal'].strip(),year,x['Publisher'].strip(),groups,fields])
     return sorted(rows,reverse=True),len(seen)
 def collect():
     head=json.loads(get(HEAD))[0]
@@ -33,12 +39,13 @@ def collect():
         url='https://gitlab.com/api/v4/projects/crossref%2Fretraction-watch-data/repository/files/retraction_watch.csv/raw?ref='+revision
         raw=get(url)
     rows,n=parse(raw)
-    if len(rows)<23000 or n<70000:raise ValueError('source incomplete')
+    if len(rows)!=n or n<70000:raise ValueError('source incomplete')
     return dict(source='Crossref / Retraction Watch',url=url,revision=revision,asOf=head['created_at'],
                 sha256=hashlib.sha256(raw).hexdigest(),allRecords=n,rows=rows)
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('--out',required=True,type=Path);ap.add_argument('--public',action='store_true')
     o=ap.parse_args();z=collect()
-    o.out.write_text(json.dumps(z,ensure_ascii=False,separators=(',',':')))
-    print('Health notice rows',len(z['rows']),z['revision'])
+    with o.out.open('w',encoding='utf-8') as out:
+        json.dump(z,out,ensure_ascii=False,separators=(',',':'))
+    print('All notice rows',len(z['rows']),z['revision'])

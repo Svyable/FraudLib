@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence recovery · FraudLib</title>
+<meta name="description" content="Read three reports from a single trial, reconcile patient counts and test the limits of the published evidence.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f2;color:#173633;font:17px/1.55 system-ui,sans-serif}header,main,footer{max-width:1080px;margin:auto;padding:22px clamp(16px,4vw,56px)}header,nav,.line{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap;justify-content:space-between}header{border-bottom:1px solid #becac1}header>a{font:bold 22px Georgia}nav,a{color:#095f59;text-underline-offset:4px}nav{font-size:14px}h1,h2,h3{font:400 clamp(37px,5.6vw,68px)/1.05 Georgia;margin:20px 0;letter-spacing:-.03em}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:26px}p{max-width:75ch}small,.label{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:.055em;text-transform:uppercase}section{padding:34px 0;border-bottom:1px solid #becac1}section:first-child{padding-top:18px}button,select,input{font:inherit;min-height:43px;padding:8px 14px;border:1px solid #609188;border-radius:4px;max-width:100%;background:#fff;color:#174441}button,select,summary{cursor:pointer}button[aria-pressed=true]{color:white;background:#164c47}button:hover{border-color:#103d36}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #ca712e;outline-offset:3px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.well{padding:20px;background:#e4eee6;border-radius:7px}.well p:last-child{margin-bottom:0}.well h3{margin:4px 0 10px}.dark{background:#113b38;color:#f3fbf8;padding:clamp(16px,3vw,32px);border-radius:10px;margin:20px 0}.dark a{color:#aff2d8}.dark small{color:#a7dec7}.dark h3{margin:4px 0 16px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.detail{font-size:15px}.numeric,table,output{font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #bed0c5}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}.note{border-left:3px solid #c37a39;padding:6px 14px;margin:16px 0}.bar{height:15px;background:#32615c;border-radius:3px;position:relative;margin:10px 0 22px}.bar i{display:block;height:100%;background:#8de4bf;border-radius:3px}.bar b{position:absolute;height:29px;top:-7px;width:4px;background:#ffbf84}.rate{font:40px Georgia}.step{margin:12px 0;padding:14px;border:1px solid #becac1;border-radius:6px;background:#fff}.step a{font-weight:600}fieldset{padding:0;margin:14px 0;border:none}input[type=range]{accent-color:#136e61;display:block;width:100%;padding:0}summary{color:#146058;font-weight:600}details{margin:22px 0}.trail{border-left:2px solid #689187;padding-left:16px}.trail a{display:inline-block;margin:4px 8px 4px 0}.chip{display:inline-block;border-radius:4px;padding:3px 8px;background:#e6e9dd;font-size:14px;margin:3px}#queueList article{border-bottom:1px solid #c6d1c7;padding:12px 0}footer{font-size:14px}
+@media(max-width:680px){.two{grid-template-columns:1fr;gap:12px}th,td{font-size:13px;padding:8px 4px}.line{gap:6px}nav{gap:10px}.rate{font-size:32px}section{padding:26px 0}}
+</style></head>
+<body>
+<header><a href="./">FraudLib</a><nav><a href="#numbers">Counts</a><a href="#reports">Follow-up</a><a href="#review">Review queue</a><a href="evidence-map.json" download>Data ↓</a></nav></header>
+<main>
+<section id="numbers">
+<div class="label">Evidence recovery &nbsp; / &nbsp; 01 &nbsp; · &nbsp; SWOG S0016</div>
+<h1>One trial. Two percentages.<br>Errors in opposite directions?</h1>
+<p>In a 15-year lymphoma report, the stated counts imply less follow-up at year 10 and more at year 15 than the percentages beside them suggest. Select a landmark to check the arithmetic, then see what the rest of the paper permits.</p>
+<p class="detail"><a href="https://cdn.jamanetwork.com/article-minimal/2845507">JAMA Oncology · Long-Term Efficacy</a> &nbsp;·&nbsp; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12947078/">PMC copy</a> &nbsp;·&nbsp; <a href="https://clinicaltrials.gov/study/NCT00006721">NCT00006721</a></p>
+<div class="controls"><button id="ten" aria-pressed="true">More than 10 years</button><button id="fifteen" aria-pressed="false">More than 15 years</button></div>
+<div class="dark" aria-live="polite"><small>Of 360 people last known to be alive</small><div class="line"><span id="rate" class="rate"></span><span id="printed"></span></div><div class="bar"><i id="filled"></i><b id="mark"></b></div><div id="change"></div></div>
+<p>Both values come from the same sentence. The arithmetic assumes the printed counts are right. A transcription error could affect the counts, percentages or both. These percentages measure follow-up coverage, not survival.</p>
+<h2>Can the other numbers settle it?</h2>
+<p>The study followed 531 people and recorded 171 deaths and 316 first events of progression or death. That leaves 145 people last known alive after progression. These counts put a limit on possible follow-up even if we set the disputed numerator aside.</p>
+<div class="two">
+<div><div id="edges"></div><p class="detail">The progression-free risk counts come from <a id="figure">Figure 1A</a>. Later first events come from the section on timing of progression.</p></div>
+<div class="well"><small>Test another numerator</small><br>
+<label for="n"><span id="trialCount" class="rate"></span> of 360</label>
+<input type="range" min="0" max="360" id="n" value="322">
+<output id="answer" aria-live="polite"></output>
+<div class="controls"><button id="reset">Use printed count</button><button id="tryRate">Try lowest count for printed %</button></div></div></div>
+<p id="logic" class="note"></p>
+<details><summary>Which assumptions does this use?</summary>
+<p>Use one cohort and a common cutoff with aligned time origins. Include every death in the progression-free endpoint. A living person followed past the landmark without a progression is in its risk set. Each first event later than the landmark occupies another spot in that set. These disjoint groups give the upper bound even with extra cases at the boundary.</p>
+<p>The full feasible range and the table below additionally assume no ties at the landmark and consistent follow-up dates for both endpoints. The article refers to randomization and registration. A difference in dates or population can break the link. Check the analysis definitions before attributing an error.</p>
+<a href="https://github.com/Svyable/FraudLib/blob/main/evidence/recovery/Recovery.lean">Lean proof ↗</a>
+</details>
+<h2>Recover the missing cross-tabulation</h2>
+<p>Taking both numerators as printed and aligning dates gives the following conditional reconstruction. The rows group people by last contact or death. Columns show status at the end of observation. These are inferred cells, not observed patient records.</p>
+<div class="scroll"><table><thead><tr><th>Years</th><th>Alive without progression</th><th>Alive after progression</th><th>Died</th><th>Total</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<p class="detail">For example, 139 were at risk for progression or death at 15 years. Of these, 13 had a later first event. This leaves 126 long-followed people alive without progression. The remaining 89 of the stated 215 would have progressed by last contact. This calculation cannot estimate a cure probability.</p>
+<details><summary>Review the event percentages and model estimates</summary>
+<div class="scroll"><table><thead><tr><th>First event</th><th>Count</th><th>Printed</th><th>Of 316 events</th><th>Of 531 people</th></tr></thead><tbody id="shares"></tbody></table></div>
+<p>The counts exhaust 316 events. No single positive integer denominator can yield all three printed percentages by nearest-integer rounding. The last two fit 531 while the first fits 316. A change of denominator is one possible explanation.</p>
+<p>The high FLIPI risk group also has a modeled cure estimate of 30% in Table 2 and 36% in the Prognostic Factors paragraph. The low group appears as 52% in the cure-modeling text and 47% in Table 2. Check model versions, covariates and the original analysis output. Neither discrepancy identifies which estimate to use.</p>
+<p>The authors separately tested missing late progressions and different model specifications. This audit does not refit those models or invalidate the survival curves.</p>
+</details>
+</section><section id="reports"><div class="label">02 / One cohort across three reports</div>
+<h2>The later result changes the picture</h2>
+<p>The early S0016 trial report did not find a statistically significant difference in progression-free survival. Later analyses found a difference in this endpoint. Overall survival and late harms matter too.</p>
+<label for="outcome">Compare <select id="outcome"><option>Progression-free survival</option><option>Overall survival</option></select></label>
+<div class="trail" id="history"></div>
+<p class="detail">Arm order is CHOP-RIT then R-CHOP. The p-values are the reported arm comparisons, not tests of the percentage-point gaps. Each publication uses its own cutoff. These three reports are follow-ups from one trial and cannot be counted as independent replications.</p>
+<p class="note">At 15 years, reported progression-free survival was 47% vs 34%, with no statistically significant overall survival difference. The cumulative incidence of death from acute myeloid leukemia or myelodysplastic syndromes was 4.4% vs 1.2%. The investigators noted that few events limited that comparison. No treatment recommendation follows from this display.</p>
+<h3>What did a more specific question reveal?</h3>
+<div class="step"><small>Published refinement · colorectal cancer · external benchmark</small>
+<p>The <a href="https://pubmed.ncbi.nlm.nih.gov/18003960/">first cetuximab report</a> gave a hazard ratio for death of 0.77 overall. A <a href="https://pubmed.ncbi.nlm.nih.gov/18946061/">later analysis</a> found 0.55 in the KRAS wild-type group and 0.98 in the mutant group, with an interaction p-value of .01. Tissue was available for 394 of 572 participants. The subset and the original trial overlap. The investigators deserve credit for publishing that distinction.</p></div>
+<h3>Would a new analysis actually be new?</h3>
+<div class="two"><div class="well"><small>Already reported · MORPHO</small><p>The original leukemia trial abstract already reported a relapse-free survival signal among participants with detectable residual disease. The subgroup hazard ratio was 0.515, compared with 0.679 overall. An interaction test and multiplicity review are needed before making a claim about different treatment effects.</p><a href="https://pubmed.ncbi.nlm.nih.gov/38471061/">Original abstract ↗</a> · <a href="curve-audit.html">Censoring analysis</a></div>
+<div class="well"><small>Reporting conflict · RTOG 0831</small><p>The prostate cancer trial registry showed a confidence interval above zero. The paper’s interval included zero. Reconstructing the rates supports the paper. This example shows how a check can reduce an apparent benefit.</p><a href="trial-risk.html">Reproduce the interval ↗</a></div></div>
+</section>
+<section id="review"><div class="label">03 / Registry ↔ publication index</div><h2>Find a later report</h2>
+<p><a href="reports/#library">Search titles, shared papers and correction links ↗</a> · The linked library checks references to notices separately from publication types.</p>
+<p id="coverage"></p>
+<p class="detail">A match means a registry result reference and a PubMed article record share the trial ID. Search terms in a later title guide reading. Registration alone cannot establish that two papers analyze the same people. Verify each outcome, population and follow-up period.</p>
+<div class="controls"><input type="search" id="search" aria-label="Search trial or PubMed ID" placeholder="NCT or PubMed ID"><select id="filter" aria-label="Report type"><option value="">All title leads</option><option value="F">Follow-up or update</option><option value="S">Secondary or subgroup</option><option value="Q">Quality of life or harms</option></select></div>
+<div id="total" role="status"></div><div id="queueList"></div><button id="more">Show more</button>
+</section>
+<section id="policy"><div class="label">04 / Review before escalation</div><h2>What would change our assessment?</h2>
+<p><strong>For S0016</strong> a table giving the exact risk-set convention, follow-up dates, denominator for each time band and model version for each estimate could resolve the questions. This is a reporting review. It cannot identify intent, skill or misconduct.</p>
+<ol>
+<li>Record the trial, analysis version, outcome, population and time point. Look for protocols, follow-ups, corrections and author explanations.</li>
+<li>Check favorable and unfavorable outcomes together. Log all searches, missing data and alternative explanations. Mark unplanned subgroup analyses exploratory and seek independent confirmation.</li>
+<li>Reproduce the comparison separately. Invite subject-matter review and a response before escalation. Preserve corrections, credit the investigators and display exonerations prominently.</li>
+<li>Reserve misconduct classifications for explicit findings by a competent authority. Never derive them from a p-value, graph link or reporting discrepancy.</li>
+</ol>
+<p><a href="./#salivary">See an unrelated adjudicated case</a> · <a href="https://grants.nih.gov/grants/guide/notice-files/NOT-OD-18-186.html">Official finding</a> · <a href="https://ori.hhs.gov/definition-research-misconduct">ORI definition</a></p>
+</section></main>
+<footer><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/recovery">Source checks, assumptions and review protocol</a> · <a href="https://github.com/Svyable/FraudLib/pull/69">Public change history</a> · <a href="./">FraudLib</a><p>Aggregate research audit. No clinical advice, investigator scores or automated referrals.</p></footer><script>
+const $=id=>document.getElementById(id);
+const pct=(x,d)=> (100*x/d).toFixed(2)+'%';
+const pub=id=>'https://pubmed.ncbi.nlm.nih.gov/'+id+'/';
+const tr=values=>'<tr>'+values.map(s=>'<td>'+s+'</td>').join('')+'</tr>';
+fetch('evidence-map.json').then(r=>r.json()).then(data=>{
+let h,limit=8;
+const n=$('n');
+function recompute(){
+  const x=+n.value,[lo,hi]=h.feasible;
+  $('trialCount').textContent=x;
+  $('answer').textContent=pct(x,360)+' · '+(x>=lo&&x<=hi?'Compatible with this landmark alone.':'Outside the feasible range by '+Math.max(lo-x,x-hi)+' people.');
+}
+function change(i){
+  h=data.landmarks[i];
+  const [low,high]=h.required;
+  $('ten').setAttribute('aria-pressed',i===0);
+  $('fifteen').setAttribute('aria-pressed',i===1);
+  $('rate').textContent=h.living+' / 360 = '+pct(h.living,360);
+  $('printed').textContent='Printed '+h.printed+'%';
+  $('change').textContent='The counts imply '+Math.abs(100*h.living/360-h.printed).toFixed(2)+' percentage points '+(i?'more':'less')+' coverage. A rounded '+h.printed+'% requires '+low+'–'+high+' people.';
+  $('filled').style.width=pct(h.living,360);
+  $('mark').style.left=h.printed+'%';
+  $('edges').innerHTML='<div class="step"><small>Risk table minus later events</small><br>'+h.pfs+' − '+h.late+' = <strong>'+(h.pfs-h.late)+'</strong> slots left for long-followed people with no event</div><div class="step"><small>Including people alive after progression</small><br>At most '+(h.pfs-h.late)+' + 145 = <strong>'+(h.pfs-h.late+145)+'</strong>, also limited by '+h.os+' people in the overall survival risk set</div><div class="step"><small>Full range under aligned timing</small><br><strong>'+h.feasible.join(' to ')+'</strong> people</div>';
+  $('logic').textContent=i?'The 50% label and 215 people are each feasible separately. They cannot describe the same fraction of 360. The other totals cannot decide which to retain.':'The 99% label needs at least 355 people. The upper limit is 334 even without using 322. That is a gap of at least 21 people under the stated assumptions.';
+  n.value=h.living;recompute();
+}
+$('figure').href=data.figureUrl;
+$('ten').onclick=()=>change(0);$('fifteen').onclick=()=>change(1);
+n.oninput=recompute;$('reset').onclick=()=>{n.value=h.living;recompute()};
+$('tryRate').onclick=()=>{n.value=h.required[0];recompute()};
+change(0);
+const bins=['Through 10','Over 10 to 15','Over 15'];
+$('matrix').innerHTML=data.reconstructed.map((r,i)=>tr([bins[i],...r,r.reduce((a,b)=>a+b)])).join('')+tr(['Total',215,145,171,531]);
+$('shares').innerHTML=data.eventCounts.map((x,i)=>tr([bins[i],x,data.eventPrinted[i]+'%',pct(x,316),pct(x,531)])).join('');
+function historyView(){
+ $('history').innerHTML=data.reports.map(item=>{
+   let [a,b,p]=item[$('outcome').selectedIndex?'os':'pfs'];
+   return '<article class="step"><a href="'+pub(item.pmid)+'">'+item.year+' report ↗</a> · '+item.t+' years<br><strong>'+a+'% vs '+b+'%</strong> · p = '+p+'<div class="bar" style="height:8px;background:#dde4dd;margin:7px 0"><i style="background:#057468;width:'+a+'%"></i></div><div class="bar" style="height:8px;background:#dde4dd;margin:7px 0"><i style="background:#a4552c;width:'+b+'%"></i></div></article>'
+ }).join('');
+}
+historyView();$('outcome').onchange=historyView;
+const counts=data.counts;
+$('coverage').textContent='Of 4,465 trial IDs, '+counts.matched.toLocaleString('en-US')+' had at least one reciprocal publication link with a year. '+counts.later+' had reports in different publication years. The 159 candidates include 51 with follow-up cues, 93 with secondary-analysis cues and 64 with quality-of-life or harm cues. Categories overlap. Coverage depends on indexing.';
+const tags={F:'Follow-up',S:'Secondary / subgroup',Q:'Experience / harms',N:'Notice · verify'};
+function list(){
+ const tag=$('filter').value,q=$('search').value.trim().toUpperCase();
+ const results=Object.entries(data.queue).sort((a,b)=>a[1].length-b[1].length).filter(([id,pubs])=>{
+   const first=Math.min(...pubs.map(p=>p[1]));
+   return (id.includes(q)||pubs.some(p=>p[0].includes(q)))&&pubs.some(([p,y,k])=>y>first&&k.slice(1).includes(tag));
+ });
+ $('total').textContent=results.length+' trial IDs · review leads only';
+ $('queueList').innerHTML=results.slice(0,limit).map(([id,items])=>'<article><a href="https://clinicaltrials.gov/study/'+id+'">'+id+' ↗</a><div class="trail">'+items.slice().sort((a,b)=>a[1]-b[1]).map(([p,y,k])=>'<div class="detail">'+y+' · <a href="'+pub(p)+'">PMID '+p+'</a> '+(k[0]==='D'?'derived':'result')+' '+[...k.slice(1)].map(t=>'<span class="chip">'+tags[t]+'</span>').join('')+'</div>').join('')+'</div></article>').join('');
+ $('more').hidden=limit>=results.length;
+}
+$('search').oninput=$('filter').onchange=()=>{limit=8;list()};$('more').onclick=()=>{limit+=8;list()};list()
+}).catch(()=>{$('rate').textContent='Data unavailable. See the source checks below.'})
+</script></body></html>

@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 16
+    timeout-minutes: 40
     permissions:
       contents: read
       pages: read
@@ -27,15 +27,46 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        id: imaging
+        with:
+          python-version: '3.12'
+          update-environment: false
+      - name: Reproduce the dish matches with two image decoders
+        run: |
+          "${{ steps.imaging.outputs.python-path }}" -m venv "$RUNNER_TEMP/imaging"
+          "$RUNNER_TEMP/imaging/bin/python" -m pip install --quiet --only-binary=:all: numpy==2.2.6 opencv-python-headless==4.12.0.88 Pillow==11.3.0
+          "$RUNNER_TEMP/imaging/bin/python" -B evidence/figure-review/colonies.py
+          "$RUNNER_TEMP/imaging/bin/python" -B evidence/figure-review/reverse.py
       - name: Verify exact arithmetic controls
         run: |
-          node --test scripts/audit.test.cjs scripts/tables.test.cjs
+          node --test scripts/audit.test.cjs scripts/tables.test.cjs scripts/review.test.cjs
+          node --check docs/calibration/desk.js
+          node scripts/calibration.test.cjs
+          node --check docs/review.js
+          node --check docs/board.js
+          node --check docs/sim2/view.js
+          python3 -B evidence/sim2/replay.py
+          python3 -B evidence/actions/build.py
+          python3 -B evidence/actions/test_actions.py
           node --check docs/audit.js
           node --check docs/app.js
           node --check docs/tables.js
           node --check docs/tables-app.js
+          python3 -B evidence/figure-review/verify.py
+          bash observatory/economics/verify.sh
+          node --check docs/timelines/desk.mjs
+          node observatory/timelines/build.mjs
+          python3 -B observatory/timelines/audit.py
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           node --check docs/observatory-app.js
+          node scripts/actions.test.cjs
+          node observatory/outcomes/build.cjs --check
+          python3 -B observatory/test_actions.py
+          node --check docs/pubmed.js
+          node --check docs/pubmed-index.js
+          python3 -B observatory/recovery/build.py
+          node --check docs/recovery.js
           python3 observatory/validate.py
           node --check docs/research.js
           node --check docs/research-data.js
@@ -55,16 +86,23 @@ jobs:
           python3 -B observatory/followup/nih/replay.py
           python3 -B observatory/followup/test_screen.py
           python3 -B observatory/followup/build.py
+          node --check docs/semantics.js
+          (cd observatory/followup/counts && python3 -B semantics.py && python3 -B summaries.py && python3 -B sem.py --build && python3 -B inventory.py --build)
+          git diff --exit-code -- docs/modelsize.html docs/ratio.html
           node --check docs/reference.js
           node --test scripts/reference.test.cjs
           python3 -B reference/build.py --check
       - name: Verify funding projections, replay safety and snapshot
         run: |
           node --check docs/network.js
+          node --test scripts/journals.test.cjs
           python3 -B observatory/ingest/test_daily.py
-          for feed in cihr ukri nhmrc; do
+          for feed in cihr ukri nhmrc snsf eu kaken; do
             python3 -B -m unittest discover -s "observatory/ingest/$feed"
           done
+      - name: Verify identity, accountability and award evidence
+        run: |
+          bash observatory/monitor/verify.sh
       - name: Restore deployed data and refresh daily or on dispatch
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
@@ -73,6 +111,20 @@ jobs:
             args+=(--refresh)
           fi
           python3 -B observatory/ingest/daily.py "${args[@]}"
+      - name: Build institutional subscriptions after the funding refresh
+        run: node observatory/monitor/build.cjs
+      - name: Archive monitored releases and public lookup receipts
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: institutional-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            docs/monitor.gz
+            docs/grant-references.gz
+            docs/identities.json
+            docs/accountability.json
+          if-no-files-found: error
+          retention-days: 90
       - name: Archive the projected snapshot and source receipts
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
@@ -88,6 +140,10 @@ jobs:
         run: |
           python3 -m pip install --quiet playwright==1.62.0
           python3 scripts/mobile_site_test.py docs
+          python3 observatory/timelines/browser.py
+          python3 observatory/followup/counts/ui_check.py
+          python3 evidence/reconstruction/browser.py
+          python3 -B evidence/trails/browser.py
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3

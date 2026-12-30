@@ -22,6 +22,13 @@
 .ref dl{margin:14px 0 0}
 .ref dt{color:var(--muted);font-size:14px;margin-top:12px}
 .ref dd{margin:2px 0 0;max-width:44em;overflow-wrap:anywhere}
+.ref .state{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:1px 10px;font-size:14px;font-weight:600;color:var(--gold)}
+.ref .state[data-state=corrected],.ref .state[data-state=explained]{color:var(--green)}
+.ref .state[data-state=official]{color:var(--paper);border-style:double;border-width:3px}
+.ref .find{margin:24px 0}
+.ref .find label{display:block;font-weight:600;margin-bottom:6px}
+.ref .find input{width:min(100%,30em);min-height:44px;padding:8px 12px;font:inherit;color:var(--paper);background:#0c1216;border:1px solid #7d8a90;border-radius:7px}
+.ref .find [role=status]{color:var(--muted);margin-left:8px}
 .ref code{font:.92em ui-monospace,monospace;overflow-wrap:anywhere}
 .ref pre{background:#0c1216;border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,monospace;margin:10px 0}
 .ref .copy{min-height:44px;padding:8px 16px;background:transparent;border:1px solid #6b714e;border-radius:7px;color:var(--gold);font:600 14px system-ui,sans-serif;cursor:pointer}
@@ -50,7 +57,7 @@
 @media print{
   :root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#999;--paper:#000;--muted:#333;--gold:#000;--green:#000;--red:#000}
   body{background:#fff;font-size:11pt}
-  .nav nav,.skip,.copy,.toc,.links,footer .liblib-link{display:none!important}
+  .nav nav,.skip,.find,.copy,.toc,.links,footer .liblib-link{display:none!important}
   .ref main{max-width:none;padding:0}
   .ref pre{background:#fff}
   .ref h1{font-size:24pt;margin-top:12pt}

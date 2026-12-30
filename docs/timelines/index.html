@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Notice histories · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#162f3b;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}nav,main{width:min(1140px,92%);margin:auto}nav,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}header{background:#10333c;padding:18px 0}nav a{color:#d5fff1}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;margin:14px 0}h1{font-size:clamp(36px,5vw,65px)}h2{font-size:30px}a{color:#075f5b}section{padding:26px 0;border-bottom:1px solid #c5d0ca}
+p{max-width:85ch}small,.eyebrow,label{font-size:13px;font-weight:650}.eyebrow{letter-spacing:1.3px;text-transform:uppercase;color:#146859}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+article,details{background:white;border:1px solid #d7dfd9;border-radius:10px;padding:17px;min-width:0}article b{font:34px Georgia;display:block;margin:6px 0}
+select,input,button{font:inherit;border:1px solid #9bb1ad;border-radius:6px;padding:10px;max-width:100%;background:white;color:inherit}label{flex:1;min-width:min(220px,100%)}select,input{display:block;width:100%;margin-top:5px;font-size:15px}
+button{background:#153b43;color:white}button,select,summary{cursor:pointer}button:disabled{opacity:.5}summary{overflow-wrap:anywhere;font-weight:600}details{margin:8px 0;overflow-wrap:anywhere}
+.event{border-left:3px solid #218371;margin:14px 0 0 6px;padding:0 0 6px 14px}.event small{display:block}.warn{color:#874613}.track{display:flex;gap:3px;min-height:18px;margin:12px 0}.track span{background:#158071}.track span+span{background:#bd693a}
+.scroll{overflow:auto;max-height:400px}table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #ccd7d1}th{background:#dfebe4;position:sticky;top:0}
+@media(max-width:720px){.grid{grid-template-columns:1fr;gap:6px}article{padding:10px}article b{display:inline-block;margin-right:12px;font-size:26px}.row label{flex-basis:100%}details{padding:12px}}
+</style>
+<header><nav><a href="../">FraudLib / Investigation board</a><a href="../award-timing.html">Award timing ↗</a></nav></header>
+<main>
+<section><div class="eyebrow">Health sciences · 29 December 2026</div>
+<h1>What happened after a notice?</h1>
+<p>Explore 24,890 Retraction Watch records, including 118 reinstatements. Follow a paper’s catalog entries over time. A notice can reflect an honest error. These records cannot establish intent or current publication status.</p>
+<div class="grid"><article><b>811</b>Multi-record groups</article><article><b>782</b>With measurable intervals</article><article><b>1,459</b>Records held apart</article></div>
+<p id="status" role="status">Opening the evidence register…</p></section>
+<div id="app" hidden>
+<section><div class="row">
+<label>History<select id="view">
+<option value="concern">Concern → retraction · two records</option>
+<option value="correction">Correction → retraction · two records</option>
+<option value="restored">Includes reinstatement</option>
+<option value="multi">All multi-record groups</option>
+<option value="funded">NIH publication pointers</option>
+<option value="held">Held identifiers</option>
+<option value="all">All catalog entries</option></select></label>
+<label>Search identifiers or country tags<input id="query" type="search" placeholder="DOI, PMID, record, project, country"></label>
+<label>Minimum elapsed days<select id="min"><option value="">Any, including unknown</option><option>30</option><option>180</option><option>365</option><option>730</option></select></label></div>
+<h2 id="summary" aria-live="polite"></h2>
+<div id="duration"></div>
+<small>First to last catalog date within each eligible group. Two-record views exclude unresolved dates. The sample is selected on recorded events and cannot estimate the probability of retraction or how quickly journals respond.</small>
+<div class="row"><h2>Source records</h2><button id="save">Export selection ↓</button></div>
+<div id="list"></div><div class="row"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></section>
+<section><div class="eyebrow">NIH RePORTER · Separate sample</div><h2>Where does the award link stop?</h2>
+<p>Five linked records point to four applications. The same four project cores have 126 application records in this snapshot. Compare the direct pointers with the broader histories, including renewals. Project totals cannot be attributed to a paper, classified as losses or interpreted as evidence of misconduct.</p>
+<div class="row"><label>Project core<select id="core"><option value="">All four cores</option></select></label><label>Scope<select id="scope"><option value="direct">Publication pointers only</option><option value="history">Full project histories</option></select></label><label>Award notice date<select id="period"><option value="">Any date</option><option value="before">On or before first linked retraction</option><option value="between">Between first and last, including last</option><option value="after">After last linked retraction</option><option value="missing">Unknown date</option></select></label></div>
+<p id="sum" aria-live="polite"></p><div class="scroll"><table><thead><tr><th>NIH ID</th><th>Core</th><th>FY</th><th>Award notice</th><th>USD</th><th>Linked retractions for core</th></tr></thead><tbody id="awards"></tbody></table></div>
+<p>Amounts count each application once. Two records lack dates. Dates refer to award notices and catalog events, not payments or federal findings. These controls operate independently of the history filters.</p>
+<button id="download">Export award selection ↓</button></section>
+</div>
+<section><h2>Sources and corrections</h2>
+<p>Credit to the Center for Scientific Integrity and Crossref for Retraction Watch data, with OpenAlex and NIH RePORTER links from the FraudLib observatory. A repeated identifier may describe a notice, replacement, or article. We set aside missing keys, known role conflicts, shared original and notice PMIDs, and ambiguous mappings. Same-day or uncertain dates do not contribute intervals.</p>
+<p><a href="https://github.com/Svyable/FraudLib/tree/main/observatory/timelines">Methods and replay</a> · <a href="data.json" download>Complete data</a> · <a href="https://github.com/Svyable/FraudLib/issues/new">Submit a correction</a></p>
+<p>Include a record ID and authoritative source. Please omit personal allegations and confidential information.</p></section></main>
+<script type="module" src="desk.mjs"></script></html>

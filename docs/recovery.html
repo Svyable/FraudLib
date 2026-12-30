@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudLib · The correction record</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#112f31;font:16px/1.55 system-ui,sans-serif}main,header,footer{width:min(1140px,92%);margin:auto}header,nav,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:20px 0}a{color:#00695f;text-underline-offset:4px}header b{font-size:22px}section{padding:34px 0;border-top:1px solid #bdcac4}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.04em;margin:14px 0}h1{font-size:clamp(46px,6vw,82px)}h2{font-size:clamp(32px,4vw,50px)}p{max-width:80ch}small,.label{font:600 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1px}.hero{background:#0a3438;color:white;border-radius:18px;padding:4%;display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:4%}.hero a,.hero small{color:#a1f3d6}svg{display:block;width:100%}circle{cursor:pointer;stroke:#113e41;stroke-width:.5}circle:hover{fill:#fff}select,input,button{min-height:44px;max-width:100%;padding:9px;border:1px solid #79948e;border-radius:6px;font:inherit;background:white;color:inherit}button{cursor:pointer;background:#0b5d56;color:white}label{display:inline-block;margin:5px 8px 5px 0}article,details{background:white;border:1px solid #d6dfdb;border-radius:10px;padding:16px;margin:12px 0;overflow-wrap:anywhere}summary{cursor:pointer;font-weight:600}.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.big{font:44px Georgia;color:#00695f}#chart{background:#e2eee9;border-radius:9px}#map{background:#12464b;border-radius:10px}#maptext{min-height:48px}footer{padding:25px 0 80px}a:focus-visible,button:focus-visible{outline:3px solid #ce7615}#rows>article{margin:6px 0;padding:12px}#rows a{display:inline-block;padding:6px 0}#chartText{font-variant-numeric:tabular-nums}input[type=range]{width:100%;margin:0}button:disabled{opacity:.5}
+@media(max-width:760px){.hero,.cols{display:block}.hero{padding:20px}nav{gap:14px}select,input{font-size:16px}header a{padding:10px 0}}
+</style>
+<header><b><a href="./">FraudLib</a> / Record</b><nav><a href="#horizons">Follow-up</a><a href="#time">Timing</a><a href="#ledger">Evidence</a><a href="#trial">Trial</a><a href="#sources">Sources</a></nav></header>
+<main>
+<section class="hero"><div><small>Global medicine · 2015–20</small><h1>Follow the correction.</h1>
+<p>Trace a paper to its notice, check what changed and see which records still need review.</p><a href="#ledger">Explore the evidence ↓</a></div>
+<div><svg viewBox="0 0 720 360" id="map" aria-label="Affiliation locations sized by article volume. Equivalent country selector follows." role="img"></svg>
+<p id="maptext" aria-live="polite">Loading snapshot…</p></div></section>
+<label>Affiliation <select id="place"></select></label><label>Publication year <select id="year"><option>All</option></select></label>
+<details><summary>Composition and missing affiliations</summary><p id="mix"></p>
+<p>OpenAlex Medicine, 5,716,263 articles. Each code counts an article once. International collaborations overlap. Unknown affiliations may coexist with known ones. Dots use a representative time-zone city, with area scaled approximately by log volume. XK is available in the selector only. A flag is an index label. No review is implied by its absence.</p></details>
+<p><b>Evidence key</b> · Index link → bibliographic observation · Matched → same identifiers and action · Finding → explicit authority decision · Reinstatement → editorial action. Exoneration requires separate documentation.</p>
+<section id="horizons">
+<small>Follow-up / 3,751 concern rows · 28 December 2026 cutoff</small>
+<h2>What happened after a concern?</h2>
+<p>Timing only the pairs leaves out papers with no linked retraction. Here we start with every eligible concern and give each paper the same calendar window.</p>
+<label>Days from concern <select id="horizon"><option>90</option><option>180</option><option selected>365</option><option>730</option><option>1095</option><option>1825</option></select></label>
+<label><input type="checkbox" id="requirePM"> Require paper PMIDs for this cohort</label>
+<div class="cols">
+<article><small>Full calendar window</small><div class="big" id="fraction"></div>
+<p id="eligible" aria-live="polite"></p>
+<div id="segments" style="height:18px;display:flex;overflow:hidden;border-radius:6px" aria-hidden="true"></div>
+<div id="breakdown"></div></article>
+<article><small>All eligible starts · sensitivity</small><div class="big" id="range"></div>
+<p id="bounds"></p><p>This range varies ambiguous links and incomplete follow-up only. It assumes the index captured all other relevant events. It is not a confidence interval.</p></article>
+</div>
+<details><summary>Inspect the denominator and export receipts</summary>
+<p>29 rows lack an original DOI, 356 share 43 repeated concern DOIs and 17 more have unusable start dates. This leaves 3,349 distinct original DOIs. The PMID option further requires a paper PMID at the start. A missing end PMID then leaves a candidate uncertain.</p>
+<p>Day zero and the deadline both count. A short window can still contain an observed event. Multiple endings, uncertain dates, reversed order or conflicting identifiers stay unresolved. A missing match says nothing about other editorial action, accuracy or misconduct. Longer windows shift the eligible publication mix.</p>
+<button id="exportFollow">Download selected cohort · JSON</button> <a href="recovery.json">All records including exclusions</a>
+<p><a href="https://github.com/Svyable/FraudLib/tree/main/observatory/recovery">Reproduce the calculations</a></p>
+</details>
+</section>
+<section id="time"><small>01 / Crossref and Retraction Watch · All disciplines</small><h2>How long between notices?</h2>
+<div class="cols"><article><label><input id="strict" type="checkbox"> Also require matching paper PMIDs</label><div class="big" id="median"></div><p id="timing"></p>
+<p>One concern and one retraction on the same original DOI, ordered dates, no conflicting known PMIDs. Only observed pairs qualify. Unresolved concerns and ambiguous dates stay outside this statistic. This cannot measure delay from discovery or compliance.</p>
+<button id="inspect">Inspect the pairs ↓</button></article>
+<article><label>Daily cumulative rows <select id="kind"></select></label><svg id="chart" role="img" viewBox="0 0 500 155" aria-label="Cumulative action rows by calendar day"></svg>
+<input type="range" id="day" min="0" aria-label="Calendar day"><div id="chartText" aria-live="polite"></div>
+<p>Move the date slider for exact counts. Start at first eligible date. Exclude uncertain and post-snapshot dates. These are action dates, independent of the map.</p></article></div>
+</section>
+<section id="ledger"><small>02 / Coverage leaderboard</small><h2>What can we verify?</h2>
+<article><small>Workload audit · PubMed update window</small><h3>Two notices account for 173 of 293 concern links.</h3>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/39791244/">One notice</a> links 115 papers and <a href="https://pubmed.ncbi.nlm.nih.gov/42033379/">another</a> links 58. Count a shared source once when retrieving documents. Check each paper’s scope separately.</p>
+<label>Action <select id="auditAction"><option>Expression of concern</option><option>Correction</option><option>Retraction</option></select></label>
+<label>First links <select id="limit"><option>50</option><option selected>100</option><option>All</option></select></label>
+<p id="auditResult" aria-live="polite"></p><small>Ordered by PMID as text · metadata audit only</small>
+<p>These overlapping checkpoints measure duplication and index coverage. Neither constitutes a second reader’s review. Actual review time and successful reuse remain unmeasured.</p></article>
+<label>View <select id="view"><option>Notice pairs</option><option>Timing</option><option>Reinstatements</option><option>Countries</option><option>Institutions</option><option>Journals</option><option>Contributors</option></select></label>
+<label>Filter <input id="query" type="search" placeholder="Identifier or label"></label>
+<p id="scope"></p><div class="line"><b id="total" aria-live="polite"></b><div><button id="prev">Previous</button> <button id="next">Next</button></div></div><div id="rows"></div>
+<p><a href="./#board">Federal actions and paper outcomes</a> · <a href="observatory.html#connections">Trial and grant links</a> · <a href="review.html">Plan a review</a></p>
+</section>
+<section id="trial"><small>03 / A replacement in context · PREDIMED</small><h2>Same 288 events. Revised analysis.</h2>
+<p>The <a href="https://academic.oup.com/ije/article/41/2/377/690923">design paper</a> describes a randomized trial. The replacement reports departures from random assignment, including household enrollment, and adjusts for baseline characteristics and propensity scores.</p>
+<div class="cols"><article><b><a href="https://pubmed.ncbi.nlm.nih.gov/23432189/">2013 original</a> · Adjusted hazard ratios</b><p>Olive oil 0.70 (95% CI 0.54–0.92)<br>Nuts 0.72 (0.54–0.96)</p></article>
+<article><b><a href="https://pubmed.ncbi.nlm.nih.gov/29897866/">2018 replacement</a> · Adjusted hazard ratios</b><p>Olive oil 0.69 (95% CI 0.53–0.91)<br>Nuts 0.72 (0.54–0.95)</p></article></div>
+<p>Both reports give 96 + 83 + 109 control and intervention events combined. The point estimates moved by −0.01 and 0.00 at published precision. A change of adjustment can change the estimates without changing the counts. Participant data and event times would be needed to refit these models.</p>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/29897867/">Retraction and republication notice</a> · Retraction Watch 18405 · <a href="https://www.isrctn.com/ISRCTN35739639">ISRCTN35739639</a> as cited. Registry retrieval failed during review. Original protocol version remains unverified.</p>
+</section>
+<section id="sources"><small>04 / Frozen 29 December 2026</small><h2>Source registry</h2>
+<label>Find a source <input type="search" id="find" placeholder="Source, scope or license"></label><div id="registry"></div>
+<a href="recovery.json" download>Download exact chart data and hashes</a> · <a href="https://github.com/Svyable/FraudLib/tree/main/observatory/recovery">Reproduce the release</a></section>
+</main><footer><a href="https://github.com/Svyable/FraudLib/issues/new?title=Correction%20record%20amendment">Submit a public correction</a> with snapshot, identifier and published source. Omit private details and allegations. No automatic notifications.</footer>
+<script src="recovery.js"></script></html>

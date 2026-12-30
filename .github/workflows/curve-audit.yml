@@ -1,0 +1,57 @@
+name: Curve audit
+on:
+  pull_request:
+    paths: ['evidence/curve-audit/**', 'docs/curve-audit*', '.github/workflows/curve-audit.yml']
+  push:
+    branches: [main]
+    paths: ['evidence/curve-audit/**', 'docs/curve-audit*', '.github/workflows/curve-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: bash evidence/curve-audit/verify.sh
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests Pillow numpy playwright
+          python3 evidence/curve-audit/replay.py
+          python3 evidence/curve-audit/browser.py
+          python3 -u evidence/curve-audit/calibrate.py
+  inventory:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr
+          python3 -m pip install requests Pillow numpy
+          python3 -u evidence/curve-audit/read.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: readback
+          path: readback.json
