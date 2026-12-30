@@ -37,3 +37,16 @@ jobs:
           lint: false
           use-mathlib-cache: false
       - run: bash evidence/survival-scale/verify.sh
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python3 -m pip install requests
+          python3 -u evidence/survival-scale/review.py
