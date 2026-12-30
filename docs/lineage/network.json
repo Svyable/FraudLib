@@ -1,0 +1,72 @@
+{
+  "also_direct": 8,
+  "ambiguous_tokens": 450,
+  "articles": 4048,
+  "direct": 598,
+  "edge_sha256": "817b5c31231681723e1ddc24a9fd639c0d495a1607bec9cddc7bf341ac9d79a7",
+  "estimates": {
+    "hits": 12651,
+    "one": {
+      "citation": 12,
+      "pairs": 1215,
+      "shared_table": 5
+    },
+    "ordered": {
+      "citation": 2,
+      "pairs": 4,
+      "shared_table": 1
+    },
+    "papers": 1541,
+    "unique": 11072
+  },
+  "indexable": 4027,
+  "links": 207,
+  "manifests": {
+    "measurement": [
+      "705ed3fd746bd8859dc50f3ce5993e06916f80374c4861e611c560d316708d6c"
+    ],
+    "synthesis": [
+      "e2f76fc0b92ddcd9b8855c834394cd27409c52f8e2a79d122c2d13c978682245",
+      "60f421ae6fa1a94c6ed761efbbd8adc676ca5c10bb0a7fff2be400c112050aed",
+      "17ea552d6e646045167bb3fe638659d292cc7e8de1695d068b7f5538a96ea061"
+    ]
+  },
+  "paths": 49,
+  "references": 219886,
+  "sources": 44,
+  "table_paths": 10,
+  "tables": {
+    "frame": 3049,
+    "histogram": {
+      "1": 408,
+      "10": 15,
+      "11": 6,
+      "12": 9,
+      "13": 2,
+      "14": 2,
+      "15": 5,
+      "16": 2,
+      "17": 3,
+      "18": 1,
+      "2": 143,
+      "22": 1,
+      "23": 2,
+      "24": 1,
+      "25": 1,
+      "3": 85,
+      "4": 68,
+      "5": 53,
+      "6": 39,
+      "7": 16,
+      "8": 22,
+      "9": 20
+    },
+    "links": 18850,
+    "pool": 16667,
+    "possible": 4646676,
+    "with_ids": 1451
+  },
+  "targets": 32,
+  "through": 35,
+  "watch_sha256": "ee0e2ede128c088fe07fe89652c5f28c4fd4b0135d2a8c52161e3c304c967916"
+}
