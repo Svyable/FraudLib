@@ -11,22 +11,23 @@ def number(x):
 def partitions(b):
     for m in b.get('measures', []):
         title = m.get('title','')
-        if not re.match(r'^(Sex(?:/Gender)?|Age, Categorical)$',title,re.I):
+        if not re.match(r'^(Sex(?:/Gender|: Female, Male)?|Age, Categorical)$',title,re.I):
             continue
         if m.get('paramType') != 'COUNT_OF_PARTICIPANTS':
             continue
-        ds = m.get('denoms') or b.get('denoms',[])
-        for d in ds:
-            if d.get('units','').lower() != 'participants':
-                continue
-            for x in d.get('counts',[]):
-                g = x['groupId']
-                cats = [c for k in m.get('classes',[]) for c in k.get('categories',[])]
-                rows = [[number(y.get('value')) for y in c.get('measurements',[]) if y['groupId']==g] for c in cats]
-                if len(rows)>=2 and all(len(v)==1 and v[0] is not None for v in rows):
-                    n = number(x.get('value'))
-                    if n is not None:
-                        yield title,g,int(n),[int(v[0]) for v in rows]
+        for k in m.get('classes',[]):
+            cats = k.get('categories',[])
+            ds = k.get('denoms') or m.get('denoms') or b.get('denoms',[])
+            for d in ds:
+                if d.get('units','').lower() != 'participants':
+                    continue
+                for x in d.get('counts',[]):
+                    g = x['groupId']
+                    rows = [[number(y.get('value')) for y in c.get('measurements',[]) if y['groupId']==g] for c in cats]
+                    if len(rows)>=2 and all(len(v)==1 and v[0] is not None for v in rows):
+                        n = number(x.get('value'))
+                        if n is not None and all(z==int(z) and z>=0 for z in [n,*[v[0] for v in rows]]):
+                            yield title,g,int(n),[int(v[0]) for v in rows]
 
 def risks(a):
     for g in a.get('eventGroups',[]):
@@ -44,7 +45,7 @@ def analyses(o):
             if None in (v,l,h):
                 continue
             kind = x.get('paramType','').lower()
-            null = 1 if 'ratio' in kind else 0 if 'difference' in kind else None
+            null = 1 if 'ratio' in kind and 'log' not in kind else 0 if 'difference' in kind else None
             reason = ''
             if h<l:
                 reason = 'reversed'
@@ -52,6 +53,8 @@ def analyses(o):
                 reason = 'opposite'
             elif not l<=v<=h:
                 reason = 'outside'
+            elif 'NON_INFERIORITY' in x.get('nonInferiorityType',''):
+                pass
             elif null is not None and p is not None and number(x.get('ciPctValue'))==95 and not x.get('pValueComment'):
                 if (l<null<h and p<Decimal('.04')) or ((l>null or h<null) and p>Decimal('.06')):
                     reason = 'threshold'
@@ -59,7 +62,7 @@ def analyses(o):
 
 def main():
     counts = Counter()
-    examples = {}
+    blocks=[]
     with gzip.open('trials.json.gz','rt') as f, gzip.open('tables.jsonl.gz','wt') as out:
         studies = json.load(f)
         for n,s in sorted(studies.items()):
@@ -91,10 +94,13 @@ def main():
                 counts[k]+=len(row[k])
                 counts[k+'_studies']+=bool(row[k])
             counts['both']+=bool(row['risk'] and row['partition'])
+            if grants:
+                for key in ('risk','partition','analysis'):
+                    counts['linked_'+key]+=bool(row[key])
             out.write(json.dumps(row,separators=(',',':'))+'\n')
-            if not examples and r.get('baselineCharacteristicsModule',{}).get('measures'):
-                examples = r['baselineCharacteristicsModule']
-                print('sample',str(examples)[:1100],str(i)[:350])
+            blocks.append(n[3:]+str(int(bool(grants)))+str(int(bool(row['partition'])))+str(int(bool(row['risk']))))
+    for j in range(0,len(blocks),80):
+        print('CODES',''.join(blocks[j:j+80]))
     print('TOTALS',json.dumps(counts))
 
 if __name__=='__main__':
