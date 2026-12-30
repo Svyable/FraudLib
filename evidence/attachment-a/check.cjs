@@ -17,3 +17,14 @@ for(const p of d.papers){
  assert.ok(p.medline.links.every(x=>x[0]==='CommentIn'))
  assert.ok(!p.medline.types.some(t=>/retract/i.test(t)))
 }
+
+assert.equal(d.assets.length,78)
+assert.equal(new Set(d.assets.map(x=>x[0])).size,78)
+const linked=new Set(links.map(x=>x[1]))
+assert.equal(main.filter(x=>linked.has(x[2])).reduce((s,x)=>s+x[5],0),44968151)
+const page=require('node:fs').readFileSync(__dirname+'/../../docs/attachment-a.html','utf8')
+for (const [name,url,h] of d.assets){
+ assert.match(h,/^[a-f0-9]{64}$/)
+ assert.ok(page.includes(url)&&page.includes(h))
+}
+for(const p of d.papers)assert.ok(page.includes(p.doi)&&d.assets.some(x=>x[0].startsWith(p.pmid+'_')))

@@ -61,12 +61,12 @@ for matches in cv.FlannBasedMatcher(dict(algorithm=1,trees=5),dict(checks=64)).k
             return (A*B).sum(1)/np.sqrt((1+(A*A).sum(1))*(1+(B*B).sum(1)))
         s=float(np.mean(spread(a,b)))*r
         key=(i,j,U-x,V-y)
-        res[key]=max(res.get(key,(0,)),(s,i,x,y,j,U,V))
+        res[key]=max(res.get(key,(-2,)),(s,i,x,y,j,U,V))
 for i in range(len(files)):
-    for s,i1,x,y,j,u,v in sorted([r for r in res.values() if r[1]==i],reverse=True)[:4]:
+    for s,i1,x,y,j,u,v in sorted([r for r in res.values() if r[1]==i],reverse=True)[:3]:
         print('DENSE',i,x,y,j,u,v,round(s,4))
-        if s<.32:continue
+        if s<.50:continue
         def roi(k,X,Y):
             return cv.copyMakeBorder(cv.imread(str(out/files[k]),0),36,36,36,36,cv.BORDER_CONSTANT,value=255)[Y:Y+96,X:X+96]
         import base64
-        print('LOOK',str((i,x,y)).replace(' ',''),base64.b64encode(cv.imencode('.jpg',np.hstack([roi(i,x,y),roi(j,u,v)]))[1]).decode())
+        print('LOOK',str((i,x,y)).replace(' ',''),base64.b64encode(cv.imencode('.jpg',np.hstack([roi(i,x,y),roi(j,u,v)]),[cv.IMWRITE_JPEG_QUALITY,60])[1]).decode())
