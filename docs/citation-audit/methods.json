@@ -19,8 +19,8 @@
   },
   {
     "team": "Jodi Schneider, Di Ye, Alison Hill and Ashley Whitehorn",
-    "project": "Second-generation citation context analysis",
-    "url": "https://doi.org/10.13012/B2IDB-1403534_V2",
+    "project": "Citation context across two generations",
+    "url": "https://doi.org/10.1007/s11192-020-03631-1",
     "field": "Citation",
     "method": "Follow citations across two generations and inspect how later papers discuss specific methods, results and retraction status.",
     "check": "Read the surrounding passage and table notes. A general background citation may carry no numerical weight.",
