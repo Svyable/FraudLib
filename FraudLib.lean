@@ -10,3 +10,4 @@ import FraudLib.PredictiveValue
 import FraudLib.AuditPortfolio
 import FraudLib.Simultaneous
 import FraudLib.Voting
+import FraudLib.Investigation
