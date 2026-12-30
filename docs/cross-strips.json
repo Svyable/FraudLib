@@ -1,0 +1,1062 @@
+{
+  "sources": {
+    "s0": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5558926.1/1243f04.jpg",
+      "sha256": "daf06a42dc94e9dd8049ed17ae7a555f5fb9eeb0bc67aeaf84ee7d4e5982651d",
+      "height": 493,
+      "width": 767,
+      "doi": "10.1101/gad.299388.117",
+      "pmid": "28747430",
+      "xml": "75e0620be8bfc641dfb86112f262e23853f5d7d328e7d88723d9b839137cd620"
+    },
+    "s1": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3874028.1/pone.0085624.g005.jpg",
+      "sha256": "f7699f3c25c1a8387431a66102a87d16125896147fe382ba71e68c866d47f758",
+      "height": 875,
+      "width": 788,
+      "doi": "10.1371/journal.pone.0085624",
+      "pmid": "24386484",
+      "xml": "0bb11d6cff76214ceacdae3b3cc7cdeb478495b5d3e6f2a92262a2e5e89f527c"
+    },
+    "s2": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5558926.1/1243f06.jpg",
+      "sha256": "ea64856ddba88a70b674cb81437813da7dd4c5eb2ff08bba1c0548570d93f53f",
+      "height": 856,
+      "width": 764,
+      "doi": "10.1101/gad.299388.117",
+      "pmid": "28747430",
+      "xml": "75e0620be8bfc641dfb86112f262e23853f5d7d328e7d88723d9b839137cd620"
+    },
+    "s3": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4546446.1/oncotarget-06-13994-g005.jpg",
+      "sha256": "4813a44e6d643bb6999b5a07c5febbb8bc6cb0eb7871b3c657f0c34c029f80af",
+      "height": 784,
+      "width": 742,
+      "doi": "10.18632/oncotarget.4374",
+      "pmid": "26101856",
+      "xml": "149f7135399497f71996eda6b6e6a195b4ba111703b9563e498622cf5a71a014"
+    },
+    "s4": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4546446.1/oncotarget-06-13994-g004.jpg",
+      "sha256": "ba04c63cb63d2c6716dfabdbe5b87e8ee0af691b67dab04a8a7f38d0e6f408e2",
+      "height": 816,
+      "width": 727,
+      "doi": "10.18632/oncotarget.4374",
+      "pmid": "26101856",
+      "xml": "149f7135399497f71996eda6b6e6a195b4ba111703b9563e498622cf5a71a014"
+    },
+    "s5": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5558926.1/1243f03.jpg",
+      "sha256": "8ed74a26c89ff02519dda7f3a1cb2a07d76c0e84cf2bcd12d76dc841481794db",
+      "height": 934,
+      "width": 667,
+      "doi": "10.1101/gad.299388.117",
+      "pmid": "28747430",
+      "xml": "75e0620be8bfc641dfb86112f262e23853f5d7d328e7d88723d9b839137cd620"
+    },
+    "s6": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC3589417.1/pone.0055268.g007.jpg",
+      "sha256": "4a0c6b2a1d7456f7c5b0786e97d4420ee4362d3b1c3b4e5a99aa84659ae191f6",
+      "height": 537,
+      "width": 782,
+      "doi": "10.1371/journal.pone.0055268",
+      "pmid": "23472066",
+      "xml": "e033cc532313ef9b46ee7274a4ff02430575276239c69d98aaea53717ed4a4b4"
+    },
+    "s7": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5558926.1/1243f05.jpg",
+      "sha256": "0597e9975140903acce6dd93fb072548a789c5415b86af775a6e4bb1401204b8",
+      "height": 1692,
+      "width": 754,
+      "doi": "10.1101/gad.299388.117",
+      "pmid": "28747430",
+      "xml": "75e0620be8bfc641dfb86112f262e23853f5d7d328e7d88723d9b839137cd620"
+    },
+    "s8": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9834251.1/41419_2022_5529_Fig5_HTML.jpg",
+      "sha256": "6565d87ee7e196a2f892ea18c7b3ec477799dd4cd6d304ef1d27d96360404b7f",
+      "height": 1249,
+      "width": 750,
+      "doi": "10.1038/s41419-022-05529-7",
+      "pmid": "36631448",
+      "xml": "0f39bb1a0021a0d1fdb62ffce2609dbfc3b4d1dad6f1deee0e4de397e5b8bb81"
+    },
+    "s9": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4823062.1/oncotarget-07-2660-g003.jpg",
+      "sha256": "dd2a3659fa0ed5e18feedfe41821df5ac19c031c2ab233267d59c5194515488c",
+      "height": 586,
+      "width": 744,
+      "doi": "10.18632/oncotarget.6545",
+      "pmid": "26673620",
+      "xml": "67fd904c965b4618a207d5a903cb842937e4544c6bc81c9488896aa532b8d217"
+    },
+    "s10": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4170647.1/oncotarget-05-5416-g003b.jpg",
+      "sha256": "de65ba079fcdc262df66378b81f9e126c3153c47167793acdefc36ca79bb2d07",
+      "height": 650,
+      "width": 769,
+      "doi": "10.18632/oncotarget.2116",
+      "pmid": "24980823",
+      "xml": "d1db41cb358e8d37e1050d7dbc5dbadd1eff5ba8856b3f4038399a402b52debc"
+    },
+    "s11": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4823108.1/oncotarget-07-3317-g002.jpg",
+      "sha256": "0cefc0df44af1bffeed0d93bae9fc8fd42d9d29950bea46e6117b605f5a60768",
+      "height": 1029,
+      "width": 790,
+      "doi": "10.18632/oncotarget.6580",
+      "pmid": "26689992",
+      "xml": "65d19f46b00c8a3f92bff5eac7ce8205cb3415668d305ef5ad69d4010a2142cb"
+    },
+    "s12": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4414161.1/oncotarget-06-3887-g004.jpg",
+      "sha256": "e2cd4c2b92832f75a49ab617258a4bddfd9626448d2d447785abb0c6408e44eb",
+      "height": 779,
+      "width": 550,
+      "doi": "10.18632/oncotarget.2932",
+      "pmid": "25682877",
+      "xml": "d99ded8a9ff5b9aca760379e8359c4b4efce035ffc299ac28a059afacb8867ce"
+    },
+    "s13": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7041280.1/12943_2020_1156_Fig3_HTML.jpg",
+      "sha256": "06dcf3fedce065316696b0da7cf3c3ea782e59ab347e3950996614a20ee4f026",
+      "height": 653,
+      "width": 778,
+      "doi": "10.1186/s12943-020-01156-y",
+      "pmid": "32098629",
+      "xml": "49ebd3864f3963b20bb31d0813f0e46e2a0c7d559478a0ffe17f3c1e80315d98"
+    }
+  },
+  "pairs": [
+    {
+      "id": "pair0",
+      "aFig": "s0",
+      "bFig": "s1",
+      "a": [
+        233,
+        295
+      ],
+      "b": [
+        170,
+        726
+      ],
+      "w": 112,
+      "h": 24,
+      "stats": [
+        0.95437,
+        0.80854,
+        0.95437,
+        0.96301,
+        0.96648,
+        0.76596,
+        201,
+        0.00037
+      ],
+      "r": 0.95437,
+      "hp": 0.80854,
+      "grade": 1,
+      "title": "Actin and Twist",
+      "aLabel": "Fig. 4A · Actin",
+      "bLabel": "Fig. 5 · Twist",
+      "reason": "Three regularly spaced bands have similar lower contours. The central and right bands have different relative darkness and the strip samples only part of the row. The different labels alone do not establish a shared image.",
+      "next": "To resolve provenance, compare uncropped exposures, lane maps and acquisition records."
+    },
+    {
+      "id": "pair1",
+      "aFig": "s2",
+      "bFig": "s3",
+      "a": [
+        248,
+        475
+      ],
+      "b": [
+        21,
+        450
+      ],
+      "w": 112,
+      "h": 24,
+      "stats": [
+        0.94735,
+        0.8145,
+        0.94735,
+        0.93964,
+        0.96733,
+        0.51526,
+        109,
+        0.00112
+      ],
+      "r": 0.94735,
+      "hp": 0.8145,
+      "grade": 1,
+      "title": "Actin controls in two studies",
+      "aLabel": "Fig. 6F · Actin",
+      "bLabel": "Fig. 5B · Actin",
+      "reason": "A short sequence of control bands has similar spacing. One row continues into more lanes. The visible band widths and the darkness of the middle lane differ.",
+      "next": "To resolve provenance, compare uncropped exposures, lane maps and acquisition records."
+    },
+    {
+      "id": "pair2",
+      "aFig": "s4",
+      "bFig": "s5",
+      "a": [
+        73,
+        120
+      ],
+      "b": [
+        97,
+        695
+      ],
+      "w": 112,
+      "h": 24,
+      "stats": [
+        0.94737,
+        0.80333,
+        0.94737,
+        0.95228,
+        0.94314,
+        0.58112,
+        146,
+        0
+      ],
+      "r": 0.94737,
+      "hp": 0.80333,
+      "grade": 1,
+      "title": "Actin controls under different conditions",
+      "aLabel": "Fig. 4A · Actin",
+      "bLabel": "Fig. 3F · Actin",
+      "reason": "A subset of two six-lane controls aligns. Neighboring lanes differ in position and relative intensity. Similar loading can produce this pattern.",
+      "next": "To resolve provenance, compare uncropped exposures, lane maps and acquisition records."
+    },
+    {
+      "id": "pair3",
+      "aFig": "s6",
+      "bFig": "s7",
+      "a": [
+        408,
+        505
+      ],
+      "b": [
+        113,
+        504
+      ],
+      "w": 112,
+      "h": 24,
+      "stats": [
+        0.96073,
+        0.76432,
+        0.96073,
+        0.9715,
+        0.95553,
+        0.63431,
+        133,
+        0.02158
+      ],
+      "r": 0.96073,
+      "hp": 0.76432,
+      "grade": 1,
+      "title": "GAPDH and Actin",
+      "aLabel": "Fig. 7 · GAPDH",
+      "bLabel": "Fig. 5A · Actin",
+      "reason": "The highest raw score covers only parts of broad, evenly spaced control bands. Their edges differ and the shorter row supplies little context.",
+      "next": "To resolve provenance, compare uncropped exposures, lane maps and acquisition records."
+    },
+    {
+      "id": "pair4",
+      "aFig": "s5",
+      "bFig": "s8",
+      "a": [
+        16,
+        855
+      ],
+      "b": [
+        418,
+        192
+      ],
+      "w": 112,
+      "h": 24,
+      "stats": [
+        0.92394,
+        0.74302,
+        0.92394,
+        0.92417,
+        0.92408,
+        0.53341,
+        240,
+        0.00521
+      ],
+      "r": 0.92394,
+      "hp": 0.74302,
+      "grade": 1,
+      "title": "p21 and Actin",
+      "aLabel": "Fig. 3F · p21",
+      "bLabel": "Fig. 5B · Actin",
+      "reason": "Similar spacing across a few bands. Their intensity profiles and surrounding rows differ. The match does not identify a common exposure.",
+      "next": "To resolve provenance, compare uncropped exposures, lane maps and acquisition records."
+    },
+    {
+      "id": "pair5",
+      "aFig": "s9",
+      "bFig": "s10",
+      "a": [
+        623,
+        140
+      ],
+      "b": [
+        226,
+        350
+      ],
+      "w": 112,
+      "h": 24,
+      "stats": [
+        0.90688,
+        0.9058,
+        0.90688,
+        0.89209,
+        0.92426,
+        0.53464,
+        261,
+        0.13876
+      ],
+      "r": 0.90688,
+      "hp": 0.9058,
+      "grade": 0,
+      "title": "Box edge below p-ERK",
+      "aLabel": "Fig. 3C · p-ERK edge",
+      "bLabel": "Fig. 3D · p-AKT edge",
+      "reason": "Both rectangles cut through the horizontal panel frame. Several straight lines line up while the band structure above them differs.",
+      "next": "Exclude this comparison from reuse counts."
+    },
+    {
+      "id": "pair6",
+      "aFig": "s11",
+      "bFig": "s12",
+      "a": [
+        122,
+        510
+      ],
+      "b": [
+        1,
+        619
+      ],
+      "w": 112,
+      "h": 24,
+      "stats": [
+        0.94572,
+        0.81626,
+        0.94572,
+        0.94489,
+        0.9467,
+        0.48395,
+        141,
+        0.141
+      ],
+      "r": 0.94572,
+      "hp": 0.81626,
+      "grade": 0,
+      "title": "Lower frame of two blots",
+      "aLabel": "Fig. 2B · β-actin frame",
+      "bLabel": "Fig. 4E · cleavage panel frame",
+      "reason": "The windows primarily contain gray background and the same rectangular border. The data higher in the panels differ.",
+      "next": "Exclude this comparison from reuse counts."
+    },
+    {
+      "id": "pair7",
+      "aFig": "s11",
+      "bFig": "s13",
+      "a": [
+        121,
+        440
+      ],
+      "b": [
+        39,
+        184
+      ],
+      "w": 112,
+      "h": 24,
+      "stats": [
+        0.89077,
+        0.85988,
+        0.89077,
+        0.88965,
+        0.89188,
+        0.35603,
+        155,
+        0.01786
+      ],
+      "r": 0.89077,
+      "hp": 0.85988,
+      "grade": 0,
+      "title": "Frame below PD2/Paf1",
+      "aLabel": "Fig. 2B · PD2/Paf1 edge",
+      "bLabel": "Fig. 3A · MUC5AC edge",
+      "reason": "The nearly empty lower margins align. Context shows different bands above the frame.",
+      "next": "Exclude this comparison from reuse counts."
+    }
+  ],
+  "grants": [
+    [
+      26689992,
+      "U54CA163120",
+      8883406
+    ],
+    [
+      23472066,
+      "U24CA160035",
+      9293012
+    ],
+    [
+      32098629,
+      "U01CA200466",
+      11307149
+    ],
+    [
+      26689992,
+      "U01CA111294",
+      9133736
+    ],
+    [
+      32098629,
+      "R44CA224619",
+      9784764
+    ],
+    [
+      32098629,
+      "R41CA213718",
+      9255958
+    ],
+    [
+      26101856,
+      "R29CA076069",
+      6555295
+    ],
+    [
+      24386484,
+      "R29CA076069",
+      6555295
+    ],
+    [
+      28747430,
+      "R29CA076069",
+      6555295
+    ],
+    [
+      24980823,
+      "R21CA175975",
+      8919299
+    ],
+    [
+      24980823,
+      "R01ES020868",
+      9605498
+    ],
+    [
+      26673620,
+      "R01ES020868",
+      9605498
+    ],
+    [
+      28747430,
+      "R01CA224433",
+      10330451
+    ],
+    [
+      36631448,
+      "R01CA224433",
+      10330451
+    ],
+    [
+      32098629,
+      "R01CA210637",
+      10113553
+    ],
+    [
+      32098629,
+      "R01CA206444",
+      9920108
+    ],
+    [
+      28747430,
+      "R01CA195828",
+      9904126
+    ],
+    [
+      26673620,
+      "R01CA193511",
+      10304003
+    ],
+    [
+      26689992,
+      "R01CA183459",
+      9547332
+    ],
+    [
+      32098629,
+      "R01CA183459",
+      9547332
+    ],
+    [
+      25682877,
+      "R01CA138791",
+      8792425
+    ],
+    [
+      26101856,
+      "R01CA123227",
+      8606823
+    ],
+    [
+      26101856,
+      "R01CA121137",
+      9056536
+    ],
+    [
+      24386484,
+      "R01CA121137",
+      9056536
+    ],
+    [
+      36631448,
+      "R01CA081237",
+      10330449
+    ],
+    [
+      26101856,
+      "R01CA081237",
+      10330449
+    ],
+    [
+      24386484,
+      "R01CA076069",
+      9277413
+    ],
+    [
+      26101856,
+      "R01CA076069",
+      9277413
+    ],
+    [
+      28747430,
+      "R01CA076069",
+      9277413
+    ],
+    [
+      23472066,
+      "R01AI064806",
+      7915593
+    ],
+    [
+      32098629,
+      "P50CA127297",
+      9552043
+    ],
+    [
+      26689992,
+      "P50CA127297",
+      9552043
+    ],
+    [
+      36631448,
+      "P30CA093373",
+      11420953
+    ],
+    [
+      28747430,
+      "P30CA093373",
+      11420953
+    ],
+    [
+      32098629,
+      "P01CA217798",
+      10413937
+    ],
+    [
+      26689992,
+      "K22CA175260",
+      9127205
+    ]
+  ],
+  "awards": [
+    [
+      8792425,
+      "3R01CA138791-05S1",
+      "R01CA138791",
+      2014,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      9522,
+      null
+    ],
+    [
+      9547332,
+      "5R01CA183459-05",
+      "R01CA183459",
+      2018,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      311659,
+      null
+    ],
+    [
+      10413937,
+      "5P01CA217798-05",
+      "P01CA217798",
+      2022,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      1611403,
+      null
+    ],
+    [
+      8883406,
+      "5U54CA163120-05",
+      "U54CA163120",
+      2015,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      938351,
+      null
+    ],
+    [
+      11307149,
+      "5U01CA200466-09",
+      "U01CA200466",
+      2026,
+      "UNIVERSITY OF PITTSBURGH AT PITTSBURGH",
+      1263696,
+      null
+    ],
+    [
+      7915593,
+      "5R01AI064806-05",
+      "R01AI064806",
+      2010,
+      "UNIV OF NORTH CAROLINA CHAPEL HILL",
+      309784,
+      null
+    ],
+    [
+      9904126,
+      "5R01CA195828-05",
+      "R01CA195828",
+      2020,
+      "UNIVERSITY OF CALIFORNIA AT DAVIS",
+      359138,
+      null
+    ],
+    [
+      10330451,
+      "5R01CA224433-05",
+      "R01CA224433",
+      2022,
+      "UNIVERSITY OF CALIFORNIA AT DAVIS",
+      383645,
+      null
+    ],
+    [
+      10330449,
+      "5R01CA081237-23",
+      "R01CA081237",
+      2022,
+      "UNIVERSITY OF CALIFORNIA AT DAVIS",
+      443116,
+      null
+    ],
+    [
+      6555295,
+      "5R29CA076069-06",
+      "R29CA076069",
+      2002,
+      "UNIVERSITY OF ALABAMA AT BIRMINGHAM",
+      71327,
+      null
+    ],
+    [
+      9277413,
+      "5R01CA076069-22",
+      "R01CA076069",
+      2017,
+      "UNIVERSITY OF CALIFORNIA AT DAVIS",
+      300867,
+      null
+    ],
+    [
+      8606823,
+      "5R01CA123227-05",
+      "R01CA123227",
+      2014,
+      "UNIVERSITY OF CALIFORNIA AT DAVIS",
+      270599,
+      null
+    ],
+    [
+      9056536,
+      "4R01CA121137-11",
+      "R01CA121137",
+      2016,
+      "UNIVERSITY OF CALIFORNIA AT DAVIS",
+      282901,
+      null
+    ],
+    [
+      10304003,
+      "7R01CA193511-07",
+      "R01CA193511",
+      2020,
+      "THOMAS JEFFERSON UNIVERSITY",
+      321204,
+      null
+    ],
+    [
+      9552043,
+      "5P50CA127297-10",
+      "P50CA127297",
+      2018,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      2300000,
+      null
+    ],
+    [
+      9133736,
+      "3U01CA111294-10S1",
+      "U01CA111294",
+      2015,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      197326,
+      null
+    ],
+    [
+      9605498,
+      "7R01ES020868-05",
+      "R01ES020868",
+      2018,
+      "UNIVERSITY OF IOWA",
+      331257,
+      null
+    ],
+    [
+      9255958,
+      "1R41CA213718-01",
+      "R41CA213718",
+      2016,
+      "SANGUINE DIAGNOSTICS AND THERAPEUTICS",
+      300000,
+      null
+    ],
+    [
+      11420953,
+      "2P30CA093373-24",
+      "P30CA093373",
+      2026,
+      "UNIVERSITY OF CALIFORNIA AT DAVIS",
+      3592007,
+      null
+    ],
+    [
+      9920108,
+      "5R01CA206444-05",
+      "R01CA206444",
+      2020,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      374745,
+      null
+    ],
+    [
+      8919299,
+      "5R21CA175975-02",
+      "R21CA175975",
+      2015,
+      "THOMAS JEFFERSON UNIVERSITY",
+      169650,
+      null
+    ],
+    [
+      10113553,
+      "5R01CA210637-05",
+      "R01CA210637",
+      2021,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      421180,
+      null
+    ],
+    [
+      9127205,
+      "5K22CA175260-03",
+      "K22CA175260",
+      2016,
+      "UNIVERSITY OF NEBRASKA MEDICAL CENTER",
+      120578,
+      null
+    ],
+    [
+      9784764,
+      "5R44CA224619-03",
+      "R44CA224619",
+      2019,
+      "SANGUINE DIAGNOSTICS AND THERAPEUTICS",
+      650357,
+      null
+    ],
+    [
+      9293012,
+      "3U24CA160035-05S1",
+      "U24CA160035",
+      2016,
+      "WASHINGTON UNIVERSITY",
+      849998,
+      null
+    ]
+  ],
+  "columns": {
+    "stats": [
+      "raw r",
+      "detail r",
+      "Pillow r",
+      "left r",
+      "right r",
+      "max neighbor r",
+      "neighbors",
+      "equal fraction"
+    ],
+    "grants": [
+      "pmid",
+      "core",
+      "application"
+    ],
+    "awards": [
+      "application",
+      "project",
+      "core",
+      "FY",
+      "organization",
+      "award USD",
+      "subproject"
+    ]
+  },
+  "correction": {
+    "pmid": "28747430",
+    "notice": "41033983",
+    "doi": "10.1101/gad.353221.125",
+    "panels": "7A and 7D"
+  },
+  "status": [
+    {
+      "pmid": "28747430",
+      "citedBy": 139,
+      "types": [
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": {
+        "commentCorrection": [
+          {
+            "source": "MED",
+            "id": "41033983",
+            "reference": "Genes Dev. 2025 Oct 1;39(19-20):1265. doi: 10.1101/gad.353221.125.",
+            "type": "Erratum in",
+            "orderIn": 1
+          }
+        ]
+      },
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "24386484",
+      "citedBy": 7,
+      "types": [
+        "Research Support, Non-U.S. Gov't",
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "26101856",
+      "citedBy": 13,
+      "types": [
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "23472066",
+      "citedBy": 10,
+      "types": [
+        "Research Support, Non-U.S. Gov't",
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "36631448",
+      "citedBy": 14,
+      "types": [
+        "Research Support, Non-U.S. Gov't",
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "26673620",
+      "citedBy": 50,
+      "types": [
+        "Research Support, Non-U.S. Gov't",
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "24980823",
+      "citedBy": 125,
+      "types": [
+        "Research Support, Non-U.S. Gov't",
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "26689992",
+      "citedBy": 20,
+      "types": [
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "25682877",
+      "citedBy": 31,
+      "types": [
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    },
+    {
+      "pmid": "32098629",
+      "citedBy": 129,
+      "types": [
+        "research-article",
+        "Journal Article",
+        "Research Support, N.I.H., Extramural"
+      ],
+      "updates": null,
+      "openalexRetracted": false
+    }
+  ],
+  "discovery": {
+    "records": 9962,
+    "selected": 519,
+    "represented": 202,
+    "figures": 1032,
+    "figurePairs": 3323,
+    "reviewed": 60,
+    "run": 52689897754
+  },
+  "acknowledgedSerials": {
+    "24386484": [
+      "CA121137",
+      "CA076069"
+    ],
+    "26101856": [
+      "CA081237",
+      "CA076069"
+    ],
+    "28747430": [
+      "CA076069",
+      "CA195828",
+      "CA093373"
+    ]
+  },
+  "calibration": {
+    "type": "schematic",
+    "grade": 0,
+    "raw": 0.7084139400823268,
+    "scale": 0.6666666666666666,
+    "figures": [
+      {
+        "pmid": "33824419",
+        "key": "PMC8024269.1/41598_2021_87283_Fig5_HTML.jpg",
+        "sha256": "656fa804ca1c59a38da831f1a55fc42742fe4f2e25125f8eeeaa02dbf300425c",
+        "crop": [
+          279,
+          115,
+          90,
+          93
+        ],
+        "links": [
+          [
+            "U01CA187956",
+            "9974755"
+          ],
+          [
+            "R01CA227602",
+            "10669178"
+          ],
+          [
+            "R01CA202797",
+            "9983637"
+          ],
+          [
+            "R01CA184792",
+            "9949256"
+          ],
+          [
+            "R01CA072851",
+            "9949281"
+          ]
+        ]
+      },
+      {
+        "pmid": "29463813",
+        "key": "PMC5820273.1/41598_2018_21478_Fig2_HTML.jpg",
+        "sha256": "a7a97dda5e92d20ea59777e682318eb101aac08e3baeb9c84fbd8dfbf9e36892",
+        "crop": [
+          323,
+          974,
+          60,
+          62
+        ],
+        "links": [
+          [
+            "U01CA187956",
+            "9974755"
+          ],
+          [
+            "R01CA202797",
+            "9983637"
+          ],
+          [
+            "R01CA184792",
+            "9949256"
+          ],
+          [
+            "R01CA181572",
+            "9960150"
+          ],
+          [
+            "R01CA072851",
+            "9949281"
+          ]
+        ]
+      }
+    ]
+  }
+}
