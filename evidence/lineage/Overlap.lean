@@ -96,3 +96,81 @@ theorem exampleRange (z d : Nat) :
   · exact distinct_iff (by decide) (by decide) (by decide) (by decide)
 
 end FraudLib.Overlap
+
+namespace FraudLib.Overlap
+
+/-- Find every selection of whole rows whose sizes sum to the target.
+Discarding an oversized row is safe because the sizes are nonnegative. -/
+def exactRows : List Nat → Nat → List (List Nat)
+  | [], t => if t = 0 then [[]] else []
+  | n :: ns, t => exactRows ns t ++
+    (if n ≤ t then (exactRows ns (t-n)).map (n :: ·) else [])
+
+/-- Completeness for deletions of any size, retaining multiplicity. -/
+theorem complete {ys xs : List Nat} (sub : ys.Sublist xs) :
+    ys ∈ exactRows xs ys.sum := by
+  induction sub with
+  | slnil => simp [exactRows]
+  | cons _ _ ih =>
+    rw [exactRows, List.mem_append]
+    exact Or.inl ih
+  | cons_cons n _ ih =>
+    rw [exactRows, List.mem_append]
+    right
+    simp [ih]
+
+/-- Figure 3 row denominators in display order, both arms combined. -/
+def sizes : List Nat :=
+  [296,366,160,45,152,120,204,619,197,120,675,196,106,732,106,120,240,60,96,60]
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2000000 in
+theorem rowCertificate :
+    sizes.sum = 4670 ∧ sizes.count 366 = 1 ∧ exactRows sizes 366 = [[366]] := by
+  decide +kernel
+
+/-- Conditional only on the printed sizes and whole-row deletion.
+This is not a statement about the authors' analysis history. -/
+theorem onlyDeletion {removed : List Nat} (sub : removed.Sublist sizes)
+    (total : sizes.sum - removed.sum = 4304) : removed = [366] := by
+  obtain ⟨full,_,cert⟩ := rowCertificate
+  have sum : removed.sum = 366 := by omega
+  have h := complete sub
+  rw [sum, cert] at h
+  simpa using h
+
+end FraudLib.Overlap
+
+namespace FraudLib.Overlap
+
+/-- A distinct-participant count may use at most 'others' people in other
+reports plus 'joint' distinct people in the selected pair. This relaxed
+capacity model imposes no lower bounds and allows attrition. -/
+def Fits (n others joint : Nat) : Prop :=
+  ∃ out pair : Nat, out ≤ others ∧ pair ≤ joint ∧ out + pair = n
+
+theorem fits_iff (n others joint : Nat) :
+    Fits n others joint ↔ n - others ≤ joint := by
+  unfold Fits
+  constructor
+  · rintro ⟨out, pair, _, _, _⟩
+    omega
+  · intro h
+    exact ⟨min n others, n - others, by omega, h, by omega⟩
+
+/-- Required pair capacity for all five reported counts. Other report
+capacities are the corresponding sums of Table 1 with refs 25, 26 removed.
+Each endpoint may use different subsets of the participants. -/
+theorem jointMinimum (u : Nat) :
+    (Fits 2041 1939 u ∧ Fits 1279 1089 u ∧ Fits 950 755 u ∧
+     Fits 1110 947 u ∧ Fits 1073 911 u) ↔ 195 ≤ u := by
+  simp only [fits_iff]
+  omega
+
+theorem sameCohort :
+    Fits 2041 1939 120 ∧ ¬ Fits 1279 1089 120 ∧ ¬ Fits 950 755 120 ∧
+    ¬ Fits 1110 947 120 ∧ ¬ Fits 1073 911 120 := by
+  simp only [fits_iff]
+  decide
+
+end FraudLib.Overlap

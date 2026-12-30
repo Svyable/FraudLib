@@ -2,9 +2,9 @@ name: Evidence lineage
 on:
   push:
     branches: [main]
-    paths: ['evidence/lineage/**', 'evidence/measurement/fetch.py', 'evidence/measurement/frame.tsv', 'docs/lineage/**', '.github/workflows/lineage.yml']
+    paths: ['evidence/lineage/**', 'evidence/citation-audit/screen.py', 'evidence/citation-audit/frame*.tsv', 'docs/citation-audit/coverage.json', 'evidence/measurement/fetch.py', 'evidence/measurement/frame.tsv', 'docs/lineage/**', '.github/workflows/lineage.yml']
   pull_request:
-    paths: ['evidence/lineage/**', 'evidence/measurement/fetch.py', 'evidence/measurement/frame.tsv', 'docs/lineage/**', '.github/workflows/lineage.yml']
+    paths: ['evidence/lineage/**', 'evidence/citation-audit/screen.py', 'evidence/citation-audit/frame*.tsv', 'docs/citation-audit/coverage.json', 'evidence/measurement/fetch.py', 'evidence/measurement/frame.tsv', 'docs/lineage/**', '.github/workflows/lineage.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,3 +37,27 @@ jobs:
           python-version: '3.12'
       - run: |
           python3 evidence/lineage/bounds.py
+          python3 -m pip install lxml playwright
+          python3 evidence/lineage/network.py
+          python3 evidence/lineage/scores.py
+          python3 evidence/lineage/reach.py
+          python3 evidence/lineage/audit.py
+  source-replay:
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install lxml
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          cache="$RUNNER_TEMP/papers"
+          python3 evidence/citation-audit/screen.py "$cache" --download
+          python3 evidence/lineage/network.py --cache "$cache"
+          for check in audit scores reach; do
+            python3 "evidence/lineage/$check.py" --cache "$cache"
+          done
