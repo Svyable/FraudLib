@@ -43,8 +43,70 @@ def probe(item):
             if '.pdf' in x.lower() and k.endswith('html') and urlparse(x).hostname in ('pmc.ncbi.nlm.nih.gov','cdn.ncbi.nlm.nih.gov','ashpublications.org'):probe((k+'pdf',x))
     except Exception as e:print('MISS',k,str(e)[:100])
 def sources():
-    urls=[]
+    urls=[('Gfirst','https://citeseerx.ist.psu.edu/document?doi=c0442c08ccd9e3af59342ebe81919c255679ce30&repid=rep1&type=pdf'),('Osup','https://ars.els-cdn.com/content/image/1-s2.0-S0006497120341197-mmc1.pdf')]
     for k,pmc,doi in [('G','PMC4023420','10.1182/blood-2013-10-535088'),('O','PMC5034739','10.1182/blood-2016-03-707547')]:
         urls.extend([(k+'html',f'https://pmc.ncbi.nlm.nih.gov/articles/{pmc}/'),(k+'ep',f'https://europepmc.org/articles/{pmc}?pdf=render'),(k+'ashhtml','https://doi.org/'+doi),(k+'supp',f'https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc}/supplementaryFiles')])
     with ThreadPoolExecutor(3) as pool:list(pool.map(probe,urls))
 sources()
+# SIFT similarities from keypoint scale and orientation, refined on clustered votes.
+from collections import defaultdict
+def scan(assets):
+    names=sorted(assets)
+    images=[assets[k] for k in names]
+    matcher=cv.SIFT_create(nfeatures=3400,contrastThreshold=.012)
+    points=[]; features=[]
+    for flip in (0,1):
+        for i,a in enumerate(images):
+            k,d=matcher.detectAndCompute(cv.flip(a,1) if flip else a,None)
+            if d is None:continue
+            points.extend((i,flip,complex(*p.pt),p.size,np.radians(p.angle)) for p in k)
+            features.append(d)
+    d=np.vstack(features)
+    index=cv.FlannBasedMatcher(dict(algorithm=1,trees=4),dict(checks=96))
+    hist=defaultdict(list)
+    for ms in index.knnMatch(d[:len(d)//2],d,k=9):
+        i,f,x,s,t=points[ms[0].queryIdx]
+        if f:continue
+        for m in ms:
+            j,g,y,u,v=points[m.trainIdx]
+            if i>j or m.distance>265 or not .42<u/s<2.4:continue
+            z=complex(images[j].shape[1]-1-y.real,y.imag) if g else y
+            if i==j and (abs(z-x)<36 or z.real<x.real):continue
+            a=(u/s)*np.exp(1j*(v-t))
+            p=complex(round(x.real/100),round(x.imag/100))*100
+            q=y+a*(p-x)
+            key=(i,j,g,p,round(q.real/12),round(q.imag/12),round(np.log(u/s)*4),round(np.angle(a)*5))
+            hist[key].append([x.real,x.imag,y.real,y.imag])
+    results=[]
+    for (i,j,g,*_),pairs in hist.items():
+        if len(pairs)<4:continue
+        data=np.unique(np.float32(pairs),axis=0)
+        if len(data)<4:continue
+        M,mask=cv.estimateAffinePartial2D(data[:,:2],data[:,2:],ransacReprojThreshold=1.8)
+        if M is None or mask.sum()<4:continue
+        pts=data[mask.ravel()>0,:2]
+        if np.linalg.norm(np.ptp(pts,axis=0))<15:continue
+        x,y=np.round(pts.mean(0)).astype(int)
+        A=images[i]; B=images[j]
+        if g:B=cv.flip(B,1)
+        u,v=M@[x,y,1]
+        scale=np.linalg.norm(M[0,:2])
+        if not .4<scale<2.5:continue
+        w=int(min(35,x,y,A.shape[1]-x,A.shape[0]-y,min(u,v,B.shape[1]-u,B.shape[0]-v)/scale))
+        if w<12:continue
+        T=M.copy()
+        T[:,2]=M@[x-w,y-w,1]
+        a=A[y-w:y+w,x-w:x+w]
+        b=cv.warpAffine(B,T,(2*w,2*w),flags=cv.WARP_INVERSE_MAP|cv.INTER_LINEAR)
+        def hp(z):
+            z=z.astype('f')
+            z=z-cv.GaussianBlur(z,(9,9),1.7)
+            return z-z.mean(0)-z.mean(1)[:,None]+z.mean()
+        r=np.corrcoef(a.ravel(),b.ravel())[0,1]
+        h=np.corrcoef(hp(a).ravel(),hp(b).ravel())[0,1]
+        score=float(np.sqrt(mask.sum())*max(0,h)*max(0,r)*np.mean((a>5)&(a<245)))
+        results.append((score,[names[i],names[j],g,int(x),int(y),w,round(u,1),round(v,1),round(scale,4),round(r,4),round(h,4),int(mask.sum()),M.tolist()],a,b))
+    for n,(s,meta,a,b) in enumerate(sorted(results,key=lambda x:-x[0])[:100]):
+        print("MATCH",n,json.dumps(meta))
+        preview("m"+str(n),np.hstack([a,b]))
+scan(assets)
