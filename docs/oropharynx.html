@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can the recurrence groups coexist? · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{background:#0e191f;color:#eef6f7;font:17px/1.55 system-ui;margin:0}main{max-width:860px;margin:auto;padding:30px 5% 80px}a{color:#8ce1c9}h1,h2{line-height:1.09;letter-spacing:-.04em}h1{font-size:clamp(35px,6vw,60px)}h2{font-size:30px}section{border-top:1px solid #41535a;margin-top:32px;padding-top:18px}small,p{color:#c1ced4}b,output{color:#ffd492}button,select{font:inherit;padding:6px 10px;background:#9fe5cf;color:#10242a;border:0;border-radius:5px}label{display:block;padding:5px 0}form{background:#172a33;padding:18px;border-radius:14px}table{width:100%;font-size:clamp(13px,2.2vw,16px);border-collapse:collapse}td,th{padding:8px 3px;text-align:right;border-bottom:1px solid #41535a}td:first-child,th:first-child{text-align:left}i{display:block;height:18px;background:#79d8c2;border-radius:3px;margin:6px 0 13px}.gold{background:#ffd492}summary{cursor:pointer;color:#8ce1c9}output{font-size:35px;font-weight:700}input{accent-color:#79d8c2}
+</style></head><body><main>
+<a href="./#oropharynx">← FraudLib investigations</a>
+<h1>Can 704 patients fit in a group of 224?</h1>
+<b>Open reporting discrepancy · Oropharyngeal cancer</b>
+<p>Lu et al. (2018) define high risk as carrying at least one of three risk genotypes. One genotype alone covers 704 of 1,008 patients. The combined group must include every one of them. Table 4 reports only 224. Among patients with recurrence, the same comparison gives 147 versus 95.</p>
+<div aria-label="Counts on the same scale out of 1,008">
+One qualifying genotype · 704<i style="width:69.84%"></i>
+Combined high risk · 224<i class="gold" style="width:22.22%"></i></div>
+<p>This matters because the paper reports adjusted hazard ratios of 0.2 overall and 0.1 in the HPV16-positive subgroup for low versus high risk. The printed counts cannot identify a consistent grouping for those comparisons. We cannot recover the correct estimates from aggregate tables.</p>
+<section><h2>Read the two tables together</h2>
+<p>Each cell gives recurrences / patients. The three marker rows use the risk directions from the methods. The last row comes from Table 4.</p>
+<table><thead><tr><th>Group</th><th>Overall</th><th>HPV16+</th></tr></thead><tbody>
+<tr><td>All patients</td><td>181 / 1,008</td><td>45 / 324</td></tr>
+<tr><td>rs10900598 GT/TT</td><td>147 / 704</td><td>37 / 233</td></tr>
+<tr><td>rs1380576 CC</td><td>92 / 459</td><td>18 / 149</td></tr>
+<tr><td>rs11801299 GG</td><td>146 / 656</td><td>36 / 210</td></tr>
+<tr><td><b>Combined high</b></td><td>95 / 224</td><td>35 / 99</td></tr>
+</tbody></table>
+<p><a href="https://dukespace.lib.duke.edu/bitstreams/88f7f54d-0169-499c-bdfd-9cf99a252122/download">Journal PDF at Duke ↗</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5796850/">NIH manuscript ↗</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29073727/">PubMed ↗</a></p>
+<small>Methods and Tables 2–4 agree on the inputs used here across two renderings of the same study. The extracted PDF text reads 7/175 for an unused complementary cell where PMC reads 27/175. Text extraction can lose digits. The argument uses 18/149 and does not depend on that complement.</small></section>
+<section><h2>Try a different rule</h2>
+<p>Reverse any marker or change the cutoff. Each row below shows the smallest change in the high-risk count needed to fit the published marker totals. We allow every possible overlap of the markers. The four rows contain different patients.</p>
+<form>
+<label>Minimum qualifying markers <select id="cut"><option>1</option><option>2</option><option>3</option></select></label>
+<label><input type="checkbox" id="flip1"> Reverse rs10900598</label>
+<label><input type="checkbox" id="flip2"> Reverse rs1380576</label>
+<label><input type="checkbox" id="flip4"> Reverse rs11801299</label>
+<table><tr><th>Stratum</th><th>Reported high</th><th>Min. gap</th></tr>
+<tr><td>HPV16+ · recurrence</td><td>35</td><td id="s0"></td></tr>
+<tr><td>HPV16+ · no recurrence</td><td>64</td><td id="s1"></td></tr>
+<tr><td>Remaining · recurrence</td><td>60</td><td id="s2"></td></tr>
+<tr><td>Remaining · no recurrence</td><td>65</td><td id="s3"></td></tr></table>
+<output id="gap" aria-live="polite">…</output> minimum total gap<br><small>Remaining includes unknown HPV status. The gap measures aggregate counts and cannot identify misclassified people.</small></form>
+<h2>Beyond simple cutoffs</h2><b id="status">Checking rules…</b>
+<p>Of 256 binary rules on three markers, 104 let each marker act in one consistent direction, including rules that ignore some markers. None fits all four groups. Even the closest needs a total change of eight in the reported high counts with the marker margins fixed. Reversing only the second marker and requiring all three attains that bound. This is a sensitivity test, not a proposed clinical rule.</p>
+<details><summary>Verify the mathematical certificates</summary>
+<p>For each rule, list all eight marker patterns and append the predicted high indicator. Find a vector of four coefficients in {−1, 0, 1} whose dot product with the observed counts exceeds the largest single-pattern value times the stratum size. That proves impossibility. The first three coordinates stay fixed, so each unit change in the high count can close at most one unit of excess. Sum the largest positive excesses over disjoint strata and minimize over rules.</p>
+<p>Independently, enumerate every overlap of the first two markers. Only people exactly one marker short of the cutoff can switch when adding the third. Filling that group last or first gives the exact minimum and maximum. All intermediate integer counts are feasible.</p>
+<p>Certificate index starts at zero in display order. Rule f uses bit x + 2y + 4z for indicators in table order. Each proof supplies one separating inequality. The script recomputes the full bound. These checks assume the same three binary markers, the same rule, complete counts and a nested subgroup. Other variables, different cohorts or a nonmonotone model require clarification.</p>
+<button type="button" id="cert">Download certificates</button> <a href="oropharynx.js">Replay code</a></details></section>
+<section><h2>Separate manuscript check · LIG3</h2>
+<p>In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5749237/">PMC5749237</a>, Table 2 lists 3 recurrences among 727 CA/AA patients for rs4796030. Table 3 lists 33 among the 248 HPV16-positive patients in that category. A subset cannot have 30 more recurrences than its parent. Table 1 gives 181 overall. With 45 in the companion CC row, the implied count would be 136 if all other entries are correct. The other eight marker splits each sum to 181.</p>
+<p>These are raw event counts, independent of five-year estimates. A transcription error could explain the discrepancy. Check the <a href="https://doi.org/10.1002/ijc.30849">version of record</a> before assigning it to the journal. No participant overlap between papers is assumed.</p></section>
+<section><h2>Funding and records to request</h2>
+<p>Both papers acknowledge P50CA097007, ES011740, CA131274, K12CA88084, CA16672, CA135679, CA133099 and 1R03CA186261-01A1. <a href="https://reporter.nih.gov/quickSearch/R03CA135679">NIH RePORTER ↗</a> lists $77,000 each in FY2008 and FY2009 for R03CA135679 at MD Anderson. Count $154,000 once across the papers. This is one project's cost. No paper-specific spending or loss is established.</p>
+<p>Ask for the de-identified eight-pattern counts by recurrence and HPV status, the risk coding script, and the original model output behind Table 4 and Figure 2. For LIG3, request the unedited frequency table. Publish any author explanation or corrected source alongside this record.</p>
+<small>No retraction located in the records checked. Original reporting priority is unverified. The arithmetic establishes incompatible published counts under the specified assumptions. It does not establish falsification or responsibility.</small></section>
+</main><script src="oropharynx.js"></script></body></html>
