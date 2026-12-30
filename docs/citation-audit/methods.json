@@ -1,0 +1,137 @@
+[
+  {
+    "team": "Guillaume Cabanac, Cyril Labbé and Alexander Magazinov",
+    "project": "Problematic Paper Screener · Feet of Clay",
+    "url": "https://dbrech.irit.fr/pls/apex/f?p=9999%3A31%3A%3A%3A%3A%3A%3A",
+    "field": "Citation",
+    "method": "Screen bibliographies for references to withdrawn or retracted publications and works under an expression of concern.",
+    "check": "A reviewer may cite a withdrawn study specifically to explain why it was excluded.",
+    "use": "Match each reference to the cited work and send potential matches for context review."
+  },
+  {
+    "team": "Retraction Watch and Crossref",
+    "project": "Retraction Watch Database",
+    "url": "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
+    "field": "Citation",
+    "method": "Pair original article identifiers with dated notices and distinguish retractions, corrections, expressions of concern and reinstatements.",
+    "check": "Check the publisher’s notice and subsequent updates. The citing article may predate the notice.",
+    "use": "Compare notice and publication dates, keeping the sequence unresolved when the dates lack sufficient precision."
+  },
+  {
+    "team": "Jodi Schneider, Di Ye, Alison Hill and Ashley Whitehorn",
+    "project": "Second-generation citation context analysis",
+    "url": "https://doi.org/10.13012/B2IDB-1403534_V2",
+    "field": "Citation",
+    "method": "Follow citations across two generations and inspect how later papers discuss specific methods, results and retraction status.",
+    "check": "Read the surrounding passage and table notes. A general background citation may carry no numerical weight.",
+    "use": "Review the immediate citation in context and distinguish discussion from numerical inclusion in a pooled estimate."
+  },
+  {
+    "team": "NISO CREC Working Group",
+    "project": "CREC recommended practice · RP-45-2024",
+    "url": "https://www.niso.org/publications/rp-45-2024-crec",
+    "field": "Citation",
+    "method": "Connect article and notice metadata so readers can identify the affected work and the type of editorial action.",
+    "check": "Confirm which version the notice covers. Indexes may display different statuses while updates propagate.",
+    "use": "Check whether the matched reference identifies the original study or the editorial notice itself."
+  },
+  {
+    "team": "Chang Xu and colleagues",
+    "project": "VITALITY Study I",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40268307/",
+    "field": "Synthesis",
+    "method": "Trace retracted trials into quantitative reviews, independently extract data and repeat meta-analyses after excluding the trials.",
+    "check": "Reproduce the published analysis first. Changes in weighting or endpoint definitions can also move the estimate.",
+    "use": "Compare pooled estimates with and without the selected rows. Track direction changes separately from intervals crossing the null."
+  },
+  {
+    "team": "Cochrane",
+    "project": "Cochrane Handbook · Collecting data",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-05",
+    "field": "Synthesis",
+    "method": "Group reports from the same underlying study before extracting outcomes, participants and follow-up periods.",
+    "check": "Compare trial identifiers, recruitment dates, sites and arm sizes. A later report may extend follow-up.",
+    "use": "Build a trial-to-report index and warn when one cohort contributes twice to the same pooled endpoint."
+  },
+  {
+    "team": "Jamie Kirkham and colleagues",
+    "project": "ORBIT · Outcome Reporting Bias In Trials",
+    "url": "https://www.bmj.com/content/362/bmj.k3802",
+    "field": "Synthesis",
+    "method": "Classify incomplete outcomes by evidence that investigators measured, analysed and reported each outcome.",
+    "check": "An unreported measure may never have been collected. Inspect protocols, appendices and companion reports.",
+    "use": "Map outcomes across trials and surface partially reported results that could be recovered from public tables."
+  },
+  {
+    "team": "Ben Goldacre and the COMPare team",
+    "project": "COMPare Trials",
+    "url": "https://www.compare-trials.org/project",
+    "field": "Trials",
+    "method": "Compare prespecified trial outcomes with published outcomes and document whether authors explained additions or omissions.",
+    "check": "Inspect dated amendments, alternate endpoint names and planned time points before treating outcomes as missing.",
+    "use": "Pair each registry outcome with its publication location and retain a separate column for declared changes."
+  },
+  {
+    "team": "John Carlisle",
+    "project": "Baseline distributions in randomised trials",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28580651/",
+    "field": "Trials",
+    "method": "Compare observed differences in baseline group means with the distribution expected under random allocation.",
+    "check": "Check stratification, correlated variables, rounding and whether the table reports standard errors or standard deviations.",
+    "use": "Simulate the stated allocation design and measure false alarms before escalating unusually balanced or imbalanced arms."
+  },
+  {
+    "team": "Michèle Nuijten and Sacha Epskamp",
+    "project": "statcheck",
+    "url": "https://github.com/MicheleNuijten/statcheck",
+    "field": "Statistics",
+    "method": "Recalculate p-values from reported test statistics and degrees of freedom, then identify discrepancies that change significance decisions.",
+    "check": "Check rounding, one-sided tests, multiplicity adjustments and the authors’ chosen threshold before classifying a discrepancy.",
+    "use": "Show the reported and recalculated values together and prioritise threshold crossings in either direction."
+  },
+  {
+    "team": "Nicholas Brown and James Heathers",
+    "project": "GRIM test",
+    "url": "https://journals.sagepub.com/doi/full/10.1177/1948550616673876",
+    "field": "Statistics",
+    "method": "Test whether integer responses can produce a printed mean given the sample size, item count and precision.",
+    "check": "Verify missing responses, weighting, scale transformations and rounding rules before assuming a single denominator.",
+    "use": "Display an attainable integer total when possible and show which alternative denominators restore consistency."
+  },
+  {
+    "team": "Elisabeth Bik, Arturo Casadevall and Ferric Fang",
+    "project": "Image duplication in biomedical publications",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27273827/",
+    "field": "Images",
+    "method": "Visually compare figure panels for repeated regions, including overlaps that become apparent after repositioning an image.",
+    "check": "Read the legends for shared controls and consult original images before judging apparent duplication.",
+    "use": "Give reviewers paired panel coordinates, the proposed alignment and a place to record explained reuse."
+  },
+  {
+    "team": "Reese Richardson and colleagues",
+    "project": "Paper mill networks · Amaral Lab",
+    "url": "https://github.com/amarallab/systematic_fraud",
+    "field": "Images",
+    "method": "Connect publications through documented image duplication and examine groups of papers that share multiple images.",
+    "check": "Look for public reference images, shared datasets and authorised reuse before interpreting a cluster.",
+    "use": "Attach a panel-level comparison to each connection and let reviewers remove explained links before regrouping papers."
+  },
+  {
+    "team": "Mounir Errami, Harold Garner and colleagues",
+    "project": "Déjà vu",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18056062/",
+    "field": "Text",
+    "method": "Compare abstracts across MEDLINE to find pairs with unusually similar wording that merit inspection.",
+    "check": "Translations, conference abstracts and standard methods can explain overlap. Compare the underlying results and disclosures.",
+    "use": "Highlight shared results passages and compare participant counts before counting two reports as independent evidence."
+  },
+  {
+    "team": "Mark Russinovich and collaborators",
+    "project": "RefChecker",
+    "url": "https://github.com/markrussinovich/refchecker",
+    "field": "Citation",
+    "method": "Resolve bibliographic identifiers and compare the returned title and authors with the supplied reference.",
+    "check": "A preprint may change title before publication. Check alternate versions and record failed lookups separately.",
+    "use": "Route conflicting identifiers to manual review before attaching a publication notice to the wrong article."
+  }
+]
