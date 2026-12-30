@@ -1,0 +1,69 @@
+name: Survival discovery and replay
+on:
+  push:
+    branches: [main]
+    paths: ['evidence/survival-scale/**', '.github/workflows/survival-scale.yml', 'docs/survival-scale.html']
+  pull_request:
+    paths: ['evidence/survival-scale/**', '.github/workflows/survival-scale.yml', 'docs/survival-scale.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests
+          python3 -u evidence/survival-scale/scan.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survival-screen
+          path: screen.json
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr
+          python3 -u evidence/survival-scale/figures.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figure-inventory
+          path: figures.json
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: bash evidence/survival-scale/verify.sh
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils tesseract-ocr
+          python3 -m pip install requests
+          python3 -u evidence/survival-scale/colorectal.py
+          python3 -u evidence/survival-scale/intervals.py
+          python3 -u evidence/survival-scale/curves.py
+          python3 -u evidence/survival-scale/grants.py
+          python3 -m pip install --quiet playwright==1.62.0
+          python3 evidence/survival-scale/browser.py
