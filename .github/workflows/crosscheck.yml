@@ -1,0 +1,36 @@
+name: Crosscheck evidence
+on:
+  pull_request:
+    paths: ['evidence/crosscheck/**', 'docs/crosscheck/**', '.github/workflows/crosscheck.yml']
+  push:
+    branches: [main]
+    paths: ['evidence/crosscheck/**', 'docs/crosscheck/**', '.github/workflows/crosscheck.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crosscheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check exact commit and independent arithmetic
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python3 -B evidence/crosscheck/replay.py
+          node --check docs/crosscheck/desk.js
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Audit 25 declarations and replay from an empty kernel
+        run: bash evidence/crosscheck/verify.sh
+      - name: Test all 13 settings on mobile and desktop
+        run: |
+          python3 -m pip install --quiet playwright==1.62.0
+          python3 -B evidence/crosscheck/browser.py

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crosscheck · FraudLib</title>
+<meta name="description" content="Follow a reported number from its original table into later publications. Test which rounding rules and alternative inputs fit.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="desk.css">
+<script defer src="desk.js"></script></head>
+<body>
+<header><a class="logo" href="../"><img src="../mark.svg" alt="">Fraud<span>Lib</span></a>
+<a href="#screen">Trial screen ↓</a><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/crosscheck">Methods &amp; Lean ↗</a></header>
+<main>
+<div class="label">CROSSCHECK &nbsp; / &nbsp; DOCUMENT REVIEW &nbsp; · &nbsp; 30 DEC 2026</div>
+<h1>Follow the number.</h1>
+<p class="lead">Start with a printed result. Change one assumption, replay the arithmetic and see where the same number appears again.</p>
+<nav id="cases" aria-label="Investigation"></nav>
+<div id="desk"><p>Loading the frozen results…</p></div>
+<section id="screen">
+<div class="label">DISCOVERY &nbsp; / &nbsp; TRIAL TABLES</div>
+<h2>Which rows need a closer look?</h2>
+<div id="coverage"></div>
+<p>The parser reads literal fractions with a parenthesized number in PMC tables. The first pass assumes a crude percentage. Weights, adjusted estimates, person-time and document revisions can all break that assumption. A match here is a reason to read the methods.</p>
+<p>Europe PMC returned up to 500 indexed randomized trial records per journal in citation order for NEJM, The Lancet and JAMA. The screen uses available version 1 XML. Its coverage depends on access and formatting. The reviewed examples were selected separately and cannot estimate an error rate.</p>
+<div class="trail"><a href="results.json" download>Download calculations ↓</a><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/crosscheck/screen.py">Replay the screen ↗</a></div>
+</section>
+<footer>Lean checks mathematical implications. The original measurements, reporting workflow and intent remain unknown. No clinical recommendation follows from these checks. The search for prior discussion was limited. <a href="https://github.com/Svyable/FraudLib/blob/main/EVIDENCE.md">Evidence standard ↗</a></footer>
+</main></body></html>

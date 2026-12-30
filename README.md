@@ -12,6 +12,12 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 A 2015 review assigns a risk ratio of 0.33 to ADVANCE in prose. Its own appendix gives 0.82 for ADVANCE. The 0.33 and both interval endpoints match the adjacent HOT subgroup. Replay all 32 comparisons, including four explained by time-to-event methods. No inference about intent or clinical guidance follows.
 
+## Crosscheck · Follow a number through the literature
+
+[Open the interactive desk](https://svyable.github.io/FraudLib/crosscheck/) · [Source trail and reproducible checks](evidence/crosscheck/)
+
+Compare an ACCORD symptom percentage with a historical guideline, test which weights could explain an Office-31 table, follow a scene-text score across six papers and reproduce two rounding paths in ASPREE. The trial screen separates arithmetic leads from reviewed evidence. Each example states what the calculation can establish.
+
 ## Global research records
 
 [Find an institution worldwide](https://svyable.github.io/FraudLib/world.html) · [Verify an ORCID assertion](https://svyable.github.io/FraudLib/world.html#orcid) · [Track PubMed corrections](https://svyable.github.io/FraudLib/world.html#changes) · [Methods and Lean proofs](observatory/world/)
