@@ -21,6 +21,7 @@ for name,url,h in json.load(open('docs/attachment-a.json'))['assets']:
     assert digest(b)==h
     a=cv.imdecode(np.frombuffer(b,np.uint8),0)
     assets[key]=a;raw[key]=b
+    with open('/tmp/'+key+'.jpg','wb') as cache:cache.write(b)
     print("ASSET",key,a.shape)
 
 from itertools import combinations
