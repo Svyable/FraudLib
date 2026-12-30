@@ -32,8 +32,8 @@ def ids():
             if not r:break
             data=r.json()
             print('SEARCH',query,data.get('hitCount'),flush=True)
-            for x in data.get('resultList',[]):
-                p=x.get('pmcid','')
+            for x in data['resultList']['result']:
+                p=x.get('pmcid') or ''
                 if re.fullmatch('PMC[0-9]+',p) and p not in seen and x.get('doi') and x.get('journalTitle') and x.get('source')=='MED':
                     seen.add(p)
                     yield p

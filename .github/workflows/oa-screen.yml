@@ -1,6 +1,8 @@
 name: Open simulation table screen
 on:
   workflow_dispatch:
+  pull_request:
+    paths: ['observatory/followup/counts/screen.py']
 permissions:
   contents: read
 jobs:
