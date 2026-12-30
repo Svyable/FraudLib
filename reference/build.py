@@ -67,16 +67,18 @@ def table(head, rows):
     writer = csv.writer(out, lineterminator='\n')
     writer.writerow(head)
     # A leading = + - @ would run as a formula in a spreadsheet.
-    writer.writerows([["'" + v if isinstance(v, str) and v[:1] in '=+-@' else v for v in r] for r in rows])
+    writer.writerows([["'" + v if isinstance(v, str) and v.startswith(('=', '+', '-', '@')) else v for v in r] for r in rows])
     return out.getvalue()
 
 
 def rates(data):
     n, m = data['total']
     rows = [['world', 'World', '', n, m, '']]
-    rows += [['country', r[0], r[1], r[2], r[3], r[4]] for r in data['world']]
+    rows += [['country', r[0], r[4], r[2], r[3], r[4]] for r in data['world']]
     rows += [['field', r[0], '', r[2], r[3], r[4]] for r in data['field']]
     rows += [['institution', *r] for code in ('AU', 'CA', 'GB', 'US') for r in data[code]]
+    for level, _, code, *_, key in rows:
+        assert bool(re.fullmatch('[A-Z]{2}', code)) == (level in ('country', 'institution')) and bool(key) == (level != 'world')
     return table(['level', 'name', 'country_code', 'articles', 'flagged', 'per_10000', 'low_95', 'high_95', 'openalex_id'],
                  [[a, b, c, n, m, f'{1e4 * m / n:.4f}', *(f'{v:.4f}' for v in wilson(m, n)), i] for a, b, c, n, m, i in rows])
 
