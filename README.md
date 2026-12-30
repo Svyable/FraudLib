@@ -55,7 +55,7 @@ An inconsistent reported summary may result from rounding conventions, transcrip
 
 ## Cite and correct
 
-Use [CITATION.cff](CITATION.cff) with the commit you used. Every theorem, figure, named comparison and data set has a [permanent ID](https://svyable.github.io/FraudLib/claims.html). Authors of a paper examined here can [reply or ask for a correction](https://svyable.github.io/FraudLib/corrections.html). The pages are built from [reference/](reference/).
+Use [CITATION.cff](CITATION.cff) with the commit you used. The main theorems, headline figures, named comparisons and data sets have [permanent IDs](https://svyable.github.io/FraudLib/claims.html). Authors of a paper examined here can [reply or ask for a correction](https://svyable.github.io/FraudLib/corrections.html). The pages are built from [reference/](reference/).
 
 ## Contribute
 
