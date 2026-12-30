@@ -13,23 +13,17 @@ def source(i):
     return np.asarray(Image.open(io.BytesIO(r.content)).convert('RGB')).astype(int)
 
 if __name__=='__main__':
-    for i in (8,9,71,80):
+    for i in [8,9,71]:
         a=source(i)
-        r,g,b=a.transpose(2,0,1)
-        ink=(a.max(axis=2)<140)
-        red=(r-b>35)
-        blue=(b-r>35)
-        print('GRID',i,a.shape,int(red.sum()),int(blue.sum()),[sorted(np.argsort(ink.sum(axis=d))[-10:].tolist()) for d in (0,1)])
-        mask=np.where(red,2,np.where(blue,3,ink.astype(int)))
-        im=Image.fromarray(mask.astype('uint8'),'P')
-        im.putpalette([255,255,255,0,0,0,217,55,12,16,85,187])
+        im=Image.fromarray(a.astype('uint8'))
+        im.thumbnail((1300,1200))
         buf=io.BytesIO()
-        im.save(buf,format='PNG',bits=2)
-        print('MASK',i,base64.b64encode(buf.getvalue()).decode())
-        p=figs[i][0]
-        url=f'https://pmc-oa-opendata.s3.amazonaws.com/{p}.1/{p}.1.xml'
-        doc=ET.fromstring(requests.get(url,timeout=35).content)
-        print('METADATA',i,doc.findtext('.//article-id[@pub-id-type="pmid"]'),doc.findtext('.//article-title'),[x.text for x in doc.iter('award-id')])
-        for f in doc.iter('fig'):
-            if any(g.get('{http://www.w3.org/1999/xlink}href','?').split('.')[0] in figs[i][2] for g in f.iter('graphic')):
-                print('LABEL',i,' '.join(f.itertext())[:250])
+        im.quantize(16).save(buf,format='PNG')
+        print('PANEL',i,base64.b64encode(buf.getvalue()).decode())
+        x=1002 if i==8 else 1054 if i==9 else 547
+        for dx,dy in ([(0,0),(1961,0)] if i==8 else [(0,1632),(2013,1632)] if i==9 else [(0,0)]):
+            crop=a[dy:dy+550,x+dx-3:x+dx+4] if i!=71 else a[1390:1720,x-3:x+4]
+            print('PIX',i,dx,[(j+dy,tuple(map(int,c[3]))) for j,c in enumerate(crop) if c[3].min()<180][:60])
+    for pmid in (38471061,41746629):
+        r=requests.post('https://api.reporter.nih.gov/v2/publications/search',json={'criteria':{'pmids':[pmid]},'limit':500},timeout=55)
+        print('PUB',pmid,[(x['coreproject'],x['applid']) for x in r.json()['results']][:20])
