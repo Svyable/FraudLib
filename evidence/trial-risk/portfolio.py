@@ -26,9 +26,6 @@ for i in range(0,len(cores),45):
         r=client.post('https://api.reporter.nih.gov/v2/projects/search',
             json={'criteria':{'project_nums':batch},'include_fields':['CoreProjectNum','ApplId','ProjectNum'],
             'limit':500,'offset':offset},timeout=100)
-        if r.status_code==400:
-            print('FAILED',i,offset,r.text[:300])
-            break
         r.raise_for_status()
         data=r.json()
         for x in data['results']:
@@ -37,7 +34,7 @@ for i in range(0,len(cores),45):
                 matched[key]=min(matched.get(key,x['appl_id']),x['appl_id'])
         time.sleep(1.1)
         offset+=len(data['results'])
-        if offset>=data['meta']['total'] or not data['results']:
+        if all(c in matched for c in batch) or offset>=data['meta']['total'] or not data['results']:
             break
 for core,a in sorted(matched.items()):
     print('CORELINK',core,a,','.join(n[3:] for n in sorted(by_core[core])))

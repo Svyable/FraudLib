@@ -36,6 +36,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(ids),len(data))
         self.assertEqual(len(ids),4465)
         self.assertEqual([sum(int(x[k]) for x in data) for k in ['nih_id','partition','risk']],[3201,4313,4464])
+        linked=[x for x in data if x['core_application']]
+        self.assertEqual(len(linked),3092)
+        self.assertTrue(all(x['nih_id']=='1' for x in linked))
+        self.assertEqual(len({p.split('@')[0] for x in linked for p in x['core_application'].split('|')}),1100)
         with open('docs/trial-figures.json') as f:
             figs=json.load(f)
         self.assertEqual(len(figs),88)

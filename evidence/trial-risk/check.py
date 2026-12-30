@@ -41,11 +41,14 @@ for n,pmid,outcome,expected in [
         print('Independent reconstruction',a,b,u-v,half,p)
         url='https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4669050/fullTextXML'
         import xml.etree.ElementTree as ET
-        for src in [url,'https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC4669050/unicode']:
-            article=requests.get(src,timeout=50)
-            if article.ok and len(article.content)>8000:
+        for src in ['https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24691606&retmode=xml','https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC4669050/unicode','https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24691606%20AND%20SRC:MED&resultType=core&format=xml',url]:
+            try:
+                article=requests.get(src,timeout=25)
+            except requests.RequestException:
+                continue
+            if article.ok and len(article.content)>1000:
                 text=' '.join(ET.fromstring(article.content).itertext())
-                if re.search(r'absolute difference of 5% \(95% CI, [−-]9% to 19%\)',text):
+                if re.search(r'absolute difference of 5%\s*\(95% CI,\s*[−–-]9% to 19%\)',text):
                     print('Publication verified',src,hashlib.sha256(article.content).hexdigest())
                     break
         else:
