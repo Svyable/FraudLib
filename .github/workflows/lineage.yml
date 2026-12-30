@@ -1,0 +1,39 @@
+name: Evidence lineage
+on:
+  push:
+    branches: [main]
+    paths: ['evidence/lineage/**', 'evidence/measurement/fetch.py', 'evidence/measurement/frame.tsv', 'docs/lineage/**', '.github/workflows/lineage.yml']
+  pull_request:
+    paths: ['evidence/lineage/**', 'evidence/measurement/fetch.py', 'evidence/measurement/frame.tsv', 'docs/lineage/**', '.github/workflows/lineage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: bash evidence/lineage/verify.sh
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 evidence/lineage/bounds.py
