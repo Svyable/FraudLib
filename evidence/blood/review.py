@@ -36,6 +36,11 @@ def probe(item):
                         print('PDF',k,p.number,ref,w,h)
             return
         if not r.ok:return
+        if k.endswith('supp'):print("SUP",r.text[:300])
+        if k.endswith('html'):
+            print('CAP',k,re.findall(r'<figcaption.*?</figcaption>',r.text,re.S) and [re.sub('<[^>]*>','',x)[:800] for x in re.findall(r'<figcaption.*?</figcaption>',r.text,re.S)])
+            for line in r.text.splitlines():
+                if 'pdf' in line.lower() and len(line)<650:print('REF',k,line[:430])
         links=set(urljoin(r.url,unescape(x)) for x in re.findall(r'(?:src|href|content|data-large-src)=["\x27]([^"\x27]+)',r.text,re.I) if re.search(r'pdf|\.jpg|\.tif|supplement|\.zip|\.xlsx|\.fcs',x,re.I))
         for x in sorted(links):
             if not x.startswith('https://') or 'thumb' in x:continue
@@ -43,11 +48,23 @@ def probe(item):
             if '.pdf' in x.lower() and k.endswith('html') and urlparse(x).hostname in ('pmc.ncbi.nlm.nih.gov','cdn.ncbi.nlm.nih.gov','ashpublications.org'):probe((k+'pdf',x))
     except Exception as e:print('MISS',k,str(e)[:100])
 def sources():
-    urls=[('Gfirst','https://citeseerx.ist.psu.edu/document?doi=c0442c08ccd9e3af59342ebe81919c255679ce30&repid=rep1&type=pdf'),('Osup','https://ars.els-cdn.com/content/image/1-s2.0-S0006497120341197-mmc1.pdf')]
+    urls=[('Gsup','https://ars.els-cdn.com/content/image/1-s2.0-S0006497120356299-mmc1.pdf'),('Gfirst','https://citeseerx.ist.psu.edu/document?doi=c0442c08ccd9e3af59342ebe81919c255679ce30&repid=rep1&type=pdf'),('Osup','https://ars.els-cdn.com/content/image/1-s2.0-S0006497120341197-mmc1.pdf')]
     for k,pmc,doi in [('G','PMC4023420','10.1182/blood-2013-10-535088'),('O','PMC5034739','10.1182/blood-2016-03-707547')]:
         urls.extend([(k+'html',f'https://pmc.ncbi.nlm.nih.gov/articles/{pmc}/'),(k+'ep',f'https://europepmc.org/articles/{pmc}?pdf=render'),(k+'ashhtml','https://doi.org/'+doi),(k+'supp',f'https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc}/supplementaryFiles')])
     with ThreadPoolExecutor(3) as pool:list(pool.map(probe,urls))
 sources()
+def test(key,p,q,w,h):
+    a=assets[key]
+    X,Y=p;U,V=q
+    x=a[Y:Y+h,X:X+w];y=a[V:V+h,U:U+w]
+    def hp(z):return z.astype('f')-cv.GaussianBlur(z.astype('f'),(7,7),1.35)
+    print('TEST',key,p,q,w,h,np.corrcoef(x.ravel(),y.ravel())[0,1],np.corrcoef(hp(x).ravel(),hp(y).ravel())[0,1])
+    preview('t'+str(X)+str(Y),cv.resize(np.hstack([x,y]),None,fx=4,fy=4,interpolation=0))
+test('G7',(109,139),(109,183),47,39)
+test('G2',(285,104),(285,157),46,40)
+test('G7',(142,251),(242,251),54,44)
+test('O3',(241,318),(343,318),79,68)
+test('O3',(241,405),(347,405),76,68)
 # SIFT similarities from keypoint scale and orientation, refined on clustered votes.
 from collections import defaultdict
 def scan(assets):
@@ -82,7 +99,7 @@ def scan(assets):
         if len(pairs)<4:continue
         data=np.unique(np.float32(pairs),axis=0)
         if len(data)<4:continue
-        M,mask=cv.estimateAffinePartial2D(data[:,:2],data[:,2:],ransacReprojThreshold=1.8)
+        M,mask=cv.estimateAffinePartial2D(data[:,:2].copy(),data[:,2:].copy(),ransacReprojThreshold=1.8)
         if M is None or mask.sum()<4:continue
         pts=data[mask.ravel()>0,:2]
         if np.linalg.norm(np.ptp(pts,axis=0))<15:continue
