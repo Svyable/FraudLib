@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can both numbers be right? · FraudLib</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="desk.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="../" class="brand"><span>∴</span> FraudLib</a><nav><a href="#test">Calculator</a><a href="#study">Study</a><a href="#scan">Coverage</a></nav></div></header>
+<main>
+<div class="wrap hero">
+<div class="tiny">Measurement audit &nbsp; / &nbsp; 30 Dec 2026</div>
+<h1>Can both numbers be right?</h1>
+<p class="lead">Surveys use several questions to measure one idea. Check whether the reported reliability and the variance explained could come from the same set of questions.</p>
+</div>
+<section id="test" class="wrap">
+<div class="switch" aria-label="Examples">
+<button data-code="ISQ">Joint check</button>
+<button data-code="EW">Higher than reported</button>
+<button data-code="F1">Lower than reported</button>
+<button data-code="Plant">Planted error</button>
+<button data-code="Control">Control</button>
+</div>
+<div class="workspace">
+<form id="inputs">
+<div class="bar"><label for="case">Choose a row</label><button class="text" type="button" id="reset">Restore row</button></div>
+<select id="case"><option>Loading…</option></select>
+<label for="loads">Standardized item loadings</label>
+<textarea id="loads" rows="3" spellcheck="false" placeholder="0.69 0.73 0.79 0.81"></textarea>
+<div class="fields"><label>Reported AVE<input id="ave" inputmode="decimal" autocomplete="off"></label><label>Reported CR<input id="cr" inputmode="decimal" autocomplete="off"></label></div>
+<div class="hint">Enter 2–80 nonnegative decimal values. Keep trailing zeros. Each last digit sets the rounding tolerance.</div>
+<label class="check"><input type="checkbox" id="widen">Stress test with one full unit of the last digit</label>
+<button type="button" id="save">Export calculation ↓</button>
+</form>
+<div class="result" id="result" aria-live="polite">Loading the published inputs…</div>
+</div>
+<div class="context" id="context"></div>
+<details><summary>Which assumptions make these calculations valid?</summary>
+<p>AVE is average variance extracted. CR here is unit-weight composite reliability. Use standardized, aligned reflective items, a single common factor per block, the same retained items and uncorrelated errors. Do not substitute alpha, rho_A, a critical ratio, exploratory loadings from a different model or unadjusted reverse-coded items.</p>
+<p>Let Q be the sum of squared loadings, S their sum and k the item count. With residual mass E = k − Q, AVE = Q/(Q+E) and CR = S²/(S²+E). The two individual ranges use the lower and upper corners of the rounding box. The joint ceiling CR ≤ k × AVE / (1 + (k−1) × AVE) follows from S² ≤ kQ. It still holds if the model uses another common positive E. Separate denominators or a different reliability estimator can change the conclusion.</p>
+<p>The default uses half a unit in the last printed digit, allowing either tie rule. Touching intervals count as overlap. The wider setting is a sensitivity test. Passing all three checks does not prove a common solution. Calculations run in this browser. <a href="https://link.springer.com/chapter/10.1007/978-3-030-80519-7_4">Measurement methods</a> · <a href="https://rdrr.io/cran/semTools/man/compRelSEM.html">Alternative estimators</a></p>
+</details>
+</section>
+<section class="tint" id="study"><div class="wrap">
+<div class="tiny">Cross-table check &nbsp; / &nbsp; 2025 survey of technology adoption</div>
+<h2>Under this model, six pairs need at least ten items.</h2>
+<p class="lead">A study of 808 respondents reports seven scales with three questions each. For six, even the highest composite reliability compatible with the printed AVE falls short of the reported value.</p>
+<div class="columns">
+<div class="box">
+<h3>Reliability at three items</h3>
+<p class="hint">The line joins the ceiling to the reported midpoint. Choose a row to inspect it in the calculator.</p>
+<div class="key"><span>● Reported CR</span><span>◆ Ceiling</span></div>
+<div id="studyrows"></div>
+</div>
+<div class="read">
+<h3>What the numbers establish</h3>
+<p>The minimum item count is a necessary condition under the shared-residual model. It does not establish how many questions were used. The text distinguishes exploratory loadings from confirmatory results. This test uses the AVE and CR pair alone.</p>
+<h3>Which table agrees with the diagonal?</h3>
+<p>Table 5 says its diagonal gives square roots of AVE. For SI and FC, both diagonal values are compatible with Table 4 after rounding. Neither fits Table 5’s own AVE column.</p>
+<table><thead><tr><th>Scale</th><th>Table 4</th><th>Table 5</th><th>Diagonal²</th></tr></thead>
+<tbody><tr><td>SI</td><td>0.660</td><td>0.798</td><td>0.659344</td></tr><tr><td>FC</td><td>0.798</td><td>0.653</td><td>0.797449</td></tr></tbody></table>
+<p class="hint">SI means social influence. FC means facilitating conditions.</p>
+</div>
+</div>
+<details open><summary>Can the correlations and path coefficients describe the same model?</summary>
+<div class="columns">
+<div><div class="big">1.096006316</div><b>Lowest possible fitted variance under the stated assumptions</b>
+<p>One is the variance of a standardized outcome. If the four behavioral-intention predictors in Table 6 have the Table 5 correlations and the outcome residual is orthogonal to the predictors, the implied residual variance would be negative.</p></div>
+<div><p>For the printed coefficients, βᵀRβ = 1.099591928. Reversing the perceived-risk axis makes every product positive. Taking the smallest magnitude in each rounding cell gives the lower bound.</p><p><b>Check first</b> whether Table 5 is a different correlation matrix, such as observed scores or a separate measurement fit. Request the fitted latent covariance matrix, standardized solution and residual specification before interpreting this discrepancy.</p></div>
+</div></details>
+<details><summary>A p-value discrepancy that preserves the decision</summary>
+<p>The prose puts all eight p-values below 0.001. Table 6 marks H5 with two stars and gives a critical ratio of 3.070. A two-sided normal calculation gives p ≈ 0.00214. It remains below the paper’s Bonferroni cutoff of 0.00625. Here “CR” means critical ratio, a different quantity from Table 4.</p></details>
+<p class="links"><a href="https://www.frontiersin.org/journals/public-health/articles/10.3389/fpubh.2025.1508716/pdf#page=7">Tables 4–6 ↗</a><a href="paths.json">Path inputs ↓</a><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/measurement/Joint.lean">Lean theorems ↗</a></p>
+</div></section>
+<section class="wrap lower" id="scan">
+<div class="tiny">Screen coverage &nbsp; / &nbsp; Europe PMC · 2021–2025 search window</div>
+<h2>Where the screen stops</h2>
+<p class="lead">From 1,000 search results we retrieved 999 versioned open-access records. One preprint lacked a PMC identifier. Only 140 records yielded a numerical block under the parser’s rules.</p>
+<div class="numbers"><div><b>5,368</b>tables inspected</div><div><b>831</b>item blocks</div><div><b>254</b>review leads</div><div><b>1</b>joint-only lead</div></div>
+<div class="columns">
+<div>
+<h3>Two directions of review</h3>
+<p>In 19 blocks the reconstructed AVE range falls below 0.50 while the printed range sits above it. One goes the other way. These automated counts can reflect mismatched rows, models or labels. They are not a measure of misconduct prevalence.</p>
+<p>Across 831 blocks, 577 triggered no exclusion. The joint ceiling flagged 46, including 45 already caught by separate tests. The environmental and nursing examples were selected outside the scan to illustrate both directions.</p>
+</div><div>
+<h3>Two pairs of records shared numbers</h3>
+<p>Eight exact item sequences, including both summaries, reappeared across records. Four match an <a href="https://doi.org/10.3389/fpubh.2025.1524985">article</a> and its own <a href="https://doi.org/10.3389/fpubh.2025.1671312">correction restoring nine missing rows</a>.</p>
+<p>Four others connect <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11244619/">two</a> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11253879/">reports</a> describing 505 participants and the same January 2021 survey dates. Shared sampling is plausible. Verify cohort overlap before pooling them.</p>
+</div></div>
+<div class="cal"><div class="tiny">Calibration &nbsp; / &nbsp; synthetic controls</div>
+<h2>Small changes can hide in rounding</h2>
+<div class="columns">
+<div id="bars"></div>
+<div><p>We generated 800 sets of loadings, rounded them and altered only the reported AVE. Large changes were easy to catch. More than half of the one-hundredth changes escaped detection.</p>
+<p>The unaltered examples test arithmetic only. They cannot measure false alarms caused by table extraction or inappropriate model assumptions.</p></div>
+</div></div>
+</section>
+</main>
+<footer><div class="wrap">
+<h3>Sources and review</h3>
+<p>Adapted from <a href="https://science.caseyhandmer.com/error-detection/">Casey Handmer’s directory</a> and <a href="https://science.caseyhandmer.com/playbook/">audit guide</a>. The joint bounds, cross-table checks and implementation are developed here. The examples identify questions about published numbers. They establish no intent, personal fault or clinical conclusion.</p>
+<p class="links"><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/measurement">Methods &amp; reproduction</a><a href="examples.json">Example rows</a><a href="counts.json">Scan totals</a><a href="https://github.com/Svyable/FraudLib/issues/new">Submit a clarification</a><a href="../">FraudLib ↑</a></p>
+</div></footer>
+</body></html>

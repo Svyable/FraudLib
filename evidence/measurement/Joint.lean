@@ -119,4 +119,13 @@ theorem varianceConflict (variance noise : Nat) (h : 8768050528 ≤ variance)
     (hunit : variance + noise = 8000000000) : False := by
   omega
 
+/-- Four IT service items. Overlap of two marginal intervals does not
+overcome the .575 upper endpoint against the .845 lower endpoint. -/
+theorem fourItems (xs : List Nat) (e : Nat) (he : 0 < e)
+    (hn : xs.length = 4) (ha : squares xs * 425 ≤ 575 * e)
+    (hc : 845 * e ≤ 155 * (xs.sum * xs.sum)) : False := by
+  have h := joint xs e 575 425 845 155 he ha hc
+  rw [hn] at h
+  omega
+
 end FraudLib.Measurement
