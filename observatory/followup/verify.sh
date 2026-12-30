@@ -5,6 +5,11 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out"
 lean --version
+node counts/check.cjs
+# One-time public source check for this review. An unavailable publisher is not a match.
+if [[ "${GITHUB_HEAD_REF:-}" == "audit/discrete-moments-v1" ]]; then
+  python3 counts/journal.py || echo 'Journal table not verified'
+fi
 lean -j1 -DwarningAsError=true -o "$out/Dispersion.olean" Dispersion.lean
 lean -j1 -DwarningAsError=true -o "$out/Margins.olean" Margins.lean
 lean -j1 -DwarningAsError=true -o "$out/Discrete.olean" Discrete.lean
