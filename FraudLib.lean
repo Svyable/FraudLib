@@ -5,3 +5,4 @@ import FraudLib.CrossTableDistance
 import FraudLib.CrossTableBudget
 import FraudLib.ExactDiscrepancy
 import FraudLib.CrossTableCertificate
+import FraudLib.EditorialStatus
