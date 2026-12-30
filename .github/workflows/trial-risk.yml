@@ -15,6 +15,26 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: trial-risk
+          run-id: 52651607364
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: curve-rows
+          run-id: 52651857440
+          github-token: ${{ github.token }}
+      - run: |
+          python3 - <<'PY'
+          import json
+          papers,records=json.load(open('curves.json'))
+          for p,ids,figs,status in records:
+              hits=sorted(set(ids).intersection(papers[p][2]))
+              for f in figs:
+                  if hits and status=='ok' and len(f)==4 and f[2] and f[3]:
+                      print('OCRROW',json.dumps([p,hits,*f],separators=(',',':')))
+          PY
       - run: |
           python3 -m pip install requests
-          python3 -u evidence/trial-risk/check.py
+          python3 -u evidence/trial-risk/portfolio.py
