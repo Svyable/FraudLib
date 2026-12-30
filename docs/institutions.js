@@ -4,7 +4,7 @@ const fold = x => String(x ?? '').normalize('NFKD').replace(/\p{M}/gu,'').toLowe
 const unique = xs => [...new Set(xs)]
 const order = (a,b) => a.name.localeCompare(b.name)
 const release = 'observatory-data.gz'
-function directory(d) {
+function directory(d,reviewData,inventory) {
   const schools = d.schools.map(s => {
     const records = s.works.map(i => {
       const [work,doi,,match,events] = d.works[i]
@@ -29,7 +29,15 @@ function directory(d) {
     return {key:'nih-'+id,name:names[0],names,records,
       search:fold([id,...names,...records.flatMap(r=>[r.application,r.number,r.core,...r.pmids])].join(' '))}
   }).sort(order)
-  return [schools,awards]
+  const offices = Object.entries(reviewData?.groups||{}).map(([core,group])=>{
+    const records=reviewData.rows.filter(r=>r.core===core).map(r=>{
+      const p=inventory.papers.find(x=>x.pmid===r.pmid)
+      return {...r,doi:p.doi,original:p.raw,prior:p.prior,sources:p.sources.map(i=>inventory.cases[i-1].source)}
+    })
+    return {key:'ori-'+core,...group,asOf:reviewData.date,records,
+      search:fold([group.name,core,...records.flatMap(r=>[r.topic,r.journal,r.doi,r.pmid,r.original,...r.cores])].join(' '))}
+  }).sort(order)
+  return [schools,awards,offices]
 }
 function findRows(rows,q) {
   const query = fold(q).replace(/^https?:\/\/(?:dx\.)?(doi.org|openalex.org|ror.org)\//,'')
@@ -45,7 +53,8 @@ const plans = [
 const caution = 'Association does not establish misconduct. Verify identity, current status and any response before making a decision.'
 const scope = [
   'OpenAlex Medicine · 2015–2020 · selected education institutions. A work can appear at several institutions. Retraction Watch matches are by DOI and can include shared identifiers.',
-  'NIH RePORTER · selected project histories. A publication pointer is an index link. It does not establish spending on a paper, misuse or a connection to any flagged work.'
+  'NIH RePORTER · selected project histories. A publication pointer is an index link. It does not establish spending on a paper, misuse or a connection to any flagged work.',
+  'Selected ORI follow-up records. The office is a contact for verification. Journal correspondence and final publication outcomes remain unverified in this snapshot.'
 ]
 if (typeof module !== 'undefined') module.exports = {directory,findRows,release}
 else start().catch(()=>{document.getElementById('status').textContent='Snapshot unavailable. Reload in a current browser or open the Observatory.'})
@@ -56,7 +65,7 @@ async function start(){
   const bytes = new Uint8Array(await res.arrayBuffer())
   const raw = new Blob([bytes]).stream()
   const data = await new Response(bytes[0]===31 ? raw.pipeThrough(new DecompressionStream('gzip')) : raw).json()
-  const sets = directory(data)
+  const sets = directory(data,review,evidence)
   const profile = $('profile'), q = $('q'), mode = $('mode'), role = $('role')
   const add = (parent,tag,value,cls)=>{
     const el=document.createElement(tag)
@@ -83,9 +92,14 @@ async function start(){
     const m=mode.selectedIndex, {search,...item}=selected
     const steps=plans[role.selectedIndex]
     const id=item.key.slice(item.key.indexOf('-')+1)
-    add(profile,'small',m?'NIH RECIPIENT · IPF '+id:'OPENALEX · '+item.region+' · '+id)
+    add(profile,'small',m===2?'ORI FOLLOW-UP · '+item.asOf:m?'NIH RECIPIENT · IPF '+id:'OPENALEX · '+item.region+' · '+id)
     add(profile,'h2',item.name)
-    if(m){
+    if(m===2){
+      add(profile,'h3',item.records.length+' articles for follow-up')
+      add(profile,'p',item.action)
+      add(profile,'p',item.support)
+      if(item.extraURL) link(profile,item.extraURL,'Full text')
+    }else if(m){
       add(profile,'h3',item.records.length+' applications across '+unique(item.records.map(r=>r.core)).length+' projects')
       add(profile,'p','Recipient names on file · '+item.names.join(' / '))
     }else{
@@ -98,11 +112,12 @@ async function start(){
     add(profile,'p',scope[m]+' '+caution,'note')
     add(profile,'h3',role.selectedOptions[0].textContent+' review')
     const ol=add(profile,'ol','')
+    if(m===2 && [0,2].includes(role.selectedIndex)) add(ol,'li',role.selectedIndex===0?item.university:item.funder)
     steps.forEach(s=>add(ol,'li',s))
     const buttons=add(profile,'div','','row')
     add(buttons,'button','Print review').onclick=()=>window.print()
     add(buttons,'button','Save JSON').onclick=()=>{
-      const packet={exportedAt:new Date().toISOString(),source:new URL(release,location.href).href,scope:scope[m],caution,steps,item}
+      const packet={reviewAs:role.selectedOptions[0].textContent,exportedAt:new Date().toISOString(),sources:(m===2?['actions-data.js','outcomes-data.js']:[release]).map(path=>new URL(path,location.href).href),scope:scope[m],caution,steps,item}
       const a=document.createElement('a')
       a.href=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}))
       a.download=item.key+'.json'
@@ -112,7 +127,18 @@ async function start(){
     if(!item.records.length) add(profile,'p','No flags in this cohort. Other years, fields or affiliations may have different records.')
     for(const r of item.records){
       const box=add(profile,'section','')
-      if(m){
+      if(m===2){
+        add(box,'h3',r.topic)
+        add(box,'p',r.journal+' · '+r.year)
+        add(box,'p',r.check)
+        if(r.original) add(box,'p','Source spelling · '+r.original)
+        doi(box,r.doi)
+        pub(box,r.pmid)
+        link(box,r.publisher,'Publisher')
+        for(const url of r.sources) link(box,url,'ORI source')
+        pub(box,r.federal)
+        if(r.earlier||r.prior) doi(add(box,'p','Earlier material · '),r.earlier||r.prior)
+      }else if(m){
         add(box,'b','FY '+r.fy+' · '+r.number+' · '+r.recipient)
         const p=add(box,'p','')
         link(p,'https://reporter.nih.gov/project-details/'+r.application,'Application '+r.application)
@@ -151,18 +177,18 @@ async function start(){
   }
   function refresh(key){
     const m=mode.selectedIndex
-    $('prompt').textContent=m?'Recipient, IPF, project, application or PMID':'Institution, ROR, OpenAlex ID or DOI'
+    $('prompt').textContent=m===2?'Office, journal, grant, PMID or DOI':m?'Recipient, IPF, project, application or PMID':'Institution, ROR, OpenAlex ID or DOI'
     results=findRows(sets[m],q.value)
     selected=results.find(r=>r.key===key)
     limit=Math.max(12,results.indexOf(selected)+1)
     if(!key) history.replaceState(null,'',location.pathname+location.search)
-    $('status').textContent=(key&&!selected?'Profile unavailable. ':'')+results.length+' of '+sets[m].length+(m?' recipients':' institutions')+(results.length?' · Select a record to review.':' · Check spelling or coverage. No match is inconclusive.')
+    $('status').textContent=(key&&!selected?'Profile unavailable. ':'')+results.length+' of '+sets[m].length+(m===2?' review offices':m?' recipients':' institutions')+(results.length?' · Select a record to review.':' · Check spelling or coverage. No match is inconclusive.')
     list()
     render()
   }
   function route(){
     const key=location.hash.slice(1)
-    mode.selectedIndex=key.startsWith('nih-')?1:0
+    mode.selectedIndex=key.startsWith('ori-')?2:key.startsWith('nih-')?1:0
     q.value=''
     refresh(key)
   }
