@@ -31,7 +31,7 @@ ACTIONS = {
 }
 FIELDS = ['id', 'doi', 'article', 'noticeDoi', 'notice', 'kind', 'date', 'journal',
           'publisher', 'bucket', 'reason', 'before', 'after', 'directions', 'source',
-          'checked', 'other', 'fingerprint']
+          'checked', 'other', 'dois', 'identity', 'fingerprint']
 VALID_PID = re.compile('[1-9][0-9]{0,7}')
 
 
@@ -103,15 +103,25 @@ def classify(row, held, conflicts, indexes):
     return status, '', before, after
 
 
+def identity(original, notice, dois):
+    if dois is None:
+        return 'unchecked'
+    pairs = [(original.strip().lower(), dois[0]), (notice.strip().lower(), dois[1])]
+    if any(key and ids and ids != [key] for key, ids in pairs):
+        return 'different'
+    return 'same' if all(key and ids for key, ids in pairs) else 'missing'
+
+
 def priority(r):
     # A role change precedes stable work. Rank the reasons, never the subjects.
     before, after = r['before'], r['after']
     changed = before != after
     band = (0 if changed and before == 3 else 1 if changed else
-            2 if r['source'] == 'efetch' and r['directions'] != 3 else
-            3 if r['bucket'] in ('partial', 'absent') else
-            4 if r['bucket'] in ('hold', 'restore') else
-            5 if r['bucket'] == 'missing' else 6)
+            2 if r['identity'] == 'different' else
+            3 if r['source'] == 'efetch' and r['directions'] != 3 else
+            4 if r['bucket'] in ('partial', 'absent') else
+            5 if r['bucket'] in ('hold', 'restore') else
+            6 if r['bucket'] == 'missing' else 7)
     return (band, -int(r['date'].replace('-', '') or 0), r['id'])
 
 
@@ -135,7 +145,7 @@ def reconcile(feed, held, indexes, prior=None, live=False, batches=links.BATCHES
         work.append(dict(id=i, doi=doi, article=a, noticeDoi=nd, notice=n, kind=kind,
                          date=date, journal=journal, publisher=publisher, bucket=bucket,
                          reason=reason, before=before, after=after, directions=None,
-                         checked='', source='', other=[]))
+                         checked='', source='', other=[], dois=None, identity='unchecked'))
     triples = [(r['article'], r['notice'], r['kind']) for r in sorted(work, key=priority)
                if r['after'] is not None]
     receipts = links.check(triples, DOCS / 'pubmed.gz', prior, live, batches)
@@ -145,7 +155,8 @@ def reconcile(feed, held, indexes, prior=None, live=False, batches=links.BATCHES
             check = receipts['checks'].get(key)
             if check:
                 r.update(directions=check['directions'], source=check['source'], checked=check['date'],
-                         other=check.get('other', []))
+                         other=check.get('other', []), dois=check.get('dois'))
+                r['identity'] = identity(r['doi'], r['noticeDoi'], r['dois'])
         # A substantive update invalidates a local check. Re-fetching identical fields does not.
         r['fingerprint'] = digest(encode([r[k] for k in FIELDS if k not in
                                          ('before', 'fingerprint', 'checked')]))[:24]
@@ -158,6 +169,7 @@ def tally(rows):
     tested = counts['absent'] + counts['partial'] + counts['match']
     return dict(records=len(rows), tested=tested, aligned=counts['match'],
                 alternate=sum(bool(r['other']) for r in rows),
+                doiChecks=dict(Counter(r['identity'] for r in rows)),
                 changed=len(changed), gained=sum(r['after'] == 3 for r in changed),
                 lost=sum(r['before'] == 3 for r in changed),
                 linked=sum(r['directions'] == 3 for r in rows),
@@ -195,6 +207,8 @@ def history(previous, day, source, frame, stats, warnings):
 
 
 def next_step(r):
+    if r['identity'] == 'different':
+        return 'Resolve the DOI difference before comparing labels. Read both publisher records separately.'
     if r['other']:
         return ('Compare versions and read the notice to reconcile ' +
                 ', '.join(r['other']) + ' with the catalog label ' + r['kind'] + '.')
@@ -224,6 +238,7 @@ def write(work, checks, source, frames, previous, now, warnings):
     message = ['## [Notice review](%s)' % BASE, '',
                f"{len(work):,} catalog rows · {stats['tested']:,} testable PMID pairs · "
                f"{stats['aligned']:,} with both roles · {stats['linked']:,} with both expected link directions.",
+               f"{stats['doiChecks'].get('different', 0):,} records need DOI reconciliation before interpretation.",
                f"{stats['alternate']:,} records have reciprocal links of another type. Review their version history.",
                f"{stats['changed']:,} rows changed role or index availability between "
                f"{frames[0]['date']} and {frames[1]['date']}. A role match does not verify a link.",
@@ -282,4 +297,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-

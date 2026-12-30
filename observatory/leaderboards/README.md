@@ -19,7 +19,7 @@ Each record takes the first applicable path.
 5. If both articles are present, compare their roles for retraction, correction or expression of concern. A gap means at least one expected role is absent.
 6. If both roles are present, read the exact references and scope. Labels do not show that the two records point to one another.
 
-Within the same catalog, compare the last two available frames from the [world build](../world/). The earlier frame may be the fixed reference, not yesterday. The first priorities are lost full matches, other changes in expected labels or availability, then explicit EFetch pairs without both pointers. Stable gaps and unavailable citations follow, then held records and reinstatements, incomplete IDs and full role matches. Within a priority, order by known notice date descending, then RW number ascending. Unknown or future dates are omitted and sort last.
+Within the same catalog, compare the last two available frames from the [world build](../world/). The earlier frame may be the fixed reference, not yesterday. The first priorities are lost full matches, other changes in expected labels or availability, then DOI differences, then explicit EFetch pairs without both pointers. Stable gaps and unavailable citations follow, then held records and reinstatements, incomplete IDs and full role matches. Within a priority, order by known notice date descending, then RW number ascending. Unknown or future dates are omitted and sort last.
 
 ## First review batch
 
@@ -27,7 +27,13 @@ The [December 30 EFetch projection](relations.json) covers all 824 role gaps in 
 
 For example, record 68222 carries the catalog label Correction. [PubMed 41235429](https://pubmed.ncbi.nlm.nih.gov/41235429/) identifies [38244228](https://pubmed.ncbi.nlm.nih.gov/38244228/) with RetractionOf. The [publisher's notice](https://doi.org/10.1093/mtomcs/mfaf037) explains a retraction and replacement. A review should distinguish the [earlier notice](https://doi.org/10.1093/mtomcs/mfae021) and the [replacement](https://doi.org/10.1093/mtomcs/mfae048). This example illustrates why the dashboard keeps both sources.
 
-Each batch stores the ordered request IDs and raw response SHA-256. The pair fields are article PMID, notice PMID, catalog kind, direct reference types from article to notice and direct types in reverse. Only pairs with both records uniquely returned were included. Unavailable records stay outside the projection. To independently compare these fields with current XML, run `python3 -B observatory/leaderboards/replay.py --fetch`. A response digest may change even when the selected links remain the same.
+Each batch stores the ordered request IDs and raw response SHA-256. The pair fields are article PMID, notice PMID, catalog kind, direct reference types from article to notice direct types in reverse, and the two DOI lists from PubMed ArticleIdList. Only pairs with both records uniquely returned were included. Unavailable records stay outside the projection. To independently compare these fields with current XML, run `python3 -B observatory/leaderboards/replay.py --fetch`. A response digest may change even when the selected links remain the same.
+
+## Identifier review
+
+A reciprocal link verifies a relation between two PMIDs. Check their DOI fields before assigning that relation to the two DOIs in the catalog. The EFetch projection lowercases and trims the supplied DOI strings. A nonempty, different list on either side takes priority over missing information on the other. Missing DOI evidence stays separate from a disagreement.
+
+Of the 824 seed gaps, 755 match both DOI fields, 32 have a difference and 37 have incomplete DOI evidence. In 39 rows the expected action is a correction or expression of concern and the PMID relation is a retraction. Of these 39, 31 match both DOIs, five have a DOI difference and three have incomplete evidence. A disagreement can reflect multiple notices or versions. Never overwrite one source automatically.
 
 ## Directional evidence
 

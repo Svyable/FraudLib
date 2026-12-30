@@ -132,6 +132,16 @@ class LinkChecks(unittest.TestCase):
         self.assertEqual(links.check([self.pair], self.window, result)["checks"][self.key], row)
         self.assertFalse(links.other_links({"1": {("UpdateIn", "2")}, "2": set()}, self.pair))
 
+    def test_pubmed_identifiers(self):
+        data = response(paper(1).replace('</PubmedArticle>', '<PubmedData><ArticleIdList>'
+            '<ArticleId IdType="doi">10.1234/ABC</ArticleId><ArticleId IdType="pii">abc</ArticleId>'
+            '</ArticleIdList></PubmedData></PubmedArticle>'), paper(2))
+        self.fetch.side_effect = [data]
+        result = links.check([self.pair], self.window, live=True)
+        self.assertEqual(result['checks'][self.key]['dois'], [['10.1234/abc'], []])
+        again = links.check([self.pair], self.window, result)
+        self.assertEqual(result['checks'], again['checks'])
+
     def test_receipts(self):
         checks = links.seed(Path(__file__).with_name("relations.json"))["checks"]
         self.assertEqual(len(checks), 861)

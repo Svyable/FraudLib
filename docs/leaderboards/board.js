@@ -30,6 +30,7 @@ function csv(name, fields, rows) {
 }
 const tests = {
   records: () => true,
+  different: r => r.identity === 'different',
   alternate: r => r.other.length > 0,
   gaps: r => r.bucket === 'partial',
   held: r => ['hold','missing'].includes(r.bucket),
@@ -64,7 +65,8 @@ function mark(r) {
 function start(summary, records) {
   const {stats, frames:[before, after], actions, history, source} = summary
   const label = (field, key) => field === 'bucket' ? actions[key][0] : key
-  const nextStep = r => r.other.length ?
+  const nextStep = r => r.identity === 'different' ?
+    'Resolve the DOI difference before comparing labels. Read both publisher records separately.' : r.other.length ?
     'Compare versions and read the notice to reconcile ' + r.other.join(', ') + ' with the catalog label ' + r.kind + '.' :
     r.source === 'efetch' && r.directions !== 3 ?
     'Check both publisher records and look for a replacement or differently indexed notice.' : actions[r.bucket][1]
@@ -85,7 +87,7 @@ function start(summary, records) {
     for (const k of ['day','records','tested','aligned','linked']) add(tr,'td',fmt(h[k]))
   }
   const prov = el('provenance')
-  prov.append('Catalog dated ' + source.asOf.slice(0,10) + ' · ')
+  prov.append(fmt(stats.doiChecks.different || 0) + ' rows have a DOI difference and ' + fmt(stats.doiChecks.missing || 0) + ' have incomplete DOI fields among the direct checks. Catalog dated ' + source.asOf.slice(0,10) + ' · ')
   link(prov, 'PubMed index through ' + after.date, 'https://github.com/Svyable/FraudLib/blob/' + after.sha + '/coverage.json')
   prov.append(' · ' + fmt(after.articles) + ' indexed articles. EFetch has returned both records for ' +
     fmt(summary.links.eligible - summary.links.pending) + ' of ' + fmt(summary.links.eligible) +
@@ -97,7 +99,7 @@ function start(summary, records) {
     const metric = el('metric').value
     for (const r of records) {
       const key = keys(r,by)
-      if (!groups.has(key)) groups.set(key, {key, records:0, gaps:0, held:0, changed:0, alternate:0, both:0, checked:0})
+      if (!groups.has(key)) groups.set(key, {key, records:0, gaps:0, held:0, changed:0, different:0, alternate:0, both:0, checked:0})
       const group = groups.get(key)
       for (const [name, test] of Object.entries(tests)) if (test(r)) group[name]++
     }
@@ -120,7 +122,7 @@ function start(summary, records) {
       bar.setAttribute('aria-label','Relative to the largest count')
       bar.max = ranks[0][metric]
       bar.value = g[metric]
-      add(b,'small', metric === 'records' ? fmt(g.gaps) + ' role gaps · ' + fmt(g.alternate) + ' other link types' :
+      add(b,'small', metric === 'records' ? fmt(g.gaps) + ' role gaps · ' + fmt(g.different) + ' DOI differences' :
         'of ' + fmt(g.records) + ' records in this group')
       b.onclick = () => {
         selection = g.key
@@ -144,6 +146,18 @@ function start(summary, records) {
     add(line,'span', r.kind + ' · ' + (r.date || 'Date uncertain'),'meta')
     add(item,'h3',r.journal || 'Unlabelled journal')
     add(item,'p',(r.reason ? r.reason + '. ' : '') + nextStep(r))
+    if (r.dois) {
+      add(item,'p', {same:'Both DOIs match',missing:'Incomplete DOI coverage',different:'DOI difference'}[r.identity],
+        r.identity === 'same' ? 'meta' : 'tag soft')
+      if (r.identity === 'different') {
+        for (const [i,ids] of r.dois.entries()) for (const id of ids) {
+          if (id !== (i ? r.noticeDoi : r.doi)) {
+            const field = add(item, 'p', i ? 'PubMed notice DOI · ' : 'PubMed article DOI · ', 'meta')
+            link(field, id, 'https://doi.org/' + id.split('/').map(encodeURIComponent).join('/'))
+          }
+        }
+      }
+    }
     if (r.other.length) add(item, 'p', r.other.map(t => t + ' ↔ ' + summary.reverse[t]).join(' · '), 'tag')
     add(item,'div',role(r.after) + ' · ' + evidence(r),'meta')
     const row = add(item,'div',undefined,'tags')
@@ -247,15 +261,15 @@ function start(summary, records) {
   let timer
   el('search').oninput = () => { clearTimeout(timer); timer = setTimeout(filter,180) }
   el('exportRanks').onclick = () => {
-    const cols = ['records','gaps','held','changed','both','alternate','checked']
+    const cols = ['records','gaps','held','changed','different','both','alternate','checked']
     csv('ranks-' + by,['rank',by,'ranked_by',...cols,'catalog','pubmed'],
       ranks.map((g,i) => [i+1,label(by,g.key),el('metric').value,...cols.map(k=>g[k]),source.revision,after.sha]))
   }
   el('export').onclick = () => csv('queue',
     ['rw','journal','publisher','notice_type','notice_date','article_doi','article_pmid','notice_doi','notice_pmid',
-     'task','reason','next_step','earlier_roles','current_roles','direction_check','other_relations','local_status','url','catalog','pubmed'],
+     'task','reason','next_step','earlier_roles','current_roles','direction_check','doi_check','pubmed_article_doi','pubmed_notice_doi','other_relations','local_status','url','catalog','pubmed'],
     found.map(r => [r.id,r.journal,r.publisher,r.kind,r.date,r.doi,r.article,r.noticeDoi,r.notice,
-      actions[r.bucket][0],r.reason,nextStep(r),role(r.before),role(r.after),evidence(r),r.other.join(' / '),mark(r),recordURL(r.id),
+      actions[r.bucket][0],r.reason,nextStep(r),role(r.before),role(r.after),evidence(r),r.identity,r.dois?.[0].join(' / '),r.dois?.[1].join(' / '),r.other.join(' / '),mark(r),recordURL(r.id),
       source.revision,after.sha]))
   const id = new URLSearchParams(location.search).get('id')
   if (/^[1-9]\d*$/.test(id)) el('search').value = 'RW ' + id

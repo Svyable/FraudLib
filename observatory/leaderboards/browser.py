@@ -32,6 +32,9 @@ def run():
             expect(page.locator('#stats')).to_contain_text(f"{summary['stats']['records']:,}")
             if os.environ.get('FRAUDLIB_PREVIEW'):
                 page.screenshot(path=f'../board-{width}.png')
+            page.select_option('#filter', 'different')
+            expect(page.locator('#count')).to_contain_text(f"{summary['stats']['doiChecks']['different']:,} records")
+            expect(page.locator('article').first).to_contain_text('Resolve the DOI difference')
             page.select_option('#filter', 'alternate')
             expect(page.locator('#count')).to_contain_text(f"{summary['stats']['alternate']:,} records")
             page.click('[data-by="journal"]')

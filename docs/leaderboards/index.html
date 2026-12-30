@@ -33,7 +33,7 @@
           <button data-by="bucket" aria-pressed="true">Task</button><button data-by="kind">Notice</button><button data-by="journal">Journal</button><button data-by="publisher">Publisher</button>
         </div>
         <div class="row"><label for="metric">Rank by</label>
-          <select id="metric"><option value="records">All records</option><option value="gaps">Role gaps</option><option value="held">Held or missing IDs</option><option value="alternate">Other link types</option><option value="both">Expected links</option><option value="changed">Role changes</option></select>
+          <select id="metric"><option value="records">All records</option><option value="gaps">Role gaps</option><option value="held">Held or missing IDs</option><option value="different">DOI differences</option><option value="alternate">Other link types</option><option value="both">Expected links</option><option value="changed">Role changes</option></select>
         </div>
         <div id="bars"></div>
         <div class="row pager"><button id="backRank">←</button><span id="rankLabel"></span><button id="moreRank">→</button></div>
@@ -44,7 +44,7 @@
         <div class="filters">
           <input type="search" id="search" aria-label="Search records" placeholder="DOI, PMID, RW number, journal or publisher">
           <select id="filter" aria-label="Filter queue">
-            <option value="all">All records</option><option value="gaps">Role gaps</option><option value="held">Held or missing IDs</option><option value="changed">Role changes</option><option value="alternate">Other link types</option><option value="both">Expected links</option><option value="checked">EFetch responses</option><option value="todo">Unchecked here</option><option value="follow">Follow up here</option><option value="done">Reviewed here</option>
+            <option value="all">All records</option><option value="gaps">Role gaps</option><option value="held">Held or missing IDs</option><option value="changed">Role changes</option><option value="different">DOI differences</option><option value="alternate">Other link types</option><option value="both">Expected links</option><option value="checked">EFetch responses</option><option value="todo">Unchecked here</option><option value="follow">Follow up here</option><option value="done">Reviewed here</option>
           </select>
         </div>
         <div class="row"><strong id="count" aria-live="polite"></strong><button id="reset" class="text">Clear filters</button></div>
@@ -63,8 +63,8 @@
   <section id="method" class="panel">
     <h2>How to read these numbers</h2>
     <p>One row represents one Crossref / Retraction Watch record. Multiple records may refer to the same publication. Held records, reinstatements and incomplete PMID pairs stay outside the role test.</p>
-    <p>A role gap means both records are indexed but at least one expected PubMed label is absent. A reciprocal link requires two exact, directed references for the same PMID pair and notice type. Other link types count records with a reciprocal pair under another relationship, such as an update. Read the notice to learn what changed.</p>
-    <p>Review changes first, then incomplete EFetch links and role or coverage gaps. Recent dated notices come first within each priority. Check the current publisher record before using any result.</p>
+    <p>A role gap means both records are indexed but at least one expected PubMed label is absent. A reciprocal link requires two exact, directed references for the same PMID pair and notice type. Other link types count records with a reciprocal pair under another relationship, such as an update. Compare identifiers before drawing conclusions. A PubMed relationship concerns the PMID pair and can refer to a different DOI.</p>
+    <p>Review changes first, then DOI differences, incomplete EFetch links and role or coverage gaps. Recent dated notices come first within each priority. Check the current publisher record before using any result.</p>
     <p id="provenance"></p>
     <p><a href="summary.json">Summary</a> · <a href="queue.gz">Full queue</a> · <a href="state.gz">Link receipts</a> · <a href="https://github.com/Svyable/FraudLib/tree/main/observatory/leaderboards">Reproduce the analysis</a> · <a href="../monitor.html">Watch updates</a></p>
     <p class="note">Crossref / Retraction Watch data from The Center For Scientific Integrity. PubMed data from the National Library of Medicine may be incomplete or out of date. No NLM, NIH or HHS endorsement is implied.</p>

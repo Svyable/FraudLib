@@ -23,6 +23,15 @@ def project(rows, before=None, after=None, held=None):
 
 
 class BoardTests(TestCase):
+    def test_doi_identity(self):
+        pair = ['10.1010/a'], ['10.1010/n']
+        self.assertEqual(build.identity('10.1010/A', '10.1010/n', pair), 'same')
+        self.assertEqual(build.identity('', '10.1010/n', pair), 'missing')
+        self.assertEqual(build.identity('', '10.1010/z', pair), 'different')
+        self.assertEqual(build.identity('10.1010/a', '10.1010/n', None), 'unchecked')
+        self.assertEqual(build.identity('10.1010/a', '10.1010/n', [[], []]), 'missing')
+        self.assertEqual(build.identity('10.1010/a', '10.1010/n', [pair[0], pair[1]+['10.1010/q']]), 'different')
+
     def test_partition_and_no_joins(self):
         rows = [row(1), row(2, kind='Reinstatement'), row(3, n=''),
                 row(4, n='3'), row(5, kind='Correction'), row(6, a='2'),

@@ -25,6 +25,7 @@ BATCHES = 4
 PAIRS = 60
 REFRESH_DAYS = 30
 PMID = re.compile(r"[1-9][0-9]{0,9}")
+DOI = re.compile(r"10\.\d{4,9}/\S{1,500}")
 DIGEST = re.compile(r"[0-9a-f]{64}")
 # Public window labels, then the exact NLM CommentsCorrections RefTypes.
 TYPES = {
@@ -61,19 +62,19 @@ def seed(path):
         if (len(ids) != len(batch['ids']) or len(ids) > 120 or
                 not all(PMID.fullmatch(p) for p in ids) or not DIGEST.fullmatch(batch['sha256'])):
             raise ValueError('Invalid PubMed request receipt')
-        for a, n, kind, left, right in batch['pairs']:
+        for a, n, kind, left, right, ad, nd in batch['pairs']:
             if a == n or {a, n} - ids or (set(left) | set(right)) - RELATIONS.keys():
                 raise ValueError('Unexpected directed relation')
             triple = a, n, kind
             refs = {a: {(t, n) for t in left}, n: {(t, a) for t in right}}
             rec = dict(source='efetch', date=data['date'], sha256=batch['sha256'],
-                       directions=_directions(refs, triple))
+                       directions=_directions(refs, triple), dois=[ad, nd])
             other = other_links(refs, triple)
             if other:
                 rec['other'] = other
             key = '/'.join(triple)
             old = checks.setdefault(key, rec)
-            if (old['directions'], old.get('other')) != (rec['directions'], other or None):
+            if any(old.get(k) != rec.get(k) for k in ('directions', 'other', 'dois')):
                 raise ValueError('Conflicting duplicate pair')
     return dict(schema=1, checks=checks)
 
@@ -116,7 +117,7 @@ def _fetch(ids):
     return raw
 
 
-def _project(raw, requested):
+def _project(raw, requested, dois=None):
     """Drop all occurrences of a duplicate PMID, even if they agree."""
     if b"<!ENTITY" in raw or b"\0" in raw:
         raise ValueError("Unexpected XML declarations")
@@ -135,8 +136,14 @@ def _project(raw, requested):
         pmid = ids[0].text
         if pmid in seen:
             refs.pop(pmid, None)
+            if dois is not None:
+                dois.pop(pmid, None)
         else:
             seen.add(pmid)
+            if dois is not None:
+                values = {node.text.strip().lower() for node in paper.findall(
+                    'PubmedData/ArticleIdList/ArticleId[@IdType="doi"]') if node.text}
+                dois[pmid] = sorted(d for d in values if DOI.fullmatch(d))
             refs[pmid] = {(x.get("RefType"), x.findtext("PMID")) for x in
                           paper.findall("MedlineCitation/CommentsCorrectionsList/CommentsCorrections")}
         paper.clear()
@@ -166,6 +173,13 @@ def _restore(previous, keys, today):
                 or not _valid_date(row["date"], today)):
             raise ValueError("Invalid EFetch receipt")
         checks[key] = {k: row[k] for k in ("source", "directions", "sha256", "date")}
+        if "dois" in row:
+            pair = row["dois"]
+            if (not isinstance(pair, list) or len(pair) != 2 or
+                    not all(isinstance(ids, list) and ids == sorted(set(ids)) and
+                            all(DOI.fullmatch(d) and d == d.lower() for d in ids) for ids in pair)):
+                raise ValueError("Invalid DOI projection")
+            checks[key]["dois"] = pair
         if row.get("other"):
             other = row["other"]
             if (not isinstance(other, list) or other != sorted(set(other))
@@ -223,7 +237,8 @@ def check(triples, window_path, previous=None, live=False, batches=BATCHES):
         retries.update(dict.fromkeys(batch, today))
         try:
             raw = _fetch(ids)
-            found = _project(raw, set(ids))
+            dois = {}
+            found = _project(raw, set(ids), dois)
         except (OSError, HTTPException, ValueError, ET.ParseError, LookupError):
             continue
         digest = sha256(raw).hexdigest()
@@ -231,6 +246,7 @@ def check(triples, window_path, previous=None, live=False, batches=BATCHES):
             article, notice, _ = keys[key]
             if article in found and notice in found:
                 checks[key] = dict(source="efetch", sha256=digest, date=today,
+                                   dois=[dois[article], dois[notice]],
                                    directions=_directions(found, keys[key]))
                 other = other_links(found, keys[key])
                 if other:

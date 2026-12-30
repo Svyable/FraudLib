@@ -15,7 +15,11 @@ def replay(data):
     for batch in data['batches']:
         raw = _fetch(batch['ids'])
         root = ElementTree.fromstring(raw)
-        refs = {}
+        dois = {paper.findtext('MedlineCitation/PMID'): sorted({
+            e.text.lower().strip() for e in paper.findall(
+                './PubmedData/ArticleIdList/ArticleId[@IdType="doi"]') if e.text})
+                for paper in root.findall('PubmedArticle')}
+        refs = {
         for citation in root.findall('./PubmedArticle/MedlineCitation'):
             pmid = citation.findtext('PMID')
             if pmid in refs or pmid not in batch['ids']:
@@ -23,13 +27,13 @@ def replay(data):
             refs[pmid] = [(node.findtext('PMID'), node.get('RefType'))
                           for node in citation.findall('./CommentsCorrectionsList/CommentsCorrections')]
         tally['identical XML batches'] += int(sha256(raw).hexdigest() == batch['sha256'])
-        for a, n, kind, left, right in batch['pairs']:
+        for a, n, kind, left, right, ad, nd in batch['pairs']:
             if a not in refs or n not in refs:
                 tally['unavailable'] += 1
                 continue
             actual = [sorted({ref for target, ref in refs[p] if target == q})
                       for p, q in [(a, n), (n, a)]]
-            if actual != [left, right]:
+            if actual != [left, right] or [dois[a], dois[n]] != [ad, nd]:
                 print('Recheck', a, n, kind)
                 tally['changed'] += 1
             else:
