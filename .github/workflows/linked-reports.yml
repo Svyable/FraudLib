@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  inventory:
+  proof:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -14,10 +14,13 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - run: |
-          python3 -m pip install requests
-          python3 -u evidence/linked-reports/index.py
-      - uses: actions/upload-artifact@v4
+      - uses: leanprover/lean-action@v1
         with:
-          name: metadata
-          path: metadata.json
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: |
+          python3 evidence/linked-reports/build.py
+          git diff --exit-code -- docs/reports/plan.json evidence/linked-reports/Snapshot.lean
+          bash evidence/linked-reports/verify.sh
