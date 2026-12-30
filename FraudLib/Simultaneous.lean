@@ -116,7 +116,7 @@ theorem placed_prefix (r t m : Nat) (hm : m ≤ r) :
   induction m with
   | zero => simp [total]
   | succ m ih =>
-    rw [total, ih (by omega), Nat.succ_mul, level, if_pos (by omega)]
+    rw [total, ih (by omega), Nat.succ_mul, level, ite_eq_left (by omega)]
     split <;> omega
 
 theorem placed (r t N : Nat) (hr : 0 < r) (hn : r ≤ N) :
@@ -129,7 +129,7 @@ theorem placed (r t N : Nat) (hr : 0 < r) (hn : r ≤ N) :
       rw [placed_prefix _ _ _ (Nat.le_refl _), Nat.min_eq_right
         (Nat.le_of_lt (Nat.mod_lt _ hr)), Nat.add_comm, Nat.mod_add_div]
     · have h : r ≤ n := by omega
-      rw [total, ih h, level, if_neg (by omega), Nat.add_zero]
+      rw [total, ih h, level, ite_eq_right (by omega), Nat.add_zero]
 
 /-- Column difference of two consecutive placements. -/
 def column (r t d i : Nat) := level r (t + d) i - level r t i
@@ -184,7 +184,7 @@ theorem possible_iff (N k r : Nat) (bs : List Nat) :
     have hr : 0 < r := by omega
     refine ⟨hn, _, construct N r bs hr hn, ?_⟩
     intro i hi
-    rw [level, if_pos hi]
+    rw [level, ite_eq_left hi]
     have hd : k ≤ capacity r bs / r := (Nat.le_div_iff_mul_le hr).mpr
       (by rw [Nat.mul_comm]; exact h)
     omega

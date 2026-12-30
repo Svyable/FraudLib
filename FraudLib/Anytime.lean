@@ -89,12 +89,12 @@ theorem covered_stops (p : Rule α) (c : α → Nat) (t : Nat) (s : Tree α)
   induction s with
   | leaf x n =>
     by_cases h : p x n = true
-    · simpa only [firstHit, stopped, if_pos h] using cover x n h
+    · simpa only [firstHit, stopped, ite_eq_left h] using cover x n h
     · simp [firstHit, stopped, h]
   | fork x l r ihl ihr =>
     by_cases h : p x (mass l + mass r) = true
-    · simpa only [firstHit, stopped, if_pos h] using cover x _ h
-    · simpa only [firstHit, stopped, if_neg h, Nat.add_mul] using Nat.add_le_add ihl ihr
+    · simpa only [firstHit, stopped, ite_eq_left h] using cover x _ h
+    · simpa only [firstHit, stopped, ite_eq_right h, Nat.add_mul] using Nat.add_le_add ihl ihr
 
 def reaches (c : α → Nat) (t : Nat) : Rule α :=
   fun x n => decide (n * t ≤ c x)
@@ -129,8 +129,10 @@ theorem crossing_possible_iff (n b t k : Nat) :
     · simp [Valid, root]
     · simp only [firstHit, mass]
       have hit : reaches id t (k * t) k = true := by simp [reaches]
-      rw [if_pos hit]
-      split <;> omega
+      rw [ite_eq_left hit]
+      by_cases h : reaches id t (k * t) (k + (n - k)) = true
+      · rw [ite_eq_left h]; omega
+      · rw [ite_eq_right h]; omega
 
 theorem crossing_attained (n b : Nat) {t : Nat} (ht : 0 < t) :
     ∃ s : Tree Nat, mass s = n ∧ Valid id s ∧ root s ≤ b ∧

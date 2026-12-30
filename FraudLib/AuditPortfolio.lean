@@ -141,8 +141,8 @@ def row (cap : Nat) : List Audit → Vector Plan (cap + 1)
   | a :: xs =>
     let prev := row cap xs
     Vector.ofFn fun i =>
-      step a i.val prev[i.val]'(i.isLt)
-        prev[i.val - a.cost]'(Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.isLt)
+      step a i.val (getElem prev i.val i.isLt)
+        (getElem prev (i.val - a.cost) (Nat.lt_of_le_of_lt (Nat.sub_le _ _) i.isLt))
 
 theorem row_optimal (cap : Nat) (xs : List Audit) (b : Nat) (hb : b < cap + 1) :
     Optimal xs b (row cap xs)[b] := by
@@ -191,9 +191,12 @@ theorem density_counterexample :
     spend [⟨4, 7⟩, ⟨5, 8⟩] ≤ 10 ∧ spend [⟨4, 7⟩, ⟨5, 8⟩, ⟨5, 8⟩] > 10 ∧
     value [⟨4, 7⟩, ⟨5, 8⟩] = 15 ∧
     allocate [⟨4, 7⟩, ⟨5, 8⟩, ⟨5, 8⟩] 10 = ⟨16, [⟨5, 8⟩, ⟨5, 8⟩]⟩ := by
+  simp only [allocate, row, Vector.getElem_ofFn]
   decide +kernel
 
 theorem free_item_once :
-    allocate [⟨0, 3⟩, ⟨1, 5⟩] 0 = ⟨3, [⟨0, 3⟩]⟩ := by decide +kernel
+    allocate [⟨0, 3⟩, ⟨1, 5⟩] 0 = ⟨3, [⟨0, 3⟩]⟩ := by
+  simp only [allocate, row, Vector.getElem_ofFn]
+  decide +kernel
 
 end FraudLib.AuditPortfolio
