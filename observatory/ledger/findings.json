@@ -6,6 +6,7 @@
  "basis": "Papers are listed by DOI, never by author. FL-C numbers refer to the case register in pull request 18.",
  "decisions": {
   "keep": "Keep as an open question",
+  "count": "Keep as a count, no paper named",
   "cleared": "Keep as explained",
   "documented": "Keep as a public record",
   "merge": "Keep once, fold the copies",
@@ -854,7 +855,7 @@
    "explanation": "Rounding, medians in a mean field and different populations.",
    "replay": "passed",
    "confirmed": "none",
-   "decision": "keep",
+   "decision": "count",
    "why": "Report the count with its tolerance every time. No trial is named.",
    "alsoOn": [
     "observatory.html"
@@ -870,7 +871,7 @@
    "explanation": "Rounding, standard errors in a deviation field.",
    "replay": "passed",
    "confirmed": "none",
-   "decision": "keep",
+   "decision": "count",
    "why": "No table is named.",
    "alsoOn": [
     "index.html"
@@ -886,7 +887,7 @@
    "explanation": "A screen finds candidates only.",
    "replay": "passed",
    "confirmed": "none",
-   "decision": "keep",
+   "decision": "count",
    "why": "A coverage count."
   },
   {
@@ -899,7 +900,7 @@
    "explanation": "Country rates depend on field, year and how thoroughly papers are checked.",
    "replay": "passed",
    "confirmed": "none",
-   "decision": "keep",
+   "decision": "count",
    "why": "The clearest reason on the site not to rank countries by retraction rate.",
    "alsoOn": [
     "record.html",
