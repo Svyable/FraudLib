@@ -180,6 +180,27 @@ function build() {
   }
   const profiles=require('../../docs/accountability.js').monitor({registry,catalog,dates:load('accountability.json')})
   for(const x of profiles) for(const r of x.records) if(r.text) add(x.key,r.id,r.label,r.url,'https://ror.org/'+x.key)
+  const refs=load('grant-references.gz')
+  if(refs.revision!==catalog.revision) throw Error('mixed publication releases')
+  const processed=refs.batches.reduce((n,b)=>n+b.ids.length,0)
+  meta.pubmed={checked:refs.checked,retained:false,processed,eligible:refs.eligible}
+  if(refs.failures) warnings.push('Some grant reference requests failed. Prior references retained where available.')
+  if(processed<refs.eligible) warnings.push('Grant reference sample · '+processed+' of '+refs.eligible+' eligible articles screened.')
+  const checkedIds=new Set(refs.batches.flatMap(b=>b.ids))
+  for(const b of refs.batches) for(const r of b.rows) {
+    for(const key of r.places) {
+      if(!known.has(key)) throw Error('unknown grant article ROR')
+      add(key,'Grant references · PMID '+r.pmid+' · RW '+r.rw,
+        r.kind+' · '+(r.date||'unknown date')+' · Funding listed on the article · '+
+        r.grants.map(([,agency,code])=>agency+' '+code).join(' / '),pub(r.pmid),pub(r.noticePMID))
+    }
+  }
+  if(prev && processed<refs.eligible){
+    for(const r of prev.records){
+      const id=/^Grant references · PMID (\d+) · RW /.exec(r.id)
+      if(id && !checkedIds.has(id[1]) && known.has(r.key)) add(r.key,r.id,r.label,r.url,r.source)
+    }
+  }
   const awards=require('../../docs/exposure.js').rows(db)
   for(const x of awards){
     if(held.has(String(x.eventId))||x.tier==='conflict') continue

@@ -88,7 +88,13 @@ def main():
             print('Previous public award references unavailable or new selection')
     todo = sorted(range(len(chunks)),key=lambda i:saved[i]['checked'] if i in saved else '')
     failures=0
-    for i in todo[:24]:
+    # Backfill the entire eligible register at launch. Reserve time for the remaining Pages checks.
+    launch = os.getenv('GITHUB_REF') == 'refs/heads/main' and os.getenv('GITHUB_EVENT_NAME') == 'push'
+    start = time.monotonic()
+    for i in todo[:len(todo) if launch else 24]:
+        if time.monotonic()-start > 480:
+            print('Backfill will resume with the next release')
+            break
         if i in saved and (today-dt.date.fromisoformat(saved[i]['checked'])).days < 30:
             break
         time.sleep(.45)

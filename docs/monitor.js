@@ -170,7 +170,7 @@ function detail(){
   }
   if(rows.length){
     add(p,'h3','Current evidence')
-    add(p,'p',fund?'These grant–article links do not measure loss. Read the notice and verify the award acknowledgement.':'Article and notice labels count separately. Read both sources to confirm the document and the listed affiliation.')
+    add(p,'p',fund?'These grant–article links do not measure loss. Read the notice and verify the award acknowledgement.':'Article and notice labels count separately. Grant references concern the paper. They do not identify a recipient institution. Verify the listed affiliation in the ROR profile.')
     evidence(p,rows,'record')
   }
 }
@@ -183,6 +183,7 @@ function update(){
   s.replaceChildren()
   add(s,'h3','Source checks')
   for(const [feed,m] of Object.entries(db.meta)) add(s,'p',feed.toUpperCase()+' · '+m.checked+(m.retained?' · retained':''))
+  if(db.meta.pubmed) add(s,'p','Grant references · '+fmt(db.meta.pubmed.processed)+' of '+fmt(db.meta.pubmed.eligible)+' eligible PMIDs screened')
   add(s,'p','PubMed · '+db.rolesAt.date+' · OpenAlex sample · '+db.fixed+' · ROR v'+db.registry)
   for(const w of db.warnings) add(s,'p',w)
 }
