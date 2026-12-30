@@ -1,0 +1,26 @@
+name: Measurement audit
+on:
+  push:
+    branches: [main]
+    paths: ['evidence/measurement/**', 'docs/measurement/**', '.github/workflows/measurement.yml']
+  pull_request:
+    paths: ['evidence/measurement/**', 'docs/measurement/**', '.github/workflows/measurement.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: bash evidence/measurement/verify.sh
