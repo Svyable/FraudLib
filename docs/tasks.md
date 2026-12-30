@@ -1,6 +1,8 @@
 # FraudLib • task board
 
-F004 compatibility and minimum L1 discrepancy have [focused Lean verification](https://github.com/Svyable/FraudLib/actions/runs/52405772777). Weighted and minimax caps remain proposed. F001 and F002 have exact focused Lean verification at [d7a9979e](https://github.com/Svyable/FraudLib/actions/runs/52402672938); other research tasks are proposed. Each requires exact scope, independent replay, an attaining example and a broken-assumption control. Start small, prefer existing upstream APIs, and avoid duplicate work.
+[F007, F008 and F012](../CALIBRATION.md) include exact integer bounds, attaining examples and model limits. Their verification status follows the proof workflow for the revision in use.
+
+F004 compatibility and minimum L1 discrepancy have [focused Lean verification](https://github.com/Svyable/FraudLib/actions/runs/52405772777). See the [weighted and minimax results](../F004-BUDGET-VERIFICATION.md). F001 and F002 have exact focused Lean verification at [d7a9979e](https://github.com/Svyable/FraudLib/actions/runs/52402672938). Unlisted results require separate verification. Each requires exact scope, independent replay, an attaining example and a broken-assumption control. Start small, prefer existing upstream APIs, and avoid duplicate work.
 
 | ID | Task | Exact deliverable |
 |---|---|---|

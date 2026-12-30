@@ -5,3 +5,8 @@ import FraudLib.CrossTableDistance
 import FraudLib.CrossTableBudget
 import FraudLib.ExactDiscrepancy
 import FraudLib.CrossTableCertificate
+import FraudLib.Anytime
+import FraudLib.PredictiveValue
+import FraudLib.AuditPortfolio
+import FraudLib.Simultaneous
+import FraudLib.Voting
