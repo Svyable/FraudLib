@@ -1,0 +1,109 @@
+{
+  "measurement": {
+    "breakdown": {
+      "body": {
+        "after_acceptance": 1,
+        "before_receipt": 6,
+        "during_review": 3,
+        "earlier_other": 1,
+        "later": 9
+      },
+      "table": {
+        "before_receipt": 1
+      }
+    },
+    "dates": {
+      "after_acceptance": 1,
+      "before_receipt": 7,
+      "during_review": 3,
+      "earlier_other": 1,
+      "later": 9
+    },
+    "frame_sha256": [
+      "705ed3fd746bd8859dc50f3ce5993e06916f80374c4861e611c560d316708d6c"
+    ],
+    "locations": {
+      "body": 20,
+      "table": 1
+    },
+    "matches_sha256": "17233f2f8be9854de4eb25b7163e377e9f310201a183c228abc30da082a51717",
+    "totals": {
+      "ambiguous": 145,
+      "articles": 999,
+      "dual": 13,
+      "local_cue": 0,
+      "matched": 21,
+      "no_id": 15947,
+      "other_status": 2,
+      "pairs": 21,
+      "papers": 19,
+      "references": 62112,
+      "targets": 20,
+      "unmatched": 45997
+    }
+  },
+  "query": "OPEN_ACCESS:Y AND HAS_FT:Y AND PUB_TYPE:\"Meta-Analysis\" AND TITLE:\"randomized\" AND FIRST_PDATE:[2020-01-01 TO 2025-12-31]",
+  "records": 75037,
+  "retractions": 69536,
+  "synthesis": {
+    "breakdown": {
+      "body": {
+        "after_acceptance": 2,
+        "before_receipt": 50,
+        "during_review": 8,
+        "earlier_other": 2,
+        "later": 56
+      },
+      "table": {
+        "before_receipt": 18,
+        "during_review": 3,
+        "earlier_other": 1,
+        "later": 18,
+        "unknown": 6
+      },
+      "unlinked": {
+        "before_receipt": 6,
+        "during_review": 4,
+        "earlier_other": 1,
+        "later": 11
+      }
+    },
+    "dates": {
+      "after_acceptance": 2,
+      "before_receipt": 74,
+      "during_review": 15,
+      "earlier_other": 4,
+      "later": 85,
+      "unknown": 6
+    },
+    "frame_sha256": [
+      "e2f76fc0b92ddcd9b8855c834394cd27409c52f8e2a79d122c2d13c978682245",
+      "60f421ae6fa1a94c6ed761efbbd8adc676ca5c10bb0a7fff2be400c112050aed",
+      "17ea552d6e646045167bb3fe638659d292cc7e8de1695d068b7f5538a96ea061"
+    ],
+    "locations": {
+      "body": 118,
+      "table": 46,
+      "unlinked": 22
+    },
+    "matches_sha256": "39e78786ccb887105c821ca4b16851e41ce7e7fe1dd2d98d5e453950f452863d",
+    "totals": {
+      "ambiguous": 166,
+      "articles": 3049,
+      "dual": 181,
+      "local_cue": 12,
+      "matched": 186,
+      "missing": 2,
+      "no_id": 13932,
+      "notice": 6,
+      "other_status": 51,
+      "pairs": 186,
+      "papers": 158,
+      "references": 157774,
+      "targets": 151,
+      "unmatched": 143433
+    }
+  },
+  "watch": "https://gitlab.com/crossref/retraction-watch-data/-/raw/c29e8d8790038536954bad885ab7a6227262c24c/retraction_watch.csv",
+  "watch_sha256": "ee0e2ede128c088fe07fe89652c5f28c4fd4b0135d2a8c52161e3c304c967916"
+}
