@@ -92,6 +92,9 @@ jobs:
           for feed in cihr ukri nhmrc snsf eu kaken; do
             python3 -B -m unittest discover -s "observatory/ingest/$feed"
           done
+      - name: Verify identity, accountability and award evidence
+        run: |
+          bash observatory/monitor/verify.sh
       - name: Restore deployed data and refresh daily or on dispatch
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
@@ -100,6 +103,8 @@ jobs:
             args+=(--refresh)
           fi
           python3 -B observatory/ingest/daily.py "${args[@]}"
+      - name: Build institutional subscriptions after the funding refresh
+        run: node observatory/monitor/build.cjs
       - name: Archive the projected snapshot and source receipts
         if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
