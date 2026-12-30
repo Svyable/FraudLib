@@ -32,7 +32,7 @@ PAGES = {
     'methods': ('Methods', 'Methods and limitations',
                 'What FraudLib proves, what it counts, how named papers are compared, and what none of it can show.'),
     'claims': ('Claims', 'Claims you can cite',
-               'Every theorem and headline figure, with its assumptions, its limits and a permanent ID.'),
+               'The main theorems and headline figures, with their assumptions, their limits and permanent IDs.'),
     'corrections': ('Corrections', 'Corrections and replies',
                     'How to report an error or reply as an author, the status of every paper examined, and a dated log of changes.'),
     'cite': ('Cite', 'Cite FraudLib and its data',

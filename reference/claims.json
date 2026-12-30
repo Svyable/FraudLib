@@ -201,6 +201,97 @@
       "falsifier": "Three answers from 0 to 5 cannot give 1.1 under any such rule.",
       "limit": "Cutting digits off instead of rounding is not covered. Neither are weights, missing answers or averaged items.",
       "credit": "The question is the GRIM test of Brown and Heathers (2017). Allowing both ends of the rounding interval is a standard precaution."
+    },
+    {
+      "id": "FL-T13",
+      "name": "How common a problem must be before a flag is usually right",
+      "revision": "2f16423dd329f00bb4f9debce7baf3232907cd04",
+      "says": "Given how often a check flags problem cases and clean cases, there is an exact smallest prevalence at which flags reach a chosen precision. When the inputs are only known within ranges, three cases decide whether the target holds throughout.",
+      "assumes": "Whole-number rates on a common scale. The smallest prevalence is stated for positive rates. The rates and the prevalence are inputs, not estimates.",
+      "file": "FraudLib/PredictiveValue.lean",
+      "declarations": [
+        "cutoff_iff",
+        "minimum",
+        "box_iff",
+        "no_skill",
+        "rare_target"
+      ],
+      "example": "A check with 99 percent sensitivity and specificity reaches 50 percent precision once 10 in 1,000 cases have the problem.",
+      "falsifier": "At 1 in 1,000 the same check is right in only 99 of 1,098 flags.",
+      "limit": "It cannot say what the rates or the prevalence are in real literature, or why a flagged case differs.",
+      "credit": "Bayes’ rule, in exact whole-number form."
+    },
+    {
+      "id": "FL-T14",
+      "name": "Best use of a fixed review budget",
+      "revision": "2f16423dd329f00bb4f9debce7baf3232907cd04",
+      "says": "A review has value exactly when its result would change the preferred action. For a list of possible reviews with costs and gains, the program returns a set within budget whose total gain no other set can beat.",
+      "assumes": "Whole-number costs, gains that add up on one scale, and reviews that cannot be split.",
+      "file": "FraudLib/AuditPortfolio.lean",
+      "declarations": [
+        "benefit_pos_iff",
+        "allocate_optimal",
+        "target_iff",
+        "density_counterexample"
+      ],
+      "example": "With costs and gains (4, 7), (5, 8), (5, 8) and a budget of 10, the best total is 16.",
+      "falsifier": "Picking by gain per unit of cost gives 15 in the same example.",
+      "limit": "It does not cover reviews that inform one another, or a choice made after seeing earlier results.",
+      "credit": "The 0–1 knapsack problem, solved by Bellman’s dynamic programming."
+    },
+    {
+      "id": "FL-T15",
+      "name": "False alarms when a check is repeated",
+      "revision": "2f16423dd329f00bb4f9debce7baf3232907cd04",
+      "says": "If a score can never grow on average while nothing is wrong, the chance that it ever reaches a threshold is at most its starting value divided by the threshold, however often someone looks. On a whole-number scale the bound, rounded down, is attained.",
+      "assumes": "A finite tree of possible histories with whole-number weights, and a score that meets the budget condition at every step.",
+      "file": "FraudLib/Anytime.lean",
+      "declarations": [
+        "ville",
+        "crossing_bound",
+        "crossing_possible_iff",
+        "crossing_attained",
+        "repeated_looks_control"
+      ],
+      "example": "A single split of the starting value into all or nothing reaches the bound.",
+      "falsifier": "Drop the budget condition, and two separate looks with a 1 in 20 chance each alert in 2 of 20 cases.",
+      "limit": "An ordinary similarity score or p-value does not meet the condition by itself.",
+      "credit": "A finite whole-number case of Ville’s inequality."
+    },
+    {
+      "id": "FL-T16",
+      "name": "Largest number of cases that several checks can flag together",
+      "revision": "2f16423dd329f00bb4f9debce7baf3232907cd04",
+      "says": "When each check may wrongly flag at most a set number of cases, this is the exact largest number of cases that at least k checks can flag at once, whatever the dependence between them.",
+      "assumes": "Equally weighted cases, and a cap for each check. Nothing is assumed about independence.",
+      "file": "FraudLib/Simultaneous.lean",
+      "declarations": [
+        "possible_iff",
+        "maximum_iff",
+        "construct",
+        "two_of_three"
+      ],
+      "example": "With 1,000 cases and caps of 100, 3 and 2, two checks can agree on 5 cases.",
+      "falsifier": "Six cases would need 12 flags, and only 11 are available.",
+      "limit": "The caps are inputs. Known links between the checks can make the true number smaller.",
+      "credit": "A counting bound of the k-out-of-n kind, with a round-robin construction that attains it."
+    },
+    {
+      "id": "FL-T17",
+      "name": "Precision of a vote among several checks",
+      "revision": "2f16423dd329f00bb4f9debce7baf3232907cd04",
+      "says": "For a rule that flags a case when at least k checks agree, every combination of missed and false flags within the exact limits can occur. Three cases then decide whether a precision target always holds.",
+      "assumes": "Separate caps on false flags and on misses, and separately chosen patterns of agreement for problem cases and clean cases.",
+      "file": "FraudLib/Voting.lean",
+      "declarations": [
+        "rectangle",
+        "robust_iff",
+        "voting_control"
+      ],
+      "example": "With false-flag caps of 100, 3 and 2, miss caps of 20, 30 and 40 and a prevalence of 1 in 1,000, two votes guarantee 16 percent precision.",
+      "falsifier": "A 17 percent target fails in the same example.",
+      "limit": "It is a worst case for the stated caps, not an estimate for any real set of checks.",
+      "credit": "Combines FL-T13 and FL-T16."
     }
   ],
   "figures": [
