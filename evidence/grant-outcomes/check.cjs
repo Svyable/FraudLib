@@ -6,7 +6,7 @@ const html = require('node:fs').readFileSync('docs/grant-outcomes.html','utf8')
 const rows = data.papers
 assert.equal(rows.length,14)
 assert.equal(new Set(rows.map(p=>p.pmid)).size,14)
-assert.equal(rows.filter(p=>p.notice).length,5)
+assert.equal(rows.filter(p=>p.notice).length,6)
 assert.equal(rows.filter(p=>p.type==='Retraction').length,1)
 assert.equal(rows.find(p=>p.pmid==='31427721').type,'Name only')
 assert.equal(data.criminal.reduce((s,x)=>s+x.orderedRestitutionCents,0),29437902)

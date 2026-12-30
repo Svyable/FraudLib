@@ -30,7 +30,10 @@
       "pdfPage": 17,
       "notice": null,
       "type": "Unverified",
-      "scope": "No disposition established by this review"
+      "scope": "No disposition established by this review",
+      "selectedPubMedCores": [
+        "P01CA155258"
+      ]
     },
     {
       "pmid": "37890146",
@@ -38,7 +41,13 @@
       "pdfPage": 17,
       "notice": null,
       "type": "Unverified",
-      "scope": "No disposition established by this review"
+      "scope": "No disposition established by this review",
+      "selectedPubMedCores": [
+        "P01CA155258",
+        "R01CA050947",
+        "R01CA207237",
+        "P50CA100707"
+      ]
     },
     {
       "pmid": "36780189",
@@ -60,9 +69,9 @@
       "pmid": "32898244",
       "topic": "potency of AMG 701",
       "pdfPage": 18,
-      "notice": null,
-      "type": "Unverified",
-      "scope": "No disposition established by this review"
+      "notice": "33227124",
+      "type": "Color key",
+      "scope": "Figure 3 corrected to show AMG 701 in red and control in blue."
     },
     {
       "pmid": "32060401",
