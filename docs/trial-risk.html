@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trial risk tables · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1020px;padding:3vw 5vw 7vw;font:17px/1.56 system-ui;color:#173034;background:#faf9f4}a{color:#006966;text-underline-offset:4px}h1,h2{font-family:Georgia,serif;line-height:1.09;font-weight:500}h1{font-size:clamp(38px,6vw,70px);margin:30px 0 15px}h2{font-size:32px}h3{font-size:19px}section,article{border-top:1px solid #aabdb8;margin-top:32px;padding-top:14px}small,b,nav{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.05em}nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:16px;background:#153b3c;color:white;padding:22px;margin:26px 0}.stats strong{display:block;font:34px Georgia;color:#acf2cf}svg{display:block;width:100%;max-width:640px;margin:auto}input,select{font:inherit;padding:9px;border:1px solid #52726c;max-width:100%;background:white;color:inherit}summary{cursor:pointer;color:#006966}li{padding:6px 0}#hits div{padding:12px 0;border-bottom:1px solid #ced9d4;overflow-wrap:anywhere}code{display:block;white-space:normal;overflow-wrap:anywhere;color:#425c5e}p{max-width:77ch}.tag{color:#924124}footer{margin-top:40px}
+</style>
+<nav><a href="./">← FraudLib board</a><a href="trial-risk.csv">Trial roster ↓</a><a href="trial-figures.json">OCR data ↓</a><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/trial-risk">Methods ↗</a></nav>
+<h1>Does the interval cross zero?</h1>
+<p>Two records of the same prostate cancer trial agree on a five-point difference. Only one interval includes zero. Reconstructing the comparison from the registry’s arm sizes and percentages supports the published interval.</p>
+<article><b class="tag">01 / REPRODUCED REPORTING DIFFERENCE</b>
+<h2>RTOG 0831 · Primary endpoint</h2>
+<p>At weeks 28–30 after starting radiation, the trial compared maintenance of spontaneous erectile function with tadalafil versus placebo. Each line shows a 95% confidence interval in percentage points.</p>
+<svg viewBox="0 0 450 176" role="img" aria-label="Registry 1 to 9, publication minus 9 to 19, reconstruction minus 9.24 to 19.20 percentage points.">
+<path d="M205 10V143" stroke="#627675" stroke-dasharray="4 3"/><g fill="#173034" font-size="13"><text x="3" y="33">Registry</text><text x="3" y="78">Paper</text><text x="3" y="123">Rebuilt</text><text x="97" y="161">−10</text><text x="201" y="161">0</text><text x="298" y="161">10</text><text x="398" y="161">20</text></g>
+<g stroke-width="5" stroke-linecap="round"><path d="M215 28H295" stroke="#ad522c"/><path d="M115 73H395M112.6 118H397" stroke="#008177"/></g><g fill="#173034"><circle cx="255" cy="28" r="6"/><circle cx="255" cy="73" r="6"/><circle cx="254.8" cy="118" r="6"/></g></svg>
+<p><strong>Registry +1 to +9 · Paper −9 to +19 · Rebuilt −9.24 to +19.20.</strong> Using the registry interval alone could turn a nonsignificant result into an apparent benefit. Both sources give p = .49. The published conclusion stands.</p>
+<details><summary>Reproduce the calculation</summary><p>Assume ordinary nearest-percent rounding of the two unadjusted rates. Only 63/80 and 45/61 round to 79% and 74% respectively. These numerators are inferred. The difference is 4.98 points. Use independent binomial variances for the Wald interval and a pooled Pearson test without continuity correction for p ≈ .489. No individual records were used.</p></details>
+<p><a href="https://clinicaltrials.gov/study/NCT00931528?tab=results">NCT00931528</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4669050/">JAMA report</a></p></article>
+<article><b class="tag">02 / SURVIVAL · SOURCE REVIEW</b><h2>Was the test threshold entered as the result?</h2>
+<p>In a whole-brain radiotherapy trial, the registry gives p = .025 for secondary overall survival. Its analysis description also says one-sided α = .025. A published review lists p = .28 for the same hazard ratio of 1.06 and interval of 0.86–1.31.</p>
+<p>The smaller one-sided normal tail implied by the rounded log-hazard interval is about .294. This diagnostic cannot recover the stratified log-rank test. A threshold transcription is plausible. Confirm the original output before changing any inference. The primary cognitive endpoint is separate.</p>
+<p><a href="https://clinicaltrials.gov/study/NCT00566852?tab=results">NCT00566852</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/23956241/">Trial report</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11701468/#T7">Review, table 7</a></p></article>
+<article><b class="tag">03 / INTERVAL SIGN · SOURCE REVIEW</b><h2>A possible missing plus sign</h2>
+<p>For the immediate post-treatment ln IL-6 comparison in breast cancer survivors, the registry gives −0.079 with SE 0.062 and p = .20. Its 95% interval ends at −0.042. A symmetric normal check gives −0.201 to <strong>+0.043</strong>. The model used a degrees-of-freedom adjustment. Request the fitted contrast before interpreting the sign. The later visit is a separate comparison.</p>
+<p><a href="https://clinicaltrials.gov/study/NCT00486525?tab=results">NCT00486525</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24470004/">Trial report</a></p></article>
+<section><b>FUNDING / UNIQUE APPLICATIONS</b>
+<h2>Two papers share two NIH award records</h2>
+<p>NIH RePORTER links both RTOG publications above to the same American College of Radiology applications. Each appears once here. The IL-6 paper links to a separate Ohio State application. These are selected administrative links. Award amounts do not measure trial costs, losses or misconduct.</p>
+<ul><li><a href="https://reporter.nih.gov/project-details/8602887">3U10CA021661-36S2</a> · FY 2013 · $37,538</li><li><a href="https://reporter.nih.gov/project-details/8508189">5U10CA037422-26</a> · FY 2013 · $2,811,894</li><li><a href="https://reporter.nih.gov/project-details/8396629">3R01CA126857-06S1</a> · FY 2012 · $47,225</li></ul></section>
+<section><b>SCREEN / 29 DEC 2026 · MEXICO CITY</b>
+<h2>What the screen covered</h2>
+<div class="stats"><div><strong>4,465</strong>distinct trials</div><div><strong>3,201</strong>NIH IDs listed</div><div><strong>16,258</strong>partitions checked</div><div><strong>88</strong>figure leads</div></div>
+<p>ClinicalTrials.gov cancer condition search, interventional studies with posted results and an NIH sponsor or collaborator. This includes prevention and supportive care. A collaborator listing alone cannot confirm funding. </p>
+<p>All 882,053 safety counts with both values had affected participants ≤ people at risk across 4,464 trials. Every complete standard age or sex partition tested across 4,313 trials summed to its own denominator. These checks can miss omissions, overlapping categories and misclassification.</p>
+<p>Among 2,132 numeric estimates with interval endpoints in 450 trials, nine rows in eight trials met a heuristic for conflicting interval and p-value signals. The three above were prioritized for endpoint relevance. Different tests, populations or adjustments can explain such differences.</p>
+<details><summary>Two apparent conflicts resolved</summary>
+<p><a href="https://clinicaltrials.gov/study/NCT01485627?tab=results">VOICE</a> reported categorical age for caregivers only. Their 48 + 55 = 103 participants reconcile, even though the overall baseline table contains 368 people. <a href="https://clinicaltrials.gov/study/NCT00331773?tab=results">RTOG 0415</a> tested overall survival against a 1.54 noninferiority margin. Its upper bound of 1.41 is below that margin despite the interval including 1.</p></details></section>
+<section><b>FIGURE EXPLORER / UNVERIFIED OCR</b><h2>Inspect the original risk rows</h2>
+<p>Across 3,362 linked publication IDs, 302 open papers matched survival search terms and 292 contained a linked NCT ID in XML. The screen found 285 decreasing or flat numeric sequences in 88 figures from 63 papers. The filter misses rising sequences by design. Rows may be fragments or belong to different panels. Verify time axes, populations and labels in the image before summing or comparing them.</p>
+<label>Find a trial or paper <input id="q" placeholder="NCT or PMC identifier" type="search"></label>
+<p id="count" aria-live="polite"></p><div id="hits"></div>
+<script>
+const q=document.querySelector('#q'),hits=document.querySelector('#hits'),counter=document.querySelector('#count');
+fetch('trial-figures.json').then(r=>r.json()).then(data=>{
+function render(){
+hits.replaceChildren();
+const matches=data.filter(([p,ids])=>[p,...ids].join(' ').includes(q.value.trim().toUpperCase()));
+counter.textContent=matches.length+' figures · select an image to check the transcription';
+for(const [p,ids,url,hash,flag,rows] of matches){
+const d=document.createElement('div'),a=document.createElement('a');
+a.href=url;a.textContent=p+' · '+url.split('/').pop()+' ↗';d.append(a);
+for(const id of ids){const t=document.createElement('a');t.href='https://clinicaltrials.gov/study/'+id;t.textContent=id;d.append('  ',t)}
+for(const row of rows){const c=document.createElement('code');c.textContent=row.join('  ·  ');d.append(c)}
+hits.append(d)
+}}
+q.oninput=render;render()
+}).catch(()=>counter.textContent='Open the OCR data link above to view the raw rows.')
+</script>
+</section><footer><a href="https://github.com/Svyable/FraudLib/pull/57">Public review and run history</a> · <a href="./">Back to FraudLib</a></footer></html>

@@ -1,26 +1,63 @@
 name: Trial risk tables
 on:
+  schedule:
+    - cron: '23 6 * * 1'
+  push:
+    branches: [main]
+    paths: ['evidence/trial-risk/**', '.github/workflows/trial-risk.yml', 'docs/trial-*']
   pull_request:
-    paths: ['evidence/trial-risk/**', '.github/workflows/trial-risk.yml', 'docs/trial-risk.html']
+    paths: ['evidence/trial-risk/**', '.github/workflows/trial-risk.yml', 'docs/trial-*']
   workflow_dispatch:
 permissions:
   contents: read
-  actions: read
 jobs:
-  registry:
+  replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - run: |
+          python3 -m pip install requests playwright
+          python3 evidence/trial-risk/test_screen.py
+          python3 evidence/trial-risk/browser.py
+          python3 evidence/trial-risk/check.py
+          python3 evidence/trial-risk/links.py
+  registry:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
         with:
-          name: trial-risk
-          run-id: 52651607364
-          github-token: ${{ github.token }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
       - run: |
           python3 -m pip install requests
-          python3 -u evidence/trial-risk/portfolio.py
-      - run: python3 -u evidence/trial-risk/check.py
+          python3 -u evidence/trial-risk/scan.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial-risk
+          path: trials.json.gz
+      - run: python3 -u evidence/trial-risk/audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extracted-tables
+          path: tables.jsonl.gz
+      - run: python3 -u evidence/trial-risk/portfolio.py | tee portfolio.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: core-links
+          path: portfolio.txt
+      - run: |
+          python3 -m pip install requests
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr
+          python3 -u evidence/trial-risk/curves.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: curve-rows
+          path: curves.json
