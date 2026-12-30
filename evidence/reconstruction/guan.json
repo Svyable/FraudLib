@@ -1,0 +1,115 @@
+{
+  "checked": "2026-12-30",
+  "study": "Guan et al., European Respiratory Journal 55, 2000547 (2020)",
+  "design": "Nationwide observational analysis of 1590 patients",
+  "doi": "10.1183/13993003.00547-2020",
+  "pmid": "32217650",
+  "pmcid": "PMC7098485",
+  "sources": {
+    "xml": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7098485.1/PMC7098485.1.xml",
+      "sha256": "6f46a50d1f41d461c1f0611590df0f06d92ecf53962feba76540b1aedd239d1d"
+    },
+    "pdf": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7098485.1/PMC7098485.1.pdf",
+      "sha256": "c78aaef3551a1bf3176751e605be2bd87e4c663aabcf2a01634aea3e368d78f1"
+    }
+  },
+  "publisher": "https://publications.ersnet.org/content/erj/55/5/2000547",
+  "invasive_ventilation": {
+    "unit": "events / available patients, percent printed to 1 decimal",
+    "columns": [
+      "page",
+      "table",
+      "comorbidities",
+      "events",
+      "available",
+      "percent"
+    ],
+    "rows": [
+      [
+        5,
+        1,
+        "all",
+        50,
+        1590,
+        "3.1"
+      ],
+      [
+        5,
+        1,
+        "none",
+        19,
+        1191,
+        "1.6"
+      ],
+      [
+        5,
+        1,
+        "any",
+        31,
+        399,
+        "1.6"
+      ],
+      [
+        6,
+        2,
+        "one",
+        17,
+        269,
+        "6.3"
+      ],
+      [
+        6,
+        2,
+        "at least two",
+        14,
+        130,
+        "10.8"
+      ]
+    ],
+    "reconstruction": "17+14=31, 269+130=399. 50-19=31, 1590-1191=399. 31/399 rounds to 7.8%.",
+    "article_crosscheck": "The primary article XML and PDF contain one 31/399 cell. The prose 7.8% concerns a different composite outcome. The article supplement did not supply a revised ventilation rate."
+  },
+  "diabetes": {
+    "page4_results_count": 30,
+    "page4_results_percent": "8.2",
+    "page4_mentions": 2,
+    "page7_table3_diabetes_no": 1460,
+    "page7_table3_diabetes_yes": 130,
+    "cohort": 1590,
+    "crosscheck": "30/1590 rounds to 1.9%. 130/1590 rounds to 8.2%. The table and the percentage agree."
+  },
+  "prior_recognition": {
+    "europe_pmc": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A32217650%20AND%20SRC%3AMED&format=json&resultType=core",
+    "europe_pmc_cited_by_count": 2320,
+    "comment_in_full_text_screened_pmids": [
+      "32583345",
+      "32398296",
+      "32341104",
+      "32312863",
+      "32502699",
+      "32366726"
+    ],
+    "preprint": "10.1101/2020.02.25.20027664",
+    "erratum_links_in_europe_pmc": 0,
+    "crossref": "https://api.crossref.org/works/10.1183/13993003.00547-2020",
+    "openalex": "https://api.openalex.org/works/W3013125498",
+    "openalex_is_retracted": false,
+    "web_checks": [
+      "\"31/399\" \"19/1191\" \"7.8%\" COVID \"invasive ventilation\"",
+      "\"10.1183/13993003.00547-2020\" erratum correction PubPeer 31/399 ventilation",
+      "\"Guan\" \"1590\" \"30\" \"130\" COVID \"diabetes\" 8.2% reporting error correction discrepancy"
+    ],
+    "qualification": "No specific prior notice located in these checks. One search snippet showed 7.8 but opening that indexed publisher PDF showed 1.6, as did publisher HTML and both archived files. Priority and absence of correction remain unproved.",
+    "full_text_sources": [
+      "PMC7314426",
+      "PMC7236824",
+      "PMC7236831",
+      "PMC7173674",
+      "PMC7221360",
+      "https://www.indianpediatrics.net/july2020/684.pdf"
+    ]
+  },
+  "interpretation": "Display inconsistencies. No cause, misconduct or change in adjusted estimates established."
+}

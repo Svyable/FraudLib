@@ -137,6 +137,7 @@ jobs:
           python3 scripts/mobile_site_test.py docs
           python3 observatory/timelines/browser.py
           python3 observatory/followup/counts/ui_check.py
+          python3 evidence/reconstruction/browser.py
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3

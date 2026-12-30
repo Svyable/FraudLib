@@ -28,6 +28,17 @@ lean -j1 -DwarningAsError=true -o "$out/BoundedSEM.olean" BoundedSEM.lean
 lean --root="$out" -DwarningAsError=true -o "$out/SEMExamples.olean" "$out/SEMExamples.lean"
 lean --root="$out" -DwarningAsError=true -o "$out/RateExamples.olean" "$out/RateExamples.lean"
 lean --root="$out" -DwarningAsError=true -o "$out/Eligible.olean" "$out/Eligible.lean"
+(
+  cd ../../evidence/reconstruction
+  python3 -B wang.py
+  python3 -B same_outcome.py
+  python3 -B guan.py
+  python3 -B replay_bdl.py
+  python3 -B replay_llama.py
+  lean -j1 -DwarningAsError=true -o "$out/BlindSign.olean" BlindSign.lean
+  lean -j1 -DwarningAsError=true -o "$out/SameOutcome.olean" SameOutcome.lean
+  lean -j1 -DwarningAsError=true -o "$out/Reconstruct.olean" Reconstruct.lean
+)
 cat > "$out/Audit.lean" <<'LEAN'
 import Dispersion
 import Margins
@@ -37,6 +48,26 @@ import Batch
 import Semantics
 import Proportion
 import BoundedSEM
+import Reconstruct
+import SameOutcome
+#print axioms FraudLib.BlindSign.squareFloor
+#print axioms FraudLib.BlindSign.lower
+#print axioms FraudLib.BlindSign.upper
+#print axioms FraudLib.BlindSign.recover
+#print axioms FraudLib.BlindSign.partial_le
+#print axioms FraudLib.BlindSign.recoverFull
+#print axioms FraudLib.Reconstruction.noNumerator
+#print axioms FraudLib.Reconstruction.twoRoutes
+#print axioms FraudLib.Reconstruction.secondCount
+#print axioms FraudLib.Reconstruction.adjusted
+#print axioms FraudLib.Reconstruction.opposite
+#print axioms FraudLib.Reconstruction.aggregate
+#print axioms FraudLib.Reconstruction.contrast
+#print axioms FraudLib.SameOutcome.ceiling
+#print axioms FraudLib.SameOutcome.cap
+#print axioms FraudLib.SameOutcome.nn
+#print axioms FraudLib.SameOutcome.force
+#print axioms FraudLib.SameOutcome.recoverThree
 #print axioms FraudLib.BoundedSEM.bounds
 #print axioms FraudLib.BoundedSEM.upper
 #print axioms FraudLib.BoundedSEM.necessary
@@ -91,22 +122,24 @@ import sys,re,pathlib
 folder=pathlib.Path(sys.argv[1])
 names=re.findall(r'^#print axioms (\S+)', (folder/'Audit.lean').read_text(), re.M)
 log=(folder/'log').read_text()
-assert len(names)==len(set(names))==47
+assert len(names)==len(set(names))==65
 for name in names:
     m=re.search(re.escape("'"+name+"' depends on axioms: [")+r'([^\]]*)\]',log)
     if m:
         assert set(a.strip() for a in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'},name
     else:
         assert f"'{name}' does not depend on any axioms" in log, name
-print('47 named axiom checks passed.')
+print('65 named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Dispersion
 leanchecker --fresh --verbose Margins
 leanchecker --fresh --verbose Discrete
 leanchecker --fresh --verbose IntegerFloor
 leanchecker --fresh --verbose Batch
-# Replay all three measurement modules and all 437 named decisions from scratch.
+# Replay the measurement and reconstruction proofs and all 437 named decisions from scratch.
 cat > "$out/MeasurementReplay.lean" <<'LEAN'
+import Reconstruct
+import SameOutcome
 import SEMExamples
 import RateExamples
 import Eligible

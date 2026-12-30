@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recover the missing result · FraudLib</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:#f5f5ef;color:#162b30;font:17px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1100px,92%);margin:auto}nav,.links,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}nav{padding:20px 0;border-bottom:1px solid #adbbb3}nav a:first-child{margin-right:auto;font-weight:850;color:#162b30;text-decoration:none;font-size:1.25rem}
+a{color:#065f59;text-underline-offset:4px;text-decoration-thickness:1px}nav a,.links a{font-size:.92rem}a:hover{color:#a6340b}
+header{padding:44px 0 28px}h1,h2,h3,p{margin:0 0 16px;text-wrap:pretty}h1,h2{font:normal clamp(2.6rem,6vw,5.5rem)/1.01 Georgia,serif;letter-spacing:-.046em}h2{font-size:clamp(2rem,3.8vw,3.3rem);max-width:26ch}h3{font-size:1.08rem}header p{font-size:1.13rem;max-width:70ch}
+.tag{font:700 .78rem/1.45 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#08675c}
+section{border-top:1px solid #9aafa7;padding:36px 0;display:grid;grid-template-columns: .85fr 1.15fr;gap:clamp(18px,4vw,65px)}
+section>*{min-width:0}aside{border-left:3px solid #ba592d;padding:2px 14px;margin:16px 0;font-size:.94rem}article{background:white;border:1px solid #c6d3cb;border-radius:14px;padding:clamp(14px,2.2vw,30px);align-self:start}
+table{border-collapse:collapse;width:100%;font-size:.94rem;margin:15px 0}td,th{padding:8px 4px;border-bottom:1px solid #d2dbd7;text-align:right}th:first-child,td:first-child{text-align:left}tr.em{background:#edf5ed;font-weight:680}
+button{background:#113f40;color:white;border:1px solid #113f40;padding:10px 15px;font:inherit;font-size:.96rem;cursor:pointer;border-radius:7px}button:hover{background:#276461}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c94d16;outline-offset:3px}
+.signs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.signs button{padding:9px 1px;color:#923911;background:#fff3e9;border-color:#d59c75;font-size:1.45rem;font-weight:650}.signs small{font-size:.83rem;display:block}.signs button[aria-pressed=true]{background:#dcf3e4;color:#125048;border-color:#479482}
+figure{margin:20px 0}.track{background:#edf0ef;height:15px;border-radius:3px;overflow:hidden;margin:6px 0 12px}.bar{height:100%;background:#226c61}.orange{background:#bc4a16}.value{font-weight:750;float:right}
+.status{background:#f8efe8;color:#87350f;padding:12px;border-radius:6px;margin:10px 0}.pass{color:#10534d;background:#e4f3e8}
+details{margin:15px 0 0;font-size:.93rem}summary{cursor:pointer;color:#055d56;font-weight:650}details p{margin:10px 0}small,figcaption,footer,.note{font-size:.88rem;color:#415a5d}footer{border-top:1px solid #adbbb3;padding:24px 0 54px}strong{font-weight:700}output{display:block}#signAnswer{margin-top:14px}.tally{font:normal clamp(2.2rem,5vw,3.7rem)/1.3 Georgia,serif}
+@media(max-width:840px){section{grid-template-columns:1fr}h2{max-width:none}header{padding:28px 0 15px}body{font-size:16px}}@media(max-width:460px){nav,.links{gap:8px 13px}td,th{font-size:.81rem;padding:7px 2px}.signs small{font-size:.75rem}.signs button{font-size:1.15rem}figure{font-size:.9rem}}
+</style></head>
+<body>
+<nav><a href="index.html">FraudLib</a><a href="semantics.html">Measurement checks</a><a href="#survey">Survey</a><a href="#cohort">Cohort</a><a href="#vision">Vision</a><a href="#control">Control</a></nav>
+<main><header><p class="tag">Reconstruction studies &nbsp; / &nbsp; 30 December 2026</p>
+<h1>Recover the missing result</h1>
+<p>Hide a disputed number. Use the other rows to predict what it could be. Then check the publication and try a different explanation.</p>
+<div class="links"><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/reconstruction">Methods, sources and prior reports ↗</a><a href="#limits">What the proofs establish ↓</a></div></header>
+<section id="survey"><div><p class="tag">01 &nbsp; / &nbsp; Two views of one survey</p>
+<h2>Can three signs be recovered at once?</h2>
+<p>Wang et al. grouped 861 people by mask use and by handwashing. Both regressions use the same depression outcome. Changing the grouping must preserve its total sum of squares.</p>
+<p>We hide the three disputed t statistics. The other rows and group sizes in Supplementary Table A.3 constrain the signs of the three coefficients.</p>
+<aside>Assumes the same 861 scores, unweighted one-way OLS with an intercept, a common residual variance within each fit and conventional standard errors. No causal inference.</aside>
+<p class="note"><a href="https://pubbug.org/cases/wang-2020-mask-coefficients">PubBug’s discussion</a> documented all ten sign conflicts. We reproduced them across 751 pairs. The additional test uses the supplement to distinguish sign choices.</p>
+<div class="links"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7153528/">Table 4 ↗</a><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC7153528.1/mmc1.docx">Table A.3 · DOCX</a><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/reconstruction/SameOutcome.lean">Lean proof</a></div></div>
+<article><h3>Change a sign to test a reconstruction</h3>
+<p class="note">Survey 2 · Depression score · Never as reference<br>Initially set to the published coefficients.</p>
+<div class="signs" id="signs">
+<button aria-pressed="false"><small>Always</small><span>+1.05</span></button>
+<button aria-pressed="false"><small>Most</small><span>+0.85</span></button>
+<button aria-pressed="false"><small>Sometime</small><span>+0.91</span></button>
+</div>
+<figure><figcaption>Total sum of squares · common scale from 0 to 1,450</figcaption>
+<div>Handwashing maximum <span class="value">821.46</span></div><div class="track"><div class="bar" style="width:56.6522%"></div></div>
+<div>Mask use minimum <span class="value" id="lower"></span></div><div class="track"><div class="bar orange" id="bar"></div></div></figure>
+<output class="status" id="decision" aria-live="polite"></output>
+<div class="row"><button id="solve">Find compatible signs</button><button id="reset">Reset</button></div>
+<details><summary>All eight possibilities and the hidden cells</summary>
+<table><thead><tr><th>Signs in order</th><th>Minimum bound</th><th>Fits cap?</th></tr></thead><tbody id="cases"></tbody></table>
+<p>The hidden t values are −3.25, −2.58 and −2.58. The negative signs agree with them. With only the three coefficient signs changed, a synthetic example fits all eight coefficients and t statistics across both groups of rows at a total of 812.55. Significance marks are outside this check.</p></details>
+<details><summary>How the bounds work</summary><p>Total variation equals between-group variation plus 856 times the residual mean square. Group counts and the remaining coefficient-to-t ratios bound the latter. We allow each printed two-decimal number to vary by 0.005 either way.</p><p>Bounds shown here are rounded for readability. The linked scripts compare fractions. Matching summaries cannot confirm the participants’ actual scores.</p></details>
+</article></section>
+<section id="blind"><div><p class="tag">02 &nbsp; / &nbsp; Hold out an entire cell</p>
+<h2>Which side of zero?</h2><p>The earlier paper’s Table 5 groups 1,210 people by handwashing after touching contaminated objects. Hide the occasional group’s depression coefficient <em>and</em> its interval.</p>
+<p>R² of 0.012 and the first interval permit at most 13.365 units of between-group variation. A nonnegative coefficient would require more than 14.488. Even the lower bound exceeds the ceiling.</p>
+<aside>The same OLS assumptions apply, with a conventional 95% interval. The follow-up uses the same first survey. It supplies a cross-check on reporting, not independent data.</aside>
+<div class="links"><a href="https://www.mdpi.com/1660-4601/17/5/1729">Table 5 ↗</a><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/reconstruction/BlindSign.lean">Lean proof</a></div></div>
+<article><h3>Published depression coefficients</h3>
+<table><thead><tr><th>Group</th><th>People</th><th>B</th><th>95% interval</th></tr></thead><tbody>
+<tr><td>Always</td><td>806</td><td>−0.53</td><td>−0.96 to −0.10</td></tr>
+<tr><td>Most</td><td>283</td><td>−0.41</td><td>−0.85 to 0.03</td></tr>
+<tr><td>Sometime</td><td>66</td><td>−0.27</td><td>−0.76 to 0.21</td></tr>
+<tr class="em"><td>Occasional</td><td>37</td><td id="estimate">?</td><td id="ci">Hidden</td></tr>
+<tr><td>Never</td><td>18</td><td colspan="2">Reference</td></tr>
+</tbody></table>
+<button id="reveal" aria-expanded="false" aria-controls="signAnswer">Reveal published cell</button>
+<div id="signAnswer" hidden><p>The table shows <strong>+0.24</strong>. Its interval centers on <strong>−0.24</strong>. The follow-up repeats +0.24* with t = −0.92. A negative coefficient fits all four intervals, both R² summaries and all four t statistics. The star remains unexplained.</p></div>
+<details><summary>A second discrepancy in Table 5</summary><p>For anxiety and washing after coughing, nose rubbing or sneezing, R² = 0.22 appears with adjusted R² = 0.019. The adjusted value implies R² between 0.02174 and 0.02275 under this model. A value of 0.022 fits the rounded summaries.</p></details>
+</article></section>
+<section id="cohort"><div><p class="tag">03 &nbsp; / &nbsp; Clinical counts</p>
+<h2>Two ways to rebuild one percentage</h2>
+<p>In Guan et al.’s study of 1,590 patients, Table 1 reports invasive ventilation in 31 of 399 patients with at least one comorbidity, alongside <strong>1.6%</strong>. That percentage also appears for patients without comorbidities.</p>
+<p>No integer numerator over 399 gives 1.6% to one decimal. Six events give 1.5% and seven give 1.8%.</p>
+<aside>These are descriptive counts. The reconstruction makes no claim about causation, treatment effects or changes to the adjusted results.</aside>
+<div class="links"><a href="https://publications.ersnet.org/content/erj/55/5/2000547">Tables 1–3 ↗</a><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/reconstruction/guan.json">Source record</a></div></div>
+<article><h3>Invasive ventilation · any comorbidity</h3>
+<table><thead><tr><th>Reconstruction</th><th>Events</th><th>People</th></tr></thead><tbody>
+<tr><td>All minus none</td><td>50 − 19</td><td>1,590 − 1,191</td></tr>
+<tr><td>One plus multiple</td><td>17 + 14</td><td>269 + 130</td></tr>
+<tr class="em"><td>Both routes</td><td>31</td><td>399</td></tr>
+</tbody></table>
+<p class="tally">31 / 399 = 7.8%</p>
+<p class="note">Rounded to one decimal. The other group has 19/1,191 = 1.6%. The unadjusted percentages differ by about 6.17 percentage points before rounding.</p>
+<details><summary>Another mismatch in the results text</summary><p>The text twice pairs 30 diabetes cases with 8.2%. Table 3 gives 130 cases and 1,460 noncases. Only 130 of those two counts gives 8.2% of 1,590.</p></details></article></section>
+<section id="vision"><div><p class="tag">04 &nbsp; / &nbsp; Computer vision</p><h2>How large could the gain be?</h2>
+<p>Li et al. report 19 per-class intersection-over-union scores in Table 2 of their CVPR paper. The first round moves from 46.8 to 47.2 mean IoU.</p>
+<p>With all 19 classes equally weighted, the class scores support a change of at most 0.190 points, even allowing rounding. The printed means require at least 0.300.</p>
+<aside>Assumes the same evaluation run, 19 finite scores and the arithmetic mean in the linked code. The final 48.5 score passes this check.</aside>
+<div class="links"><a href="https://openaccess.thecvf.com/content_CVPR_2019/papers/Li_Bidirectional_Learning_for_Domain_Adaptation_of_Semantic_Segmentation_CVPR_2019_paper.pdf#page=7">Table 2 ↗</a><a href="https://github.com/liyunsheng13/BDL/blob/a0e5821f79cf4cec85ef866e2cc3c8c60f6c3098/evaluation.py#L74-L83">Evaluation code</a><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/reconstruction/Reconstruct.lean">Lean proof</a></div></div>
+<article><h3>First-round change in points</h3>
+<figure><figcaption>Common scale from −0.1 to 0.6. Ranges include rounding in both rows.</figcaption>
+<div>From the classes <span class="value">−0.011 to 0.190</span></div><div class="track"><div class="bar" style="margin-left:12.78%;width:28.57%"></div></div>
+<div>From the means <span class="value">0.300 to 0.500</span></div><div class="track"><div class="bar orange" style="margin-left:57.143%;width:28.57%"></div></div></figure>
+<table><thead><tr><th>Row</th><th>Class sum</th><th>Sum / 19</th><th>Reported</th></tr></thead><tbody><tr><td>M1</td><td>892.0</td><td>46.947</td><td>46.8</td></tr><tr><td>M2</td><td>893.7</td><td>47.037</td><td>47.2</td></tr></tbody></table>
+<details><summary>What else could explain the difference?</summary><p>Swapping the two entries for just one class, either wall, fence or traffic sign, would reconcile both means. This is a sensitivity check. The original evaluation logs would help distinguish a table error from a different aggregation.</p></details></article></section>
+<section id="control"><div><p class="tag">05 &nbsp; / &nbsp; Withheld control</p><h2>When a mismatch disappears</h2>
+<p>In Llama 2 Table 7, none of the four complete rows matches an equal-weight average of the six scores. A single set of positive weights fits all four. The aggregation rule matters.</p>
+<p><strong>No error inferred.</strong> The weights demonstrate a possibility. They do not identify the authors’ method.</p>
+<div class="links"><a href="https://arxiv.org/pdf/2307.09288#page=12">Table 7 ↗</a><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/reconstruction/replay_llama.py">Control script</a></div></div>
+<article><h3>Try a different average</h3><div class="row"><button id="equal">Equal weights</button><button id="alt">Common alternative</button></div>
+<table><thead><tr><th>Model</th><th>Computed</th><th>Printed</th></tr></thead><tbody id="bench"></tbody></table>
+<output id="weights" class="status" aria-live="polite"></output></article></section>
+<footer id="limits"><h3>What the proofs establish</h3>
+<p>Lean checks numerical implications under explicit premises. The labels, sample membership, analysis method and rounding convention must be checked separately. These are reporting discrepancies and conditional reconstructions. None establishes intent, fraud, or the original participant-level data. Prior reports may exist.</p>
+<div class="links"><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/reconstruction">Source trail and reproduction commands</a><a href="semantics.html">Check measurement types</a><a href="index.html">Back to FraudLib</a></div></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const keys=[...document.querySelectorAll('#signs button')];
+const weights=[13,12,13,4,23,6];
+const magnitude=[1.05,0.85,0.91];
+const n=[630,161,45,16,9];
+function bound(bits){
+  const z=magnitude.map((x,i)=>bits&(4>>i)?-x:x).concat(-0.93,0);
+  let sum=0;
+  for(let i=0;i<4;i++)for(let j=i+1;j<5;j++)
+    sum+=n[i]*n[j]*Math.max(0,Math.abs(z[i]-z[j])-(j === 4 ? .005 : .010))**2;
+  return sum/861+856*(.925/2.315)**2/(1/16+1/9);
+}
+const choices=Array.from({length:8},(_,bits)=>bound(bits));
+const cap=821.4563311667616;
+function render(bits){
+  const min=choices[bits],ok=min<=cap;
+  keys.forEach((key,i)=>{
+    const neg=Boolean(bits&(4>>i));
+    key.setAttribute('aria-pressed',String(neg));
+    key.querySelector('span').textContent=(neg?'−':'+')+magnitude[i].toFixed(2);
+    key.onclick=()=>render(bits^(4>>i));
+  });
+  byId('lower').textContent=min.toFixed(2);
+  byId('bar').style.width=(min/1450*100)+'%';
+  byId('bar').className=ok?'bar':'bar orange';
+  byId('decision').className=ok?'status pass':'status';
+  byId('decision').textContent=ok?'Only this sign pattern survives. Both sets of summaries can fit a total of 812.55.':'Incompatible under the stated assumptions. The lower bound exceeds the cap by '+(min-cap).toFixed(2)+'.';
+}
+function row(table,values){
+  let tr=byId(table).insertRow();
+  for(let value of values)tr.insertCell().textContent=value;
+}
+choices.forEach((v,i)=>row('cases',[keys.map((_,j)=>i&(4>>j)?'−':'+').join('  '),v.toFixed(2),v<=cap?'Yes':'No']));
+byId('solve').onclick=()=>render(choices.findIndex(x=>x<=cap));
+byId('reset').onclick=()=>render(0);
+render(0);
+byId('reveal').onclick=()=>{
+  const show=byId('signAnswer').hidden;
+  byId('estimate').textContent=show?'+0.24':'?';
+  byId('ci').textContent=show?'−0.76 to 0.28':'Hidden';
+  byId('signAnswer').hidden=!show;
+  byId('reveal').setAttribute('aria-expanded',String(show));
+  byId('reveal').textContent=show?'Hide published cell':'Reveal published cell';
+};
+function average(w){
+  const total=w.reduce((a,b)=>a+b),records=[
+    ['SteamSHP-XL',528,438,668,342,547,757,553],
+    ['Open Assistant',538,534,677,684,717,550,630],
+    ['Safety RM',562,645,554,747,717,652,643],
+    ['Helpfulness RM',632,628,720,710,755,800,706]
+  ];
+  let fits=0;
+  byId('bench').replaceChildren();
+  for(const r of records){
+    const score=w.reduce((s,x,i)=>s+x*r[i+1],0);
+    if(2*Math.abs(score-r[7]*total)<total)fits++;
+    row('bench',[r[0],(score/total/10).toFixed(2),(r[7]/10).toFixed(1)]);
+  }
+  byId('weights').textContent=fits+' of 4 match after rounding. Relative weights in table order are '+w.join(', ')+'.';
+  byId('weights').className=fits===4?'status pass':'status';
+}
+byId('equal').onclick=()=>average([1,1,1,1,1,1]);
+byId('alt').onclick=()=>average(weights);
+byId('equal').click();
+</script></body></html>
