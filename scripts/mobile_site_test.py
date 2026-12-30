@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['monitor.html', 'world.html', 'portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['calibration/', 'monitor.html', 'world.html', 'portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,35 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "calibration/":
+        import json, subprocess
+        expect(page.locator("#headline")).to_contain_text("0.5000%")
+        expect(page.locator(".matrix i.on")).to_have_count(10)
+        expect(page.locator("#details")).to_contain_text("16.0504%")
+        page.fill('[name="threshold"]', "4")
+        expect(page.locator("#save")).to_be_disabled()
+        expect(page.locator("#details")).to_be_empty()
+        page.get_by_text("One million checks", exact=True).click()
+        expect(page.locator("#headline")).to_contain_text("0.0073%")
+        expect(page.locator(".matrix i")).to_have_count(160)
+        page.click('[data-mode="anytime"]')
+        expect(page.locator("#headline")).to_contain_text("5 / 103")
+        page.click('[data-mode="precision"]')
+        expect(page.locator("#headline")).to_contain_text("9.0164%")
+        page.get_by_text("No flags", exact=True).click()
+        expect(page.locator("#headline strong")).to_have_text("undefined")
+        page.click('[data-mode="review"]')
+        expect(page.locator("#headline")).to_contain_text("16 / 20")
+        expect(page.locator("tr.selected")).to_have_count(2)
+        with page.expect_download() as event:
+            page.click("#save")
+        receipt = event.value.path()
+        assert json.loads(receipt.read_text())["output"]["selected"] == [2, 3]
+        subprocess.run(["node", "scripts/replay-calibration.cjs", str(receipt)], check=True)
+        assert not errors, errors
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        print(f"PASS: calibration at {width}px")
+        return
     if path == "monitor.html":
         import json
         expect(page.locator("#hits")).to_contain_text("matches", timeout=30000)
