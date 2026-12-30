@@ -20,4 +20,13 @@ for (const index of new Set(fixed.schools.flatMap(s => s.works))) {
   }
 }
 const {articles, federal, excluded} = refs;
-writeFileSync('docs/portfolio-references.json', JSON.stringify({articles, federal, excluded, caution}));
+const {papers, cases} = require('../docs/actions-data.js');
+const review = require('../docs/outcomes-data.js');
+const ori = {};
+for (const p of papers) {
+  if (articles[p.pmid]?.[0] !== p.doi.toLowerCase()) throw Error('Reconcile ORI publication ' + p.pmid);
+  const follow = review.rows.find(r => r.pmid === p.pmid);
+  ori[p.pmid] = {context: p.context, spelling: p.raw,
+    sources: p.sources.map(id => cases[id - 1].source), officeKey: follow?.core};
+}
+writeFileSync('docs/portfolio-references.json', JSON.stringify({articles, federal, excluded, caution, ori}));

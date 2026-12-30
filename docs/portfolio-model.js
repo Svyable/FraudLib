@@ -14,9 +14,11 @@ const InstitutionReview = (() => {
     map.get(key).push(value);
   };
   function identifier(input) {
-    const value = input.trim().toLowerCase()
+    const raw = input.trim().toLowerCase();
+    const value = raw
       .replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/, '')
       .replace(/^(?:pmid:?\s*|https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/)([1-9]\d{0,8})\/?$/, '$1');
+    if (raw !== value && /^\d+$/.test(value) && !/^(?:pmid|https?:\/\/pubmed\.)/.test(raw)) return '';
     if (value.length > 512 || /[\x00-\x1f\x7f]/.test(value)) return '';
     return /^(?:10\.\d{4,9}\/\S+|[1-9]\d{0,8})$/.test(value) ? value : '';
   }
@@ -58,7 +60,7 @@ const InstitutionReview = (() => {
         const [url, amendment, sha256] = refs.federal[id];
         return {id, url, amendment, sha256};
       });
-      const item = {pmid, doi, sources, corrections, retractions};
+      const item = {pmid, doi, sources, corrections, retractions, ori: refs.ori?.[pmid]};
       add(federal, pmid, item);
       add(federal, doi, item);
     }

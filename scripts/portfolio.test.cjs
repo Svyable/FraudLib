@@ -48,6 +48,7 @@ test('exact input keys, invalid lines, duplicate lines and notice roles', () => 
     'https://pubmed.ncbi.nlm.nih.gov/30439868/\n\nName only\n0\n10.123/xy\n'),
     {ids:['10.1000/abc','30439868'], invalid:[6,7,8], duplicates:2});
   assert.throws(() => model.parse(Array.from({length:5001}, (_,i) => i+1).join('\n')));
+  assert.deepEqual(model.parse('doi: 30439868\nhttps://doi.org/30439868').invalid, [1,2]);
   assert.throws(() => list(''));
   assert.throws(() => list('123','123'));
   const {summary, items} = list('10.1017/cem.2017.354','28693650','10.1017/cem.2017.398','10.1000/no-hit-xyz');
@@ -111,6 +112,12 @@ test('quick profiles withhold ambiguous article roles and handle unavailable met
   const [schools] = directory(fixed);
   const projection = require('../docs/portfolio-references.json');
   assert.deepEqual(projection.articles, refs.articles);
+  assert.equal(Object.keys(projection.ori).length, 29);
+  const enriched = model.build(fixed, network, projection);
+  const hit = enriched.report('list',['30928388']).items[0].references[0];
+  assert.equal(hit.ori.officeKey, 'R01NS090998');
+  assert.equal(hit.ori.spelling, '10.1016/j.expneurol.2019.03.01');
+  assert.ok(hit.ori.sources.every(url => url.startsWith('https://ori.hhs.gov/')));
   assert.deepEqual(projection.federal, refs.federal);
   assert.deepEqual(projection.excluded, refs.excluded);
   annotate(schools, projection);

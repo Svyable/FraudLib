@@ -171,9 +171,13 @@ function linkLocal(id) {
 function references(a) {
   const docs = a.sources.map(s => link(s.url, 'Federal Register · ' + s.id) +
     (s.amendment ? ' · ' + pub(s.amendment, 'Linked amendment') : ''));
+  const ori = a.ori ? '<p><b>ORI · ' + esc(a.ori.context) + '</b></p>' +
+    (a.ori.spelling ? '<p>Source spelling · ' + esc(a.ori.spelling) + '</p>' : '') +
+    '<div class="links">' + a.ori.sources.map((url,i) => link(url, 'ORI source ' + (i+1))).join(' ') +
+    (a.ori.officeKey ? '<a href="institutions.html#ori-' + encodeURIComponent(a.ori.officeKey) + '">Follow-up checklist</a>' : '') + '</div>' : '';
   return '<div class="ref"><b>Federal reference</b> · ' + pub(a.pmid) +
     '<p>This article is referenced in the index. Verify the cited passage, parties, dates and amendments. A citation can be background.</p><div class="links">' +
-    docs.concat(a.corrections.map(p => pub(p, 'ErratumIn ' + p)), a.retractions.map(p => pub(p, 'RetractionIn ' + p))).join(' ') + '</div></div>';
+    docs.concat(a.corrections.map(p => pub(p, 'ErratumIn ' + p)), a.retractions.map(p => pub(p, 'RetractionIn ' + p))).join(' ') + '</div>' + ori + '</div>';
 }
 function card(x) {
   const changed = diff?.changes.get(x.key);
@@ -339,6 +343,13 @@ async function start() {
   if (retained.length) $('coverage').insertAdjacentHTML('beforeend','<small>Previous data retained for ' + esc(retained.join(', ').toUpperCase()) + '</small>');
   $('role').innerHTML = options(Object.keys(byRole).map(s => [s,s]));
   $('role').onchange = checklist;
+  // Update the active mode before a fast paste or an assistive input event.
+  for (const a of document.querySelectorAll('.modes a')) {
+    a.addEventListener('click', e => {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      selectMode(a.hash.slice(1));
+    });
+  }
   $('query').oninput = $('source').onchange = search;
   $('kind').onchange = $('within').oninput = filter;
   $('run').onclick = runList;
