@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow the evidence · FraudLib</title>
+<meta name="description" content="Trace trial results across corrections, shared publications and longer follow-up. Explore 836 papers and a minimum first reading list.">
+<link rel="stylesheet" href="style.css">
+<script src="reports.js" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="../"><svg viewBox="0 0 36 32" width="36" height="32" aria-hidden="true"><path d="M6 7L19 23 30 7M6 7H30" stroke="currentColor" stroke-width="1.8" fill="none"/><g fill="#007065"><circle cx="6" cy="7" r="5"/><circle cx="30" cy="7" r="5"/><circle cx="19" cy="23" r="5"/></g></svg>FraudLib</a>
+<nav><a href="#cases">Cases</a><a href="#library">Library</a><a href="#method">Methods</a></nav>
+</div></header>
+<main>
+<section class="wrap intro">
+<div><div class="eyebrow">Evidence recovery &nbsp; / &nbsp; 30 Dec 2026</div>
+<h1>Follow the evidence</h1>
+<p class="lead">A trial can tell a different story in a later paper. Compare the numbers, trace each correction and find the reports that belong together.</p></div>
+<div class="stats"><div><b>159</b>trial IDs</div><div><b>836</b>papers</div><div><b>57</b>with notices</div></div>
+</section>
+<div class="wrap" id="cases">
+<div class="tabs" aria-label="Choose a comparison">
+<button data-case="change" aria-pressed="true"><span>01</span> Corrections</button>
+<button data-case="time" aria-pressed="false"><span>02</span> Follow-up</button>
+<button data-case="joint" aria-pressed="false"><span>03</span> Shared trials</button>
+</div>
+<div id="story"><p>Loading source records…</p></div>
+<noscript>Interactive comparisons require JavaScript. See the linked methods and source files below.</noscript>
+</div>
+<section class="library" id="library">
+<div class="wrap">
+<div class="eyebrow">Trial ↔ paper ↔ notice</div>
+<h2>Build a reading list</h2>
+<p class="lead">Search one row per paper. Select a trial ID to see its chronology. Mark papers as read on this device or export the filtered list for review.</p>
+<div class="filters">
+<label>Find papers<input type="search" id="search" placeholder="Trial, PMID, author, journal or title" autocomplete="off"></label>
+<label>Collection<select id="group">
+<option value="all">All papers</option>
+<option value="notices">Linked notices</option>
+<option value="shared">Shared by trials</option>
+<option value="ErratumIn">Correction links</option>
+<option value="UpdateIn">Update links</option>
+<option value="unresolved">Missing notice ID</option>
+<option value="F">Later follow-up</option><option value="S">Later secondary analysis</option><option value="Q">Later quality of life / harms</option>
+<option value="read">Marked as read</option>
+</select></label>
+<label class="check"><input id="plan" type="checkbox"> Minimum plan</label>
+<button id="clear">Reset filters</button>
+</div>
+<div class="bar"><span id="count" role="status"></span><button id="export">Export CSV ↓</button></div>
+<div id="extra"></div><div id="rows"></div>
+<div class="bar pagination"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+<p class="muted" id="privacy">Read markers stay in this browser. A marker records reading only. It does not indicate that a result has been verified.</p>
+</div>
+</section>
+<section class="wrap methods" id="method">
+<div>
+<div class="eyebrow">How the plan works</div>
+<h2>364 papers cover<br>424 reading tasks</h2>
+<p>Start with one paper from the earliest indexed year of each trial. Add one per available later topic and every original paper with a linked notice. A single paper can cover several tasks.</p>
+<button class="solid" id="openPlan">Show the minimum plan ↗</button>
+</div>
+<div>
+<dl>
+<div><dt>Earliest indexed year</dt><dd>159</dd></div>
+<div><dt>Later follow-up</dt><dd>51</dd></div>
+<div><dt>Later subgroup or secondary analysis</dt><dd>93</dd></div>
+<div><dt>Later quality of life or harms</dt><dd>64</dd></div>
+<div><dt>Original paper with a linked notice</dt><dd>57</dd></div>
+</dl>
+<p>We found 364 tasks whose eligible papers do not overlap. Lean checks that lower bound and a list attaining it. <strong>This is a starting list.</strong> Review notice texts, protocols, unindexed papers and remaining evidence separately. The earliest indexed report may be ancillary.</p>
+</div>
+</section>
+<section class="wrap notes">
+<details open><summary>Coverage and credit</summary>
+<p>Across 874 links in the <a href="../evidence-map.html#review">NIH-linked trial queue</a>, 31 papers connect to multiple trial IDs. We count each PMID once. This cannot establish how many participants overlap. The 15-year example is a manually checked addition outside this frozen queue.</p>
+<p>PubMed points from 57 papers to 55 corrections and four updates. We verified 51 links in both directions. Eight have only a citation. An update may add evidence. A correction may concern anything from an affiliation to a result. A missing link cannot rule out a notice.</p>
+<p>First listed authors and journals help locate the original work. Full contributors are credited on each source page. These checks concern specific records. They do not measure researcher competence or intent and provide no treatment guidance.</p></details>
+<details><summary>How to challenge or extend a comparison</summary>
+<p>Supply the PMID, trial ID, date, table or figure, group definitions and both readings. Include any contrary evidence, changed populations and correction history. Request an independent extraction before revising a claim. Use public aggregate data only. <a href="https://github.com/Svyable/FraudLib/issues/new">Propose a source or correction ↗</a></p></details>
+<div class="sources"><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/linked-reports">Methods &amp; Lean proof ↗</a><a href="cases.json">Comparisons</a><a href="metadata.json">Papers</a><a href="links.json">Notices</a><a href="../evidence-map.json">Trial links</a><a href="plan.json">Certificate</a></div>
+</section>
+</main>
+<footer><div class="wrap top"><a href="../">← FraudLib</a><a href="#cases">Back to comparisons ↑</a></div></footer>
+</body></html>
