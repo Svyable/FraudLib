@@ -22,11 +22,31 @@ for n,pmid,outcome,expected in [
     if n=='NCT00486525':
         assert x['dispersionValue']=='0.062'
         print('WALD bounds',[-.079+i*.062 for i in (-1.96,1.96)])
-    pmc={'23956241':'PMC3779047','24691606':'PMC4669050','24470004':'PMC3965259'}[pmid]
-    for url in [f'https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc}/fullTextXML',f'https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/{pmc}/unicode']:
-        r=requests.get(url,timeout=50)
-        if r.ok and len(r.content)>8000:
-            import xml.etree.ElementTree as ET
-            text=' '.join(ET.fromstring(r.content).itertext())
-            print('PAPER',pmc,hashlib.sha256(r.content).hexdigest(),re.findall(r'.{0,60}(?:1\.06|absolute difference of 5|IL-6 levels|CA21661).{0,105}',text)[:5])
-            break
+    if n=='NCT00931528':
+        counts=m['denoms'][0]['counts']
+        rates=m['classes'][0]['categories'][0]['measurements']
+        assert [(v['groupId'],v['value']) for v in counts]==[('OG000','80'),('OG001','61')]
+        assert [(v['groupId'],v['value']) for v in rates]==[('OG000','79'),('OG001','74')]
+        def reconstruct(size,percent):
+            k,=[i for i in range(size+1) if (2*percent-1)*size<=200*i<(2*percent+1)*size]
+            return k
+        a,b=reconstruct(80,79),reconstruct(61,74)
+        u,v=a/80,b/61
+        half=1.96*math.sqrt(u*(1-u)/80+v*(1-v)/61)
+        pooled=(a+b)/141
+        z=(u-v)/math.sqrt(pooled*(1-pooled)*(1/80+1/61))
+        p=math.erfc(abs(z)/math.sqrt(2))
+        assert (a,b)==(63,45) and round(p,2)==.49
+        assert [round(100*(u-v+d)) for d in [-half,half]]==[-9,19]
+        print('Independent reconstruction',a,b,u-v,half,p)
+        url='https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4669050/fullTextXML'
+        import xml.etree.ElementTree as ET
+        for src in [url,'https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC4669050/unicode']:
+            article=requests.get(src,timeout=50)
+            if article.ok and len(article.content)>8000:
+                text=' '.join(ET.fromstring(article.content).itertext())
+                if re.search(r'absolute difference of 5% \(95% CI, [−-]9% to 19%\)',text):
+                    print('Publication verified',src,hashlib.sha256(article.content).hexdigest())
+                    break
+        else:
+            raise RuntimeError('Could not verify the published interval')

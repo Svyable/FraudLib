@@ -20,11 +20,15 @@ client.mount('https://',HTTPAdapter(max_retries=Retry(total=4,allowed_methods=['
 matched={}
 for i in range(0,len(cores),45):
     batch=cores[i:i+45]
+    print('batch',i)
     offset=0
     while True:
         r=client.post('https://api.reporter.nih.gov/v2/projects/search',
             json={'criteria':{'project_nums':batch},'include_fields':['CoreProjectNum','ApplId','ProjectNum'],
             'limit':500,'offset':offset},timeout=100)
+        if r.status_code==400:
+            print('FAILED',i,offset,r.text[:300])
+            break
         r.raise_for_status()
         data=r.json()
         for x in data['results']:
