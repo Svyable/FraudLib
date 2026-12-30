@@ -1,7 +1,7 @@
 name: Attachment A source replay
 on:
   pull_request:
-    paths: ['evidence/attachment-a/*.py', '.github/workflows/attachment-a.yml']
+    paths: ['docs/attachment-a.*', 'evidence/attachment-a/*', '.github/workflows/attachment-a.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,9 +21,12 @@ jobs:
       - run: node evidence/attachment-a/check.cjs
       - run: python -u evidence/attachment-a/sources.py
       - run: python -u evidence/attachment-a/alternate.py
+      - run: python -u evidence/attachment-a/replay.py
       - run: python -u evidence/attachment-a/between.py
+        if: github.event_name == 'workflow_dispatch'
       - run: python -u evidence/attachment-a/compare.py
-      - run: python -u evidence/attachment-a/context.py
+        if: github.event_name == 'workflow_dispatch'
+
       - run: python -u evidence/attachment-a/notices.py
       - uses: actions/upload-artifact@v4
         if: always()
