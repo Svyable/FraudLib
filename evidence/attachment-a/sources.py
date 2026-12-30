@@ -57,12 +57,14 @@ def fetch(item):
         print('IMG',json.dumps(result))
         return result
     except Exception: traceback.print_exc()
-with ThreadPoolExecutor(4) as pool:
-    funding=pool.submit(nih)
-    jobs=[pool.submit(meta,i) for i in ids]
-    targets=[]
-    for job in jobs:
-        try: targets.extend(job.result())
-        except Exception: traceback.print_exc()
-    save('assets',list(pool.map(fetch,targets)))
-    funding.result()
+if __name__ == '__main__':
+    with ThreadPoolExecutor(4) as pool:
+        funding=pool.submit(nih)
+        jobs=[pool.submit(meta,i) for i in ids]
+        targets=[]
+        for job in jobs:
+            try: targets.extend(job.result())
+            except Exception: traceback.print_exc()
+        save('assets',list(pool.map(fetch,targets)))
+        funding.result()
+    
