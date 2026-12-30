@@ -41,6 +41,8 @@ jobs:
       - name: Verify exact arithmetic controls
         run: |
           node --test scripts/audit.test.cjs scripts/tables.test.cjs scripts/review.test.cjs
+          node --check docs/calibration/desk.js
+          node scripts/calibration.test.cjs
           node --check docs/review.js
           node --check docs/board.js
           node --check docs/sim2/view.js
