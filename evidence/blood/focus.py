@@ -45,6 +45,7 @@ for p in json.load(open('docs/blood.json'))['pairs']:
         return list(im.crop((x,y,x+w,y+h)).getdata())
     second=statistics.correlation(values(p['a']),values(p['b']))
     print('PAIR',p['id'],r(a,b),r(hp(a),hp(b)),round(second,5))
+    assert abs(second-p['pillow'])<.0001
     assert abs(second-r(a,b))<.015
     if 'r' in p:
         assert abs(p['r']-r(a,b))<.0001 and abs(p['hp']-r(hp(a),hp(b)))<.0001
@@ -62,7 +63,9 @@ def compare_rows():
             for dy in range(-4,5):
                 b=crop(69+dx,levels[j]+dy,382)
                 candidates.append([r(a,b),dx,dy,r(residual(a),residual(b)),r(hp(a),hp(b))])
-        print("ROWS",i,j,json.dumps(max(candidates)))
+        ans=max(candidates)
+        print("ROWS",i,j,json.dumps(ans))
+        assert [i,j,*ans] in json.load(open('docs/blood.json'))['comparisons']
 compare_rows()
 # Multi-scale tissue comparison. Fit on the center, score the held-out ring.
 def challenge(key,positions,w,h):
@@ -95,13 +98,3 @@ challenge("G7",[(x,y) for y in [12,55,97,140,184] for x in [110,161,211,260,310,
 challenge("O1",[(x,y) for y in [1086,1144,1203,1262,1320] for x in [423,484,546,608]],53,51)
 challenge("O6",[(341,149),(408,149),(341,213),(408,213)],62,45)
 
-for doi in ['10.1182/blood-2013-10-535088','10.1182/blood-2016-03-707547']:
-    for endpoint in ['https://api.openalex.org/works/https://doi.org/','https://pubpeer.com/api/publications/']:
-        try:
-            q=get(endpoint+doi)
-            print('STATUS',endpoint,doi,q.status_code)
-            if q.ok:
-                z=q.json()
-                if 'locations' in z:print('LOCATIONS',doi,[x['pdf_url'] for x in z['locations'] if x['pdf_url']],z['is_retracted'])
-                else:print('PRIOR',list(z)[:10],z.get('total_comments'))
-        except Exception as e:print('LIMIT',str(e)[:90])

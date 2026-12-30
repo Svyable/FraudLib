@@ -104,7 +104,11 @@
       "aLabel": "Galectin-9 · 34",
       "bLabel": "CD200 · 31",
       "reason": "The 12-lane patterns align after a 29-pixel vertical shift. They have different target labels. The panel displays GAPDH separately as a loading control. Matching lane order alone does not explain the close detail in both halves.",
-      "next": "Request uncropped blots for both targets, exposure identifiers, the lane map and the figure assembly file. A panel assembly mistake remains possible."
+      "next": "Request uncropped blots for both targets, exposure identifiers, the lane map and the figure assembly file. A panel assembly mistake remains possible.",
+      "r": 0.99475,
+      "hp": 0.93893,
+      "pillow": 0.99475,
+      "case": "o1f"
     },
     {
       "id": "o1f-left",
@@ -124,7 +128,11 @@
       "aLabel": "Galectin-9 · left",
       "bLabel": "CD200 · left",
       "reason": "The faint bands retain their shapes and intensity pattern when the dark right side is removed. This is a sensitivity check within the same case.",
-      "next": "Check the source exposures for the cell-line lanes."
+      "next": "Check the source exposures for the cell-line lanes.",
+      "r": 0.99167,
+      "hp": 0.94348,
+      "pillow": 0.99167,
+      "case": "o1f"
     },
     {
       "id": "o1f-right",
@@ -144,7 +152,11 @@
       "aLabel": "Galectin-9 · right",
       "bLabel": "CD200 · right",
       "reason": "The broad first dark band and narrower neighboring bands align at the same offset. This is part of the same case.",
-      "next": "Compare the original exposures at full dynamic range."
+      "next": "Compare the original exposures at full dynamic range.",
+      "r": 0.99239,
+      "hp": 0.93913,
+      "pillow": 0.99239,
+      "case": "o1f"
     },
     {
       "id": "g2c",
@@ -164,7 +176,11 @@
       "aLabel": "mcMMAF · 0.01",
       "bLabel": "vcMMAE · 1",
       "reason": "The contours have similar outlines, but the upper features differ and fine detail agrees much less than in the zero-dose pair. The printed percentages differ. A common cell distribution is plausible.",
-      "next": "Original flow files and plotting workspaces could distinguish shared contours from separate measurements."
+      "next": "Original flow files and plotting workspaces could distinguish shared contours from separate measurements.",
+      "r": 0.83991,
+      "hp": 0.47861,
+      "pillow": 0.84508,
+      "case": "g2c"
     },
     {
       "id": "g2zero",
@@ -184,7 +200,11 @@
       "aLabel": "Upper row · 0",
       "bLabel": "Lower row · 0",
       "reason": "Both zero-dose plots show 24.9%. A common untreated control is a plausible explanation. The caption does not establish independent controls.",
-      "next": "The control allocation would settle the interpretation."
+      "next": "The control allocation would settle the interpretation.",
+      "r": 0.9651,
+      "hp": 0.85576,
+      "pillow": 0.96748,
+      "case": "g2zero"
     },
     {
       "id": "g7a",
@@ -204,7 +224,11 @@
       "aLabel": "H&E · 0.4 mg/kg",
       "bLabel": "H&E · 4 mg/kg",
       "reason": "Similar tissue texture gave little agreement at matching coordinates. No duplication shown by this comparison.",
-      "next": "Inspect the full fields for context."
+      "next": "Inspect the full fields for context.",
+      "r": 0.00292,
+      "hp": -0.02449,
+      "pillow": 0.00314,
+      "case": "g7a"
     },
     {
       "id": "g7b",
@@ -224,7 +248,11 @@
       "aLabel": "mcMMAF · 2",
       "bLabel": "mcMMAF · 10",
       "reason": "Gate outlines and similar point clouds drive correlation. Shared gates can be expected. The points are poorly resolved.",
-      "next": "Check event-level files and gate definitions."
+      "next": "Check event-level files and gate definitions.",
+      "r": 0.89547,
+      "hp": 0.65354,
+      "pillow": 0.89601,
+      "case": "g7b"
     },
     {
       "id": "o1b",
@@ -244,7 +272,11 @@
       "aLabel": "PD-L1 inhibitor",
       "bLabel": "IDO inhibitor",
       "reason": "The clouds have similar outlines but visibly different scatter. The public rendering alone cannot identify shared events.",
-      "next": "Compare the original flow data for these conditions."
+      "next": "Compare the original flow data for these conditions.",
+      "r": 0.73826,
+      "hp": -0.03602,
+      "pillow": 0.73826,
+      "case": "o1b"
     },
     {
       "id": "o3c",
@@ -264,7 +296,166 @@
       "aLabel": "Untreated",
       "bLabel": "Gal-9",
       "reason": "The diagonal clouds look similar. Common axes and gates contribute to the score and the printed values differ.",
-      "next": "Check original event files and independent sample identifiers."
+      "next": "Check original event files and independent sample identifiers.",
+      "r": 0.78109,
+      "hp": 0.58086,
+      "pillow": 0.78109,
+      "case": "o3c"
     }
-  ]
+  ],
+  "comparisons": [
+    [
+      0,
+      1,
+      0.83071,
+      -4,
+      -1,
+      0.59666,
+      0.31834
+    ],
+    [
+      0,
+      2,
+      0.76807,
+      -4,
+      2,
+      0.63439,
+      0.14746
+    ],
+    [
+      0,
+      3,
+      0.77747,
+      -4,
+      1,
+      0.64454,
+      0.19776
+    ],
+    [
+      0,
+      4,
+      0.44867,
+      0,
+      2,
+      0.43442,
+      0.17819
+    ],
+    [
+      0,
+      5,
+      0.16707,
+      -1,
+      1,
+      0.09568,
+      0.16118
+    ],
+    [
+      1,
+      2,
+      0.70675,
+      0,
+      3,
+      0.45704,
+      0.16305
+    ],
+    [
+      1,
+      3,
+      0.71512,
+      0,
+      3,
+      0.51486,
+      0.31874
+    ],
+    [
+      1,
+      4,
+      0.62102,
+      4,
+      3,
+      0.64361,
+      0.2582
+    ],
+    [
+      1,
+      5,
+      0.24902,
+      3,
+      2,
+      0.14348,
+      0.12085
+    ],
+    [
+      2,
+      3,
+      0.99475,
+      0,
+      -1,
+      0.98901,
+      0.93893
+    ],
+    [
+      2,
+      4,
+      0.37262,
+      2,
+      -1,
+      0.28681,
+      0.10571
+    ],
+    [
+      2,
+      5,
+      0.45847,
+      3,
+      0,
+      0.21146,
+      0.45768
+    ],
+    [
+      3,
+      4,
+      0.37921,
+      2,
+      0,
+      0.28479,
+      0.12287
+    ],
+    [
+      3,
+      5,
+      0.45436,
+      3,
+      1,
+      0.2261,
+      0.42451
+    ],
+    [
+      4,
+      5,
+      0.16597,
+      -1,
+      0,
+      0.15099,
+      0.07623
+    ]
+  ],
+  "columns": [
+    "first row (0 based)",
+    "second row (0 based)",
+    "r",
+    "dx",
+    "dy",
+    "centered r",
+    "detail r"
+  ],
+  "rowNames": [
+    "PD-L1",
+    "IDO",
+    "Galectin-9",
+    "CD200",
+    "HVEM",
+    "GAPDH"
+  ],
+  "date": "2026-12-29"
 }
