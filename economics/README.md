@@ -78,7 +78,7 @@ The mathematics is classical in each case and is credited below. What is added i
 
 **In plain words.** An investigation is open and nobody knows when it will end. An interim notice lowers the harm to readers but has a cost of its own. Wait until the harm the notice would have avoided equals its cost, then post. This never costs more than `2 − r/h` times what perfect foresight would have cost. Every other fixed waiting time, including never posting, has a worse guarantee.
 
-**Statement.** Harm runs at rate `h` without a notice and `r < h` with one, and posting costs `c`. The best waiting time is `c/(h − r)`, its guarantee is `2 − r/h`, and it is the only waiting time with that guarantee.
+**Statement.** Harm runs at rate `h` without a notice and `r < h` with one, and posting costs `c > 0`. The best waiting time is `c/(h − r)`, its guarantee is `2 − r/h`, and it is the only waiting time with that guarantee.
 
 **Example.** With `h = 10` and `r = 2` per month and `c = 24`, post after three months. The guarantee is 9/5, and it is attained when the investigation ends as the notice goes up: 54 against 30.
 
@@ -100,7 +100,7 @@ The mathematics is classical in each case and is credited below. What is added i
 
 **Statement.** Take `n` fair yes/no checks where the decision depends on whether the number of positives is odd. For every set of actions and payoffs, a plan gains at most the full-information gain times the share of cases in which it reads all `n`. With a price per check, the best plan reads all of them or none.
 
-**Example.** With a stake of one unit for a correct call and minus one for a wrong one, every plan that stops short averages 0. Reading everything averages 1.
+**Example.** Acting pays 1 if the answer is yes and loses 1 if it is no, and doing nothing pays 0. Every plan that stops short averages 0 at best. Reading everything averages 1/2, which is what perfect knowledge would earn.
 
 **Units.** The payoff scale of the decision, averaged over the `2ⁿ` equally likely patterns.
 
