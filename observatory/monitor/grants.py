@@ -58,11 +58,28 @@ def project(raw, request, candidates):
     return rows
 
 
+def isolate(raw, ids, candidates):
+    """Pass only uniquely returned requested PMIDs to the strict projection."""
+    root = ET.fromstring(raw)
+    if root.tag != 'PubmedArticleSet':
+        raise ValueError('unexpected format')
+    papers = root.findall('PubmedArticle')
+    counts = collections.Counter(p.findtext('MedlineCitation/PMID') for p in papers)
+    good = [p for p in ids if counts[p] == 1]
+    if not good:
+        raise ValueError('no unique requested records')
+    selected = ET.Element('PubmedArticleSet')
+    selected.extend(p for p in papers if p.findtext('MedlineCitation/PMID') in good)
+    return good, project(ET.tostring(selected),good,candidates)
+
+
 def audit(batch, ids, candidates):
-    assert batch['ids']==ids and re.fullmatch('[0-9a-f]{64}',batch['sha256'])
+    assert batch.get('requested',batch['ids'])==ids
+    assert batch['ids'] and batch['ids']==[p for p in ids if p in batch['ids']]
+    assert re.fullmatch('[0-9a-f]{64}',batch['sha256'])
     assert len({r['rw'] for r in batch['rows']})==len(batch['rows'])
     for r in batch['rows']:
-        assert r['pmid'] in ids
+        assert r['pmid'] in batch['ids']
         assert [r[k] for k in ['doi','rw','kind','date','noticePMID','notice','places']] in candidates[r['pmid']]
         assert r['grants'] and all(a and c for _,a,c in r['grants'])
 
@@ -86,7 +103,11 @@ def main():
                     saved[i]=b
         except Exception:
             print('Previous public award references unavailable or new selection')
-    todo = sorted(range(len(chunks)),key=lambda i:saved[i]['checked'] if i in saved else '')
+    def priority(i):
+        if i not in saved:
+            return 0, ''
+        return (1 if saved[i]['ids'] != chunks[i] else 2), saved[i]['checked']
+    todo = sorted(range(len(chunks)),key=priority)
     failures=0
     # Backfill the entire eligible register at launch. Reserve time for the remaining Pages checks.
     launch = os.getenv('GITHUB_REF') == 'refs/heads/main' and os.getenv('GITHUB_EVENT_NAME') == 'push'
@@ -95,14 +116,19 @@ def main():
         if time.monotonic()-start > 480:
             print('Backfill will resume with the next release')
             break
-        if i in saved and (today-dt.date.fromisoformat(saved[i]['checked'])).days < 30:
+        if priority(i)[0]==2 and (today-dt.date.fromisoformat(saved[i]['checked'])).days < 30:
             break
         time.sleep(.45)
         ids = chunks[i]
         try:
             raw = get(FETCH+','.join(ids))
-            rows = project(raw,ids,candidates)
-            b = dict(index=i,ids=ids,checked=today.isoformat(),sha256=hashlib.sha256(raw).hexdigest(),rows=rows)
+            good, rows = isolate(raw,ids,candidates)
+            if i in saved and set(saved[i]['ids'])-set(good):
+                raise ValueError('refusing incomplete replacement')
+            if len(good)<len(ids):
+                print('Unresolved PubMed IDs',i,sorted(set(ids)-set(good)),'retained exact records',len(good))
+            b = dict(index=i,requested=ids,ids=good,checked=today.isoformat(),
+                     sha256=hashlib.sha256(raw).hexdigest(),rows=rows)
             audit(b,ids,candidates)
             saved[i] = b
         except Exception as e:
@@ -119,6 +145,7 @@ def main():
     print('PubMed grant references',sum(len(b['ids']) for b in batches),'of',len(candidates),'screened,',
         len({r['pmid'] for r in rows}),'articles,',len(rows),'notices,',len(grants),'distinct grant keys,',
         len({g[0] for g in grants if g[0]}),'funder countries,',failures,'failed batches')
+    print('Unresolved requested IDs',sum(len(b.get('requested',b['ids']))-len(b['ids']) for b in batches))
     print('Grant-linked outcomes',dict(collections.Counter(r['kind'] for r in rows)))
 
 
