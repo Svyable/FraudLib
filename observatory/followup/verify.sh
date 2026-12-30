@@ -10,10 +10,16 @@ node counts/generate.cjs
 lean -j1 -DwarningAsError=true -o "$out/Dispersion.olean" Dispersion.lean
 lean -j1 -DwarningAsError=true -o "$out/Margins.olean" Margins.lean
 lean -j1 -DwarningAsError=true -o "$out/Discrete.olean" Discrete.lean
+lean -j1 -DwarningAsError=true -o "$out/IntegerFloor.olean" IntegerFloor.lean
 cat > "$out/Audit.lean" <<'LEAN'
 import Dispersion
 import Margins
 import Discrete
+import IntegerFloor
+#print axioms FraudLib.IntegerFloor.adjacent
+#print axioms FraudLib.IntegerFloor.lower
+#print axioms FraudLib.IntegerFloor.box
+#print axioms FraudLib.IntegerFloor.exclude
 #print axioms FraudLib.Discrete.anySize
 #print axioms FraudLib.Discrete.one
 #print axioms FraudLib.Discrete.moments
@@ -46,16 +52,17 @@ import sys,re,pathlib
 folder=pathlib.Path(sys.argv[1])
 names=re.findall(r'^#print axioms (\S+)', (folder/'Audit.lean').read_text(), re.M)
 log=(folder/'log').read_text()
-assert len(names)==len(set(names))==25
+assert len(names)==len(set(names))==29
 for name in names:
     m=re.search(re.escape("'"+name+"' depends on axioms: [")+r'([^\]]*)\]',log)
     if m:
         assert set(a.strip() for a in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'},name
     else:
         assert f"'{name}' does not depend on any axioms" in log, name
-print('25 named axiom checks passed.')
+print('29 named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Dispersion
 leanchecker --fresh --verbose Margins
 leanchecker --fresh --verbose Discrete
+leanchecker --fresh --verbose IntegerFloor
 bash ../recovery/verify.sh
