@@ -1,0 +1,25 @@
+name: Attachment A source replay
+on:
+  pull_request:
+    paths: ['evidence/attachment-a/*.py', '.github/workflows/attachment-a.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: pip install -q numpy==2.2.6 opencv-python-headless==4.12.0.88 requests==2.32.5
+      - run: python -u evidence/attachment-a/sources.py
+      - run: python -u evidence/attachment-a/compare.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: attachment-measurements
+          path: out/*.json
+          retention-days: 30
