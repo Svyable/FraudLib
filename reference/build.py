@@ -113,7 +113,7 @@ def issue(form, i, text):
 def case(c, last):
     """One named paper: the observation, its innocent explanations and the way to answer."""
     pubmed = lambda i: link(f'https://pubmed.ncbi.nlm.nih.gov/{i}/', f'PMID {i}')
-    paper = link('https://doi.org/' + c['doi'], c['doi']) if c.get('doi') else ', '.join(map(pubmed, c['papers'])) if c.get('papers') else link(c['url'], c['url'])
+    paper = link('https://doi.org/' + c['doi'], c['doi']) if c.get('doi') else ', '.join(map(pubmed, c['papers'])) if c.get('papers') else ', '.join(link(f'https://pmc.ncbi.nlm.nih.gov/articles/{i}/', i) for i in c['pmcids']) if c.get('pmcids') else link(c['url'], c['url'])
     return entry(c['id'], f"{c['topic']}, {c['item']}", pairs([
         ('Paper or record', paper), ('What the check saw', rich(c['observed'])),
         ('Ordinary explanations', rich(c['explanations'])), ('What would settle it', rich(c['settles'])),
@@ -121,7 +121,7 @@ def case(c, last):
         ('Status', f'<span class="state" data-state="{c["state"]}">{rich(load("cases.json")["states"][c["state"]][0])}</span> Last checked {when(c.get("checked", last))}.'),
         ('More', link(c['where'], 'See it on the site') + ' · ' + link(f"{REPO}/blob/main/{c['method']}", 'Method and receipt')
          + ' · ' + issue('right-of-reply', c['id'], 'Reply') + ' · ' + issue('correction', c['id'], 'Report an error')),
-    ]), ' '.join(str(c[k]) for k in ('doi', 'pmc', 'pmid') if c.get(k)))
+    ]), ' '.join(str(c[k]) for k in ('doi', 'pmc', 'pmid') if c.get(k)) + ''.join(' ' + i for i in c.get('pmcids', ())))
 
 
 def entry(i, title, body, keys=''):
@@ -301,7 +301,7 @@ def check_claims():
     b = json.loads((DOCS / 'credits.json').read_text(encoding='utf-8'))['benchmark']['All']
     says('FL-N08', b['TP'], b['TP'] + b['FN'], b['FP'], b['FP'] + b['TN'])
     for c in cases['cases']:
-        assert c['state'] in cases['states'] and (c.get('doi') or c.get('papers') or c.get('url')), c['id']
+        assert c['state'] in cases['states'] and any(c.get(k) for k in ('doi', 'papers', 'pmcids', 'url')), c['id']
         assert all(c[k].strip() for k in ('observed', 'explanations', 'settles', 'notice')), (c['id'], 'needs every part')
         assert (ROOT / c['method']).exists(), c['id']
     ids = [x['id'] for x in claims['theorems'] + claims['figures'] + cases['cases'] + cases['records'] + load('datasets.json')['datasets']]
