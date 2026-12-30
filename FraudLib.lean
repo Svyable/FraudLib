@@ -8,3 +8,4 @@ import FraudLib.CrossTableCertificate
 import FraudLib.Anytime
 import FraudLib.PredictiveValue
 import FraudLib.AuditPortfolio
+import FraudLib.Simultaneous
