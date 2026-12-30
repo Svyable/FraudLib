@@ -32,3 +32,4 @@ for name in names:
 print('Seven named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Pooling
+bash ../world/verify.sh

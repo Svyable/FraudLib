@@ -129,6 +129,7 @@ function identity() {
   }
   if (s.ror) info += ' · <a href="institutions.html#oa-' + encodeURIComponent(s.id) + '">Fixed profile</a>';
   if (s.agency === 'nih') info += ' · <a href="institutions.html#nih-' + encodeURIComponent(s.orgId) + '">Direct NIH pointers</a>';
+  if (s.ror) info += ' · <a href="world.html#org/' + encodeURIComponent(s.ror.split('/').pop()) + '">Worldwide record</a>';
   const stats = [];
   if (s.total) stats.push([s.total, 'Articles in sample']);
   if (s.inventory) stats.push([s.inventory.length, s.agency === 'nih' ? 'Application IDs' : 'Award IDs']);
