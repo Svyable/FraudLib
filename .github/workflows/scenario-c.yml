@@ -1,0 +1,27 @@
+name: Scenario C replication
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Independent blocked sampler
+        working-directory: observatory/followup/counts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libeigen3-dev r-base-core r-cran-mass
+          g++ -std=c++17 -O3 -march=x86-64-v3 -DEIGEN_DONT_PARALLELIZE -I/usr/include/eigen3 gibbs.cpp -o fit
+          export OPENBLAS_NUM_THREADS=1
+          Rscript inputs.R
+          seq $((1+25*${{ matrix.shard }})) $((25+25*${{ matrix.shard }})) | xargs -n1 -P3 ./fit
