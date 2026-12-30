@@ -4,6 +4,8 @@
 
 FraudLib is an open Lean library for reproducible statistical and data-integrity checks. It is not a list of alleged wrongdoers, a clinical advice system, or an automated misconduct adjudicator. A kernel can certify a contradiction in a specified mathematical model; it cannot establish intent, data provenance, or clinical truth from arithmetic alone.
 
+[Recover a missing result](https://svyable.github.io/FraudLib/reconstruction.html) · [Reproduction notes](evidence/reconstruction/)
+
 [Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
 ## Evidence trails
