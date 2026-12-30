@@ -1,0 +1,24 @@
+name: Trial risk tables
+on:
+  pull_request:
+    paths: ['evidence/trial-risk/**', '.github/workflows/trial-risk.yml', 'docs/trial-risk.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests
+          python3 -u evidence/trial-risk/scan.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial-risk
+          path: trials.json.gz
