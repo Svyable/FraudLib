@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.crossref.org https://api.openalex.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Global research records · FraudLib</title>
+<meta name="description" content="Find an organization by ROR ID, check a publisher’s ORCID assertion and follow changes to PubMed correction records.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="world.css">
+<script defer src="world-model.js"></script>
+<script defer src="world.js"></script>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">Fraud<span>Lib</span></a>
+  <nav aria-label="More reviews"><a href="portfolio.html#list">Check a list</a><a href="institutions.html">Profiles</a><a href="actions.html">ORI sources</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="eyebrow">FraudLib &nbsp; / &nbsp; Global research records</div>
+      <h1 id="title">Find an <em>institution.</em></h1>
+      <p id="lede">Identify the right campus, then check which publication records connect to it. A registry entry alone says nothing about research conduct.</p>
+    </div>
+    <aside id="coverage" aria-label="Coverage"></aside>
+  </div>
+  <nav class="modes" aria-label="Review tools">
+    <a href="#directory">Institutions</a><a href="#orcid">ORCID check</a><a href="#changes">Correction history</a>
+  </nav>
+  <noscript>JavaScript is needed to check these records in your browser.</noscript>
+  <p id="status" role="status">Opening public records…</p>
+  <section id="directoryView" class="box" hidden>
+    <div class="row">
+      <label class="expand">Name, alias, city or ROR ID<input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Try a local name or 03vek6s52"></label>
+      <label>Country or territory<select id="country"></select></label>
+      <label>Coverage<select id="sample">
+        <option value="">All registry records</option>
+        <option value="article">Linked editorial records</option>
+        <option value="repair">Corrections or reinstatements</option><option value="updates">PubMed index changes</option><option value="medical">Medical sample</option>
+        <option value="active">Active in ROR</option>
+        <option value="archived">Inactive or withdrawn</option>
+      </select></label>
+    </div>
+    <p class="sub" id="limits"></p>
+    <div class="between"><span id="count" role="status"></span><div id="browse"></div></div>
+    <div id="results"></div>
+  </section>
+  <section id="institutionView" hidden>
+    <div class="between"><a href="#directory">← Search directory</a><button id="saveOrg">Save profile JSON</button></div>
+    <div id="record"></div>
+    <div class="box">
+      <h2>Check more publications</h2>
+      <p>Search OpenAlex for up to 100 recent article records with a retraction flag. This sends the public organization ID to OpenAlex. Check the publisher before relying on any flag.</p>
+      <div class="row"><button class="solid" id="fetchOrg">Check OpenAlex</button><a href="portfolio.html#list">Check a DOI or PMID list locally</a></div>
+      <div id="live" role="status"></div>
+    </div>
+  </section>
+  <section id="orcidView" hidden>
+    <div class="box">
+      <div class="row">
+        <label class="expand">Article DOI<input id="doi" autocomplete="off" spellcheck="false" placeholder="10.7554/eLife.64719"></label>
+        <label class="expand">ORCID iD<input id="oid" autocomplete="off" spellcheck="false" placeholder="0000-0001-6566-5060"></label>
+      </div>
+      <p class="sub">Local checks cover two open-science examples. A live check sends only the DOI to Crossref. The ORCID you type stays in this tab.</p>
+      <div class="row"><button id="local" class="solid">Check publisher sample</button><button id="remote">Check Crossref</button><button id="reset">Clear</button></div>
+      <div id="answer" role="status"></div>
+    </div>
+    <h2>Test the evidence</h2>
+    <p>These eLife papers illustrate authentication and affiliation metadata. They are training examples with no allegation attached. Select a paper to load one publisher-verified example.</p>
+    <div id="examples"></div>
+    <p class="rule">An ORCID check digit only validates the number. Publisher authentication is a source assertion for one contributor and version. It does not prove present identity, current employment, authorship of every related work or responsibility for an error. A missing assertion is inconclusive.</p>
+  </section>
+  <section id="changesView" hidden>
+    <div class="row">
+      <label class="expand">Compare PubMed releases<select id="interval"></select></label>
+      <label class="expand">Indexed role<select id="role"></select></label>
+      <button id="saveHistory">Save comparison JSON</button>
+    </div>
+    <div id="balance"></div>
+    <div class="box">
+      <div class="between"><h2>What changed?</h2><span id="nRows" role="status"></span></div>
+      <div class="row"><label class="expand">Find a changed PMID<input type="search" id="pmid" inputmode="numeric" autocomplete="off" placeholder="Digits only"></label>
+      <label>Direction<select id="direction"><option value="">Both directions</option><option value="gain">Role added</option><option value="loss">Role removed</option></select></label></div>
+      <div id="changeRows"></div><div class="row" id="changePages"></div>
+    </div>
+    <div class="box"><h2>Across the year</h2>
+      <p class="sub">Role totals at the end of each replay interval. Select a bar to see its count and date. Earlier intervals have totals only.</p>
+      <div id="trend"></div><p id="point" role="status"></p>
+    </div>
+    <div id="provenance"></div>
+    <p class="rule">Derived from U.S. National Library of Medicine data. Historical records may be incomplete or outdated. No NLM, NIH or HHS endorsement. An indexing change does not establish the date of an editorial action, who caused it or whether a matter was resolved.</p>
+  </section>
+  <details id="methods" class="box">
+    <summary>Evidence rules and source files</summary>
+    <p>ROR v2.17 includes active, inactive and withdrawn organizations. Aliases help you find candidates. Only exact identifiers connect records. No publications are inherited from parents, affiliates or successors. The medical sample and the selection of editorial notices can overlap.</p>
+    <p>Every linked work requires an original DOI, a different notice DOI and a direct OpenAlex authorship with a ROR ID. Retractions and expressions of concern also require two distinct PubMed IDs with compatible article and notice labels in the 29 December 2026 snapshot. Those labels alone cannot prove a reciprocal link. Confirm each pair with the publisher. Corrections and reinstatements need no PubMed labels. A missing type does not rule out other notices. Derived PubMed data from NLM can be incomplete or outdated. No NLM, NIH or HHS endorsement.</p>
+    <p>Read the <a href="https://github.com/Svyable/FraudLib/tree/main/observatory/world">reproduction guide and Lean proofs</a>. Check the <a href="https://github.com/ror-community/ror-updates/releases/tag/v2.17">ROR release</a>, <a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/">Retraction Watch via Crossref</a>, <a href="https://openalex.org/">OpenAlex</a> and <a href="pubmed-index.html">PubMed replay</a>.</p>
+    <p>For <a href="https://github.com/Svyable/FraudLib/issues/new">public metadata corrections</a> give the dated source, record ID and disputed field. Keep names, personal reports and confidential material out of public issues. Use a private institutional channel for concerns.</p>
+  </details>
+</main>
+<footer class="wrap"><a href="./">FraudLib</a> &nbsp; / &nbsp; <a href="portfolio.html#list">Review a portfolio</a> &nbsp; / &nbsp; <a href="network.html">Funding network</a></footer>
+</body></html>

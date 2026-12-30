@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['world.html', 'portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,67 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "world.html":
+        import json
+        expect(page.locator("#q")).to_be_visible(timeout=30000)
+        expect(page.locator("#coverage")).to_contain_text("153,858")
+        page.fill("#q", "https://ror.org/03vek6s52")
+        expect(page.locator(".pick")).to_have_count(1)
+        page.locator(".pick").first.click()
+        expect(page.locator("#record")).to_contain_text("Harvard University")
+        expect(page.locator("#record")).to_contain_text("55,450")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        def mock_oa(route):
+            org = {"id":"https://openalex.org/I136199984","ror":"https://ror.org/03vek6s52"}
+            reply = org if "/institutions/" in route.request.url else {"meta":{"count":0},"results":[]}
+            route.fulfill(json=reply, headers={"Access-Control-Allow-Origin":"*"})
+        page.route("https://api.openalex.org/**", mock_oa)
+        page.click("#fetchOrg")
+        expect(page.locator("#live")).to_contain_text("0 records with both identifiers")
+        with page.expect_download() as download:
+            page.click("#saveOrg")
+        assert json.loads(download.value.path().read_text())["organization"]["id"] == "03vek6s52"
+        page.click('.modes a[href="#directory"]')
+        expect(page.locator("#q")).to_be_visible()
+        page.fill("#q", "")
+        page.select_option("#sample", "repair")
+        page.locator(".pick").first.click()
+        expect(page.locator("#articles .event").first).to_be_visible()
+        page.click('.modes a[href="#orcid"]')
+        page.locator("#examples button").last.click()
+        expect(page.locator("#answer")).to_contain_text("Authentication asserted")
+        expect(page.locator('#answer a[href^="#org/"]').first).to_be_visible()
+        page.fill("#oid", "0000-0001-6566-5061")
+        page.click("#local")
+        expect(page.locator("#answer")).to_contain_text("check digit")
+        page.locator("#examples button").first.click()
+        seen = []
+        def mock_crossref(route):
+            seen.append(route.request.url)
+            work = {"DOI":"10.7554/eLife.64719","author":[{"ORCID":"0000-0001-6566-5060"},
+                    {"ORCID":"0000-0002-1431-7581","authenticated-orcid":True}]}
+            route.fulfill(json={"message":work}, headers={"Access-Control-Allow-Origin":"*"})
+        page.route("https://api.crossref.org/**", mock_crossref)
+        page.click("#remote")
+        expect(page.locator("#answer")).to_contain_text("without confirmed authentication")
+        assert seen and all("0000-" not in u for u in seen)
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.click('.modes a[href="#changes"]')
+        page.select_option("#interval", "0")
+        expect(page.locator("#balance")).to_contain_text("152 gains")
+        expect(page.locator("#changeRows .transition")).to_have_count(10)
+        page.select_option("#direction","loss")
+        expect(page.locator("#nRows")).to_contain_text("0 changed")
+        page.select_option("#role","0")
+        expect(page.locator("#nRows")).to_contain_text("26 changed")
+        page.locator("#trend button").first.click()
+        expect(page.locator("#point")).to_contain_text("2026-01-29")
+        with page.expect_download() as download:
+            page.click("#saveHistory")
+        assert len(json.loads(download.value.path().read_text())["comparison"]["changes"]) == 412
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        assert not errors, errors
+        return
     if path == "portfolio.html":
         import json
         requests = []

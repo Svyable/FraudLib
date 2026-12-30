@@ -6,6 +6,12 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 [Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
+## Global research records
+
+[Find an institution worldwide](https://svyable.github.io/FraudLib/world.html) · [Verify an ORCID assertion](https://svyable.github.io/FraudLib/world.html#orcid) · [Track PubMed corrections](https://svyable.github.io/FraudLib/world.html#changes) · [Methods and Lean proofs](observatory/world/)
+
+Look up a ROR ID, inspect direct publication links and compare indexed roles across releases. The directory includes organizations outside the publication sample. Historical names assist discovery only. An affiliation cannot assign responsibility.
+
 ## Institutional review
 
 [Check an institution](https://svyable.github.io/FraudLib/institutions.html) · [Check a publication list locally](https://svyable.github.io/FraudLib/portfolio.html#list) · [Awards](https://svyable.github.io/FraudLib/portfolio.html#grant) · [Journals](https://svyable.github.io/FraudLib/portfolio.html#journal) · [Reproduce the review](observatory/INSTITUTIONS.md)

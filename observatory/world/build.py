@@ -218,7 +218,7 @@ def ledger():
     proof = Path(__file__).with_name('Longitudinal.lean').read_text().split('theorem december :')[1]
     encoded = [list(map(int, v.split(','))) for v in re.findall(r'Valid ⟨([\d,]+)⟩', proof)]
     require(encoded == [r + [steps[0]['population']] for r in steps[0]['totals']], 'Lean witnesses differ')
-    del first
+    releases = [first[1], second[1]]
     warning = ''
     # One stable reference interval plus a moving comparison. Only public, committed blocks.
     if os.getenv('GITHUB_EVENT_NAME') in ('push', 'schedule', 'workflow_dispatch'):
@@ -229,11 +229,12 @@ def ledger():
                 current = snapshot(latest)
                 steps.append(compare(second, current))
                 frames.append(current[0])
+                releases.append(current[1])
         except Exception as exc:
             warning = 'Latest replay unavailable. Only the pinned comparison is shown.'
             print('::warning::' + warning, type(exc).__name__)
     save('editorial-changes.gz', dict(roles=ROLES, frames=frames, intervals=steps, warning=warning))
-    return second[1]
+    return frames, releases
 
 
 def normalize_doi(s):
@@ -288,11 +289,22 @@ def selection(catalog, excluded, blocks):
     return events
 
 
-def sample(orgs, blocks):
+def sample(orgs, audit):
+    frames, releases = audit
+    blocks = releases[1]
     db = json.loads(gzip.decompress((DOCS/'network.gz').read_bytes()))
     catalog = db['feeds']['rw']
     excluded = set(json.loads((ROOT/'observatory/economics/references.json').read_bytes())['excluded'])
     events = selection(catalog, excluded, blocks)
+    pmids = sorted({v for group in events.values() for e in group for v in e[5:] if v})
+    def role_bits(table, p):
+        raw = mask(table, p)
+        return ((raw >> 3) & 255) if raw else None
+    series = {p: [role_bits(table, p) for table in releases] for p in pmids}
+    save('indexed-roles.gz', dict(roles=ROLES, samples=series, frames=[
+        dict(date=f['latest']['date'], sha=f['sha'], manifest=f['manifest']) for f in frames]))
+    print('Eligible article and notice PMIDs', len(pmids), 'with any changed index state',
+          sum(len(set(v)) > 1 for v in series.values()), flush=True)
     keys = sorted(events)
     signature = digest(json.dumps([catalog['revision'], keys, sorted(excluded), AFTER]).encode())
     print('Eligible', len(keys), 'DOIs', dict(collections.Counter(e[1] for a in events.values() for e in a)), flush=True)

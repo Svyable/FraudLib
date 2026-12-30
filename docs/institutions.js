@@ -126,7 +126,10 @@ async function start(){
     }else{
       add(profile,'h3',item.records.length+' flagged articles out of '+item.total.toLocaleString('en-US'))
       link(profile,'https://openalex.org/'+id,'Institution record')
-      if(item.ror) link(profile,item.ror,item.ror)
+      if(item.ror) {
+        link(profile,item.ror,item.ror)
+        add(profile,'a','Worldwide record').href='world.html#org/'+encodeURIComponent(item.ror.split('/').pop())
+      }
       const api='https://api.openalex.org/works?filter=from_publication_date:2015-01-01,to_publication_date:2020-12-31,type:article,primary_topic.field.id:27,institutions.id:'+id
       link(profile,api+',is_retracted:true&include_pulled=true','Check live flags')
     }
