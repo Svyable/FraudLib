@@ -24,3 +24,14 @@ jobs:
           python3 evidence/linked-reports/build.py
           git diff --exit-code -- docs/reports/plan.json evidence/linked-reports/Snapshot.lean
           bash evidence/linked-reports/verify.sh
+  notices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests
+          python3 -u evidence/linked-reports/reverse.py
