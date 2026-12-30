@@ -53,18 +53,38 @@ def sources():
         urls.extend([(k+'html',f'https://pmc.ncbi.nlm.nih.gov/articles/{pmc}/'),(k+'ep',f'https://europepmc.org/articles/{pmc}?pdf=render'),(k+'ashhtml','https://doi.org/'+doi),(k+'supp',f'https://www.ebi.ac.uk/europepmc/webservices/rest/{pmc}/supplementaryFiles')])
     with ThreadPoolExecutor(3) as pool:list(pool.map(probe,urls))
 sources()
-def test(key,p,q,w,h):
-    a=assets[key]
-    X,Y=p;U,V=q
-    x=a[Y:Y+h,X:X+w];y=a[V:V+h,U:U+w]
-    def hp(z):return z.astype('f')-cv.GaussianBlur(z.astype('f'),(7,7),1.35)
-    print('TEST',key,p,q,w,h,np.corrcoef(x.ravel(),y.ravel())[0,1],np.corrcoef(hp(x).ravel(),hp(y).ravel())[0,1])
-    preview('t'+str(X)+str(Y),cv.resize(np.hstack([x,y]),None,fx=4,fy=4,interpolation=0))
-test('G7',(109,139),(109,183),47,39)
-test('G2',(285,104),(285,157),46,40)
-test('G7',(142,251),(242,251),54,44)
-test('O3',(241,318),(343,318),79,68)
-test('O3',(241,405),(347,405),76,68)
+from itertools import combinations
+def hp(a):
+    a=a.astype('f')
+    return a-cv.GaussianBlur(a,(7,7),1.35)
+def r(a,b):
+    return round(float(np.corrcoef(a.ravel(),b.ravel())[0,1]),5)
+def group(name,key,positions,w,h):
+    im=assets[key]
+    for i,j in combinations(range(len(positions)),2):
+        x,y=positions[i];u,v=positions[j]
+        a=im[y:y+h,x:x+w]
+        b=im[v:v+h,u:u+w]
+        print('REGION',name,i,j,r(a,b),r(hp(a),hp(b)))
+group('G7B','G7',[(36,248),(139,248),(239,248),(139,317),(239,317)],60,48)
+group('G7tl','G7',[(37,249),(140,249),(240,249),(140,318),(240,318)],27,18)
+group('G7br','G7',[(71,272),(174,272),(274,272),(174,341),(274,341)],21,19)
+group('G7tr','G7',[(71,249),(174,249),(274,249),(174,318),(274,318)],21,18)
+group('G2C','G2',[(286,110),(341,110),(396,110),(286,162),(341,162),(396,162)],38,31)
+group('O1D','O1',[(x,y) for y in [1086,1144,1203,1262,1320] for x in [423,484,546,608]],53,51)
+group('O6D','O6',[(341,149),(408,149),(341,213),(408,213)],62,45)
+group('G7A','G7',[(x,y) for y in [12,55,97,140,184] for x in [110,161,211,260,310,360,409]],41,37)
+preview('blot',assets['O1'][1940:2138,55:461])
+preview('micro',assets['O1'][1080:1380,415:672])
+preview('G7big',cv.resize(assets['G7'][245:368,32:303],None,fx=3,fy=3,interpolation=0),830)
+preview('G2big',cv.resize(assets['G2'][100:204,279:440],None,fx=4,fy=4,interpolation=0),700)
+for doi in ['10.1182/blood-2013-10-535088','10.1182/blood-2016-03-707547']:
+    try:
+        z=get('https://api.datacite.org/dois?query=relatedIdentifiers.relatedIdentifier:%22'+doi+'%22')
+        print('RELATED',doi,z.status_code,z.json()['meta']['total'],[x['id'] for x in z.json()['data']])
+        q=get('https://api.openalex.org/works/https://doi.org/'+doi)
+        print('LOCATIONS',doi,q.status_code,[x['pdf_url'] for x in q.json()['locations'] if x['pdf_url']],q.json()['is_retracted'])
+    except Exception as e:print('LIMIT',str(e)[:100])
 # SIFT similarities from keypoint scale and orientation, refined on clustered votes.
 from collections import defaultdict
 def scan(assets):
