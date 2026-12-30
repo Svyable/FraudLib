@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How many people does the evidence represent? · FraudLib</title>
+<meta name="description" content="Compare two reports, test five denominators, and trace an estimate from a forest plot to a trial protocol.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="board.js" defer></script>
+</head>
+<body>
+<header><nav><a class="brand" href="../">Fraud<span>Lib</span></a><span class="where">Evidence lineage</span>
+<a href="#pair">Reports</a><a href="#path">Citations</a><a href="#scan">Screen</a><a class="code" href="https://github.com/Svyable/FraudLib/tree/main/evidence/lineage">Source ↗</a></nav></header>
+<main>
+<div class="intro">
+<div class="eyebrow">Research integrity &nbsp; / &nbsp; Evidence synthesis</div>
+<h1>How many people does the evidence represent?</h1>
+<p>Two reports agree on 24 baseline entries and 12 event counts. Their reported spreads differ in all 16 cognitive score comparisons. Test what a shared cohort would mean for a later review.</p>
+</div>
+<div id="error" role="alert"></div>
+<noscript><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/lineage">Read the results and reproduce the calculations without JavaScript.</a></noscript>
+<section id="pair">
+<div class="ruler"><span>01 &nbsp; / &nbsp; Participant counts</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11346340/">Network review · Table 1 ↗</a></div>
+<h2>One cohort or two?</h2>
+<p>References <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8110441/">25</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8457728/">26</a> each describe 120 people undergoing spine surgery. A later review lists four arms of 30 for the first and four of 20 for the second. The recruitment dates overlap. The same people may appear twice, but aggregate data cannot settle that question.</p>
+<div class="panel">
+<div class="headrow"><label for="capacity">Maximum distinct people available from the pair</label><output id="people" for="capacity">120</output></div>
+<input type="range" min="120" max="240" step="1" value="120" id="capacity">
+<div class="presets"><button data-u="120">One cohort · 120</button><button data-u="195">Minimum to fit · 195</button><button data-u="200">Review sum · 200</button><button data-u="240">Two full cohorts · 240</button></div>
+<div id="headline" class="callout" aria-live="polite"></div>
+<div class="legend"><span><i></i>Maximum available</span><span><i class="gap"></i>Shortfall</span><span>Reported N at right</span></div>
+<div id="bars"></div>
+<p class="note">Each bar uses the reported endpoint count as 100%. We allow every other listed arm to contribute up to its full size. A shortfall rules out a distinct-person interpretation under these assumptions. Fitting within the limit cannot establish that people are distinct.</p>
+<details><summary>Inspect all five denominator calculations</summary>
+<p>Expand the review’s printed reference ranges. Sum Table 1 arm sizes outside the pair. Subtract that sum from the reported endpoint count to get the minimum needed from the pair. Follow-up losses could increase the requirement.</p>
+<div id="equations"></div>
+<a href="reach.json" download>Arm counts and reference lists ↓</a> · <a href="https://github.com/Svyable/FraudLib/blob/main/evidence/lineage/Overlap.lean">Lean proof ↗</a></details>
+</div>
+<p>For the day-seven cognitive score, the other reports supply at most 755 of the stated 950 people. That leaves <b>at least 195</b> from the two reports. This is a bound on the interpretation of the published totals. It cannot tell us whether the review summed report entries, used different denominators or counted some participants more than once.</p>
+</section>
+<section id="scores">
+<div class="ruler"><span>02 &nbsp; / &nbsp; Score checks</span><a href="scores.json" download>Extracted numbers ↓</a></div>
+<h2>Same mean, eightfold difference in spread</h2>
+<p>At baseline, group S has an average Mini-Mental State Examination (MMSE) score of 27.6 in both reports. The reported spreads are 0.4 and 3.2. Test each of the 32 summaries as a mean and sample SD from 30 unweighted integer scores, allowing for rounding.</p>
+<div class="panel">
+<label class="switch"><input id="restriction" type="checkbox" checked> Assume all baseline scores were at least 24</label>
+<div id="summary" class="callout" aria-live="polite"></div>
+<div id="cells"></div>
+<p class="note">Each cell shows the mean ± SD in reference 25 above reference 26. An exclamation mark identifies an incompatible summary under the selected assumptions. A feasible cell says nothing about the provenance of its data.</p>
+</div>
+<div class="split">
+<article><span class="eyebrow">Ref. 25 · Lower limit</span><h3>0.4 is too small</h3><p>For the rounded mean 27.6, the only possible totals are 827, 828 and 829. The least possible sample SD is about 0.490. A printed 0.4 allows at most 0.45. This conflict persists for a population SD. Fractional or transformed scores would require another check.</p><a href="https://www.j-smu.com/CN/article/downloadArticleFile.do?attachType=PDF&amp;id=18300">Publisher PDF · p. 602 ↗</a></article>
+<article><span class="eyebrow">Ref. 26 · Conditional upper limit</span><h3>Was screening separate?</h3><p>If all 30 baseline scores were between 24 and 30, the largest possible sample SD is about 3.051. A printed 3.2 requires at least 3.15. If eligibility was assessed earlier, the lower cutoff may not apply. The second summary is feasible on the full 0–30 scale.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8457728/">Methods and Table 2 ↗</a></article>
+</div>
+<div id="anova" class="panel">
+<h3>Do the baseline comparisons reproduce?</h3>
+<p>Both reports describe the differences in Table 1 as statistically insignificant. Neither clearly identifies the test for each row. Here we use an ordinary one-way ANOVA across four independent groups of 30 with sample SDs. Each green segment spans all p-values allowed by rounding under that model.</p>
+<div class="legend"><span><i></i>Recalculated range</span><span><i class="dot"></i>Reported p</span><span>Log scale</span></div>
+<div id="pplot"></div>
+<p class="note">For age and operating time, even the largest compatible p is below 0.05. Height straddles that threshold. Weight stays above it. A different test, adjustment, group size or meaning of ± could change the comparison. Baseline differences cannot establish a problem with randomization.</p>
+<a href="https://github.com/Svyable/FraudLib/blob/main/evidence/lineage/baseline.py">Inspect the rounding calculation ↗</a>
+</div>
+<details><summary>Compare the matching baseline and event counts</summary>
+<div class="scroll"><table id="matching"></table></div><p>Sex and physical status are category counts. Other baseline entries pair a mean and dispersion. The three event rows count people classified with postoperative cognitive dysfunction. Corresponding cells match in the two reports. Fourteen of the 16 MMSE means match.</p>
+<a href="https://github.com/Svyable/FraudLib/blob/main/evidence/lineage/Scores.lean">Score certificates ↗</a></details>
+<p>The network review itself examined both reports as sources of heterogeneity. A reconciled trial identifier, the time of eligibility testing, endpoint-specific arm sizes and the extraction sheet would help resolve these questions. We have not recalculated the network treatment rankings.</p>
+</section>
+<section id="path">
+<div class="ruler"><span>03 &nbsp; / &nbsp; Estimate tracing</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/figure/Fig3/">Parent forest plot ↗</a></div>
+<h2>Which estimate traveled?</h2>
+<p>A 2024 review cited by the network review reports postoperative delirium in 4,304 participants. Figure 3 adds to 4,670. The difference of 366 is exactly one row. Its removal is the only combination of whole-row deletions that recovers the stated denominator, even allowing more than one deletion.</p>
+<div class="panel">
+<label for="variant">Compare the 20-row plot with</label>
+<select id="variant">
+<option value="omit29">Reconstruct prose · omit reference 29</option>
+<option value="omit_both">Omit both retracted reports · 16 and 35</option>
+<option value="omit16">Omit reference 16</option>
+<option value="omit35">Omit reference 35</option>
+<option value="subgroup">Anesthesia subgroups · Figure 8</option>
+<option value="total35">Use three-day totals for reference 35</option>
+</select>
+<div id="forest"></div>
+<div id="variantnote" class="callout" aria-live="polite"></div>
+<p class="note">Mantel–Haenszel fixed-effect risk ratios with 95% intervals. The axis shows the region below 1. None of these intervals reaches the null. These scenarios ask different questions about the published numbers.</p>
+<details><summary>Check all 20 single-row omissions</summary><div class="scroll"><table id="omissions"></table></div>
+<a href="results.json" download>Reconstructed estimates ↓</a> · <a href="https://github.com/Svyable/FraudLib/blob/main/evidence/lineage/delirium.md">Methods and alternative explanations ↗</a></details>
+</div>
+<p>The <a href="https://doi.org/10.21203/rs.3.rs-2707738/v1">March 2023 preprint</a> already contained the competing counts. The two notices came later. The arithmetic identifies a possible reconstruction. Only the dated analysis files could show whether anyone actually omitted that row.</p>
+<div class="split">
+<article><span class="eyebrow">Protocol · Discussion</span><h3>0.54 reappears</h3><p>A trial protocol repeats the narrative RR of 0.54 (0.46–0.64). Enrollment began before the journal review appeared. The protocol’s sample-size calculation describes pilot rates. We cannot assign the 420-person recruitment target to the cited estimate.</p><a href="https://doi.org/10.1136/bmjopen-2023-083312">Read the protocol ↗</a></article>
+<article><span class="eyebrow">Mini-review · Section 4.1</span><h3>Which review supports 0.48?</h3><p>The cited review’s non-general anesthesia subgroup gives 0.53 (0.38–0.73). A different review in the same bibliography reproduces the regional estimate 0.48 (0.37–0.63) from nine rows. The populations and study counts need reconciliation.</p><a href="https://doi.org/10.3389/fphar.2025.1702862">Check the citation ↗</a></article>
+</div>
+<details><summary>See the three confirmed shared rows between the two reviews</summary>
+<p>For each row, the DOI, PubMed ID, both event counts and both arm sizes agree. The three reports account for 1,394 of 1,955 participant entries in the regional plot. This is expected overlap between reviews of related questions. Adding the two plots as if they represented independent evidence would repeat those rows.</p>
+<div class="scroll"><table id="shared"></table></div>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10885557/figure/Fig4/">Regional review · Figure 4 ↗</a></details>
+<h3>Read the downstream contexts</h3>
+<p>Europe PMC indexed 17 citing records on 30 December 2026. Thirteen had accessible PMC versions. The other four remain unclassified. The labels describe the cited passages only.</p>
+<div class="headrow"><label>Use of the source<select id="role"><option value="">All contexts</option></select></label><output id="shown"></output></div>
+<div id="trail"></div>
+</section>
+<section id="scan">
+<div class="ruler"><span>04 &nbsp; / &nbsp; Corpus screen</span><a href="network.json" download>Counts and fingerprints ↓</a></div>
+<h2>From citations to shared evidence</h2>
+<div id="stats"></div>
+<p>In the two frozen article samples, a path links a paper to another paper that cites a retracted original. It does not establish that either paper used the underlying results. Only papers within the samples can be intermediate links.</p>
+<div class="split">
+<article><h3>Shared table references</h3><label for="threshold">Minimum shared references</label><input type="range" id="threshold" min="1" max="25" value="3"><output id="pairs"></output><p>Among 3,049 meta-analysis search results, 1,451 had at least one unambiguous table link identified by both PMID and DOI. Tables can list exclusions and background references.</p></article>
+<article><h3>Repeated estimates</h3><p id="repeats"></p><p>One two-estimate match concerns <a href="https://doi.org/10.1186/s13643-024-02600-6">spine surgery</a> and <a href="https://doi.org/10.1186/s13054-024-04958-4">breathing trials</a>. Both print the same two risk ratios and intervals in order. Their outcomes differ. Rounded numbers alone do not identify a shared study.</p></article>
+</div>
+<details><summary>Calculate possible overlap for your own pair of reviews</summary>
+<p>Use distinct report counts in each eligible set. The shared count refers to eligible reports. How many could contribute to the same endpoint in both reviews?</p>
+<div id="inputs"></div><div id="bounds" class="callout" aria-live="polite"></div><p>These sharp bounds allow arbitrary selection under the five counts. Multiple reports can describe one trial. The default counts are an illustration.</p></details>
+</section>
+<footer><strong>Scope and provenance</strong>
+<p>All observations concern published summaries. This investigation cannot establish participant identity, intent, misconduct, or an effect on clinical recommendations. No individual is scored. The exploratory cases were selected for source access and checkable details. These samples do not measure prevalence.</p>
+<a href="https://github.com/Svyable/FraudLib/tree/main/evidence/lineage">Reproduce the checks ↗</a> · <a href="../citation-audit/#methods">Method credits</a> · <a href="../citation-audit/">Earlier citation audit</a> · <a href="../">Evidence desk</a></footer>
+</main></body></html>

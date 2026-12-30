@@ -771,6 +771,71 @@
    "settles": "Settled by the 2013 correction, which covers Figure 2. Read the paper with its correction.",
    "notice": "Corrected in March 2013 (10.1001/jama.2013.2529).",
    "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C50",
+   "state": "open",
+   "pmcids": [
+    "PMC8110441",
+    "PMC8457728"
+   ],
+   "topic": "Two trial reports, dexmedetomidine and cognition after spine surgery",
+   "item": "Tables 1 to 3",
+   "where": "lineage/",
+   "method": "evidence/lineage/downstream.md",
+   "observed": "All 24 baseline entries and all 12 event counts match between the two reports. The spreads of the cognitive scores differ in all 16 comparisons. In one group at baseline, one report prints 27.6 ± 0.4 and the other 27.6 ± 3.2. Whole-number scores from 30 people cannot give the first. The second is possible unless every score was at least 24.",
+   "explanations": "One trial can be reported twice, for example in two languages. Matching numbers are then expected. Fractional or averaged scores, a different meaning of ±, eligibility tested at another time, or a copying error could explain the spreads.",
+   "settles": "A trial identifier, a statement on whether the participants are shared, and what ± means in each table. Until then, do not count the reports as independent trials.",
+   "notice": "The PubMed Central page of each report showed no correction, retraction or expression of concern when read on 30 December 2026. The PubMed snapshot was not checked for these two.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C51",
+   "state": "open",
+   "doi": "10.3389/fneur.2024.1422049",
+   "pmc": "PMC11346340",
+   "pmid": 39188709,
+   "topic": "Network review, drugs and cognition after surgery",
+   "item": "Table 1 and participant totals",
+   "where": "lineage/#pair",
+   "method": "evidence/lineage/downstream.md",
+   "observed": "The total for the day-seven score needs at least 195 people from the two reports in FL-C50. If those reports describe one group of 120 people, 75 are unaccounted for. Three other totals have the same difficulty.",
+   "explanations": "The total may add up report entries instead of people, or use other group sizes. If the two reports are separate trials, the totals fit. The review itself tested leaving both reports out.",
+   "settles": "The extraction sheet, with the group sizes used for each outcome and which reports share a trial. The effect on the review’s rankings has not been calculated.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C52",
+   "state": "open",
+   "doi": "10.1186/s40001-024-01838-z",
+   "pmc": "PMC11025279",
+   "pmid": 38637853,
+   "topic": "Review of trials, dexmedetomidine and delirium after surgery",
+   "item": "Figure 3 and the delirium paragraph",
+   "where": "lineage/#path",
+   "method": "evidence/lineage/delirium.md",
+   "observed": "The text gives 4,304 participants, and Figure 3 adds up to 4,670. The difference is exactly one row of 366. The text says 19 trials beside a risk ratio of 0.54, and the figure shows 20 trials and 0.55. Every version tested stays below 1.",
+   "explanations": "The March 2023 preprint already had both counts, so text and figure may come from different versions of the analysis. Nothing shows that the row was left out on purpose.",
+   "settles": "The dated analysis files, or a note from the authors on which trials the stated estimate includes.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C53",
+   "state": "open",
+   "doi": "10.3389/fphar.2025.1702862",
+   "pmc": "PMC12549641",
+   "pmid": 41142229,
+   "topic": "Mini-review, dexmedetomidine",
+   "item": "Table 1 and section 4.1, one citation",
+   "where": "lineage/#path",
+   "method": "evidence/lineage/downstream.md",
+   "observed": "The text cites one review for a risk ratio of 0.48 (0.37–0.63). That review gives 0.53 (0.38–0.73) for its nearest subgroup. A different review in the same reference list gives 0.48 (0.37–0.63).",
+   "explanations": "Two reference numbers may have been swapped. The estimate itself matches a published review.",
+   "settles": "A check of the reference list by the authors.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
   }
  ],
  "states": {
