@@ -18,13 +18,15 @@ def search(keys):
             M,mask=cv.estimateAffinePartial2D(x,y,ransacReprojThreshold=2)
             if M is None or mask.sum()<5:continue
             sel=mask.ravel()>0
-            if len(set(map(tuple,np.round(x[sel]/7))))<5:continue
+            if not .35<np.linalg.norm(M[0,:2])<3:continue
+            if min(len(set(map(tuple,np.round(z[sel]/7)))) for z in (x,y))<5:continue
             A=read(a);B=read(b)
             C=cv.warpAffine(B,M,(A.shape[1],A.shape[0]),flags=cv.INTER_LINEAR|cv.WARP_INVERSE_MAP,borderValue=255)
             u,v,w,h=cv.boundingRect(x[sel])
             u=max(0,u-12);v=max(0,v-12)
             s=A[v:v+h+24,u:u+w+24];t=C[v:v+h+24,u:u+w+24]
             r=np.corrcoef(s.ravel(),t.ravel())[0,1]
+            if not np.isfinite(r):continue
             hits.append([int(mask.sum()),a,b,M.tolist(),[u,v,s.shape[1],s.shape[0]],round(float(r),4)])
     return hits
 if __name__=='__main__':
@@ -37,7 +39,7 @@ if __name__=='__main__':
         hits+=search([k for k in g if k in {r[0] for r in records}])
     print('SIFT',len(records),len(hits))
     (root/'scale.json').write_text(json.dumps([records,hits]))
-    for i,row in enumerate(sorted(hits,reverse=True)[:40]):
+    for i,row in enumerate(sorted(hits,key=lambda r:r[0]*max(0,r[-1]),reverse=True)[:48]):
         n,a,b,M,(x,y,w,h),r=row
         print('AFFINE',i,json.dumps(row))
         A=read(a);B=read(b)
