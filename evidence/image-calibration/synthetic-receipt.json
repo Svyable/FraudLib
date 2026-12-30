@@ -1,0 +1,119 @@
+{
+  "scope": "Synthetic floating-point illustration only; no publication-level evidence or empirical FPR",
+  "seed": 82,
+  "scoreVersion": "unrounded Pearson; first offset on tie; no invalid scores",
+  "template": {
+    "raw": {
+      "median": 0.9639419150669719,
+      "q95": 0.9651241877720811,
+      "max": 0.9651241877720811
+    },
+    "centered": {
+      "median": -0.001927575003707925,
+      "q95": 0.02968500153572846,
+      "max": 0.02968500153572846
+    },
+    "highPass": {
+      "median": 0.7568701356300926,
+      "q95": 0.76555358011358,
+      "max": 0.76555358011358
+    },
+    "best": {
+      "i": 2,
+      "j": 3,
+      "r": 0.9651241877720811,
+      "dx": 0,
+      "dy": 0,
+      "res": 0.02968500153572846,
+      "hp": 0.76555358011358
+    }
+  },
+  "searchNull": {
+    "replicates": 150,
+    "shape": "11x48",
+    "fixed": {
+      "median": 0.009481734497103995,
+      "q95": 0.0753144410417001,
+      "max": 0.10186488432696274
+    },
+    "pairMax": {
+      "median": 0.10501910553016303,
+      "q95": 0.14638078538523897,
+      "max": 0.16396766705207005
+    },
+    "groupMax": {
+      "median": 0.1435953024759742,
+      "q95": 0.16710746390254483,
+      "max": 0.20377073517167332
+    },
+    "countAbovePoint1": [
+      [
+        "fixed",
+        1
+      ],
+      [
+        "pair",
+        89
+      ],
+      [
+        "max",
+        150
+      ]
+    ]
+  },
+  "matchedTemplateRank": {
+    "matchedControls": 20,
+    "observedMax": 0.9651241877720811,
+    "controlMax": {
+      "median": 0.9647388398223065,
+      "q95": 0.9652062858738261,
+      "max": 0.9652062858738261
+    },
+    "conservativeP": 0.14285714285714285
+  },
+  "positive": {
+    "r": 0.990506770699712,
+    "dx": 2,
+    "dy": -3,
+    "res": 0.9904891304911736,
+    "hp": 0.9904617622899444
+  },
+  "descriptorControls": [
+    {
+      "original": 7,
+      "flipped": 3,
+      "oldPrefix": 5,
+      "oldOriginalQueries": 5,
+      "omitted": 2,
+      "flippedQueriesDiscarded": 0,
+      "recordedBoundaryQueries": 7
+    },
+    {
+      "original": 3,
+      "flipped": 7,
+      "oldPrefix": 5,
+      "oldOriginalQueries": 3,
+      "omitted": 0,
+      "flippedQueriesDiscarded": 2,
+      "recordedBoundaryQueries": 3
+    },
+    {
+      "original": 5,
+      "flipped": 5,
+      "oldPrefix": 5,
+      "oldOriginalQueries": 5,
+      "omitted": 0,
+      "flippedQueriesDiscarded": 0,
+      "recordedBoundaryQueries": 5
+    }
+  ],
+  "invalidControl": {
+    "valid": 0,
+    "skipped": 81
+  },
+  "rankControl": {
+    "multisets": 325,
+    "thresholds": 2169,
+    "violations": 0
+  }
+}
