@@ -57,6 +57,21 @@
 <a class="quiet" href="https://reporter.nih.gov/project-details/11373535">P30CA043703 · FY2026 · $5,673,191 ↗</a> Case Western Reserve University</p></details>
 <div class="links"><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/evidence/wave3/replay.py">Replay the checks ↗</a><a class="quiet" href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0042895&amp;type=printable">Read the paper ↗</a></div>
 </section>
+<section class="board" id="salivary">
+<div class="kicker">FEDERAL FINDING · SALIVARY GLAND CANCER · 2018</div>
+<h2>Why do the notices count 98 and 121?</h2>
+<p>The <a class="quiet" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5959822/">Office of Research Integrity ↗</a> found that a research interviewer supplied her own blood under labels for 98 subjects. ORI identified two papers and two NIH progress reports. Both papers now have retraction notices. This case is outside the nine-paper tracker.</p>
+<p>The <a class="quiet" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6013161/">PLOS ONE editors ↗</a> describe a broader duplicate-genotype concern affecting 117 controls and 4 cases. They credit the authors with discovering the problem and say the contributor was not a listed author. The <a class="quiet" href="https://pubmed.ncbi.nlm.nih.gov/29406587/">Cancer retraction ↗</a> concerns the second paper.</p>
+<div class="paircheck" role="table" aria-label="PLOS notice counts relative to published study sizes">
+<div role="row"><b role="columnheader">PLOS group</b><b role="columnheader">Affected / published</b><b role="columnheader">Share</b></div>
+<div role="row"><a role="cell" href="https://pubmed.ncbi.nlm.nih.gov/26035306/">Controls ↗</a><span role="cell">117 / 598</span><span role="cell">19.57%</span></div>
+<div role="row"><a role="cell" href="https://pubmed.ncbi.nlm.nih.gov/26035306/">Cases ↗</a><span role="cell">4 / 352</span><span role="cell">1.14%</span></div>
+</div>
+<p>Using the original study sizes, the affected share was 17.2 times higher among controls. The notices describe different criteria. Subtraction cannot establish 23 additional substitutions. A de-identified comparison of duplicate clusters and verified substitutions would establish the overlap.</p>
+<details><summary>Follow the two NIH progress reports</summary>
+<p><a class="quiet" href="https://reporter.nih.gov/quickSearch/U01DE019765">NIH RePORTER · U01DE019765 ↗</a> lists MD Anderson as recipient. ORI names progress reports for award years 04 and 05. Their corresponding whole-year costs were $1,275,931 in FY2012 and $1,216,640 in FY2013. The $2,492,571 total gives funding context only. The sources establish no amount of financial loss.</p></details>
+<a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/evidence/salivary/replay.cjs">Replay the arithmetic ↗</a>
+</section>
 <section class="board" id="trace">
 <div class="kicker">FEATURED INVESTIGATION / 04 JUN 2024 FEDERAL NOTICE</div>
 <h2>Two retractions, two gaps</h2>
@@ -168,6 +183,15 @@
 <a href="observatory.html#variance"><strong>116 of 3,906</strong>Trial tables flagged ↗<p>Reported spreads still failed the pooling check with half a year of tolerance. Different populations or reporting conventions can explain a mismatch.</p></a></div>
 <p>These checks identify questions for review. Neither determines intent.</p>
 <div class="links"><a class="quiet" href="actions.html">Action leaderboard ↗</a><a class="quiet" href="contributors.html">Contributor leaderboard ↗</a><a class="quiet" href="pubmed-index.html">PubMed index ↗</a><a class="quiet" href="observatory.html">Global observatory ↗</a><a class="quiet" href="review.html">Review planner ↗</a><a class="quiet" href="network.html">Funding network ↗</a><a class="quiet" href="record.html">Research record ↗</a><a class="quiet" href="tables.html">Cross-table evidence desk ↗</a><a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/docs/tasks.md">Contribute to the library ↗</a></div></section>
+<section class="board" id="rounding-sensitivity">
+<div class="kicker">METHOD CHECK · INTERMEDIATE ROUNDING</div>
+<h2>When a discrepancy disappears</h2>
+<p>In a separate <a class="quiet" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3408797/#T5">2012 BRCA1 study, Table 5 ↗</a>, we tested 12 rows of false-positive report probabilities. Holding the test and power fixed while changing the prior, 11 rows fit direct rounding. The T43893C female row initially failed. This study is outside the federal finding.</p>
+<details><summary>How a second rounding step explains all four cells</summary>
+<p>At priors 0.25, 0.1, 0.01 and 0.001, the paper reports 0.007, 0.019, 0.177 and 0.684. Under the stated test, the last value bounds the first below 0.006474. Direct rounding to three decimal places would give at most 0.006.</p>
+<p>Taking the ratio of false-positive probability under the null to power as 0.002168 gives a first value of about 0.006462. Rounding to four places first gives 0.0065, then half-up rounding gives 0.007. This reproduces all four entries. It shows a possible explanation without establishing which procedure the authors used. No escalation warranted.</p>
+<a class="quiet" href="https://github.com/Svyable/FraudLib/blob/main/evidence/salivary/replay.cjs">Check all 48 cells ↗</a></details>
+</section>
 <section class="board" id="colony-review">
 <div class="kicker">NIH / IMAGE REVIEW · 3,984 FIGURES ACROSS 623 PAPERS</div>
 <h2>Two matching colony images. Which plates went into each chart?</h2>
