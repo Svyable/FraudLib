@@ -86,6 +86,9 @@ jobs:
           python3 -B observatory/followup/nih/replay.py
           python3 -B observatory/followup/test_screen.py
           python3 -B observatory/followup/build.py
+          node --check docs/semantics.js
+          (cd observatory/followup/counts && python3 -B semantics.py && python3 -B summaries.py)
+          git diff --exit-code -- docs/modelsize.html docs/ratio.html
       - name: Verify funding projections, replay safety and snapshot
         run: |
           node --check docs/network.js
@@ -133,6 +136,7 @@ jobs:
           python3 -m pip install --quiet playwright==1.62.0
           python3 scripts/mobile_site_test.py docs
           python3 observatory/timelines/browser.py
+          python3 observatory/followup/counts/ui_check.py
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3

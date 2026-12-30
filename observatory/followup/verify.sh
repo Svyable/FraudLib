@@ -14,12 +14,34 @@ lean -j1 -DwarningAsError=true -o "$out/IntegerFloor.olean" IntegerFloor.lean
 lean -j1 -DwarningAsError=true -o "$out/Batch.olean" Batch.lean
 python3 -B counts/confirm.py
 python3 -B counts/compare.py
+lean -j1 -DwarningAsError=true -o "$out/Semantics.olean" Semantics.lean | tee "$out/route.log"
+lean -j1 -DwarningAsError=true -o "$out/Proportion.olean" Proportion.lean
+(
+  cd counts
+  python3 -B evidence_check.py "$out/route.log"
+  python3 -B replay_model_size.py
+  python3 -B rates.py "$out/RateExamples.lean"
+)
+lean -DwarningAsError=true "$out/RateExamples.lean"
+lean -DwarningAsError=true "$out/Eligible.lean"
 cat > "$out/Audit.lean" <<'LEAN'
 import Dispersion
 import Margins
 import Discrete
 import IntegerFloor
 import Batch
+import Semantics
+import Proportion
+#print axioms FraudLib.Semantics.route_iff
+#print axioms FraudLib.Semantics.flag_iff
+#print axioms FraudLib.Semantics.withhold
+#print axioms FraudLib.Semantics.sound
+#print axioms FraudLib.Semantics.controls
+#print axioms FraudLib.Proportion.chain
+#print axioms FraudLib.Proportion.necessary
+#print axioms FraudLib.Proportion.reject
+#print axioms FraudLib.Proportion.example961
+#print axioms FraudLib.Proportion.controls
 #print axioms soundCell
 #print axioms lateCount
 #print axioms FraudLib.IntegerFloor.adjacent
@@ -58,18 +80,20 @@ import sys,re,pathlib
 folder=pathlib.Path(sys.argv[1])
 names=re.findall(r'^#print axioms (\S+)', (folder/'Audit.lean').read_text(), re.M)
 log=(folder/'log').read_text()
-assert len(names)==len(set(names))==31
+assert len(names)==len(set(names))==41
 for name in names:
     m=re.search(re.escape("'"+name+"' depends on axioms: [")+r'([^\]]*)\]',log)
     if m:
         assert set(a.strip() for a in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'},name
     else:
         assert f"'{name}' does not depend on any axioms" in log, name
-print('31 named axiom checks passed.')
+print('41 named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Dispersion
 leanchecker --fresh --verbose Margins
 leanchecker --fresh --verbose Discrete
 leanchecker --fresh --verbose IntegerFloor
 leanchecker --fresh --verbose Batch
+leanchecker --fresh --verbose Semantics
+leanchecker --fresh --verbose Proportion
 bash ../recovery/verify.sh

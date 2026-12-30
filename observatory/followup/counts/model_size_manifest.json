@@ -1,0 +1,494 @@
+{
+  "repo": "SamirRachidZaim/binomialRF_simulationStudy",
+  "commit": "116886606cae1b9ae13df9776af4de53d5bf2562",
+  "xml_source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7456085.1/PMC7456085.1.xml",
+  "xml_sha256": "17721ebcf751f5a57b7fea3df3fb9ffc873a949e6579d5c1d61c70de0b3b284c",
+  "files": [
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_1000_P_100_genes.csv",
+      "sha256": "609124396aa26afa37e8c362f7313725a315c1ecdbea2f106d0da5c6b2817e75",
+      "numeric_rows": 4950,
+      "error_rows": 5
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_1000_P_250_genes.csv",
+      "sha256": "d2783959f54e46f3f129ae11e00861c761fec763dd96ee616a128c0c5cc6525c",
+      "numeric_rows": 4730,
+      "error_rows": 27
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_1000_P_25_genes.csv",
+      "sha256": "1fc5cb8ff5a07dd7df3f3965d8999ae83067488cc1e7b1db10595402608007eb",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_1000_P_50_genes.csv",
+      "sha256": "dab8135834d803030085e01a6dff0ff4ec532833e80c630ade248ff8e533b27f",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_1000_P_5_genes.csv",
+      "sha256": "803a878ad4fda544a0e2953b9f2df101ca44d0b5ecaafc8892e3a84a73133c9f",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_100_P_100_genes.csv",
+      "sha256": "a9c35a2e19347c907f8cac868c534da5e2239322d119396fc815e5af8b9bbba1",
+      "numeric_rows": 4680,
+      "error_rows": 32
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_100_P_25_genes.csv",
+      "sha256": "1b23eba0ae7f60606224b3b3bc910f529708b72226fcb319e035d35c8f6079c5",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_100_P_50_genes.csv",
+      "sha256": "113cea7f6998c56c6eed953e5098a3bceca83754f1c39fcbf1831435adf83cff",
+      "numeric_rows": 4720,
+      "error_rows": 28
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_100_P_5_genes.csv",
+      "sha256": "cc1853e033ee0eaaf0e6e17c8c2e0787d3a7fcd28749d87f44a27549be263fc4",
+      "numeric_rows": 4380,
+      "error_rows": 62
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_2000_P_25_genes.csv",
+      "sha256": "f6368536cfcb7f9f4d57b7678e90fedae7a6fee6cdd07297939141bcb69d388f",
+      "numeric_rows": 0,
+      "error_rows": 500
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_2000_P_50_genes.csv",
+      "sha256": "f6368536cfcb7f9f4d57b7678e90fedae7a6fee6cdd07297939141bcb69d388f",
+      "numeric_rows": 0,
+      "error_rows": 500
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_2000_P_5_genes.csv",
+      "sha256": "f6368536cfcb7f9f4d57b7678e90fedae7a6fee6cdd07297939141bcb69d388f",
+      "numeric_rows": 0,
+      "error_rows": 500
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_500_P_100_genes.csv",
+      "sha256": "34a2d7efb9f285008db2ee83a6b0859ff99b77cbe89480795cab272328345ff1",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_500_P_25_genes.csv",
+      "sha256": "29dde73120ecf7829ee387d18c4357812a5f7de5220048658764f333aeb2bcae",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_500_P_50_genes.csv",
+      "sha256": "08ad7ede432828e17c0c346e6bcd3c98b63cdb9943e63fd214650bf740758d75",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_1000Trees_simulation_500_P_5_genes.csv",
+      "sha256": "5d1d33ed0a8a21f095dbfe91258e77c68d53afae210886798eb223abbed4aba8",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_1000_P_100_genes.csv",
+      "sha256": "1e3bed87825b7f92fa42993f00359a6ddc2a76d1d33695baf21445cb936271ca",
+      "numeric_rows": 4980,
+      "error_rows": 2
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_1000_P_250_genes.csv",
+      "sha256": "066cdb90b1c8ccaf62e66d53ea6da9ec2be99c7502394735ef01f3791c9529f3",
+      "numeric_rows": 4710,
+      "error_rows": 29
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_1000_P_25_genes.csv",
+      "sha256": "d44053afc944a3e44bf33adb03856c4e9fb26bf55137c66b0a05f149353e11d8",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_1000_P_50_genes.csv",
+      "sha256": "84b880a590554954787c5f691e7bef144f511f797a25b68eed3a2fd61dc86a18",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_1000_P_5_genes.csv",
+      "sha256": "75ee3b592cdc94d3d1c1df9ba1237ce61dac3e1bc2e2e76335430dd7b76342b4",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_100_P_100_genes.csv",
+      "sha256": "5ee49a3db012a73db97b0e3a7422de7030ae6d8fb912c76f85ee283fb32c41dd",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_100_P_25_genes.csv",
+      "sha256": "d8cc5daaa112d83480aaa4606298321d6e1174f228c22f97b1948fe87996816b",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_100_P_50_genes.csv",
+      "sha256": "bfdc5f8efc97b107e84efd8a37e4311e6ffc058afe37f54ebe00f0ea3f68619c",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_100_P_5_genes.csv",
+      "sha256": "116f9ef008a61a30219367c380e24d29dd1c3568153ae774a2cc3f1d754d3cdb",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_2000_P_100_genes.csv",
+      "sha256": "f6368536cfcb7f9f4d57b7678e90fedae7a6fee6cdd07297939141bcb69d388f",
+      "numeric_rows": 0,
+      "error_rows": 500
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_2000_P_25_genes.csv",
+      "sha256": "f6368536cfcb7f9f4d57b7678e90fedae7a6fee6cdd07297939141bcb69d388f",
+      "numeric_rows": 0,
+      "error_rows": 500
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_2000_P_5_genes.csv",
+      "sha256": "f6368536cfcb7f9f4d57b7678e90fedae7a6fee6cdd07297939141bcb69d388f",
+      "numeric_rows": 0,
+      "error_rows": 500
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_500_P_100_genes.csv",
+      "sha256": "9ed6bebdb20c03f7c069cb7f2d3cbdab05e62e8a8c43b1fd3721c9ead540230a",
+      "numeric_rows": 4890,
+      "error_rows": 11
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_500_P_25_genes.csv",
+      "sha256": "70a67c91748364d7943c30468fcc7f1385d85d05a9e6755d38fd3640b0f45434",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_500_P_50_genes.csv",
+      "sha256": "212a844e653be44ab7a5c3b013a3cafdcd27eaccc3341b014c0d519c415543fb",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    },
+    {
+      "path": "results/simulations_mainEffects/accuracy_500Trees_simulation_500_P_5_genes.csv",
+      "sha256": "84d4cf359ed4bf0d86343ee6aa599f068a945c8a2553e4193b821e1916a8fee3",
+      "numeric_rows": 5000,
+      "error_rows": 0
+    }
+  ],
+  "tables": {
+    "3A": {
+      "AUCRF": [
+        [
+          "0.54",
+          "0.25"
+        ],
+        [
+          "0.74",
+          "0.26"
+        ],
+        [
+          "0.27",
+          "0.1"
+        ],
+        [
+          "8.74",
+          "0.13"
+        ]
+      ],
+      "binomialRF": [
+        [
+          "0.91",
+          "0.13"
+        ],
+        [
+          "0.37",
+          "0.36"
+        ],
+        [
+          "0.33",
+          "0.13"
+        ],
+        [
+          "81.72",
+          "0.08"
+        ]
+      ],
+      "Boruta": [
+        [
+          "0.89",
+          "0.15"
+        ],
+        [
+          "0.41",
+          "0.37"
+        ],
+        [
+          "0.32",
+          "0.13"
+        ],
+        [
+          "63.38",
+          "0.1"
+        ]
+      ],
+      "EFS": [
+        [
+          "0.83",
+          "0.16"
+        ],
+        [
+          "0.69",
+          "0.27"
+        ],
+        [
+          "0.25",
+          "0.1"
+        ],
+        [
+          "8.66",
+          "0.13"
+        ]
+      ],
+      "Perm": [
+        [
+          "0.33",
+          "0.33"
+        ],
+        [
+          "0.82",
+          "0.18"
+        ],
+        [
+          "0.30",
+          "0.09"
+        ],
+        [
+          "59.42",
+          "0.1"
+        ]
+      ],
+      "PIMP": [
+        [
+          "0.18",
+          "0.36"
+        ],
+        [
+          "0.00",
+          "0.01"
+        ],
+        [
+          "0.35",
+          "0.1"
+        ],
+        [
+          "1.47",
+          "0.11"
+        ]
+      ],
+      "RFE": [
+        [
+          "0.49",
+          "0.35"
+        ],
+        [
+          "0.61",
+          "0.23"
+        ],
+        [
+          "0.3",
+          "0.08"
+        ],
+        [
+          "250.29",
+          "0.09"
+        ]
+      ],
+      "VarSelRF": [
+        [
+          "0.67",
+          "0.24"
+        ],
+        [
+          "0.65",
+          "0.29"
+        ],
+        [
+          "0.27",
+          "0.1"
+        ],
+        [
+          "12.31",
+          "0.12"
+        ]
+      ],
+      "Vita": [
+        [
+          "0.46",
+          "0.28"
+        ],
+        [
+          "0.66",
+          "0.29"
+        ],
+        [
+          "0.28",
+          "0.1"
+        ],
+        [
+          "35.44",
+          "0.1"
+        ]
+      ],
+      "VSURF": [
+        [
+          "0.86",
+          "0.15"
+        ],
+        [
+          "0.44",
+          "0.36"
+        ],
+        [
+          "0.31",
+          "0.12"
+        ],
+        [
+          "40.95",
+          "0.1"
+        ]
+      ]
+    },
+    "3B": {
+      "AUCRF": [
+        [
+          "0.17",
+          "0.05"
+        ],
+        [
+          "0.33",
+          "0.05"
+        ],
+        [
+          "0.41",
+          "0.05"
+        ],
+        [
+          "215.68",
+          "0.01"
+        ]
+      ],
+      "binomialRF": [
+        [
+          "0.51",
+          "0.12"
+        ],
+        [
+          "0.14",
+          "0.12"
+        ],
+        [
+          "0.41",
+          "0.03"
+        ],
+        [
+          "28.6",
+          "0.03"
+        ]
+      ],
+      "Boruta": [
+        [
+          "0.72",
+          "0.18"
+        ],
+        [
+          "0.03",
+          "0.18"
+        ],
+        [
+          "0.47",
+          "0.01"
+        ],
+        [
+          "4.68",
+          "0.02"
+        ]
+      ],
+      "Perm": [
+        [
+          "0.02",
+          "0"
+        ],
+        [
+          "0.82",
+          "0"
+        ],
+        [
+          "0.46",
+          "0.03"
+        ],
+        [
+          "4958.26",
+          "0.03"
+        ]
+      ],
+      "RFE": [
+        [
+          "0.03",
+          "0"
+        ],
+        [
+          "0.66",
+          "0"
+        ],
+        [
+          "0.44",
+          "0.04"
+        ],
+        [
+          "1950.11",
+          "0.02"
+        ]
+      ],
+      "Vita": [
+        [
+          "0.03",
+          "0"
+        ],
+        [
+          "0.52",
+          "0"
+        ],
+        [
+          "0.45",
+          "0.05"
+        ],
+        [
+          "1954.32",
+          "0.02"
+        ]
+      ]
+    }
+  }
+}
