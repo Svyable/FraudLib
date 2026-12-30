@@ -1,0 +1,22 @@
+name: Exact survival jump chain
+on:
+  push:
+    branches: [research/exact-survival-jump-chain]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: bash evidence/survival-jumps/verify.sh
