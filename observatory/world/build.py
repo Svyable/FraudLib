@@ -210,7 +210,85 @@ def compare(old, new):
     return dict(start=left['sha'], end=right['sha'], population=population, totals=totals, changes=rows)
 
 
-def ledger():
+def article_changes(step, orgs):
+    # Only article-side acquisitions. Skip mixed article / notice records.
+    targets = {str(p): (b, a) for p,b,a,was,now in step['changes']
+               if now and (a & ~b & 21) and not ((a | b) & 170)}
+    receipts, rows, failed = [], [], 0
+    candidates = collections.defaultdict(list)
+
+    def fetch_page(url):
+        nonlocal failed
+        try:
+            time.sleep(.55)
+            raw = get(url, 40000000, 20, 1)
+            page = json.loads(raw)
+            if 'results' in page:
+                require(len(page['results']) == page['meta']['count'], 'truncated page')
+            else:
+                require('uids' in page['result'], 'missing PubMed IDs')
+            receipts.append([url, digest(raw)])
+            return page
+        except Exception as exc:
+            failed += 1
+            receipts.append([url, '', type(exc).__name__])
+            return {}
+
+    def query(field, values):
+        url = 'https://api.openalex.org/works?' + urllib.parse.urlencode({
+            'filter': field + ':' + '|'.join(values), 'per_page': 100, 'include_pulled': 'true',
+            'select': 'id,doi,ids,authorships'}, safe=':/')
+        for record in fetch_page(url).get('results', []):
+            p = str((record.get('ids') or {}).get('pmid') or '').rstrip('/').split('/')[-1]
+            doi = normalize_doi(record.get('doi'))
+            if p not in targets or (p if field == 'pmid' else doi) not in values:
+                continue
+            if field == 'doi' and resolved.get(p) != doi:
+                continue
+            work = record['id'].rstrip('/').split('/')[-1]
+            places = {ror(inst.get('ror')) for author in record.get('authorships', [])
+                      for inst in author.get('institutions', [])} & orgs
+            candidates[p].append((work, doi, sorted(places)))
+
+    def batches(values, n):
+        ordered = sorted(values)
+        return [ordered[i:i+n] for i in range(0, len(ordered), n)]
+
+    resolved = {}
+    for group in batches(targets, 65):
+        query('pmid', group)
+    # Some OpenAlex releases lag the PubMed index. A DOI lookup still requires
+    # the same PMID in the returned work and an unambiguous PubMed DOI.
+    for group in batches(set(targets) - candidates.keys(), 75):
+        url = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=' + ','.join(group)
+        result = fetch_page(url).get('result', {})
+        for p in group:
+            item = result.get(p, {})
+            ids = {normalize_doi(i['value']) for i in item.get('articleids', []) if i.get('idtype') == 'doi'}
+            if item.get('uid') == p and len(ids) == 1:
+                doi = ids.pop()
+                if re.fullmatch(r'10\.[0-9]+/[^|,\s]{1,125}', doi):
+                    resolved[p] = doi
+    for group in batches(set(resolved.values()), 20):
+        query('doi', group)
+    for p, values in sorted(candidates.items()):
+        if len(values) != 1:
+            continue
+        work, doi, places = values[0]
+        if not (places and re.fullmatch(r'W\d+', work)):
+            continue
+        if doi and not re.fullmatch(r'10\.[0-9]+/\S+', doi):
+            continue
+        rows.append([int(p), doi, work, places, *targets[p]])
+    print('Article gains', len(targets), 'direct PMID links', len(rows), 'RORs',
+          len({key for row in rows for key in row[3]}), 'failed requests', failed, flush=True)
+    save('article-changes.gz', dict(start=step['start'], end=step['end'], eligible=len(targets),
+         checked=dt.datetime.now(dt.timezone.utc).date().isoformat(), failed=failed,
+         fields=['PMID','DOI if available','OpenAlex work','affiliation RORs','before mask','after mask'],
+         receipts=receipts, rows=rows))
+
+
+def ledger(orgs):
     first = snapshot(BEFORE)
     second = snapshot(AFTER)
     frames = [first[0], second[0]]
@@ -234,6 +312,7 @@ def ledger():
             warning = 'Latest replay unavailable. Only the pinned comparison is shown.'
             print('::warning::' + warning, type(exc).__name__)
     save('editorial-changes.gz', dict(roles=ROLES, frames=frames, intervals=steps, warning=warning))
+    article_changes(steps[0], orgs)
     return frames, releases
 
 
@@ -362,4 +441,4 @@ def sample(orgs, audit):
 if __name__ == '__main__':
     orgs = directory()
     controls(orgs)
-    sample(orgs, ledger())
+    sample(orgs, ledger(orgs))

@@ -18,7 +18,7 @@ const pending = new Map();
 const views = ['directory','institution','orcid','changes'];
 const roleLabels = ['Retracted article','Retraction notice','Article with erratum','Erratum notice',
   'Article with concern','Concern notice','Republished original','Replacement'];
-let registry, catalog, roleSeries, records, byID, links, selected, live, ledger, controls, step, generation = 0, checkID = 0;
+let additions, recent, byPMID, registry, catalog, roleSeries, records, byID, links, selected, live, ledger, controls, step, generation = 0, checkID = 0;
 function asset(name) {
   if (!pending.has(name)) pending.set(name, (async () => {
     const res = await fetch(name, {cache:'no-cache',credentials:'omit'});
@@ -63,7 +63,21 @@ function page(items, start, region, controlsID, renderer, none) {
     bar.append(count);
   }
 }
-function setupDirectory(data, articles, indexed) {
+function setupAdditions(source, start, end) {
+  if (source.start !== start || source.end !== end) throw Error('Different release pair');
+  additions = source;
+  recent = new Map();
+  byPMID = new Map();
+  for (const row of source.rows) {
+    byPMID.set(row[0],row);
+    for (const key of row[3]) {
+      if (!recent.has(key)) recent.set(key,[]);
+      recent.get(key).push(row);
+    }
+  }
+}
+function setupDirectory(data, articles, indexed, gains) {
+  setupAdditions(gains,indexed.frames[0].sha,indexed.frames[1].sha);
   roleSeries = indexed;
   registry = data;
   catalog = articles;
@@ -75,7 +89,7 @@ function setupDirectory(data, articles, indexed) {
   const updates = new Set(articles.rows.filter(changed).flatMap(row=>row[2]));
   const repairs = new Set(articles.rows.filter(row => row[3].some(e => ['Correction','Reinstatement'].includes(e[1]))).flatMap(row => row[2]));
   records = registry.records.map(([id, name, locations, status, types, aliases]) => ({
-    id, name, locations, status, types, aliases, updates:updates.has(id), repair:repairs.has(id), school:registry.schools[id],
+    id, name, locations, status, types, aliases, updates:updates.has(id) || recent.has(id), repair:repairs.has(id), school:registry.schools[id],
     index:M.fold([id,name,...locations.map(p=>p[1]),...aliases].join(' '))
   }));
   byID = new Map(records.map(r => [r.id, r]));
@@ -85,11 +99,12 @@ function setupDirectory(data, articles, indexed) {
   $('limits').textContent = 'ROR v' + registry.version + ' · ' + registry.date +
     '. Names and aliases are search aids. Select an exact record. ' + fmt(catalog.rows.length) +
     ' selected works have direct OpenAlex affiliation links in the editorial sample.' +
-    (catalog.failed ? ' Partial data. Some OpenAlex batches could not be checked.' : '');
+    ' Separately, ' + fmt(recent.size) + ' organizations link to articles with new PubMed labels on 28–29 December 2026.' +
+    (catalog.failed || additions.failed ? ' Some source requests failed. Coverage is partial.' : '');
   $('q').oninput = $('sample').onchange = $('country').onchange = search;
 }
 const locationText = r => r.locations.map(([code,city]) => [city,registry.countries[code] || code].filter(Boolean).join(', ')).join(' / ');
-const label = r => [r.school && 'Medical sample', links.has(r.id) && 'Notice links'].filter(Boolean).join(' · ') || 'Directory only';
+const label = r => [r.updates && 'Index change', r.school && 'Medical sample', links.has(r.id) && 'Notice links'].filter(Boolean).join(' · ') || 'Directory only';
 function search() {
   const q = M.fold(M.ror($('q').value)), kind = $('sample').value, place = $('country').value;
   const words = q.split(/\s+/).filter(Boolean);
@@ -126,6 +141,18 @@ function article([key,work,,events]) {
       (np ? pub(np) : '') + '<a href="network.html#notice-' + id + '">RW ' + id + '</a></div>' + roleHistory(pmid,np) + '</div>').join('') + '</article>';
 }
 const changed = row => row[3].some(e => e.slice(5).some(id => id && new Set(roleSeries.samples[id]).size > 1));
+function articleGains(key) {
+  const rows = recent.get(key) || [];
+  if (!rows.length) return '';
+  return '<div class="box" id="newLabels"><h2>New PubMed labels · 28–29 Dec 2026</h2>' +
+    '<p>This separate check uses the original article PMID and an affiliation listed by OpenAlex. ' +
+    'The dates refer to indexing. Read the linked records to check what changed and when. ' +
+    '<a href="#changes">Compare releases →</a></p>' +
+    rows.map(([id,doi,work,,b,a]) => '<div class="event"><strong>' +
+      roleLabels.filter((_,j) => a & ~b & 21 & (1<<j)).join(' · ') + '</strong><div class="links">' +
+      pub(id) + (doi ? doiLink(doi) : '') + link('https://openalex.org/' + work,work) + '</div></div>').join('') +
+    '<p class="sub">OpenAlex check · ' + esc(additions.checked) + (additions.failed ? ' · Incomplete requests' : '') + '</p></div>';
+}
 function profile(r) {
   selected = r;
   live = null;
@@ -139,14 +166,14 @@ function profile(r) {
     '</div><h2>' + esc(r.name) + '</h2>' + esc(locationText(r)) + ' · ' + link('https://ror.org/' + r.id, 'ROR ' + r.id) +
     (r.aliases.length ? '<details><summary>Other names and aliases</summary>' + r.aliases.map(esc).join(' · ') + '</details>' : '') +
     fixed + '<p class="rule">A publication can list several institutions. Verify the specific campus, dates and contribution. No match is inconclusive.</p></div>' +
-    '<div class="box"><h2>Editorial records</h2><p>' + fmt(rows.length) +
+    articleGains(r.id) + '<div class="box"><h2>Editorial records</h2><p>' + fmt(rows.length) +
     ' linked works from ' + fmt(catalog.total) + ' distinct original DOIs checked against OpenAlex. ' +
     'This selection omits other notices. Check the publisher’s full history. A notice cannot establish institutional fault.</p>' +
     '<p class="sub">OpenAlex check · ' + esc(catalog.checked) + ' · ' +
     link('https://gitlab.com/crossref/retraction-watch-data/-/commit/' + catalog.revision, 'Retraction Watch via Crossref') +
     (catalog.failed ? ' · Some lookups failed' : '') + '</p>' +
     '<div class="row"><label class="expand">Filter works by notice<select id="filterNotice">' +
-    option('', 'All events') + option('updates', 'PubMed changes · ' + rows.filter(changed).length) + ['Correction','Reinstatement','Expression of concern','Retraction'].map(t => option(t, t + ' · ' + rows.filter(x => x[3].some(e => e[1] === t)).length)).join('') +
+    option('', 'All events') + (rows.some(changed) ? option('updates', 'PubMed changes in this selection · ' + rows.filter(changed).length) : '') + ['Correction','Reinstatement','Expression of concern','Retraction'].map(t => option(t, t + ' · ' + rows.filter(x => x[3].some(e => e[1] === t)).length)).join('') +
     '</select></label><div class="row" id="articlePages"></div></div><div id="articles"></div>' + '</div>';
   $('filterNotice').onchange = () => {
     const name = $('filterNotice').value;
@@ -189,7 +216,9 @@ $('saveOrg').onclick = () => {
   const ids = new Set((links.get(selected.id) || []).flatMap(row => row[3].flatMap(e => e.slice(5).filter(Boolean))));
   const history = {rolesInBitOrder:roleSeries.roles, frames:roleSeries.frames,
     states:Object.fromEntries([...ids].map(id => [id,roleSeries.samples[id]]))};
-  save({organization, live, history, registry:{source:registry.source, date:registry.date,sha256:registry.sha256},
+  const articleChanges = {start:additions.start,end:additions.end,checked:additions.checked,failed:additions.failed,
+    fields:additions.fields,rows:recent.get(selected.id) || []};
+  save({organization, live, history, articleChanges, registry:{source:registry.source, date:registry.date,sha256:registry.sha256},
     scope:'Exact ROR only. A link does not imply fault. The medical and notice samples overlap.',
     medicalFields:['OpenAlex ID','name','articles','flags'], catalog:catalog.revision, asOf:catalog.checked,
     partial:!!catalog.failed, publicationFields:['doi','work','affiliation RORs','events','OpenAlex PMID if present'],
@@ -305,7 +334,12 @@ function balance() {
     [ledger.roles.length, 'Indexed roles'],[ledger.frames.at(-1).history.length, 'Historical totals']);
   $('balance').innerHTML = (ledger.warning ? '<p class="caution">' + esc(ledger.warning) + '</p>' : '') +
     '<div class="metrics">' + metrics([[b,'Before'],[a,'After'],[k,'Kept role'],[g,'Added'],[l,'Removed']]) +
-    '</div><p><b>Net change ' + (a-b > 0 ? '+' : '') + fmt(a-b) + '.</b> From the totals alone, ' +
+    '</div>' + (step.start === additions.start && (21 & (1 << j)) ?
+    '<p class="sub">Across the three original article roles, ' + fmt(additions.rows.length) + ' of ' +
+    fmt(additions.eligible) + ' eligible PMIDs have direct OpenAlex links to ' + fmt(recent.size) +
+    ' organizations. Multiple affiliations can appear on one article. ' +
+    (additions.failed ? 'Some lookups failed. ' : '') + 'Expand a row to open its ROR profiles.</p>' : '') +
+    '<p><b>Net change ' + (a-b > 0 ? '+' : '') + fmt(a-b) + '.</b> From the totals alone, ' +
     fmt(low) + ' to ' + fmt(high) + ' records could have gained this role. Matching individual PMIDs gives <b>' +
     fmt(g) + ' gains and ' + fmt(l) + ' losses</b>.</p><p class="sub">' +
     'Both sides balance · ' + fmt(b) + ' + ' + fmt(g) + ' = ' + fmt(a) + ' + ' + fmt(l) +
@@ -318,6 +352,12 @@ function balance() {
   directions();
   trend(j);
 }
+function affiliationLinks(id) {
+  const row = byPMID.get(id);
+  if (!row || step.end !== additions.end || step.start !== additions.start) return '';
+  return '<details><summary>Listed affiliations · ' + row[3].length + '</summary>' +
+    link('https://openalex.org/' + row[2],row[2]) + '<br>' + row[3].map(r => org(r)).join(' · ') + '</details>';
+}
 function directions() {
   const bit = 1 << Number($('role').value);
   const q = $('pmid').value.trim(), dir = $('direction').value;
@@ -326,11 +366,12 @@ function directions() {
   $('nRows').textContent = fmt(rows.length) + ' changed PMIDs';
   page(rows,0,'changeRows','changePages', ([id,b,a,was,now]) =>
     '<div class="transition">' + pub(id) + '<span class="badge">' + (a&bit ? 'Role added' : 'Role removed') +
-    '</span><span>' + (!was ? 'New to the index' : !now ? 'No longer in this index' : 'Present in both releases') + '</span></div>',
+    '</span><div class="state">' + (!was ? 'New to the index' : !now ? 'No longer in this index' : 'Present in both releases') + affiliationLinks(id) + '</div></div>',
     'No matching change for this role and interval. Other roles and stable records are outside this list.');
 }
 $('saveHistory').onclick = () => save({roles:ledger.roles, fields:['before','after','kept','gained','lost'],
   changeFields:['PMID','earlier role mask','later role mask','present before','present after'],
+  articleChanges:step.start === additions.start ? additions : null,
   rolesInBitOrder:true, frames:ledger.frames.filter(f => [step.start,step.end].includes(f.sha)), comparison:step,
   note:'All eight roles. Derived from NLM. Index changes are not editorial dates or findings. No agency endorsement.'},
   'FraudLib-PubMed-changes.json');
@@ -363,13 +404,15 @@ async function route() {
       resetAnswer();
       examples();
     } else if (history) {
-      ledger = await asset('editorial-changes.gz');
+      const [series,gains] = await Promise.all([asset('editorial-changes.gz'),asset('article-changes.gz')]);
       if (ticket !== generation) return;
+      ledger = series;
+      setupAdditions(gains,series.frames[0].sha,series.frames[1].sha);
       setupLedger();
       balance();
     } else {
       if (!registry) {
-        const assets = await Promise.all([asset('organizations.gz'),asset('world-links.gz'),asset('indexed-roles.gz')]);
+        const assets = await Promise.all([asset('organizations.gz'),asset('world-links.gz'),asset('indexed-roles.gz'),asset('article-changes.gz')]);
         if (ticket !== generation) return;
         setupDirectory(...assets);
       }
@@ -378,7 +421,13 @@ async function route() {
       if (view === 'institution') {
         if (!byID.has(key)) throw Error('Unknown ROR');
         profile(byID.get(key));
-      } else search();
+      } else {
+        if (tab === 'updates') {
+          $('q').value = $('country').value = '';
+          $('sample').value = 'updates';
+        }
+        search();
+      }
     }
     $('status').textContent = '';
     $(view + 'View').hidden = false;

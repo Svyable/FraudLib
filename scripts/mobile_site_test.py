@@ -62,6 +62,12 @@ def check_page(page, url, path, width):
         page.click('.modes a[href="#directory"]')
         expect(page.locator("#q")).to_be_visible()
         page.fill("#q", "")
+        page.select_option("#sample", "updates")
+        if page.locator(".pick").count():
+            page.locator(".pick").first.click()
+            expect(page.locator("#record")).to_contain_text("PubMed")
+            page.click('.modes a[href="#directory"]')
+            expect(page.locator("#q")).to_be_visible()
         page.select_option("#sample", "repair")
         page.locator(".pick").first.click()
         expect(page.locator("#articles .event").first).to_be_visible()
@@ -88,6 +94,10 @@ def check_page(page, url, path, width):
         page.select_option("#interval", "0")
         expect(page.locator("#balance")).to_contain_text("152 gains")
         expect(page.locator("#changeRows .transition")).to_have_count(10)
+        if page.locator("#changeRows summary").count():
+            page.locator("#changeRows summary").first.click()
+            expect(page.locator('#changeRows a[href^="#org/"]').first).to_be_visible()
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
         page.select_option("#direction","loss")
         expect(page.locator("#nRows")).to_contain_text("0 changed")
         page.select_option("#role","0")
