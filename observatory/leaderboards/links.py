@@ -35,6 +35,49 @@ TYPES = {
 }
 
 
+# Name both directions explicitly. An update cannot corroborate a retraction.
+RELATIONS = {
+    "RetractionIn": "RetractionOf", "ErratumIn": "ErratumFor",
+    "ExpressionOfConcernIn": "ExpressionOfConcernFor",
+    "UpdateIn": "UpdateOf", "CommentIn": "CommentOn",
+    "RetractedandRepublishedIn": "RetractedandRepublishedFrom",
+    "RepublishedIn": "RepublishedFrom", "ReprintIn": "ReprintOf",
+}
+RELATIONS.update({v: k for k, v in RELATIONS.items()})
+
+
+def other_links(refs, triple):
+    article, notice, kind = triple
+    return sorted(f for f, r in RELATIONS.items() if f != TYPES[kind][2]
+                  and (f, notice) in refs[article] and (r, article) in refs[notice])
+
+
+def seed(path):
+    """Replay only the exact pair and relation fields in the public projection."""
+    data = json.loads(Path(path).read_bytes())
+    checks = {}
+    for batch in data['batches']:
+        ids = set(batch['ids'])
+        if (len(ids) != len(batch['ids']) or len(ids) > 120 or
+                not all(PMID.fullmatch(p) for p in ids) or not DIGEST.fullmatch(batch['sha256'])):
+            raise ValueError('Invalid PubMed request receipt')
+        for a, n, kind, left, right in batch['pairs']:
+            if a == n or {a, n} - ids or (set(left) | set(right)) - RELATIONS.keys():
+                raise ValueError('Unexpected directed relation')
+            triple = a, n, kind
+            refs = {a: {(t, n) for t in left}, n: {(t, a) for t in right}}
+            rec = dict(source='efetch', date=data['date'], sha256=batch['sha256'],
+                       directions=_directions(refs, triple))
+            other = other_links(refs, triple)
+            if other:
+                rec['other'] = other
+            key = '/'.join(triple)
+            old = checks.setdefault(key, rec)
+            if (old['directions'], old.get('other')) != (rec['directions'], other or None):
+                raise ValueError('Conflicting duplicate pair')
+    return dict(schema=1, checks=checks)
+
+
 def _window(path):
     raw = Path(path).read_bytes()
     data = json.loads(gzip.decompress(raw))
@@ -123,6 +166,12 @@ def _restore(previous, keys, today):
                 or not _valid_date(row["date"], today)):
             raise ValueError("Invalid EFetch receipt")
         checks[key] = {k: row[k] for k in ("source", "directions", "sha256", "date")}
+        if row.get("other"):
+            other = row["other"]
+            if (not isinstance(other, list) or other != sorted(set(other))
+                    or any(t not in RELATIONS or t == TYPES[keys[key][2]][2] for t in other)):
+                raise ValueError("Invalid alternate link")
+            checks[key]["other"] = other
     for key, date in previous.get("retries", {}).items():
         if key in keys:
             if not _valid_date(date, today):
@@ -131,8 +180,8 @@ def _restore(previous, keys, today):
     return checks, retries
 
 
-def check(triples, window_path, previous=None, live=False):
-    """Select up to four batches, ordered by oldest attempt then caller priority.
+def check(triples, window_path, previous=None, live=False, batches=BATCHES):
+    """Select a bounded set of batches, ordered by oldest attempt then caller priority.
 
     Pass the prior result to continue. Never-tried pairs go first. A refresh
     is due after 30 days, with at most one attempt per pair per UTC day.
@@ -163,7 +212,11 @@ def check(triples, window_path, previous=None, live=False):
             due.append((max(retries.get(key, ""), saved["date"] if saved else ""), key))
     due.sort(key=lambda item: item[0])
     attempted = refreshed = 0
-    for start in range(0, min(len(due), BATCHES * PAIRS), PAIRS):
+    deadline = time.monotonic() + 120
+    for start in range(0, min(len(due), batches * PAIRS), PAIRS):
+        if time.monotonic() >= deadline:
+            warnings.append("Stopped at the lookup time budget. Remaining pairs stay queued.")
+            break
         batch = [key for _, key in due[start:start + PAIRS]]
         ids = list(dict.fromkeys(p for key in batch for p in keys[key][:2]))
         attempted += len(batch)
@@ -179,6 +232,9 @@ def check(triples, window_path, previous=None, live=False):
             if article in found and notice in found:
                 checks[key] = dict(source="efetch", sha256=digest, date=today,
                                    directions=_directions(found, keys[key]))
+                other = other_links(found, keys[key])
+                if other:
+                    checks[key]["other"] = other
                 retries.pop(key)
                 refreshed += 1
     if retries:

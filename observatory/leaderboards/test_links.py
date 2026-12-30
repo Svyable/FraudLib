@@ -123,6 +123,29 @@ class LinkChecks(unittest.TestCase):
         links.check(triples, self.window, previous, live=True)
         self.fetch.assert_called_once_with(["16", "17", "12", "13", "14", "15", "10", "11"])
 
+    def test_versions_do_not_count_as_retractions(self):
+        self.fetch.side_effect = [response(paper(1, ("UpdateIn", 2)), paper(2, ("UpdateOf", 1)))]
+        result = links.check([self.pair], self.window, live=True)
+        row = result["checks"][self.key]
+        self.assertEqual(row["directions"], 0)
+        self.assertEqual(row["other"], ["UpdateIn"])
+        self.assertEqual(links.check([self.pair], self.window, result)["checks"][self.key], row)
+        self.assertFalse(links.other_links({"1": {("UpdateIn", "2")}, "2": set()}, self.pair))
+
+    def test_receipts(self):
+        checks = links.seed(Path(__file__).with_name("relations.json"))["checks"]
+        self.assertEqual(len(checks), 861)
+        self.assertEqual(sum(v["directions"] == 3 for v in checks.values()), 39)
+        self.assertEqual(sum(bool(v.get("other")) and not v["directions"] for v in checks.values()), 480)
+        self.assertEqual(checks["38244228/41235429/Correction"]["other"], ["RetractionIn"])
+
+    def test_time_budget_does_not_consume_pending_pairs(self):
+        with patch.object(links.time, "monotonic", side_effect=[0, 121]):
+            result = links.check([self.pair], self.window, live=True, batches=20)
+        self.assertEqual((result["attempted"], result["pending"]), (0, 1))
+        self.assertTrue(result["warnings"])
+        self.fetch.assert_not_called()
+
     def test_caps_progress_and_changed_keys(self):
         self.fetch.side_effect = lambda ids: response(*(paper(i) for i in ids))
         triples = [(str(i), str(i+1), "Correction") for i in range(10, 510, 2)]

@@ -12,6 +12,7 @@ from playwright.sync_api import sync_playwright, expect
 
 
 def run():
+    expect.set_options(timeout=60000)
     board = Path('docs/leaderboards')
     summary = json.loads((board / 'summary.json').read_text())
     first = json.loads((board / 'today.json').read_text())['items'][0]
@@ -19,7 +20,7 @@ def run():
     with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server, sync_playwright() as pw:
         Thread(target=server.serve_forever, daemon=True).start()
         url = f'http://127.0.0.1:{server.server_port}/leaderboards/'
-        browser = pw.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'))
+        browser = pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
         for width in (390, 1360):
             page = browser.new_page(viewport=dict(width=width, height=980))
             errors = []
@@ -31,6 +32,8 @@ def run():
             expect(page.locator('#stats')).to_contain_text(f"{summary['stats']['records']:,}")
             if os.environ.get('FRAUDLIB_PREVIEW'):
                 page.screenshot(path=f'../board-{width}.png')
+            page.select_option('#filter', 'alternate')
+            expect(page.locator('#count')).to_contain_text(f"{summary['stats']['alternate']:,} records")
             page.click('[data-by="journal"]')
             page.select_option('#metric', 'gaps')
             page.locator('.rank').first.click()

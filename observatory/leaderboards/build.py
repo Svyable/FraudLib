@@ -31,7 +31,7 @@ ACTIONS = {
 }
 FIELDS = ['id', 'doi', 'article', 'noticeDoi', 'notice', 'kind', 'date', 'journal',
           'publisher', 'bucket', 'reason', 'before', 'after', 'directions', 'source',
-          'checked', 'fingerprint']
+          'checked', 'other', 'fingerprint']
 VALID_PID = re.compile('[1-9][0-9]{0,7}')
 
 
@@ -115,7 +115,7 @@ def priority(r):
     return (band, -int(r['date'].replace('-', '') or 0), r['id'])
 
 
-def reconcile(feed, held, indexes, prior=None, live=False):
+def reconcile(feed, held, indexes, prior=None, live=False, batches=links.BATCHES):
     rows = feed['rows']
     if (len(rows) != feed['allRecords'] or len({r[0] for r in rows}) != len(rows)
             or not rows or any(type(r[0]) is not int or r[0] <= 0 or
@@ -135,16 +135,17 @@ def reconcile(feed, held, indexes, prior=None, live=False):
         work.append(dict(id=i, doi=doi, article=a, noticeDoi=nd, notice=n, kind=kind,
                          date=date, journal=journal, publisher=publisher, bucket=bucket,
                          reason=reason, before=before, after=after, directions=None,
-                         checked='', source=''))
+                         checked='', source='', other=[]))
     triples = [(r['article'], r['notice'], r['kind']) for r in sorted(work, key=priority)
                if r['after'] is not None]
-    receipts = links.check(triples, DOCS / 'pubmed.gz', prior, live)
+    receipts = links.check(triples, DOCS / 'pubmed.gz', prior, live, batches)
     for r in work:
         if r['after'] is not None:
             key = '/'.join((r['article'], r['notice'], r['kind']))
             check = receipts['checks'].get(key)
             if check:
-                r.update(directions=check['directions'], source=check['source'], checked=check['date'])
+                r.update(directions=check['directions'], source=check['source'], checked=check['date'],
+                         other=check.get('other', []))
         # A substantive update invalidates a local check. Re-fetching identical fields does not.
         r['fingerprint'] = digest(encode([r[k] for k in FIELDS if k not in
                                          ('before', 'fingerprint', 'checked')]))[:24]
@@ -156,6 +157,7 @@ def tally(rows):
     changed = [r for r in rows if r['before'] != r['after']]
     tested = counts['absent'] + counts['partial'] + counts['match']
     return dict(records=len(rows), tested=tested, aligned=counts['match'],
+                alternate=sum(bool(r['other']) for r in rows),
                 changed=len(changed), gained=sum(r['after'] == 3 for r in changed),
                 lost=sum(r['before'] == 3 for r in changed),
                 linked=sum(r['directions'] == 3 for r in rows),
@@ -192,6 +194,15 @@ def history(previous, day, source, frame, stats, warnings):
     return [r for r in series if r['day'] != day][-89:] + [entry]
 
 
+def next_step(r):
+    if r['other']:
+        return ('Compare versions and read the notice to reconcile ' +
+                ', '.join(r['other']) + ' with the catalog label ' + r['kind'] + '.')
+    if r['source'] == 'efetch' and r['directions'] != 3:
+        return 'Check both publisher records and look for a replacement or differently indexed notice.'
+    return ACTIONS[r['bucket']][1]
+
+
 def write(work, checks, source, frames, previous, now, warnings):
     stats = tally(work)
     series = history(previous, now[:10], source, frames[-1], stats, warnings)
@@ -205,20 +216,21 @@ def write(work, checks, source, frames, previous, now, warnings):
                   source={k: source[k] for k in ('asOf', 'checked', 'revision', 'sha256', 'url')},
                   frames=frames, warnings=warnings, stats=stats, history=series, actions=ACTIONS,
                   links={k: v for k, v in checks.items() if k not in ('checks', 'retries', 'warnings')},
-                  fields=FIELDS, sha256=digest(payload))
+                  fields=FIELDS, sha256=digest(payload), reverse=links.RELATIONS)
     (DEST / 'summary.json').write_bytes(encode(report))
-    digest_rows = [dict(r, nextStep=ACTIONS[r['bucket']][1], url=BASE + '?id=' + str(r['id']))
+    digest_rows = [dict(r, nextStep=next_step(r), url=BASE + '?id=' + str(r['id']))
                    for r in work[:25]]
     (DEST / 'today.json').write_bytes(encode(dict(snapshot=report, items=digest_rows)))
     message = ['## [Notice review](%s)' % BASE, '',
                f"{len(work):,} catalog rows · {stats['tested']:,} testable PMID pairs · "
-               f"{stats['aligned']:,} with both roles · {stats['linked']:,} with both link directions.",
+               f"{stats['aligned']:,} with both roles · {stats['linked']:,} with both expected link directions.",
+               f"{stats['alternate']:,} records have reciprocal links of another type. Review their version history.",
                f"{stats['changed']:,} rows changed role or index availability between "
                f"{frames[0]['date']} and {frames[1]['date']}. A role match does not verify a link.",
                '', *warnings, '', '|Next check|Records|', '|---|---:|']
     message.extend(f'|{ACTIONS[k][0]}|{n:,}|' for k, n in stats['buckets'].items())
     message.extend(['', '### First five records', ''])
-    message.extend(f"- [RW {r['id']}]({r['url']}) · {ACTIONS[r['bucket']][0]}" for r in digest_rows[:5])
+    message.extend(f"- [RW {r['id']}]({r['url']}) · {r['nextStep']}" for r in digest_rows[:5])
     print(json.dumps(stats), 'compressed bytes', len(payload))
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
@@ -257,7 +269,14 @@ def main():
     if previous is None:
         warnings.append('Baseline release. No previous dashboard history is available.')
     held = set(load(ROOT / 'observatory/economics/references.json')['excluded'])
-    work, checks = reconcile(source, held, indexes, previous and previous['links'], prod)
+    pilot = links.seed(Path(__file__).with_name('relations.json'))
+    if previous:
+        for key, check in previous['links']['checks'].items():
+            if check.get('source') == 'efetch' and check['date'] >= pilot['checks'].get(key, {}).get('date', ''):
+                pilot['checks'][key] = check
+        pilot['retries'] = previous['links'].get('retries', {})
+    budget = 20 if os.getenv('GITHUB_EVENT_NAME') == 'schedule' else links.BATCHES
+    work, checks = reconcile(source, held, indexes, pilot, prod, budget)
     write(work, checks, source, frames, previous, datetime.now(timezone.utc).isoformat(), warnings)
 
 

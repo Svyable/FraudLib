@@ -2,7 +2,7 @@
 
 [Open the board](https://svyable.github.io/FraudLib/leaderboards/) · [Priority list](https://svyable.github.io/FraudLib/leaderboards/today.json) · [Pages runs](https://github.com/Svyable/FraudLib/actions/workflows/pages.yml)
 
-Use a task, notice type, journal or publisher to open a queue. Select **Role gaps** to compare labels or **Reciprocal links** to read the scope of a documented notice. Every result includes an RW record number, the available source identifiers and a next step. Check the current notice and any later corrections or reinstatements before drawing conclusions.
+Use a task, notice type, journal or publisher to open a queue. Select **Role gaps** to compare labels or **Expected links** to read the scope of a documented notice. Every result includes an RW record number, the available source identifiers and a next step. Check the current notice and any later corrections or reinstatements before drawing conclusions.
 
 The rankings measure work in the indexed sample. They lack the publication denominators needed to estimate journal or publisher performance. A missing label, shared identifier or one-way link cannot establish a research error or misconduct. No individual rankings, referrals, private evidence or outbound messages are generated.
 
@@ -21,11 +21,19 @@ Each record takes the first applicable path.
 
 Within the same catalog, compare the last two available frames from the [world build](../world/). The earlier frame may be the fixed reference, not yesterday. The first priorities are lost full matches, other changes in expected labels or availability, then explicit EFetch pairs without both pointers. Stable gaps and unavailable citations follow, then held records and reinstatements, incomplete IDs and full role matches. Within a priority, order by known notice date descending, then RW number ascending. Unknown or future dates are omitted and sort last.
 
+## First review batch
+
+The [December 30 EFetch projection](relations.json) covers all 824 role gaps in the seed, plus 39 positive controls with reciprocal links in the update window. Two duplicated triples agree. The resulting 861 unique checks cover 863 catalog rows. Among the 824 gaps, 481 rows have a reciprocal link of a different type and 343 have no direct link in either direction between those exact PMIDs. One of the 39 controls carries an additional relationship. This makes 482 rows with another reciprocal link in the full board.
+
+For example, record 68222 carries the catalog label Correction. [PubMed 41235429](https://pubmed.ncbi.nlm.nih.gov/41235429/) identifies [38244228](https://pubmed.ncbi.nlm.nih.gov/38244228/) with RetractionOf. The [publisher's notice](https://doi.org/10.1093/mtomcs/mfaf037) explains a retraction and replacement. A review should distinguish the [earlier notice](https://doi.org/10.1093/mtomcs/mfae021) and the [replacement](https://doi.org/10.1093/mtomcs/mfae048). This example illustrates why the dashboard keeps both sources.
+
+Each batch stores the ordered request IDs and raw response SHA-256. The pair fields are article PMID, notice PMID, catalog kind, direct reference types from article to notice and direct types in reverse. Only pairs with both records uniquely returned were included. Unavailable records stay outside the projection. To independently compare these fields with current XML, run `python3 -B observatory/leaderboards/replay.py --fetch`. A response digest may change even when the selected links remain the same.
+
 ## Directional evidence
 
 The [December update window](../pubmed/) supplies positive observations only. For example, an observed ErratumIn without a corresponding ErratumFor in this window does not rule out the reverse relationship in older files. Count both directions only for the exact original PMID, notice PMID and event type. Eligible pairs are deduplicated by that triple before lookup. The summary distinguishes distinct lookup triples from catalog records.
 
-On main, the Pages build restores the previous public checkpoint. Each run attempts at most four NLM EFetch batches of 60 pairs. Never-tried pairs come first, followed by oldest attempts. A successful result becomes eligible again after 30 days. Responses missing either unique PMID cannot overwrite an earlier result. Failed pairs wait until another UTC day. The number of eligible triples may exceed one month's processing capacity. Check each receipt date. No check is a guarantee of current status.
+On main, the Pages build restores the previous public checkpoint. Each scheduled run attempts up to 20 NLM EFetch batches of 60 pairs. Pushes and dispatches use up to four batches. The builder stops starting batches after two minutes. Never-tried pairs come first, followed by oldest attempts. A successful result becomes eligible again after 30 days. Responses missing either unique PMID cannot overwrite an earlier result. Failed pairs wait until another UTC day. The number of eligible triples may exceed one month's processing capacity. Check each receipt date. No check is a guarantee of current status.
 
 An explicit EFetch observation replaces earlier window evidence for that triple. A zero requires both requested articles to have been returned exactly once. It means neither expected relation was present in that response. The in-memory XML is discarded. The public checkpoint keeps only identifiers, lookup dates, response digests and relationship indicators. Retain the original source when independently reviewing an item.
 
@@ -54,6 +62,6 @@ python3 -B observatory/leaderboards/browser.py
 python3 -m http.server --directory docs 8080
 ```
 
-The browser test requires Playwright and Chromium. For a shallow clone, fetch both commits from origin first. Local replay verifies block lengths and manifest hashes. It reconstructs the seed and the positive window, without loading deployment history or making new XML requests. Use the matching archived network and checkpoint to inspect a later public release.
+The browser test requires Playwright and Chromium. For a shallow clone, fetch both commits from origin first. Local replay verifies block lengths and manifest hashes. It reconstructs the seed, the dated EFetch projection and the positive window, without loading deployment history or making new XML requests. Use the matching archived network and checkpoint to inspect a later public release.
 
 Crossref / Retraction Watch data from The Center For Scientific Integrity. See [source attribution](../ingest/README.md) and [NLM terms](https://www.ncbi.nlm.nih.gov/home/about/policies/). PubMed records may be incomplete or out of date. No endorsement by NLM, NIH or HHS is implied.

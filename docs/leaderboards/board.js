@@ -30,6 +30,7 @@ function csv(name, fields, rows) {
 }
 const tests = {
   records: () => true,
+  alternate: r => r.other.length > 0,
   gaps: r => r.bucket === 'partial',
   held: r => ['hold','missing'].includes(r.bucket),
   changed: r => r.before !== r.after,
@@ -39,11 +40,11 @@ const tests = {
 function role(value) {
   if (value === null) return 'Outside test'
   const label = (present, absent) => value & absent ? 'unavailable' : value & present ? 'yes' : 'no'
-  return 'Article ' + label(1,4) + ' · notice ' + label(2,8)
+  return 'Expected labels · article ' + label(1,4) + ' · notice ' + label(2,8)
 }
 function evidence(r) {
   if (!r.source) return r.after === null ? 'Outside link test' : 'No directed link check yet'
-  const label = ['Neither direction seen','Article → notice seen','Notice → article seen','Both directions seen'][r.directions]
+  const label = ['Neither expected link seen','Expected article → notice seen','Expected notice → article seen','Both expected links seen'][r.directions]
   return label + ' · ' + (r.source === 'window' ? 'update window' : 'EFetch') + ' · ' + r.checked
 }
 function keys(r, which) {
@@ -63,12 +64,14 @@ function mark(r) {
 function start(summary, records) {
   const {stats, frames:[before, after], actions, history, source} = summary
   const label = (field, key) => field === 'bucket' ? actions[key][0] : key
-  const nextStep = r => (r.source === 'efetch' && r.directions !== 3 ?
-    'Compare both PubMed records for the missing direction. ' : '') + actions[r.bucket][1]
+  const nextStep = r => r.other.length ?
+    'Compare versions and read the notice to reconcile ' + r.other.join(', ') + ' with the catalog label ' + r.kind + '.' :
+    r.source === 'efetch' && r.directions !== 3 ?
+    'Check both publisher records and look for a replacement or differently indexed notice.' : actions[r.bucket][1]
   const recordURL = id => location.origin + location.pathname + '?id=' + id
   el('asof').textContent = 'Built ' + summary.generated.slice(0,10) + ' UTC'
   for (const [value, title] of [[stats.records,'Notice records'],[stats.tested,'Records tested'],
-      [stats.aligned,'Both roles present'],[stats.linked,'Both directions seen']]) {
+      [stats.aligned,'Both roles present'],[stats.alternate,'Other reciprocal links']]) {
     const cell = add(el('stats'),'div')
     add(cell,'b',fmt(value))
     cell.append(title)
@@ -94,7 +97,7 @@ function start(summary, records) {
     const metric = el('metric').value
     for (const r of records) {
       const key = keys(r,by)
-      if (!groups.has(key)) groups.set(key, {key, records:0, gaps:0, held:0, changed:0, both:0, checked:0})
+      if (!groups.has(key)) groups.set(key, {key, records:0, gaps:0, held:0, changed:0, alternate:0, both:0, checked:0})
       const group = groups.get(key)
       for (const [name, test] of Object.entries(tests)) if (test(r)) group[name]++
     }
@@ -117,7 +120,7 @@ function start(summary, records) {
       bar.setAttribute('aria-label','Relative to the largest count')
       bar.max = ranks[0][metric]
       bar.value = g[metric]
-      add(b,'small', metric === 'records' ? fmt(g.gaps) + ' role gaps · ' + fmt(g.both) + ' reciprocal' :
+      add(b,'small', metric === 'records' ? fmt(g.gaps) + ' role gaps · ' + fmt(g.alternate) + ' other link types' :
         'of ' + fmt(g.records) + ' records in this group')
       b.onclick = () => {
         selection = g.key
@@ -141,6 +144,7 @@ function start(summary, records) {
     add(line,'span', r.kind + ' · ' + (r.date || 'Date uncertain'),'meta')
     add(item,'h3',r.journal || 'Unlabelled journal')
     add(item,'p',(r.reason ? r.reason + '. ' : '') + nextStep(r))
+    if (r.other.length) add(item, 'p', r.other.map(t => t + ' ↔ ' + summary.reverse[t]).join(' · '), 'tag')
     add(item,'div',role(r.after) + ' · ' + evidence(r),'meta')
     const row = add(item,'div',undefined,'tags')
     link(row, 'RW ' + r.id, '../network.html#notice-' + r.id)
@@ -151,6 +155,15 @@ function start(summary, records) {
     }
     cite('Article', r.article, r.doi)
     cite('Notice', r.notice, r.noticeDoi)
+    if (r.id === 68222 && r.kind === 'Correction' && r.article === '38244228' && r.notice === '41235429' &&
+        r.doi === '10.1093/mtomcs/mfae004' && r.noticeDoi === '10.1093/mtomcs/mfaf037' &&
+        r.other.includes('RetractionIn')) {
+      const note = add(item,'p','The publisher describes a retraction and replacement. Compare the ', 'meta')
+      link(note, 'earlier notice', 'https://doi.org/10.1093/mtomcs/mfae021')
+      note.append(' and ')
+      link(note, 'replacement article', 'https://doi.org/10.1093/mtomcs/mfae048')
+      note.append(' before citing the work.')
+    }
     const detail = add(item,'details')
     add(detail,'summary','Identifiers and earlier roles')
     add(detail,'p','Publisher · ' + r.publisher)
@@ -234,15 +247,15 @@ function start(summary, records) {
   let timer
   el('search').oninput = () => { clearTimeout(timer); timer = setTimeout(filter,180) }
   el('exportRanks').onclick = () => {
-    const cols = ['records','gaps','held','changed','both','checked']
+    const cols = ['records','gaps','held','changed','both','alternate','checked']
     csv('ranks-' + by,['rank',by,'ranked_by',...cols,'catalog','pubmed'],
       ranks.map((g,i) => [i+1,label(by,g.key),el('metric').value,...cols.map(k=>g[k]),source.revision,after.sha]))
   }
   el('export').onclick = () => csv('queue',
     ['rw','journal','publisher','notice_type','notice_date','article_doi','article_pmid','notice_doi','notice_pmid',
-     'task','reason','next_step','earlier_roles','current_roles','direction_check','local_status','url','catalog','pubmed'],
+     'task','reason','next_step','earlier_roles','current_roles','direction_check','other_relations','local_status','url','catalog','pubmed'],
     found.map(r => [r.id,r.journal,r.publisher,r.kind,r.date,r.doi,r.article,r.noticeDoi,r.notice,
-      actions[r.bucket][0],r.reason,nextStep(r),role(r.before),role(r.after),evidence(r),mark(r),recordURL(r.id),
+      actions[r.bucket][0],r.reason,nextStep(r),role(r.before),role(r.after),evidence(r),r.other.join(' / '),mark(r),recordURL(r.id),
       source.revision,after.sha]))
   const id = new URLSearchParams(location.search).get('id')
   if (/^[1-9]\d*$/.test(id)) el('search').value = 'RW ' + id
