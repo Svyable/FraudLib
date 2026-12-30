@@ -87,6 +87,11 @@ def check_page(page, url, path, width):
         with page.expect_download() as file:
             page.click("#exposure .ex-export")
         assert any(x['eventId']==8073 for x in json.loads(file.value.path().read_text())['records'])
+        page.click('a[href="#references"]')
+        expect(page.locator("#references")).to_contain_text("matching notices", timeout=30000)
+        page.fill("#references input","absent-fixture-000")
+        expect(page.locator("#references")).to_contain_text("0 matching notices")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width+1
         assert not errors, errors
         return
     if path == "world.html":

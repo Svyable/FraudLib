@@ -1,0 +1,21 @@
+from grants import project, eligible
+
+d = '10.1234/a'
+c = {'rows':[[d,'W7',['03vek6s52'],[[42,'Correction','2015-01-01','10.1234/b','J','17','24']]]]}
+a = eligible(c)
+example = """<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>17</PMID>
+<Article><GrantList><Grant><Agency>A</Agency><Country>Canada</Country><GrantID>AB-12</GrantID></Grant></GrantList></Article>
+<CommentsCorrectionsList><CommentsCorrections RefType="ErratumIn"><PMID>24</PMID></CommentsCorrections></CommentsCorrectionsList>
+</MedlineCitation><PubmedData><ArticleIdList><ArticleId IdType="doi">10.1234/a</ArticleId></ArticleIdList></PubmedData>
+</PubmedArticle></PubmedArticleSet>"""
+assert project(example,['17'],a)[0]['grants']==[('Canada','A','AB-12')]
+for k,v in [('ErratumIn','ErratumFor'),('24','21'),(d,d+'1'),('AB-12','')]:
+    assert not project(example.replace(k,v),['17'],a)
+try:
+    project(example,['17','18'],a)
+    raise AssertionError('incomplete batch accepted')
+except ValueError:
+    pass
+c['rows'].append([d+'2','W8',[],c['rows'][0][3]])
+assert not eligible(c)
+print('Passed original DOI, PMID, notice direction and funding reference checks')

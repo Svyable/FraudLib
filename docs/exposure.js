@@ -166,6 +166,7 @@
     const kind = field('Any event in history','ex-kind',[['','All events'],...unique(all.map(r=>r.type)).sort().map(t=>[t,t])])
     const tier = field('Evidence in history','ex-tier',[['','All evidence'],...Object.entries(labels)])
     add(root,'p','A match selects the entire award–article history, including reinstatements. Conflicting article PMIDs are set aside. Missing notices and missing awards are inconclusive.')
+    const follow=add(root,'p')
     const sources = add(root,'details')
     add(sources,'summary','Sampling dates, award definitions and source credits')
     for(const [k,r] of Object.entries(checked)){
@@ -185,6 +186,9 @@
     more.type='button'
     let limit = 10
     function render(){
+      follow.replaceChildren()
+      link(follow,new URL('monitor.html#'+(feed.value?'watch/grant-'+feed.value:'watch'),location.href).href,feed.value?'Watch this funder':'Open subscriptions')
+      link(follow,new URL('monitor.html#references',location.href).href,'Explore PubMed grant references')
       const records = select(all,feed.value,kind.value,tier.value,q.value)
       const s = summarize(records)
       status.textContent = s.awards+' awards · '+s.papers+' article DOIs · '+s.notices+' notices · '+s.conflicts+' conflicting links excluded'

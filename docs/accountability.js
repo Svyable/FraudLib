@@ -145,6 +145,8 @@ globalThis.FraudAccountability = (() => {
       add(panel,'h3',x.name+' · '+x.locations);
       link(panel,'https://ror.org/'+x.key,'ROR '+x.key);
       link(panel,'world.html#org/'+x.key,'Affiliation records');
+      link(panel,'monitor.html#watch/'+x.key,'Watch changes');
+      link(panel,'monitor.html#references/'+x.key,'Grant references');
       const m = summarize(x.records);
       add(panel,'p','Median publication to correction · '+days(m.median)+' · '+m.timed+' of '+m.corrections+' corrections timed.');
       add(panel,'p',m.works+' article DOIs · '+m.notices+' editorial notices · '+m.reinstated+' reinstatements · '+m.dual+' notices with distinct article and notice PMIDs.');

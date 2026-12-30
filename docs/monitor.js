@@ -19,7 +19,7 @@ function link(p,url,t){
 const fmt=x=>x.toLocaleString('en-US')
 const fold=s=>s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim()
 const storage='FraudLib.monitor.v1'
-const panels=['watch','identities','accountability','exposure']
+const panels=['watch','identities','accountability','exposure','references']
 const loaded=new Set()
 const cache=new Map()
 let topics,byKey,db,selected,version=0,limit=8,watched=new Map(),checking=false
@@ -148,6 +148,7 @@ function detail(){
   if(!fund){
     link(p,'world.html#org/'+key,'ROR profile')
     link(p,'#accountability/'+key,'Corrections and disclosures')
+    link(p,'#references/'+key,'Grant references')
   }else link(p,'#exposure/'+key.slice(6),'Explore award records')
   const row=add(p,'div','','row')
   const b=add(row,'button',saved?'Unsubscribe':'Watch on this device','solid')
@@ -221,6 +222,68 @@ function setup(registry){
   document.addEventListener('visibilitychange',refresh)
   setInterval(refresh,900000)
 }
+async function grantReferences(root,ror){
+  const data=await asset('grant-references.gz')
+  const rows=data.batches.flatMap(b=>b.rows.map(r=>({...r,checked:b.checked})))
+  const count=data.batches.reduce((n,b)=>n+b.ids.length,0)
+  const box=add(root,'div','','card')
+  add(box,'h2','Grant references on articles with confirmed notice links')
+  add(box,'p',fmt(count)+' of '+fmt(data.eligible)+' eligible PubMed records checked · '+fmt(new Set(rows.map(r=>r.pmid)).size)+' articles with grant references · '+fmt(rows.length)+' matched notices · '+data.failures+' failed batches.')
+  add(box,'p','The original DOI and PMID must agree, and PubMed must link the original article to that notice PMID in the same direction. Grant strings come from PubMed. Verify the award with the agency before attributing funding or spending. Countries describe funding agencies.')
+  const fields=add(box,'div','','row')
+  const input=add(add(fields,'label','Agency, grant, article DOI, PMID or ROR','expand'),'input','')
+  input.type='search'
+  input.value=ror||''
+  const country=add(add(fields,'label','Agency country'),'select','')
+  add(country,'option','All countries').value=''
+  for(const name of [...new Set(rows.flatMap(r=>r.grants.map(g=>g[0])).filter(Boolean))].sort()) add(country,'option',name).value=name
+  const category=add(add(fields,'label','Notice'),'select','')
+  add(category,'option','All matched notices').value=''
+  for(const name of [...new Set(rows.map(r=>r.kind))].sort()) add(category,'option',name).value=name
+  const msg=add(box,'p','','highlight')
+  msg.setAttribute('role','status')
+  const items=add(box,'div','')
+  link(box,'https://pubmed.ncbi.nlm.nih.gov/','PubMed ↗')
+  const a=add(box,'a','Download references and receipts')
+  a.href='grant-references.gz'
+  function show(){
+    const term=fold(input.value).replace(/^https?:\/\/(?:ror|doi)\.org\//,'')
+    const matches=[]
+    for(const r of rows){
+      if(category.value&&category.value!==r.kind) continue
+      const hit=[r.doi,r.pmid,r.noticePMID,r.notice,...r.places].some(x=>term===fold(x))
+      const grants=r.grants.filter(g=>(!country.value||country.value===g[0])&&(hit||fold(g.join(' ')).includes(term)))
+      if(grants.length) matches.push({...r,grants})
+    }
+    items.replaceChildren()
+    msg.textContent=fmt(matches.length)+' matching notices · '+fmt(new Set(matches.flatMap(r=>r.grants.map(g=>JSON.stringify(g)))).size)+' distinct country / agency / grant combinations'
+    let offset=0
+    function next(){
+      for(const r of matches.slice(offset,offset+6)){
+        const p=add(items,'article','','box')
+        add(p,'strong',r.kind+' · '+(r.date||'Date unavailable'))
+        add(p,'p',r.doi)
+        link(p,'https://pubmed.ncbi.nlm.nih.gov/'+r.pmid+'/','Article '+r.pmid)
+        link(p,'https://pubmed.ncbi.nlm.nih.gov/'+r.noticePMID+'/','Notice '+r.noticePMID)
+        link(p,'https://doi.org/'+r.notice.split('/').map(encodeURIComponent).join('/'),'Publisher notice')
+        const ul=add(p,'ul','')
+        for(const [ct,agency,id] of r.grants) add(ul,'li',[ct,agency,id].filter(Boolean).join(' · '))
+        const detail=add(p,'details','')
+        add(detail,'summary','Listed article affiliations · '+r.places.length)
+        for(const id of r.places) link(detail,'world.html#org/'+id,id)
+        add(p,'p','PubMed checked '+r.checked+' · RW '+r.rw,'sub')
+      }
+      offset+=6
+      if(matches.length>offset){
+        const b=add(items,'button','More grant references')
+        b.onclick=()=>{b.remove();next()}
+      }
+    }
+    next()
+  }
+  input.oninput=country.onchange=category.onchange=show
+  show()
+}
 async function route(){
   const token=++version
   const [requested,key]=location.hash.slice(1).split('/')
@@ -243,6 +306,12 @@ async function route(){
       update()
       banner()
       return
+    }
+    if(view==='references'){
+      await asset('grant-references.gz')
+      if(token!==version) return
+      root.replaceChildren()
+      await grantReferences(root,key)
     }
     if(!loaded.has(view)){
       if(view==='identities') await FraudIdentities.mount(root)

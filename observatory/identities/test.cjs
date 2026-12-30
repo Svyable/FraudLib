@@ -57,3 +57,11 @@ test('Public release contains only bounded, source-linked fields',()=>{
     }
   }
 });
+
+test('live public visibility and relationship spelling',()=>{
+  const r=registry({...entry,visibility:'public'})
+  r['activities-summary'].works.group[0]['work-summary'][0].visibility='public'
+  const x=check(r)
+  assert.equal(x.affiliations.length,1)
+  assert.equal(x.articles[0].listed,true)
+})
