@@ -10,7 +10,7 @@
 <nav><a href="./">FraudLib</a><a href="observatory.html">Observatory</a><a href="actions.html">ORI sources</a><a href="network.html">Funding network</a></nav>
 <main><header><small>RESEARCH INTEGRITY / INSTITUTIONS</small><h1>Check an institution’s records</h1>
 <p>Find a campus, trace a publication notice or check an award. An affiliation alone establishes no responsibility. A missing match gives no assurance about a person or institution.</p></header>
-<div class="controls"><label>Collection<select id="mode"><option>Medical publications</option><option>NIH awards</option></select></label>
+<div class="controls"><label>Collection<select id="mode"><option>Medical publications</option><option>NIH awards</option><option>ORI follow-up</option></select></label>
 <label><span id="prompt">Institution, ROR, OpenAlex ID or DOI</span><input id="q" type="search" autocomplete="off" placeholder="Search the snapshot" disabled></label>
 <label>Reviewing as<select id="role"><option>Institution</option><option>Collaborator</option><option>NIH / funder</option><option>Journal</option><option>Student</option></select></label></div>
 <div id="status" role="status">Opening the public snapshot…</div>
@@ -19,4 +19,4 @@
 <p>OpenAlex Medicine articles from 2015–2020, sampled education entities only. Counts overlap across affiliations. Retraction Watch events use DOI matching and may share identifiers. NIH histories cover selected projects only. The collections use separate identifiers and are never joined by name.</p>
 <p>Search runs in this browser. Selecting a profile places its public ID in the URL fragment. Exports include the complete selected profile. Check current records before relying on a snapshot.</p>
 <p>For indexing errors, <a href="https://github.com/Svyable/FraudLib/issues/new">request a public correction</a> with public IDs and a dated source. Keep confidential reports and personal details out of public issues.</p></details></footer></main>
-<script src="institutions.js"></script></body></html>
+<script src="actions-data.js"></script><script src="outcomes-data.js"></script><script src="institutions.js"></script></body></html>
