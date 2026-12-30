@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp"
-lean -DwarningAsError=true -o "$tmp/Censoring.olean" ../survival-scale/Censoring.lean
+(cd ../survival-scale && lean -DwarningAsError=true -o "$tmp/Censoring.olean" Censoring.lean)
 lean -DwarningAsError=true -o "$tmp/Completion.olean" Completion.lean
 echo 'import Completion' > "$tmp/Audit.lean"
 for decl in unitProduct reverseEnvelope completionOrder morphoRFS; do
