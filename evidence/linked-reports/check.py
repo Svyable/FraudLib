@@ -145,6 +145,25 @@ def check_small():
     print("Peto classification and minimum changes agree with full enumeration for arms 1–8.")
 
 
+def check_costs():
+    cost = read(REPORTS / "economics.json")
+    assert cost["pmid"] == "22442395" and cost["indexed"] == 10037
+    assert cost["pmid"] in read(REPORTS / "links.json")["unresolved"]
+    assert [(c,r) for _,c,r in cost["rows"]] == [(1748,12878),(3202,23597),(2688,19812)]
+    q = Fraction(str(cost["example"]))
+    displayed = Fraction(str(cost["qaly"]))
+    assert q == Fraction(1357,10000) and displayed == Fraction(14,100)
+    half = Fraction(1,2)
+    lows, highs = [displayed-half/100], [displayed+half/100]
+    for _, c, r in cost["rows"]:
+        lows.append((c-half)/(r+half))
+        highs.append((c+half)/(r-half))
+        assert abs(q*r-c) < half
+    assert max(lows) == Fraction(3495,25757) < q < min(highs) == Fraction(5377,39623)
+    assert displayed > min(highs)
+    print("All three cost per QALY cells reconcile with a common gain within rounding.")
+
+
 def check_cases():
     cases = read(REPORTS / "cases.json")
     whs = cases["whs"]
@@ -185,3 +204,4 @@ if __name__ == "__main__":
     check_plan()
     check_small()
     check_cases()
+    check_costs()

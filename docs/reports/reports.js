@@ -101,9 +101,10 @@ function selectOutcome(o) {
 }
 function show(name) {
   document.querySelectorAll('[data-case]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.case===name));
-  $('story').innerHTML=({change:correction,time:timing,joint})[name]();
+  $('story').innerHTML=({change:correction,time:timing,joint,cost:economics})[name]();
   if(name==='time') selectPeriod(1);
   if(name==='joint') selectOutcome(0);
+  if(name==='cost') costMode(0);
 }
 
 function assemble(meta,queue,plan,links) {
@@ -119,7 +120,7 @@ function assemble(meta,queue,plan,links) {
   }
   for(const r of Object.values(byId)) {
     r.amendments=r.notes.map(([type,q])=>{
-      if(!q) return {type,q,text:links.unresolved[r.id].join(' · ')};
+      if(!q) return {type,q,text:links.unresolved[r.id].join(' · ')+(r.id===data.cost.pmid?' · '+data.cost.correction:'')};
       const inv=type==='UpdateIn'?'UpdateOf':'ErratumFor';
       if(!links.backlinks[q].some(([t,p])=>p===r.id && t===inv)) throw Error('Unverified notice');
       return {type,q,text:(type==='UpdateIn'?'Update':'Correction')+' · '+q};
@@ -163,7 +164,7 @@ function render(reset=true) {
         <h3>${link(paper(r.id),r.title)}</h3>
         <div class="muted">${escapeText(r.author)} · ${escapeText(r.journal)} · PMID ${r.id}</div>
         <div class="tags">${r.trials.map(trial).join('')} ${tags.map(t=>`<span>${t}</span>`).join('')}</div>
-        ${r.amendments.map(a=>`<div class="notice">${a.q?link(paper(a.q),a.text)+' · reciprocal link':'Correction · missing PMID · '+escapeText(a.text)}</div>`).join('')}
+        ${r.amendments.map(a=>`<div class="notice">${a.q?link(paper(a.q),a.text)+' · reciprocal link':'Correction · missing PMID · '+escapeText(a.text)+(r.id===data.cost.pmid?' · '+link('?view=cost#cases','See the correction'):'')}</div>`).join('')}
       </div>
       <label class="check"><input type="checkbox" data-mark="${r.id}" ${marks.has(r.id)?'checked':''}> Read</label>
     </article>`;
@@ -190,19 +191,19 @@ function choose(q='',plan=false) {
   $('library').scrollIntoView();
 }
 async function start() {
-  const [cases,meta,graph,plan,links]=await Promise.all(['cases','metadata','../evidence-map','plan','links'].map(async name=>{
+  const [cases,meta,graph,plan,links,cost]=await Promise.all(['cases','metadata','../evidence-map','plan','links','economics'].map(async name=>{
     const response=await fetch(name+'.json');
     if(!response.ok) throw Error(name);
     return response.json();
   }));
-  data=cases;
+  data={...cases,cost};
   rows=assemble(meta,graph.queue,plan,links);
   try {
     const saved=JSON.parse(localStorage.getItem(key)||'[]');
     for(const r of rows) if(saved.includes(r.id)) marks.add(r.id);
   } catch { $('privacy').textContent='Storage unavailable. Export your marks before leaving.'; }
   const view=new URLSearchParams(location.search).get('view');
-  show(['joint','time'].includes(view)?view:'change');
+  show(['joint','time','cost'].includes(view)?view:'change');
   render();
   $('search').oninput=()=>render();
   $('plan').onchange=$('group').onchange=()=>render();
@@ -232,6 +233,7 @@ async function start() {
     }
     if(d.period!==undefined) selectPeriod(+d.period);
     if(d.outcome!==undefined) selectOutcome(+d.outcome);
+    if(d.cost!==undefined) costMode(+d.cost);
     if(d.trial) choose(d.trial);
   });
 }
@@ -240,3 +242,33 @@ start().catch(err=>{
   $('story').textContent='The research files could not be loaded. Reload the page or use the source links below.';
   document.querySelectorAll('button,select,input').forEach(el=>el.disabled=true);
 });
+
+function economics() {
+  const {indexed,rows,pmid,correction,journal}=data.cost;
+  const corrected=rows[0][2];
+  const usd=x=>'$'+x.toLocaleString('en-US');
+  return frame('Diabetes prevention · ten years','A corrected cost per year of healthy life.',
+    `The indexed abstract still showed ${usd(indexed)} per quality-adjusted life-year (QALY) gained. The journal’s updated estimate was <strong>${fixed((corrected/indexed-1)*100)}% higher</strong>. The authors reported that their overall conclusion held.`,
+    `<h3>Lifestyle intervention vs placebo</h3>
+      <div class="muted">Health system perspective · costs and QALYs discounted at 3%</div>
+      <div class="cash"><div>Indexed abstract<b>${usd(indexed)}</b></div><div>Corrected article<b>${usd(corrected)}</b></div></div>
+      <div class="muted">Difference of ${usd(corrected-indexed)} per QALY. This ratio does not measure financial loss.</div>
+      <div class="switch"><button data-cost="0">Printed values</button><button data-cost="1">Test rounding</button></div>
+      <div id="costbox" aria-live="polite"></div>`,
+    `<p class="note">The research group identified missing inpatient costs and incorporated more complete follow-up data. The correction covers several changes. The table cannot tell us how much each contributed.</p>`,
+    [trial('NCT00038727'),link(paper(pmid),'DPP Research Group · PubMed'),link(correction,'Correction · Table 3'),link(journal,'Corrected paper'),link('https://github.com/Svyable/FraudLib/blob/main/evidence/linked-reports/Economics.lean','Rounding proof')].join(''));
+}
+function costMode(example) {
+  document.querySelectorAll('[data-cost]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cost===example));
+  const {rows,qaly,example:q}=data.cost;
+  const dollars=x=>'$'+x.toLocaleString('en-US');
+  const low=Math.max(qaly-.005,...rows.map(([,c,r])=>(c-.5)/(r+.5)));
+  const high=Math.min(qaly+.005,...rows.map(([,c,r])=>(c+.5)/(r-.5)));
+  $('costbox').innerHTML=example?
+    `<p>Try a common gain of <b>${q} QALYs</b>. Multiply by each reported ratio. The resulting costs round to all three printed values.</p>
+    ${rows.map(([label,c,r])=>`<div class="costrow"><span>${label}</span><b>$${(r*q).toFixed(4)} → ${dollars(c)}</b></div>`).join('')}
+    <p class="muted">Jointly compatible gains span about ${low.toFixed(6)}–${high.toFixed(6)} QALYs under nearest-unit rounding with either tie rule. This is one possible reconstruction.</p>`:
+    `<div class="muted">Table 3 · extra cost and reported cost per QALY</div>
+     ${rows.map(([label,c,r])=>`<div class="costrow"><span>${label}</span><b>${dollars(c)} · ${dollars(r)}/QALY</b></div>`).join('')}
+     <p class="note">Dividing ${dollars(rows[0][1])} by the printed ${qaly} QALYs gives about ${dollars(Math.round(rows[0][1]/qaly))}. Does the gap survive rounding?</p>`;
+}

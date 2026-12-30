@@ -23,6 +23,14 @@ def check(browser, width):
 
     count(836)
     assert "2.3 points" in page.inner_text("#story")
+    page.click('[data-case="cost"]')
+    assert "$12,878" in page.inner_text("#story")
+    assert "$12,486" in page.inner_text("#costbox")
+    fits()
+    page.click('[data-cost="1"]')
+    assert "0.135691–0.135704" in page.inner_text("#costbox")
+    assert "$1747.5446" in page.inner_text("#costbox")
+    fits()
     page.click('[data-case="time"]')
     for i, k in enumerate([30, 5, 7, 17, 12]):
         page.click(f'[data-period="{i}"]')

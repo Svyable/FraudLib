@@ -2,7 +2,7 @@
 
 [Open the board](https://svyable.github.io/FraudLib/reports/) · [Data](../../docs/reports/) · [Upstream roster](../../docs/evidence-map.json)
 
-This edition of 30 December 2026 asks what a reader would miss by stopping at one paper. The cases illustrate three distinct problems chosen after inspecting sources. They cannot estimate how often conclusions change.
+This edition of 30 December 2026 asks what a reader would miss by stopping at one paper. The cases illustrate four distinct problems chosen after inspecting sources. They cannot estimate how often conclusions change.
 
 ## What is counted
 
@@ -14,7 +14,7 @@ We preserve each trial–paper–year–role tuple. A paper can satisfy multiple
 - **links.json** records reciprocal links and unmatched citation strings. The prior publication-type screen found no notice records in its queue. Reading *outgoing* CommentsCorrections from the original reports finds 55 ErratumIn links on 53 papers and four UpdateIn links on four others. The query also checks for retraction, partial retraction, concern and corrected republication relationships. Of 59 links, 47 corrections and four updates have target PMIDs with matching ErratumFor or UpdateOf on a second fetch. Eight citations lack target IDs. Preserve their literal text, including possible typos. Reciprocity checks metadata within one database. It does not independently confirm the contents or importance of a correction.
 - **cases.json** contains manual, source-specific readings described below. Other than the selected examples, the contents of notices remain unassessed. The board stores read markers locally by PMID and exports the filtered list, including those markers, as CSV. No telemetry or automatic referrals.
 
-## Three checks a reader can repeat
+## Four checks a reader can repeat
 
 ### A version difference with a known resolution
 
@@ -47,6 +47,18 @@ NCT00066690 and NCT00066703. Compare exemestane plus ovarian suppression with ta
 
 The final analysis includes 3,047 − 1,017 + 2,660 = 4,690 participants (2,346 + 2,344). These are analysis counts. Hazard ratios use time-to-event information and cannot be reconstructed by subtracting survival percentages. The last report is an external supplement outside the 836-PMID roster. Its absence here is a retrieval gap. The [2023 correction](https://ascopubs.org/doi/10.1200/JCO.23.01370) refers to switched labels in a different [SOFT-only report](https://pubmed.ncbi.nlm.nih.gov/36493334/), Fig 1D.
 
+### Recovering a missing decimal in economic evidence
+
+[DPP Research Group, PMID 22442395](https://pubmed.ncbi.nlm.nih.gov/22442395/) · [2013 correction, Table 3](https://doi.org/10.2337/dc13-er12c) · [updated journal abstract](https://doi.org/10.2337/dc11-1468)
+
+The index contains a citation to the notice without its PMID. We matched the journal correction by title, year, issue, DPP/DPPOS comparison and reciprocal article DOI. The index reports $10,037 per QALY for lifestyle vs placebo. The journal reports $12,878 after revision (+$2,841, +28.3%). The authors describe missing inpatient costs, additional data and changes in classification, and state that their conclusions did not change. The ratio difference cannot be attributed solely to the cost error. A cost-effectiveness ratio does not measure funds spent or lost.
+
+[economics.json](../../docs/reports/economics.json) uses the corrected ten-year, survival-adjusted comparison, with 3% discounting on both costs and quality-adjusted life-years. We use just the lifestyle vs placebo column. Health system, modified societal and societal rows give incremental cost c and ratio r. An apparent problem arises when dividing $1,748 by the printed 0.14 QALY gain. That gives about $12,486 per QALY.
+
+Suppose all three perspectives share an unrounded positive gain q. Let the costs and ratios vary independently by up to half a dollar each, with either decision permitted at ties. The products q × [r−0.5, r+0.5] must overlap [c−0.5, c+0.5]. Equivalently each row requires (2c−1)/(2r+1) ≤ q ≤ (2c+1)/(2r−1). Intersect with [0.135, 0.145].
+
+[Economics.lean](Economics.lean) proves that these four constraints on a rational q reduce exactly to **3495/25757 ≤ q ≤ 5377/39623** and checks the endpoints. The closed model covers all nearest-rounding tie conventions. A specified convention may exclude a boundary. The strict interior example q = 0.1357 works even with ratios fixed at their printed values. Multiplication gives $1,747.5446, $3,202.1129 and $2,688.4884. All three round as reported. Python independently reconstructs the intersection with exact fractions. This is a feasibility result. We do not know the actual unrounded values.
+
 ## What Lean checks
 
 A task is a set of eligible PMIDs. Require one paper in each earliest indexed year (159), one for each available later follow-up, secondary or quality/harms category per trial (51 + 93 + 64), and each paper with a notice (57 singleton tasks). The 424 sets admit a cover by 364 papers. This leaves 472 others for fuller review plus the notices themselves. No claim of uniqueness, clinical sufficiency, minimum reading time or optimality for an individual filter.
@@ -68,7 +80,7 @@ python3 evidence/linked-reports/browser.py
 python3 -m http.server --directory docs 8000
 ```
 
-Open /reports/ on the local server. The Lean run uses the repository toolchain, prints the axioms, checks the allowlist and invokes fresh kernel replay for both modules.
+Open /reports/ on the local server. The Lean run uses the repository toolchain, prints the axioms, checks the allowlist and invokes fresh kernel replay for all three modules.
 
 For an optional live refresh install requests and run index.py followed by reverse.py metadata.json from the root, both under evidence/linked-reports/. The manual Actions run uploads these two candidate files and flags drift. Review changes before replacing a snapshot. PubMed can change after retrieval.
 
@@ -77,6 +89,7 @@ For an optional live refresh install requests and run index.py followed by rever
 | docs/evidence-map.json | adbf2ff1e7d9bf0694797637ebe9e750f43b79e2ec0390383168b05634012865 |
 | metadata.json | cee131d768d2c63939001c2db61c7bf5a2b9b718b48cf1a75b01c05c833c7440 |
 | links.json | 6644306d17bba6ccc6339bdf55044b217c53235e489c5f2ade592738f9421d98 |
+| economics.json | c14699bed61796506ee35d4e9f2446b06754d63de60567454549dae433821b53 |
 | cases.json | 5d5157e29a54b4cd17134a765bfdbbb28773e4ce5a701dcf9693f51284c66a46 |
 
 ## Review and correction protocol
