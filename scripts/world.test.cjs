@@ -85,6 +85,11 @@ test('world projection has unique RORs, exact fixed links and no held events', (
     assert.ok(/^W\d+$/.test(w) && (!doi || /^10\.\d+\/\S+$/.test(doi)) && rs.length);
     for (const r of rs) { assert.ok(ids.has(r)); gains.add(r) }
   }
+  const linked = new Set(latest.rows.map(r=>r[0]));
+  for (const [p,b,a] of first.changes) {
+    const held = Boolean(latest.withheld[p]);
+    assert.equal(Number(held)+Number(linked.has(p)), Number(Boolean(a & ~b & 21)));
+  }
   const all = new Set([...places,...gains]);
   const countryCount = keys => new Set(registry.records.filter(r=>keys.has(r[0])).flatMap(r=>r[2].map(x=>x[0]))).size;
   console.log('New-label sample',latest.rows.length,'of',targets.size,'PMIDs, by role',

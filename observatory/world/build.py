@@ -214,6 +214,8 @@ def article_changes(step, orgs):
     # Only article-side acquisitions. Skip mixed article / notice records.
     targets = {str(p): (b, a) for p,b,a,was,now in step['changes']
                if now and (a & ~b & 21) and not ((a | b) & 170)}
+    withheld = {str(p): 'Mixed article and notice or replacement roles' for p,b,a,was,now in step['changes']
+                if now and (a & ~b & 21) and str(p) not in targets}
     receipts, rows, failed = [], [], 0
     candidates = collections.defaultdict(list)
 
@@ -271,18 +273,26 @@ def article_changes(step, orgs):
                     resolved[p] = doi
     for group in batches(set(resolved.values()), 20):
         query('doi', group)
-    for p, values in sorted(candidates.items()):
+    for p in sorted(targets):
+        values = candidates[p]
+        if not values:
+            withheld[p] = 'No exact PMID returned in available responses'
+            continue
         if len(values) != 1:
+            withheld[p] = 'Multiple works matched the same PMID'
             continue
         work, doi, places = values[0]
-        if not (places and re.fullmatch(r'W\d+', work)):
+        if not places:
+            withheld[p] = 'No direct affiliation ROR in this directory'
             continue
-        if doi and not re.fullmatch(r'10\.[0-9]+/\S+', doi):
+        if not re.fullmatch(r'W\d+', work) or (doi and not re.fullmatch(r'10\.[0-9]+/\S+', doi)):
+            withheld[p] = 'Incomplete or invalid publication metadata'
             continue
         rows.append([int(p), doi, work, places, *targets[p]])
+    print('Held article links', dict(collections.Counter(withheld.values())), flush=True)
     print('Article gains', len(targets), 'direct PMID links', len(rows), 'RORs',
           len({key for row in rows for key in row[3]}), 'failed requests', failed, flush=True)
-    save('article-changes.gz', dict(start=step['start'], end=step['end'], eligible=len(targets),
+    save('article-changes.gz', dict(start=step['start'], end=step['end'], eligible=len(targets), withheld=withheld,
          checked=dt.datetime.now(dt.timezone.utc).date().isoformat(), failed=failed,
          fields=['PMID','DOI if available','OpenAlex work','affiliation RORs','before mask','after mask'],
          receipts=receipts, rows=rows))

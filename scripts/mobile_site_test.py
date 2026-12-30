@@ -40,7 +40,8 @@ def check_page(page, url, path, width):
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
     if path == "world.html":
-        import json
+        import json, os
+        probe = width == 1280 and os.environ.get("GITHUB_ACTIONS") == "true"
         expect(page.locator("#q")).to_be_visible(timeout=30000)
         expect(page.locator("#coverage")).to_contain_text("153,858")
         page.fill("#q", "https://ror.org/03vek6s52")
@@ -49,6 +50,11 @@ def check_page(page, url, path, width):
         expect(page.locator("#record")).to_contain_text("Harvard University")
         expect(page.locator("#record")).to_contain_text("55,450")
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        if probe:
+            page.click("#fetchOrg")
+            expect(page.locator("#fetchOrg")).to_be_enabled(timeout=50000)
+            print("Live OpenAlex browser check", "returned records" if
+                  "records with both identifiers" in page.inner_text("#live") else "inconclusive")
         def mock_oa(route):
             org = {"id":"https://openalex.org/I136199984","ror":"https://ror.org/03vek6s52"}
             reply = org if "/institutions/" in route.request.url else {"meta":{"count":0},"results":[]}
@@ -66,12 +72,19 @@ def check_page(page, url, path, width):
         if page.locator(".pick").count():
             page.locator(".pick").first.click()
             expect(page.locator("#record")).to_contain_text("PubMed")
+            if page.locator("#newLabels").count():
+                page.locator('#newLabels a[href^="#changes/"]').first.click()
+                expect(page.locator("#pmid")).to_be_visible()
+                assert page.input_value("#pmid").isdigit()
+                expect(page.locator("#changeRows summary").first).to_be_visible()
             page.click('.modes a[href="#directory"]')
             expect(page.locator("#q")).to_be_visible()
         page.select_option("#sample", "repair")
         page.locator(".pick").first.click()
         expect(page.locator("#articles .event").first).to_be_visible()
-        page.click('.modes a[href="#orcid"]')
+        page.locator('#articles a[href^="#orcid/"]').first.click()
+        expect(page.locator("#doi")).to_be_visible()
+        assert page.input_value("#doi").startswith("10.") and not page.input_value("#oid")
         page.locator("#examples button").last.click()
         expect(page.locator("#answer")).to_contain_text("Authentication asserted")
         expect(page.locator('#answer a[href^="#org/"]').first).to_be_visible()
@@ -79,6 +92,11 @@ def check_page(page, url, path, width):
         page.click("#local")
         expect(page.locator("#answer")).to_contain_text("check digit")
         page.locator("#examples button").first.click()
+        if probe:
+            page.click("#remote")
+            expect(page.locator("#answer")).not_to_contain_text("Checking the DOI", timeout=25000)
+            label = page.locator("#answer b")
+            print("Live Crossref browser check", label.inner_text() if label.count() else "inconclusive")
         seen = []
         def mock_crossref(route):
             seen.append(route.request.url)

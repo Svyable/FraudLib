@@ -9,6 +9,7 @@ const fmt = x => x.toLocaleString('en-US');
 const link = (url, label) => /^https:\/\/[^\s]+$/.test(url) ?
   '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>' : esc(label);
 const doiLink = (key,label=key) => link('https://doi.org/' + key.split('/').map(encodeURIComponent).join('/'),label);
+const authorLink = doi => '<a href="#orcid/' + encodeURIComponent(doi) + '">Check a contributor’s ORCID</a>';
 const pub = n => link('https://pubmed.ncbi.nlm.nih.gov/' + encodeURIComponent(n) + '/', 'PMID ' + n);
 const org = (key, label=key) => '<a href="#org/' + encodeURIComponent(key) + '">' + esc(label) + '</a>';
 const option = (id,name) => '<option value="' + esc(id) + '">' + esc(name) + '</option>';
@@ -134,7 +135,7 @@ function roleHistory(pmid, np) {
     '<p class="sub">These labels refer to the PMID in each snapshot. Read the publisher’s notice to establish the affected version.</p></details>';
 }
 function article([key,work,,events]) {
-  return '<article class="card"><h3>' + doiLink(key) + '</h3>' + link('https://openalex.org/' + work,work) +
+  return '<article class="card"><h3>' + doiLink(key) + '</h3>' + link('https://openalex.org/' + work,work) + ' · ' + authorLink(key) +
     events.map(([id,kind,when,nd,journal,pmid,np]) =>
       '<div class="event"><span class="pill' + (['Correction','Reinstatement'].includes(kind) ? ' repair' : '') + '">' + esc(kind) + '</span> ' + esc(when || 'Date uncertain') +
       ' · ' + esc(journal) + '<div class="links">' + (pmid ? pub(pmid) : '') + doiLink(nd,'Publisher notice') +
@@ -150,7 +151,8 @@ function articleGains(key) {
     '<a href="#changes">Compare releases →</a></p>' +
     rows.map(([id,doi,work,,b,a]) => '<div class="event"><strong>' +
       roleLabels.filter((_,j) => a & ~b & 21 & (1<<j)).join(' · ') + '</strong><div class="links">' +
-      pub(id) + (doi ? doiLink(doi) : '') + link('https://openalex.org/' + work,work) + '</div></div>').join('') +
+      pub(id) + (doi ? doiLink(doi) + authorLink(doi) : '') + link('https://openalex.org/' + work,work) +
+      '<a href="#changes/' + id + '">View index change</a></div></div>').join('') +
     '<p class="sub">OpenAlex check · ' + esc(additions.checked) + (additions.failed ? ' · Incomplete requests' : '') + '</p></div>';
 }
 function profile(r) {
@@ -338,7 +340,7 @@ function balance() {
     '<p class="sub">Across the three original article roles, ' + fmt(additions.rows.length) + ' of ' +
     fmt(additions.eligible) + ' eligible PMIDs have direct OpenAlex links to ' + fmt(recent.size) +
     ' organizations. Multiple affiliations can appear on one article. ' +
-    (additions.failed ? 'Some lookups failed. ' : '') + 'Expand a row to open its ROR profiles.</p>' : '') +
+    (additions.failed ? 'Some lookups failed. ' : '') + 'Expand a row to open its ROR profiles. <a href="#updates">Browse these institutions →</a></p>' : '') +
     '<p><b>Net change ' + (a-b > 0 ? '+' : '') + fmt(a-b) + '.</b> From the totals alone, ' +
     fmt(low) + ' to ' + fmt(high) + ' records could have gained this role. Matching individual PMIDs gives <b>' +
     fmt(g) + ' gains and ' + fmt(l) + ' losses</b>.</p><p class="sub">' +
@@ -354,7 +356,8 @@ function balance() {
 }
 function affiliationLinks(id) {
   const row = byPMID.get(id);
-  if (!row || step.end !== additions.end || step.start !== additions.start) return '';
+  if (step.end !== additions.end || step.start !== additions.start) return '';
+  if (!row) return additions.withheld[id] ? '<br>Link withheld · ' + esc(additions.withheld[id]) : '';
   return '<details><summary>Listed affiliations · ' + row[3].length + '</summary>' +
     link('https://openalex.org/' + row[2],row[2]) + '<br>' + row[3].map(r => org(r)).join(' · ') + '</details>';
 }
@@ -402,6 +405,11 @@ async function route() {
       coverage([controls.length,'Example articles'],[slots.length,'Authenticated positions'],
         [new Set(slots.map(x=>x[1])).size,'Distinct iDs'],[slots.flatMap(x=>x[2]).length,'Affiliation links']);
       resetAnswer();
+      $('oid').value = $('doi').value = '';
+      if (key) {
+        const doi = decodeURIComponent(key);
+        if (doi.length <= 512 && /^10\.\d{4,9}\/\S+$/.test(doi)) $('doi').value = doi;
+      }
       examples();
     } else if (history) {
       const [series,gains] = await Promise.all([asset('editorial-changes.gz'),asset('article-changes.gz')]);
@@ -409,6 +417,13 @@ async function route() {
       ledger = series;
       setupAdditions(gains,series.frames[0].sha,series.frames[1].sha);
       setupLedger();
+      $('pmid').value = $('direction').value = '';
+      const row = byPMID.get(Number(key));
+      if (row && String(row[0]) === key) {
+        $('interval').selectedIndex = 0;
+        $('role').selectedIndex = roleLabels.findIndex((_,j) => row[5] & ~row[4] & 21 & (1<<j));
+        $('pmid').value = key;
+      }
       balance();
     } else {
       if (!registry) {
