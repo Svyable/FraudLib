@@ -1,5 +1,5 @@
 """Inspect axis projections and color segmentation before choosing landmarks."""
-import hashlib,io
+import hashlib,io,json
 import numpy as np
 from PIL import Image
 from read import figs
@@ -49,6 +49,9 @@ if __name__=='__main__':
         d=sample(a,571+dx)
         mode=landmark(a,1002+dx)
         print('MODE',dx,mode)
-        print('START',dx,[(x,np.where(a[175:250,x+dx,:].min(axis=1)<90)[0].tolist()) for x in [572,579,587]])
+
         traces.append(dict(ticks=ticks,pixels=d,mode=mode))
-    print('RESULT',json.dumps(traces,separators=(',',':')))
+    with open('docs/curve-audit.json') as f:
+        expected=json.load(f)['trace']
+    print('RESULT',traces)
+    assert traces==expected

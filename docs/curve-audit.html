@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where censoring can change the ordering · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1000px;padding:28px 5vw 65px;color:#142e36;background:#faf9f4;font:17px/1.55 system-ui}nav,.row{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}a{color:#00675e;text-underline-offset:4px}b,nav,small{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.04em}h1,h2{font:normal clamp(36px,5.6vw,66px)/1.06 Georgia;margin:26px 0 16px}h2{font-size:33px}p{max-width:76ch}section{border-top:1px solid #9db4aa;margin-top:32px;padding-top:20px}article{background:#123d3c;color:white;padding:20px;margin:22px 0}article strong{font:34px Georgia;color:#bcf6d4}label,button,select{font:inherit}select{padding:7px;background:white;color:#183b39;max-width:100%}input{width:100%;accent-color:#007269}svg{width:100%;display:block}table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:right;border-bottom:1px solid #cddbd7;padding:9px 5px}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}.teal{color:#00695c}.amber{color:#963916}summary{cursor:pointer;color:#00665a}details{margin:16px 0}#bars{padding:10px 0}a{overflow-wrap:anywhere}
+</style>
+<nav><a href="./">← FraudLib</a><a href="trial-risk.html">Trial screen</a><a href="curve-audit.json">Evidence JSON ↓</a><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/curve-audit">Methods &amp; Lean ↗</a></nav>
+<h1>Can missing outcomes change the ordering?</h1>
+<p>In the MORPHO leukemia trial, the answer at two years depends on which summary you use. The reported relapse-free survival rates leave a one-person margin under an extreme missing-outcome test. A small shift to the rates read from the image removes that guarantee.</p>
+<p>The trial’s primary comparison reported <strong>HR 0.679, 95% CI 0.459–1.005, p = .0518</strong>. It missed the prespecified significance threshold. This exercise addresses the ordering of completed counts at one time point. It does not re-estimate that hazard ratio or change the trial conclusion.</p>
+<section><b>01 / MORPHO · NCT02997202 · FIGURE 2</b><h2>Read the curves against the risk table</h2>
+<label>Endpoint <select id="endpoint"><option>Relapse-free survival</option><option>Overall survival</option></select></label>
+<p><strong class="teal">● Gilteritinib</strong> &nbsp; <strong class="amber">● Placebo</strong> · Hollow circles show printed two-year rates.</p>
+<svg viewBox="0 0 555 238" id="plot" role="img" aria-label="Monthly image samples over 24 months, vertical axis from 60 to 100 percent"></svg>
+<label>Month <output id="month"></output><input type="range" id="time" min="0" max="24" value="24"></label>
+<div id="reading" aria-live="polite"></div>
+<p><small>Approximate monthly image samples · 60–100% scale · line segments connect samples. Small rises can reflect censor marks and raster noise.</small></p>
+<div class="scroll"><table id="risk"></table></div>
+<p id="compare"></p>
+<details><summary>How reliable is the image reading?</summary><p>Two color filters sampled the same source image. One took median heights and the other counted horizontal stroke support. The 100% and 0% tick centers lie at y = 218 and 1008. At month 24, panel A has median heights of 391 and 445. Plot rendering, tick placement, censor marks and analysis timing require review. Pixel differences alone cannot establish a data error.</p></details>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11095884/">Read the trial</a> · <a id="fig2">Figure 2</a> · <a id="fig3">Figure 3</a></section>
+<section><b>02 / EXACT COMPLETION TEST</b><h2>Give every unknown outcome to one side</h2>
+<p>Assume a closed cohort and matching landmark times. Everyone still at risk counts as event-free. For the most adverse comparison, treat all earlier censored participants on gilteritinib as having had events by month 24 and all those on placebo as event-free.</p>
+<label>Input <select id="scenario"><option>Printed RFS rates</option><option>Image-based RFS sensitivity</option><option>Printed overall survival</option></select></label>
+<article id="verdict" aria-live="polite"></article>
+<p id="explain"></p>
+<details><summary>See an exact event and censoring history</summary><p>Each triple gives the number censored first, then events, then additional censorings. These synthetic histories match the 0, 12 and 24 month risk counts and the selected rounded two-year rates. They need not match intervening steps, other endpoints or the patient data.</p><div id="blocks"></div></details>
+<p>With 116 placebo participants at risk, the rounded printed rate caps survival at 0.6995. The Kaplan–Meier product must be at least 116/(116 + events), so at least 50 events occurred under these assumptions. That leaves at most 128 event-free participants versus at least 129 on gilteritinib. The strict guarantee requires a placebo upper bound below 116/165 ≈ 70.30%.</p>
+<a href="https://github.com/Svyable/FraudLib/blob/main/evidence/curve-audit/Completion.lean">Check the conditional proof ↗</a></section>
+<section><b>03 / SUBGROUP RECONCILIATION</b><h2>45 matching risk totals</h2>
+<p>For MORPHO, compare treatment arms and measurable residual disease (MRD) groups at seven landmarks. For the S0016 lymphoma trial, compare both treatment arms with the pooled curves over 20 years. The checks share cells. Only counts are additive.</p>
+<select id="group" aria-label="Reconciliation"></select><div class="scroll"><table id="sums"></table></div>
+<p><a id="s0016">S0016 figure 1</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41746629/">S0016 report</a></p>
+</section>
+<section><b>04 / EVIDENCE TRAIL</b><h2>From 88 figures to three reviewed figures</h2>
+<p>All 88 hashes matched. A second Tesseract layout mode recovered 116 of 285 candidate sequences exactly in 50 figures. These matches can include repeated numbers or fragments. Three figures in two trials received visual review. The rest remain screening material.</p>
+<p>MORPHO acknowledged U10HL069294 and U24HL138660 plus industry support. RePORTER links its publication to <a href="https://reporter.nih.gov/project-details/9087307">application 9087307</a> and <a href="https://reporter.nih.gov/project-details/11383577">11383577</a>. S0016’s follow-up links to <a href="https://reporter.nih.gov/project-details/11291204">11291204</a>. These administrative links cannot establish trial spending, losses or misconduct.</p></section>
+<script>
+const el=id=>document.getElementById(id);
+function table(names,rows){return '<tr>'+names.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}
+fetch('curve-audit.json').then(r=>r.json()).then(data=>{
+const [A,B,C]=data.sources;
+['fig2','fig3','s0016'].forEach((id,i)=>el(id).href=data.sources[i][2]);
+const [g,go,p,po]=A[5],[neg,no,pos,yo,gp,gn,pp,pn]=B[5],[os,pfs,a,b,c,d]=C[5];
+function draw(){
+ const i=el('endpoint').selectedIndex,t=+el('time').value;
+ const yy=v=>18+4.6*(100-v),xx=m=>48+m*19.8;
+ const rates=data.cases[2*i].rates.map(x=>x/10);
+ const series=[[100,100],...data.trace[i].pixels.map(r=>r.map(y=>(1008-y)/7.9))];
+ let s='';
+ for(let v=60;v<=100;v+=10)s+='<text x="0" y="'+(yy(v)+4)+'">'+v+'%</text><path stroke="#ccd6d0" d="M46 '+yy(v)+'H542"/>';
+ for(let m=0;m<=24;m+=6)s+='<text y="226" x="'+(xx(m)-5)+'">'+m+'</text>';
+ s+='<path stroke="#798884" stroke-dasharray="3 4" d="M'+xx(t)+' 12V205"/>';
+ ['#00695c','#963916'].forEach((color,j)=>{
+ s+='<polyline stroke-width="3" fill="none" stroke="'+color+'" points="'+series.map((r,m)=>xx(m)+','+yy(r[j])).join(' ')+'"/><circle cx="'+xx(t)+'" cy="'+yy(series[t][j])+'" r="4" fill="'+color+'"/><circle cx="'+xx(24)+'" cy="'+yy(rates[j])+'" r="4" fill="white" stroke="'+color+'" stroke-width="2"/>';
+ });
+ el('plot').innerHTML=s;el('month').textContent=t;
+ el('reading').textContent='Image estimate · '+series[t].map(x=>x.toFixed(1)+'%').join(' vs ')+(Math.max(...series[t])>100?' · likely censor-mark noise above 100%':'');
+ el('risk').innerHTML=table(['At risk · months',0,12,24,36,48,60,72],[['Gilteritinib',...A[5][i]],['Placebo',...A[5][i+2]]]);
+ el('compare').textContent='Month 24 · printed '+rates.join('% vs ')+'%. Image '+series[24].map(x=>x.toFixed(1)).join('% vs ')+'%. Both favor gilteritinib numerically.';
+}
+function scenario(){
+ const i=el('scenario').selectedIndex,z=data.cases[i];
+ el('verdict').innerHTML='<strong>'+['129 vs 128','129 vs 131','135 vs 141'][i]+'</strong><br>'+(!i?'Guaranteed ordering under the stated model':'One possible reversal in the reduced model');
+ el('explain').textContent=['The printed 77.2% vs 69.9% rates protect the ordering by at least one person per 178. The example below attains that margin.','Using 78.1% vs 71.3% from the raster allows a two-person reversal in one synthetic completion. This shows sensitivity to the input. The image cannot replace the printed estimates.','For the printed 80.7% vs 77.5% overall survival rates, one synthetic completion allows six more survivors on placebo.'][i];
+ el('blocks').innerHTML=table(['Arm','0–12 months','12–24 months'],z.blocks.map((r,j)=>[j?'Placebo':'Gilteritinib',...r.map(v=>v.join(' / '))]));
+}
+const rows=[['Gilteritinib · RFS',g,gp,gn,'MRD+','MRD−'],['Placebo · RFS',p,pp,pn,'MRD+','MRD−'],['MRD+ · RFS',pos,gp,pp,'Gilt.','Placebo'],['MRD− · RFS',neg,gn,pn,'Gilt.','Placebo'],['Overall survival · arm sum',go.map((v,k)=>v+po[k]),no,yo,'MRD−','MRD+'],['S0016 · overall survival',os,a,b,'R-CHOP','CHOP-RIT'],['S0016 · progression-free survival',pfs,c,d,'R-CHOP','CHOP-RIT']];
+rows.forEach(r=>el('group').add(new Option(r[0])));
+function reconcile(){
+ const [label,total,x,y,u,v]=rows[el('group').selectedIndex],years=total.length===5;
+ el('sums').innerHTML=table([years?'Year':'Month',u,v,'Total','Gap'],total.map((n,k)=>[k*(years?5:12),x[k],y[k],n,n-x[k]-y[k]]));
+}
+el('group').onchange=reconcile;el('endpoint').onchange=el('time').oninput=draw;el('scenario').onchange=scenario;draw();reconcile();scenario()
+}).catch(()=>el('reading').textContent='Unable to load data. See Evidence JSON above.')
+</script></html>
