@@ -4,7 +4,7 @@ This work adapts five approaches in a [credited collection](../../docs/citation-
 
 ## One review, two models
 
-In [PMC11025279 v1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/), the end point is postoperative cognitive dysfunction seven days after surgery. Table 1 identifies reference 16 by trial and arm sizes. The matching 2020 row in [Figure 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/figure/Fig4/) contributes 7/53 and 19/53. Both [PubMed](https://pubmed.ncbi.nlm.nih.gov/32855737/) and the [publisher](https://doi.org/10.3892/etm.2024.12492) connect that report to a retraction. The review was received 18 March 2023. The journal notice is dated 19 March 2024, before acceptance on 10 April and online publication on 18 April. Dates do not tell us who knew what, when the analysis was locked, or how quickly indexes updated.
+In [PMC11025279 v1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/), the end point is postoperative cognitive dysfunction seven days after surgery. Table 1 identifies reference 16 by trial and arm sizes. The matching 2020 row in [Figure 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/figure/Fig4/) contributes 7/53 and 19/53. The [original report, Table V](https://pmc.ncbi.nlm.nih.gov/articles/PMC7444346/) matches those event counts. Its endpoint is assessed within seven days. The review labels its pooled outcome at seven days. Both [PubMed](https://pubmed.ncbi.nlm.nih.gov/32855737/) and the [publisher](https://doi.org/10.3892/etm.2024.12492) connect that report to a retraction. The review was received 18 March 2023. The journal notice is dated 19 March 2024, before acceptance on 10 April and online publication on 18 April. Dates do not tell us who knew what, when the analysis was locked, or how quickly indexes updated.
 
 | Assumption | All seven rows, RR (95% CI) | Omit reference 16 | Effect p before → after |
 |---|---|---|---|
@@ -15,7 +15,20 @@ The first interval comes to include 1. Both point estimates remain below 1. The 
 
 **A second ambiguity.** The [subgroup text](https://doi.org/10.1186/s40001-024-01838-z) prints p = .03 next to the regional subgroup estimate 0.84 (0.60–1.19). In [Figure 9](https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/figure/Fig9/) the effect test gives Z = 0.96, p = .34. The between-row heterogeneity test gives Q = 4.99 on one degree of freedom, p = .03. The two probabilities are reproducible (0.33834 and 0.02552). The prose may refer to heterogeneity. Clarifying the test would resolve the ambiguity. Neither probability is an interaction test.
 
-**Dependence.** Table 1 and the review text identify two assessments from reference 17, both with arms of 25. Seven rows represent six references. Totals of 338 and 352 sum contributions, not verified distinct participants. With only the first assessment retained, the random-effects p moves from .021 to .068 after removing reference 16. With only the second it goes from .071 to .198. These alternatives expose dependence on endpoint choice. A defensible reanalysis needs the prespecified measure, any cohort overlap and within-study dependence. These exploratory variants are neither multiplicity-adjusted nor treatment recommendations. A retraction does not tell us which data, if any, are incorrect.
+**Dependence.** Table 1 and the review text identify two assessments from reference 17, both with arms of 25. The [original trial, Methods and Table 3](https://www.sciencedirect.com/science/article/pii/S111018491400035X) confirms both tests were administered to the same 50 people. At one week Stroop gives 2/25 versus 10/25 and Montreal gives 6/25 versus 5/25. Seven rows represent six references. Totals of 338 and 352 sum contributions. The reported total of 690 includes 50 repeat contributions from these two rows alone. This does not prove all other people are distinct. With only the first assessment retained, the random-effects p moves from .021 to .068 after removing reference 16. With only the second it goes from .071 to .198. These alternatives expose dependence on endpoint choice. A defensible reanalysis needs the prespecified measure and within-study dependence. These exploratory variants are neither multiplicity-adjusted nor treatment recommendations. A retraction does not tell us which data, if any, are incorrect.
+
+### Partial identification when the same people take two tests
+
+[paired.py](paired.py) asks an explicitly hypothetical question. What if only one row is contributed by reference 17, with an event defined as meeting **either** criterion? We change only that trial and hold every other row fixed. This new composite is not a validated endpoint or a correction to the paper. A different clinical definition could change the answer.
+
+In an arm of n people, let a and b pass the two event thresholds. The possible union counts u are exactly the integers from max(a,b) through min(n,a+b). The corresponding counts for both, first only, second only and neither are a+b−u, u−b, u−a and n−u. Lean proves both directions and specializes to the two arms in `pairedRange`. The unknown joint event counts allow all 3 × 6 combinations. Enumerating by intersections independently checks the bounds. For each combination two numerical implementations recalculate estimates under both models, before and after omission of reference 16.
+
+| Model | Range of upper 95% endpoints with ref. 16 | Without ref. 16 | Intervals including 1 after omission |
+| --- | --- | --- | ---: |
+| Random effects | 0.89676–0.97266 | 1.00244–1.08045 | 18 of 18 |
+| Fixed effect | 0.81803–0.88502 | 0.90795–0.99728 | 0 of 18 |
+
+All point estimates stay below 1. These ranges are extrema of model-specific interval endpoints, not new confidence intervals. The nearest cases are close to 1. The 18 possibilities have no assigned probabilities. They share data and are not independent trials. Lean checks feasibility. The intervals use numerical arithmetic.
 
 ## Reconstruction
 
@@ -59,6 +72,7 @@ From the repository root with Python 3.12, Lean as pinned in the repository, lxm
 
 ```sh
 python3 evidence/citation-audit/benchmark.py --check
+python3 evidence/citation-audit/paired.py
 python3 evidence/citation-audit/audit.py
 python3 evidence/citation-audit/test_screen.py
 bash evidence/citation-audit/verify.sh

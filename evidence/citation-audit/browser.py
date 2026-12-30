@@ -38,6 +38,16 @@ def verify(b,width):
                 assert all(f'{x[k]:.3f}' in text for k in ['rr','lo','hi']),text
             assert p.locator('#rowdata tr').count()==7
             fits()
+    for model in ('random','fixed'):
+        p.select_option('#pairmodel',model)
+        assert p.locator('#grid button').count()==18
+        assert p.locator('#grid button.cross').count()==(18 if model=='random' else 0)
+        for idx in [0,7,17]:
+            p.locator('#grid button').nth(idx).click()
+            assert f"{data['paired'][idx]['without16'][model]['hi']:.3f}" in p.inner_text('#pairinfo')
+        fits()
+    if os.environ.get('SHOTS'):
+        p.locator('#paired').screenshot(path=f'/tmp/grid{width}.png')
     p.click('#reset')
     assert p.input_value('#model')=='random' and not p.input_value('#assess')
     p.locator('summary').nth(1).click()

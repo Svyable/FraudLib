@@ -190,3 +190,30 @@ theorem excludedNoReversal (k : Nat) : ¬ Reverses excludedScores k := by
   omega
 
 end FraudLib.Influence
+
+namespace FraudLib.Influence
+
+/-- A joint binary table with given marginals and a specified union count. -/
+def Joint (n a b u : Nat) : Prop :=
+  ∃ both leftOnly rightOnly neither : Nat,
+    both + leftOnly = a ∧ both + rightOnly = b ∧
+    both + leftOnly + rightOnly = u ∧ u + neither = n
+
+/-- Every integer in the bounds is attained. No independence hypothesis. -/
+theorem attainableUnion (n a b u : Nat) :
+    Joint n a b u ↔ max a b ≤ u ∧ u ≤ min n (a+b) := by
+  constructor
+  · rintro ⟨both, l, r, outside, ha, hb, hu, hn⟩
+    omega
+  · intro h
+    exact ⟨a+b-u, u-b, u-a, n-u, by omega, by omega, by omega, by omega⟩
+
+/-- Reference 17. The two arms are separate. Every point in this rectangle
+corresponds to at least one pair of joint tables for the two assessments. -/
+theorem pairedRange (x y : Nat) :
+    (Joint 25 2 6 x ∧ Joint 25 10 5 y) ↔
+    (6 ≤ x ∧ x ≤ 8 ∧ 10 ≤ y ∧ y ≤ 15) := by
+  rw [attainableUnion, attainableUnion]
+  omega
+
+end FraudLib.Influence

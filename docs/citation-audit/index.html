@@ -21,7 +21,7 @@
 <section id="case">
 <div class="ruler"><span>01 &nbsp; / &nbsp; Recalculate</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/figure/Fig4/">Original Figure 4 ↗</a></div>
 <h2>Cognitive dysfunction seven days after surgery</h2>
-<p>In a <a href="https://doi.org/10.1186/s40001-024-01838-z">2024 review of dexmedetomidine</a>, reference 16 contributes 7 events among 53 participants in one arm and 19 among 53 in the other. The publisher <a href="https://doi.org/10.3892/etm.2024.12492">retracted that trial report</a>. Recalculate the review with and without its row.</p>
+<p>In a <a href="https://doi.org/10.1186/s40001-024-01838-z">2024 review of dexmedetomidine</a>, reference 16 contributes <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7444346/">7 events among 53 participants in one arm and 19 among 53 in the other</a> (Table V). The publisher <a href="https://doi.org/10.3892/etm.2024.12492">retracted that trial report</a>. Recalculate the review with and without its row.</p>
 <div class="panel">
 <div class="controls">
 <label>Pooling model<select id="model"><option value="random">Random effects · Fig. 4</option><option value="fixed">Fixed effect · Fig. 9</option></select></label>
@@ -32,11 +32,24 @@
 <div class="result" aria-live="polite" id="verdict"></div>
 <div class="foot">Risk ratios on a log scale. The vertical line at 1 means equal estimated risks. The bars show 95% confidence intervals. All variants are exploratory.</div>
 </div>
-<p class="note"><b>Why change the assessment?</b> The review lists two tests under reference 17, each with 25 people per arm. Seven rows represent six references. The participant overlap and correlation matter. Neither test should be selected on the basis of its p-value.</p>
+<p class="note"><b>Why change the assessment?</b> The <a href="https://www.sciencedirect.com/science/article/pii/S111018491400035X">original trial’s Table 3</a> reports both tests on the same 50 people. The review’s seven rows represent six references. We know the two event counts in each arm but cannot tell how many people met both criteria. Neither test should be selected on the basis of its p-value.</p>
 <details><summary>Inspect the seven rows and individual omissions</summary>
 <p>Each line omits just that row from the full plot, keeping all other rows. The selected pooling model applies. The assessment selector above does not change this table.</p>
 <div class="scroll"><table><thead><tr><th>Row · ref.</th><th>Study arm</th><th>Control</th><th>RR after omission (95% CI)</th><th>p</th></tr></thead><tbody id="rowdata"></tbody></table></div>
 <a href="https://github.com/Svyable/FraudLib/blob/main/evidence/citation-audit/figure4.csv">Transcription ↗</a> · <a href="results.json" download>Full results JSON ↓</a></details>
+<article id="paired">
+<div class="pill">Exploratory outcome · reference 17</div>
+<h3>What if each participant counted once?</h3>
+<p>Suppose meeting <em>either</em> test criterion counts as an event. Replace the two test rows with one. This changes the outcome definition. It is a sensitivity exercise, not a proposed correction.</p>
+<p>Of 25 people per arm, 2 and 6 met the respective criteria in the study arm, and 10 and 5 in the control arm. The possible unions are 6–8 and 10–15. All 18 combinations are attainable.</p>
+<label>Pooling model for this grid<select id="pairmodel"><option value="random">Random effects</option><option value="fixed">Fixed effect</option></select></label>
+<p id="gridnote"></p>
+<div class="gridwrap"><div class="mini">Control arm · events out of 25 →</div>
+<div id="grid" aria-label="Upper confidence limits after omitting reference 16"></div>
+<p class="foot">Rows give study-arm events out of 25. Select any upper limit to inspect both estimates.</p></div>
+<div id="pairinfo" aria-live="polite"></div>
+<p class="foot">The closest limits are near 1. These scenarios share observations. They are neither independent replications nor equally likely outcomes. <a href="https://github.com/Svyable/FraudLib/blob/main/evidence/citation-audit/Influence.lean">Check the attainable counts ↗</a></p>
+</article>
 <div class="split">
 <article><h3>Which p-value belongs to the effect?</h3><p>The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/">review text</a> places .03 beside the regional subgroup risk ratio of 0.84 (0.60–1.19). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/figure/Fig9/">Figure 9</a> reports two different tests.</p><div id="tests"></div><p>The prose may refer to heterogeneity. Clarification would prevent readers from treating .03 as evidence of a subgroup effect.</p></article>
 <article><h3>When would direction reverse?</h3><p>Consider the fixed-effect estimate using every printed row. Even the three most influential deletions together leave it below 1. A fourth can move it above 1.</p>

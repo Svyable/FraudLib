@@ -105,3 +105,19 @@ footer{border-top:1px solid var(--ink);padding:26px 0}
   section{margin-top:30px}
   h3{font-size:25px}
 }
+#paired h3{margin-top:10px}
+#paired p{max-width:86ch}
+#paired label{max-width:300px}
+#gridnote{margin:16px 0}
+.gridwrap{max-width:680px}
+.gridwrap .mini{text-align:center}
+#grid{display:grid;grid-template-columns:20px repeat(6,minmax(0,1fr));gap:5px;align-items:center;text-align:center;font-size:14px;margin:10px 0}
+#grid button{padding:12px 0;width:100%;font:600 15px ui-monospace,monospace;background:var(--pale);border-color:transparent}
+#grid button.cross{color:#8b361d;background:#faeadd}
+#grid button[aria-pressed=true],#grid button:hover{box-shadow:inset 0 0 0 2px currentColor}
+#pairinfo{border-left:3px solid var(--sea);padding-left:14px;margin-bottom:14px;font-variant-numeric:tabular-nums}
+#pairinfo p{margin:3px 0}
+@media(max-width:540px){
+ #grid{grid-template-columns:12px repeat(6,minmax(0,1fr));gap:2px;font-size:12px}
+ #grid button{font-size:clamp(10px,3.1vw,14px);padding:15px 0}
+}

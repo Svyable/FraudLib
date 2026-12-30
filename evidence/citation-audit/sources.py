@@ -36,6 +36,13 @@ def verify(cache):
         assert (r['record'],r['identifiers'],r['location'],r['date'])==(key,2,location,when)
         row = db[2][key][1]
         assert (row['OriginalPaperPubMedID'],row['RetractionPubMedID'])==(pmid,notice)
+    primary = 'PMC7444346'
+    fetch.get(cache,primary,'dce3fc84b5ae157337dfec7823dc9e8fe9471962a5c7773749e7fc4d6c74b579')
+    original = fetch.parse((cache/(primary+'.xml')).read_bytes(),primary)
+    body = next(t for t in original.iter('table-wrap') if t.findtext('label').strip().rstrip('.')=='Table V')
+    cells = [[''.join(c.itertext()).strip() for c in row] for row in body.iter('tr')]
+    assert any(r[:3]==['POCD','7 (13.2)','19 (35.8)'] for r in cells),cells
+    assert sum('n=53' in c.replace(' ','') for r in cells for c in r)==2
     for number,sha in PLOTS.items():
         path = cache/('plot%d.jpg'%number)
         if not path.exists():

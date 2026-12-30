@@ -17,7 +17,45 @@ function forest(id,rows,ticks) {
     '<span style="left:'+scale(t)+'%">'+(t===1?'<b>1</b>':t)+'</span>').join('')+'</div>';
 }
 
+function paired(points) {
+  let active=0;
+  function render() {
+    const m=$('pairmodel').value;
+    const highs=points.map(t=>t.without16[m].hi);
+    const included=highs.filter(t=>t>=1).length;
+    $('gridnote').textContent='With reference 16 all 18 intervals exclude 1. After omission, '+included+
+      ' of 18 include 1. Upper limits range from '+dec(Math.min(...highs))+' to '+dec(Math.max(...highs))+'.';
+    const box=$('grid');
+    box.innerHTML='<span></span>'+[10,11,12,13,14,15].map(n=>'<b>'+n+'</b>').join('');
+    function select(i) {
+      active=i;
+      box.querySelectorAll('button').forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+      const p=points[i];
+      $('pairinfo').innerHTML='<b>Study '+p.arm+'/25 · Control '+p.control+'/25</b>'+
+        '<p>Counts meeting both criteria are '+p.arm_cells[0]+' and '+p.control_cells[0]+', respectively.</p>'+
+        '<p>With reference 16 · RR '+ci(p.with16[m])+'<br>Without reference 16 · RR '+ci(p.without16[m])+'</p>';
+    }
+    points.forEach((point,i)=>{
+      if(i%6===0) {
+        const label=document.createElement('b');
+        label.textContent=point.arm;
+        box.append(label);
+      }
+      const btn=document.createElement('button');
+      btn.textContent=dec(highs[i]);
+      btn.className=highs[i]>=1?'cross':'';
+      btn.setAttribute('aria-label','Study '+point.arm+', control '+point.control+', upper limit '+dec(highs[i]));
+      btn.onclick=()=>select(i);
+      box.append(btn);
+    });
+    select(active);
+  }
+  $('pairmodel').onchange=render;
+  render();
+}
+
 function study(data) {
+  paired(data.paired);
   const {cases,rows,regional} = data.current;
   const lookup = (ids,model) => cases.find(x=>x.drop.join(',')===ids)[model];
   function show() {

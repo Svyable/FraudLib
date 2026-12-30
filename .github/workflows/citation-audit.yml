@@ -37,6 +37,7 @@ jobs:
           python-version: '3.12'
       - run: |
           python3 evidence/citation-audit/benchmark.py --check
+          python3 evidence/citation-audit/paired.py
           python3 evidence/citation-audit/audit.py
           python3 -m pip install lxml playwright
           python3 evidence/citation-audit/test_screen.py

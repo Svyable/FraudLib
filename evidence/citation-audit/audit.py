@@ -6,6 +6,7 @@ from pathlib import Path
 
 import benchmark
 import pool
+import paired
 import replica
 
 HERE = Path(__file__).resolve().parent
@@ -48,7 +49,7 @@ def report():
             [(r['hes_events'],r['hes_n'],r['control_events'],r['control_n']) for r in rows])
         match_lean(name,result['scores'])
         history['scenarios'][name]['mh_minimum']=result['minimum']
-    return dict(current=main,history=history)
+    return dict(current=main,history=history,paired=paired.build())
 
 
 def stable(data):
@@ -67,4 +68,4 @@ if __name__=='__main__':
     if '--write' in sys.argv:
         path.write_text(json.dumps(results,allow_nan=False,separators=(',',':'))+'\n')
     assert json.loads(path.read_text())==results
-    print('19 scenario replays, 127 nonempty subsets and five Lean vectors checked.')
+    print('19 scenario replays, 72 paired endpoint comparisons, 127 nonempty subsets and five Lean vectors checked.')
