@@ -24,6 +24,12 @@ Review selected affiliations and award organizations separately. Inspect article
 
 Five publication links point to four distinct NIH application records. Counting a shared application twice adds $569,142. No paper-level spending or financial loss is established. A separate analysis compares federal publication dates with journal events. The two samples have no shared article PMID in the frozen wider NIH index.
 
+## Calibrate a screen
+
+[Open the calibration desk](https://svyable.github.io/FraudLib/calibration/) · [Review assumptions and reproduce the calculations](docs/calibration/)
+
+Find the largest possible overlap of false alarms, test a precision target across a range of rates and allocate a limited review budget. The desk uses synthetic examples and exact integer arithmetic. Each exported calculation includes the assumptions and a reproducible result.
+
 ## Founding scope
 
 - Exact arithmetic constraints: rounded integer-valued sample means, counts, denominators and conservation identities.
