@@ -6,7 +6,7 @@ F004 compatibility and minimum L1 discrepancy have [focused Lean verification](h
 
 | ID | Task | Exact deliverable |
 |---|---|---|
-| F001 | Rounded mean consistency | Necessary/sufficient exact integer aggregate feasibility for bounded integer observations; round-half-up. |
+| F001 | Rounded mean consistency | Necessary/sufficient exact integer aggregate feasibility for bounded integer observations, under half up and under any rule that rounds to a nearest value. |
 | F002 | Intent non-identifiability | Identical observed evidence compatible with opposite latent histories; no observation-only classifier can distinguish both. |
 | F003 | Count/denominator coherence | Exact integer feasibility of rounded reported percentages and sample sizes. |
 | F004 | Cross-table consistency | Joint marginals with a constructive feasibility certificate or counterexample. |

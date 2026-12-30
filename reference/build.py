@@ -141,14 +141,15 @@ def references(body):
 
 
 def fragments(claims, cases, sets):
-    rev, src = claims['revision'], f"{REPO}/blob/{claims['revision']}/"
+    rev = claims['revision']
     refs = {'brown2017': 'FL-T01', 'wainwright2008': 'FL-T03'}
     cite = {v: k for k, v in refs.items()}
     theorems = ''.join(entry(t['id'], t['name'], f"<p>{rich(t['says'])}</p>" + pairs([
         ('Assumes', rich(t['assumes'])), ('Meets it', rich(t['example'])), ('Breaks it', rich(t['falsifier'])),
         ('Limit', rich(t['limit'])),
         ('Credit', rich(t['credit']) + (f" {{{{cite:{cite[t['id']]}}}}}" if t['id'] in cite else '')),
-        ('Lean source', link(src + t['file'], t['file']) + '<br>' + ', '.join(f'<code>{rich(d)}</code>' for d in t['declarations'])),
+        ('Lean source', link(f"{REPO}/blob/{t.get('revision', rev)}/{t['file']}", t['file'])
+         + (f" at commit {t['revision'][:7]}" if 'revision' in t else '') + '<br>' + ', '.join(f'<code>{rich(d)}</code>' for d in t['declarations'])),
     ])) for t in claims['theorems'])
     figures = ''.join(entry(f['id'], f['value'], f"<p>{rich(f['says'])}</p>" + pairs([
         ('Source', rich(f['source'])), ('Limit', rich(f['limit'])), ('Shown on', link(f['where'], f['where'])),
