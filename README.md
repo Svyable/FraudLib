@@ -6,6 +6,12 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 [Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
+## Institutional review
+
+[Check an institution](https://svyable.github.io/FraudLib/institutions.html) · [Check a publication list locally](https://svyable.github.io/FraudLib/portfolio.html#list) · [Awards](https://svyable.github.io/FraudLib/portfolio.html#grant) · [Journals](https://svyable.github.io/FraudLib/portfolio.html#journal) · [Reproduce the review](observatory/INSTITUTIONS.md)
+
+Review selected affiliations and award organizations separately. Inspect article and notice identifiers, corrections, reinstatements and references to federal documents. Save a dated report and compare it on a later visit. An article link cannot establish institutional responsibility or determine an individual decision.
+
 ## Open investigation · Award and notice timing
 
 [Interactive study](https://svyable.github.io/FraudLib/award-timing.html) · [Global sensitivity](https://svyable.github.io/FraudLib/sensitivity.html) · [Reproduce the analysis](observatory/economics/) · [Subfield and year methods](observatory/SENSITIVITY.md)
