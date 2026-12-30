@@ -6,6 +6,8 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 [Recover a missing result](https://svyable.github.io/FraudLib/reconstruction.html) · [Reproduction notes](evidence/reconstruction/)
 
+[Audit a survey](https://svyable.github.io/FraudLib/measurement/) · [Measurement methods, source replay and Lean proofs](evidence/measurement/)
+
 [Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
 ## Evidence trails

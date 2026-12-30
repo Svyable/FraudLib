@@ -1,0 +1,56 @@
+name: Measurement audit
+on:
+  push:
+    branches: [main]
+    paths: ['evidence/measurement/**', 'docs/measurement/**', '.github/workflows/measurement.yml']
+  pull_request:
+    paths: ['evidence/measurement/**', 'docs/measurement/**', '.github/workflows/measurement.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: bash evidence/measurement/verify.sh
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python3 -m pip install lxml playwright
+          python3 evidence/measurement/audit.py
+          python3 -m playwright install --with-deps chromium
+          python3 evidence/measurement/browser.py
+  source-replay:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install lxml
+          python3 evidence/measurement/fetch.py "$RUNNER_TEMP/xml" > "$RUNNER_TEMP/frame.tsv"
+          cmp "$RUNNER_TEMP/frame.tsv" evidence/measurement/frame.tsv
+          python3 evidence/measurement/audit.py --cache "$RUNNER_TEMP/xml"
