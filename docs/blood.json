@@ -1,0 +1,270 @@
+{
+  "sources": {
+    "O1": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/806bd20e4fcc/1590f1.jpg",
+      "sha256": "f09b00c17d692ffd101cfb22c4b3e7df27a7eddf00b8c5732f0711abd187f010",
+      "width": 799,
+      "height": 2864
+    },
+    "O2": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/dcdbf44db920/1590f2.jpg",
+      "sha256": "492ac2db4574a0a567ba30c7a9f4b500f1f3aa786f8426cd6c64d2e27dda897f",
+      "width": 479,
+      "height": 371
+    },
+    "O3": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/c24d225b41c0/1590f3.jpg",
+      "sha256": "48d9b45bc48329804c6b475556f23bb7c7de1883db700e336f5ab0b8f566f77d",
+      "width": 476,
+      "height": 506
+    },
+    "O4": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/1cf46ca55e42/1590f4.jpg",
+      "sha256": "944224f10f99f34a95c9ee3daf917c188a20e54acd67e991e1e2e71378ba04ec",
+      "width": 480,
+      "height": 444
+    },
+    "O5": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/d54aa6c09d8e/1590f5.jpg",
+      "sha256": "91810edb595157db97cd14b8b9d4426804346b437d1863b34b1a832db3d51bd6",
+      "width": 481,
+      "height": 532
+    },
+    "O6": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/50f0710edaa4/1590f6.jpg",
+      "sha256": "d2c6d1cab11fbef0f277d2c50d227e364311cae95a74e3f0b38a3b8b32f29842",
+      "width": 480,
+      "height": 424
+    },
+    "O7": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/46f1373e56d4/1590f7.jpg",
+      "sha256": "2cea8f98c68053072d19c9e32793851320df32f18f045aaf7283a204429f53b3",
+      "width": 459,
+      "height": 652
+    },
+    "G1": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/945bbc91b9cc/3128f1.jpg",
+      "sha256": "c29d55bd35d70f3b990d0d7da2cad159734fc370178c4967414b9eb40e92a59c",
+      "width": 479,
+      "height": 354
+    },
+    "G2": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/7abdbc4a40a1/3128f2.jpg",
+      "sha256": "df6ff6114d78cfe2ce1df885c2b69503e4117e182e0ff0455ce303c28a5b040b",
+      "width": 479,
+      "height": 352
+    },
+    "G3": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/44e43acb72ca/3128f3.jpg",
+      "sha256": "a702d7294ef259ad1f554776cb650e57e29718017c0bf59f8d443dc6ce9b39ae",
+      "width": 481,
+      "height": 362
+    },
+    "G4": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/5e186f1ebe1b/3128f4.jpg",
+      "sha256": "fda8efbabc71af61d3c521d609bc17bf687a6737c06d1b74b916c5893b24b1bd",
+      "width": 810,
+      "height": 600
+    },
+    "G5": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/af1e20923fb5/3128f5.jpg",
+      "sha256": "4829f5aefae7dd8641cbd8b41bc026458215259520a4cf389305ae2908b55157",
+      "width": 479,
+      "height": 365
+    },
+    "G6": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/0cc14ead71f6/3128f6.jpg",
+      "sha256": "0101bfa550fa1b79e6711488467318facabc245fca504a39de6946e26633fd29",
+      "width": 479,
+      "height": 326
+    },
+    "G7": {
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/0200bb8657f4/3128f7.jpg",
+      "sha256": "e408526acba01aeedce5af0ee1ceedef47c71555a270af25b16b485db55b7d0b",
+      "width": 479,
+      "height": 374
+    }
+  },
+  "pairs": [
+    {
+      "id": "o1f",
+      "fig": "O1",
+      "title": "Osteoclasts 1F · two protein rows",
+      "grade": 3,
+      "a": [
+        69,
+        2015
+      ],
+      "b": [
+        69,
+        2044
+      ],
+      "w": 382,
+      "h": 19,
+      "aLabel": "Galectin-9 · 34",
+      "bLabel": "CD200 · 31",
+      "reason": "The 12-lane patterns align after a 29-pixel vertical shift. They have different target labels. The panel displays GAPDH separately as a loading control. Matching lane order alone does not explain the close detail in both halves.",
+      "next": "Request uncropped blots for both targets, exposure identifiers, the lane map and the figure assembly file. A panel assembly mistake remains possible."
+    },
+    {
+      "id": "o1f-left",
+      "fig": "O1",
+      "title": "1F · faint bands",
+      "grade": 3,
+      "a": [
+        73,
+        2015
+      ],
+      "b": [
+        73,
+        2044
+      ],
+      "w": 180,
+      "h": 19,
+      "aLabel": "Galectin-9 · left",
+      "bLabel": "CD200 · left",
+      "reason": "The faint bands retain their shapes and intensity pattern when the dark right side is removed. This is a sensitivity check within the same case.",
+      "next": "Check the source exposures for the cell-line lanes."
+    },
+    {
+      "id": "o1f-right",
+      "fig": "O1",
+      "title": "1F · dark bands",
+      "grade": 3,
+      "a": [
+        288,
+        2015
+      ],
+      "b": [
+        288,
+        2044
+      ],
+      "w": 162,
+      "h": 19,
+      "aLabel": "Galectin-9 · right",
+      "bLabel": "CD200 · right",
+      "reason": "The broad first dark band and narrower neighboring bands align at the same offset. This is part of the same case.",
+      "next": "Compare the original exposures at full dynamic range."
+    },
+    {
+      "id": "g2c",
+      "fig": "G2",
+      "title": "GSK 2C · nonzero doses",
+      "grade": 1,
+      "a": [
+        341,
+        115
+      ],
+      "b": [
+        397,
+        167
+      ],
+      "w": 37,
+      "h": 23,
+      "aLabel": "mcMMAF · 0.01",
+      "bLabel": "vcMMAE · 1",
+      "reason": "The contours have similar outlines, but the upper features differ and fine detail agrees much less than in the zero-dose pair. The printed percentages differ. A common cell distribution is plausible.",
+      "next": "Original flow files and plotting workspaces could distinguish shared contours from separate measurements."
+    },
+    {
+      "id": "g2zero",
+      "fig": "G2",
+      "title": "GSK 2C · zero-dose comparison",
+      "grade": 0,
+      "a": [
+        285,
+        115
+      ],
+      "b": [
+        285,
+        168
+      ],
+      "w": 37,
+      "h": 23,
+      "aLabel": "Upper row · 0",
+      "bLabel": "Lower row · 0",
+      "reason": "Both zero-dose plots show 24.9%. A common untreated control is a plausible explanation. The caption does not establish independent controls.",
+      "next": "The control allocation would settle the interpretation."
+    },
+    {
+      "id": "g7a",
+      "fig": "G7",
+      "title": "GSK 7A · tissue comparison",
+      "grade": 0,
+      "a": [
+        109,
+        139
+      ],
+      "b": [
+        109,
+        183
+      ],
+      "w": 47,
+      "h": 39,
+      "aLabel": "H&E · 0.4 mg/kg",
+      "bLabel": "H&E · 4 mg/kg",
+      "reason": "Similar tissue texture gave little agreement at matching coordinates. No duplication shown by this comparison.",
+      "next": "Inspect the full fields for context."
+    },
+    {
+      "id": "g7b",
+      "fig": "G7",
+      "title": "GSK 7B · dose comparison",
+      "grade": 1,
+      "a": [
+        142,
+        251
+      ],
+      "b": [
+        242,
+        251
+      ],
+      "w": 54,
+      "h": 44,
+      "aLabel": "mcMMAF · 2",
+      "bLabel": "mcMMAF · 10",
+      "reason": "Gate outlines and similar point clouds drive correlation. Shared gates can be expected. The points are poorly resolved.",
+      "next": "Check event-level files and gate definitions."
+    },
+    {
+      "id": "o1b",
+      "fig": "O1",
+      "title": "Osteoclasts 1B · CD4 plots",
+      "grade": 1,
+      "a": [
+        505,
+        799
+      ],
+      "b": [
+        633,
+        799
+      ],
+      "w": 67,
+      "h": 30,
+      "aLabel": "PD-L1 inhibitor",
+      "bLabel": "IDO inhibitor",
+      "reason": "The clouds have similar outlines but visibly different scatter. The public rendering alone cannot identify shared events.",
+      "next": "Compare the original flow data for these conditions."
+    },
+    {
+      "id": "o3c",
+      "fig": "O3",
+      "title": "Osteoclasts 3C · ANBL6",
+      "grade": 1,
+      "a": [
+        241,
+        318
+      ],
+      "b": [
+        343,
+        318
+      ],
+      "w": 79,
+      "h": 68,
+      "aLabel": "Untreated",
+      "bLabel": "Gal-9",
+      "reason": "The diagonal clouds look similar. Common axes and gates contribute to the score and the printed values differ.",
+      "next": "Check original event files and independent sample identifiers."
+    }
+  ]
+}

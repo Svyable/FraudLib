@@ -29,35 +29,41 @@ def hp(a):
     return a-cv.GaussianBlur(a,(7,7),1.35)
 def r(a,b):
     return round(float(np.corrcoef(a.ravel(),b.ravel())[0,1]),5)
-def evaluate(key,xy,x2,y2,w,h):
-    im=assets[key]
-    x,y=xy
-    a=im[y:y+h,x:x+w]
-    ans=[]
-    for dx in range(-4,5):
-        for dy in range(-4,5):
-            u,v=x2+dx,y2+dy
-            b=im[v:v+h,u:u+w]
-            if b.shape!=a.shape:continue
-            ans.append([r(a,b),r(hp(a),hp(b)),u,v])
-    print('FIND',key,x,y,w,h,sorted(ans,reverse=True)[:2])
-    R,H,u,v=max(ans)
-    b=im[v:v+h,u:u+w]
-    preview('match'+str(x),cv.resize(np.vstack([a,b,cv.absdiff(a,b)]),None,fx=min(5,730/w),fy=min(5,730/w),interpolation=0),730)
-evaluate('O1',(69,2015),69,2045,382,19)
-evaluate('O1',(73,2015),73,2045,180,19)
-evaluate('O1',(288,2015),288,2045,162,19)
-evaluate('G2',(341,115),397,167,37,23)
-evaluate('G2',(285,115),285,167,37,23)
-evaluate('G2',(356,116),412,168,21,19)
-preview('O1labels',assets['O1'][1850:2160,:580])
-preview('G2labels',cv.resize(assets['G2'][85:210,245:479],None,fx=3,fy=3,interpolation=0),710)
-for key,pmc in [('G','4023420'),('O','5034739')]:
-    try:
-        txt=get('https://pmc.ncbi.nlm.nih.gov/articles/PMC'+pmc+'/').text
-        for idx,s in enumerate(re.findall('<figcaption.*?</figcaption>',txt,re.S)):
-            if idx==(1 if key=='G' else 0): print('FULL',key,re.sub('<[^>]*>','',s)[:2800])
-    except Exception:pass
+from PIL import Image
+import statistics,io
+for p in json.load(open('docs/blood.json'))['pairs']:
+    key=p['fig']
+    w,h=p['w'],p['h']
+    def region(pt):
+        x,y=pt
+        return assets[key][y:y+h,x:x+w]
+    a,b=region(p['a']),region(p['b'])
+    assert a.shape==b.shape==(h,w)
+    im=Image.open(io.BytesIO(raw[key])).convert('L')
+    def values(pt):
+        x,y=pt
+        return list(im.crop((x,y,x+w,y+h)).getdata())
+    second=statistics.correlation(values(p['a']),values(p['b']))
+    print('PAIR',p['id'],r(a,b),r(hp(a),hp(b)),round(second,5))
+    assert abs(second-r(a,b))<.015
+    if 'r' in p:
+        assert abs(p['r']-r(a,b))<.0001 and abs(p['hp']-r(hp(a),hp(b)))<.0001
+def residual(z):
+    a=z.astype(float)
+    return a-a.mean(0)-a.mean(1)[:,None]+a.mean()
+def compare_rows():
+    im=assets['O1']
+    levels=[1952,1984,2015,2045,2075,2108]
+    for i,j in combinations(range(6),2):
+        def crop(x,y,w):return im[y:y+19,x:x+w]
+        a=crop(69,levels[i],382)
+        candidates=[]
+        for dx in range(-4,5):
+            for dy in range(-4,5):
+                b=crop(69+dx,levels[j]+dy,382)
+                candidates.append([r(a,b),dx,dy,r(residual(a),residual(b)),r(hp(a),hp(b))])
+        print("ROWS",i,j,json.dumps(max(candidates)))
+compare_rows()
 # Multi-scale tissue comparison. Fit on the center, score the held-out ring.
 def challenge(key,positions,w,h):
     im=assets[key]
@@ -88,3 +94,14 @@ def challenge(key,positions,w,h):
 challenge("G7",[(x,y) for y in [12,55,97,140,184] for x in [110,161,211,260,310,360,409]],41,37)
 challenge("O1",[(x,y) for y in [1086,1144,1203,1262,1320] for x in [423,484,546,608]],53,51)
 challenge("O6",[(341,149),(408,149),(341,213),(408,213)],62,45)
+
+for doi in ['10.1182/blood-2013-10-535088','10.1182/blood-2016-03-707547']:
+    for endpoint in ['https://api.openalex.org/works/https://doi.org/','https://pubpeer.com/api/publications/']:
+        try:
+            q=get(endpoint+doi)
+            print('STATUS',endpoint,doi,q.status_code)
+            if q.ok:
+                z=q.json()
+                if 'locations' in z:print('LOCATIONS',doi,[x['pdf_url'] for x in z['locations'] if x['pdf_url']],z['is_retracted'])
+                else:print('PRIOR',list(z)[:10],z.get('total_comments'))
+        except Exception as e:print('LIMIT',str(e)[:90])
