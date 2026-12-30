@@ -74,4 +74,49 @@ theorem fiveItems (xs : List Nat) (e : Nat) (he : 0 < e)
   rw [hn] at h
   omega
 
+/-- Table 4 pairs from the three-item survey. These are printed thousandths.
+Only odds endpoints enter this test. No EFA loadings are used. -/
+def six (a c : Nat) : Prop :=
+  (a = 612 ∧ c = 940) ∨ (a = 634 ∧ c = 945) ∨ (a = 660 ∧ c = 950) ∨
+  (a = 647 ∧ c = 948) ∨ (a = 644 ∧ c = 947) ∨ (a = 667 ∧ c = 952)
+
+theorem tenNeeded (xs : List Nat) (e a c : Nat) (he : 0 < e) (h : six a c)
+    (ha : squares xs * (1999-2*a) ≤ (2*a+1)*e)
+    (hc : (2*c-1)*e ≤ (2001-2*c)*(xs.sum*xs.sum)) :
+    10 ≤ xs.length := by
+  have hbound := joint xs e (2*a+1) (1999-2*a) (2*c-1) (2001-2*c) he ha hc
+  rcases h with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩ <;>
+    omega
+
+/-- After reversing the PR axis all four coefficients and six off-diagonal
+correlations are positive. Inputs are scaled by 2000, result by 2000³. -/
+def explained (a b c d u v w x y z : Nat) : Nat :=
+  2000*(a*a + b*b + c*c + d*d) +
+  2*(a*b*u + a*c*v + a*d*w + b*c*x + b*d*y + c*d*z)
+
+theorem varianceFloor (a b c d u v w x y z : Nat)
+    (ha : 1205 ≤ a) (hb : 519 ≤ b) (hc : 745 ≤ c) (hd : 323 ≤ d)
+    (hu : 1277 ≤ u) (hv : 615 ≤ v) (hw : 539 ≤ w)
+    (hx : 485 ≤ x) (hy : 657 ≤ y) (hz : 603 ≤ z) :
+    8768050528 ≤ explained a b c d u v w x y z := by
+  change explained 1205 519 745 323 1277 615 539 485 657 603 ≤ _
+  unfold explained
+  exact Nat.add_le_add
+    (Nat.mul_le_mul_left 2000
+      (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul ha ha)
+        (Nat.mul_le_mul hb hb)) (Nat.mul_le_mul hc hc)) (Nat.mul_le_mul hd hd)))
+    (Nat.mul_le_mul_left 2
+      (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
+        (Nat.mul_le_mul (Nat.mul_le_mul ha hb) hu)
+        (Nat.mul_le_mul (Nat.mul_le_mul ha hc) hv))
+        (Nat.mul_le_mul (Nat.mul_le_mul ha hd) hw))
+        (Nat.mul_le_mul (Nat.mul_le_mul hb hc) hx))
+        (Nat.mul_le_mul (Nat.mul_le_mul hb hd) hy))
+        (Nat.mul_le_mul (Nat.mul_le_mul hc hd) hz)))
+
+/-- An orthogonal disturbance with nonnegative variance cannot fill this gap. -/
+theorem varianceConflict (variance noise : Nat) (h : 8768050528 ≤ variance)
+    (hunit : variance + noise = 8000000000) : False := by
+  omega
+
 end FraudLib.Measurement
