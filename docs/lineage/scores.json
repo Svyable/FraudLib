@@ -1,0 +1,504 @@
+{
+  "baseline": [
+    "74.7\u00b12.6",
+    "71.2\u00b13.5",
+    "69.8\u00b14.3",
+    "73.4\u00b15.1",
+    "17/13",
+    "16/14",
+    "18/12",
+    "17/13",
+    "60.3\u00b14.2",
+    "61.5\u00b13.7",
+    "63.2\u00b15.3",
+    "62.4\u00b14.5",
+    "1.67\u00b10.08",
+    "1.63\u00b10.11",
+    "1.65\u00b10.07",
+    "1.69\u00b10.12",
+    "2/21/7",
+    "4/16/10",
+    "5/18/7",
+    "4/17/9",
+    "2.62\u00b10.57",
+    "2.42\u00b10.41",
+    "2.78\u00b10.29",
+    "2.37\u00b10.36"
+  ],
+  "printed_p": [
+    "0.627",
+    "0.819",
+    "0.782",
+    "0.526",
+    "",
+    "0.263"
+  ],
+  "groups": [
+    "Control",
+    "S",
+    "M",
+    "L"
+  ],
+  "events": {
+    "Control": [
+      "13",
+      "12",
+      "12"
+    ],
+    "S": [
+      "11",
+      "10",
+      "11"
+    ],
+    "M": [
+      "5",
+      "5",
+      "4"
+    ],
+    "L": [
+      "3",
+      "2",
+      "2"
+    ]
+  },
+  "tests": {
+    "25": {
+      "Control": [
+        [
+          "27.7",
+          "0.7"
+        ],
+        [
+          "22.6",
+          "1.2"
+        ],
+        [
+          "24.1",
+          "0.8"
+        ],
+        [
+          "24.3",
+          "0.5"
+        ]
+      ],
+      "S": [
+        [
+          "27.6",
+          "0.4"
+        ],
+        [
+          "23.7",
+          "0.6"
+        ],
+        [
+          "24.8",
+          "1.4"
+        ],
+        [
+          "25.7",
+          "1.2"
+        ]
+      ],
+      "M": [
+        [
+          "28.0",
+          "1"
+        ],
+        [
+          "27.3",
+          "1.3"
+        ],
+        [
+          "27.7",
+          "1.1"
+        ],
+        [
+          "28.2",
+          "1.3"
+        ]
+      ],
+      "L": [
+        [
+          "28.4",
+          "0.6"
+        ],
+        [
+          "27.8",
+          "1.1"
+        ],
+        [
+          "28.2",
+          "0.6"
+        ],
+        [
+          "28.1",
+          "0.7"
+        ]
+      ]
+    },
+    "26": {
+      "Control": [
+        [
+          "28.7",
+          "2.1"
+        ],
+        [
+          "22.6",
+          "2.9"
+        ],
+        [
+          "24.1",
+          "3.2"
+        ],
+        [
+          "24.3",
+          "2.8"
+        ]
+      ],
+      "S": [
+        [
+          "27.6",
+          "3.2"
+        ],
+        [
+          "23.7",
+          "2.6"
+        ],
+        [
+          "24.8",
+          "3.4"
+        ],
+        [
+          "27.1",
+          "3.5"
+        ]
+      ],
+      "M": [
+        [
+          "28.0",
+          "1.7"
+        ],
+        [
+          "27.3",
+          "2.2"
+        ],
+        [
+          "27.7",
+          "3.1"
+        ],
+        [
+          "28.2",
+          "3.3"
+        ]
+      ],
+      "L": [
+        [
+          "28.4",
+          "2.6"
+        ],
+        [
+          "27.8",
+          "1.7"
+        ],
+        [
+          "28.2",
+          "2.5"
+        ],
+        [
+          "28.1",
+          "2.7"
+        ]
+      ]
+    }
+  },
+  "review_counts": [
+    "30/30/30/30",
+    "20/20/20/20"
+  ],
+  "pdf": "464d21290bb1e134c1abe1040f579d826fc7c771e315038bb20a401968228300",
+  "xml": "d6a2d175dcc55d5baaa116d56e2db116abbbcac5b29a4435b1bf957c54699620",
+  "checks": [
+    {
+      "report": "25",
+      "group": "Control",
+      "day": 0,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "Control",
+      "day": 1,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "Control",
+      "day": 3,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "Control",
+      "day": 7,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "S",
+      "day": 0,
+      "compatible": false,
+      "restricted": false
+    },
+    {
+      "report": "25",
+      "group": "S",
+      "day": 1,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "S",
+      "day": 3,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "S",
+      "day": 7,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "M",
+      "day": 0,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "M",
+      "day": 1,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "M",
+      "day": 3,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "M",
+      "day": 7,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "L",
+      "day": 0,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "L",
+      "day": 1,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "L",
+      "day": 3,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "25",
+      "group": "L",
+      "day": 7,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "Control",
+      "day": 0,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "Control",
+      "day": 1,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "Control",
+      "day": 3,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "Control",
+      "day": 7,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "S",
+      "day": 0,
+      "compatible": true,
+      "restricted": false
+    },
+    {
+      "report": "26",
+      "group": "S",
+      "day": 1,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "S",
+      "day": 3,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "S",
+      "day": 7,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "M",
+      "day": 0,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "M",
+      "day": 1,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "M",
+      "day": 3,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "M",
+      "day": 7,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "L",
+      "day": 0,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "L",
+      "day": 1,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "L",
+      "day": 3,
+      "compatible": true,
+      "restricted": true
+    },
+    {
+      "report": "26",
+      "group": "L",
+      "day": 7,
+      "compatible": true,
+      "restricted": true
+    }
+  ],
+  "anova": [
+    {
+      "name": "Age",
+      "printed": "0.627",
+      "F": [
+        "54910/6507",
+        "1990/219",
+        "60590/6197"
+      ],
+      "p": [
+        8.4132628586e-06,
+        1.8829075642e-05,
+        4.0461774537e-05
+      ]
+    },
+    {
+      "name": "Weight",
+      "printed": "0.782",
+      "F": [
+        "3424/1629",
+        "600/257",
+        "960/371"
+      ],
+      "p": [
+        0.05638341365,
+        0.077529977248,
+        0.10378268688
+      ]
+    },
+    {
+      "name": "Height",
+      "printed": "0.526",
+      "F": [
+        "520/417",
+        "400/189",
+        "1160/341"
+      ],
+      "p": [
+        0.02013418237,
+        0.1019190561,
+        0.29600907756
+      ]
+    },
+    {
+      "name": "Operating time",
+      "printed": "0.263",
+      "F": [
+        "40430/7231",
+        "42830/7067",
+        "9062/1381"
+      ],
+      "p": [
+        0.0003887033838,
+        0.00071964609153,
+        0.0012862740916
+      ]
+    }
+  ]
+}
