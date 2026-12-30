@@ -1,0 +1,188 @@
+# SPDX-License-Identifier: 0BSD
+"""Check exact, directed PubMed metadata links. No inference about notice scope.
+
+Bit 1 means the original points to the specified notice, bit 2 the reverse.
+The frozen update window can supply positive evidence only. A zero requires
+two uniquely returned EFetch articles and means no matching pointers in that
+response. A failed lookup never replaces a previous observation.
+"""
+import datetime as dt
+import gzip
+from hashlib import sha256
+from http.client import HTTPException
+import io
+import json
+from pathlib import Path
+import re
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+
+WINDOW_DATE = "2026-12-28"
+FETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&retmode=xml&id="
+MAX_BYTES = 48_000_000
+BATCHES = 4
+PAIRS = 60
+REFRESH_DAYS = 30
+PMID = re.compile(r"[1-9][0-9]{0,9}")
+DIGEST = re.compile(r"[0-9a-f]{64}")
+# Public window labels, then the exact NLM CommentsCorrections RefTypes.
+TYPES = {
+    "Correction": ("corrected", "erratum", "ErratumIn", "ErratumFor"),
+    "Retraction": ("retracted", "retraction_notice", "RetractionIn", "RetractionOf"),
+    "Expression of concern": ("concern", "concern_notice",
+                              "ExpressionOfConcernIn", "ExpressionOfConcernFor"),
+}
+
+
+def _window(path):
+    raw = Path(path).read_bytes()
+    data = json.loads(gzip.decompress(raw))
+    if [s["file"] for s in data["sources"]] != [f"pubmed26n{i}.xml.gz" for i in range(1766, 1782)]:
+        raise ValueError("Review the PubMed window date before updating the projection")
+    refs = {}
+    for pmid, _, _, _, targets in data["notices"]:
+        if pmid in refs or not PMID.fullmatch(pmid):
+            raise ValueError("Invalid PubMed window identifier")
+        refs[pmid] = {(kind, target) for kind, target in targets if target}
+    return refs, sha256(raw).hexdigest()
+
+
+def _directions(refs, triple, window=False):
+    article, notice, kind = triple
+    forward, reverse = TYPES[kind][:2] if window else TYPES[kind][2:]
+    return (int((forward, notice) in refs.get(article, ())) +
+            2 * int((reverse, article) in refs.get(notice, ())))
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def _fetch(ids):
+    # Only canonical decimal PMIDs enter a fixed public endpoint. Keep raw XML in memory.
+    time.sleep(0.45)
+    client = urllib.request.build_opener(_NoRedirect)
+    with client.open(FETCH + ",".join(ids), timeout=20) as response:
+        if response.status != 200:
+            raise ValueError("Unexpected NLM response")
+        raw = response.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES:
+        raise ValueError("Oversize NLM response")
+    return raw
+
+
+def _project(raw, requested):
+    """Drop all occurrences of a duplicate PMID, even if they agree."""
+    if b"<!ENTITY" in raw or b"\0" in raw:
+        raise ValueError("Unexpected XML declarations")
+    items = ET.iterparse(io.BytesIO(raw), events=("start", "end"))
+    _, root = next(items)
+    if root.tag != "PubmedArticleSet":
+        raise ValueError("Unexpected XML root")
+    refs = {}
+    seen = set()
+    for event, paper in items:
+        if event != "end" or paper.tag != "PubmedArticle":
+            continue
+        ids = paper.findall("MedlineCitation/PMID")
+        if len(ids) != 1 or ids[0].text not in requested:
+            raise ValueError("Unexpected response identifier")
+        pmid = ids[0].text
+        if pmid in seen:
+            refs.pop(pmid, None)
+        else:
+            seen.add(pmid)
+            refs[pmid] = {(x.get("RefType"), x.findtext("PMID")) for x in
+                          paper.findall("MedlineCitation/CommentsCorrectionsList/CommentsCorrections")}
+        paper.clear()
+    if any(child.tag != "PubmedArticle" for child in root):
+        raise ValueError("Unsupported PubMed response")
+    return refs
+
+
+def _valid_date(value, today):
+    return (isinstance(value, str) and len(value) == 10 and
+            dt.date.fromisoformat(value).isoformat() == value and value <= today)
+
+
+def _restore(previous, keys, today):
+    # Rebuild the frozen window locally. Project only well-formed EFetch results
+    # from the previous public release, never arbitrary payload fields.
+    checks, retries = {}, {}
+    if previous is None:
+        return checks, retries
+    if previous.get("schema") != 1:
+        raise ValueError("Unexpected link schema")
+    for key, row in previous["checks"].items():
+        if key not in keys or row.get("source") == "window":
+            continue
+        if (row.get("source") != "efetch" or type(row["directions"]) is not int
+                or row["directions"] not in range(4) or not DIGEST.fullmatch(row["sha256"])
+                or not _valid_date(row["date"], today)):
+            raise ValueError("Invalid EFetch receipt")
+        checks[key] = {k: row[k] for k in ("source", "directions", "sha256", "date")}
+    for key, date in previous.get("retries", {}).items():
+        if key in keys:
+            if not _valid_date(date, today):
+                raise ValueError("Invalid retry date")
+            retries[key] = date
+    return checks, retries
+
+
+def check(triples, window_path, previous=None, live=False):
+    """Select up to four batches, ordered by oldest attempt then caller priority.
+
+    Pass the prior result to continue. Never-tried pairs go first. A refresh
+    is due after 30 days, with at most one attempt per pair per UTC day.
+    """
+    keys = {}
+    for article, notice, kind in triples:
+        if (kind in TYPES and isinstance(article, str) and isinstance(notice, str)
+                and PMID.fullmatch(article) and PMID.fullmatch(notice) and article != notice):
+            keys[f"{article}/{notice}/{kind}"] = (article, notice, kind)
+    now = dt.datetime.now(dt.timezone.utc).date()
+    today = now.isoformat()
+    cutoff = (now - dt.timedelta(days=REFRESH_DAYS)).isoformat()
+    refs, digest = _window(window_path)
+    warnings = []
+    try:
+        checks, retries = _restore(previous, keys, today)
+    except (TypeError, AttributeError, ValueError, KeyError):
+        checks, retries = {}, {}
+        warnings.append("Invalid prior PubMed receipts. Only newly verified links are shown.")
+    due = []
+    for key, triple in keys.items():
+        saved = checks.get(key)
+        if not saved:
+            bits = _directions(refs, triple, window=True)
+            if bits:
+                checks[key] = dict(source="window", date=WINDOW_DATE, sha256=digest, directions=bits)
+        if live and (not saved or saved["date"] <= cutoff) and retries.get(key) != today:
+            due.append((max(retries.get(key, ""), saved["date"] if saved else ""), key))
+    due.sort(key=lambda item: item[0])
+    attempted = refreshed = 0
+    for start in range(0, min(len(due), BATCHES * PAIRS), PAIRS):
+        batch = [key for _, key in due[start:start + PAIRS]]
+        ids = list(dict.fromkeys(p for key in batch for p in keys[key][:2]))
+        attempted += len(batch)
+        retries.update(dict.fromkeys(batch, today))
+        try:
+            raw = _fetch(ids)
+            found = _project(raw, set(ids))
+        except (OSError, HTTPException, ValueError, ET.ParseError, LookupError):
+            continue
+        digest = sha256(raw).hexdigest()
+        for key in batch:
+            article, notice, _ = keys[key]
+            if article in found and notice in found:
+                checks[key] = dict(source="efetch", sha256=digest, date=today,
+                                   directions=_directions(found, keys[key]))
+                retries.pop(key)
+                refreshed += 1
+    if retries:
+        warnings.append(f"{len(retries)} PubMed pairs await retry. Earlier evidence retained where available.")
+    return dict(schema=1, checks=checks, retries=retries, warnings=warnings, eligible=len(keys),
+                attempted=attempted, refreshed=refreshed, failed=attempted - refreshed,
+                pending=len(keys) - sum(r["source"] == "efetch" for r in checks.values()))
