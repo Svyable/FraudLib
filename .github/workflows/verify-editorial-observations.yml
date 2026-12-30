@@ -1,0 +1,46 @@
+name: Held editorial observation proof and browser check
+on:
+  push:
+    branches: [verify/editorial-observations]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 7f33884d4ce8f344cf9ab98833452f92200d9a88
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact source and native proof
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 7f33884d4ce8f344cf9ab98833452f92200d9a88
+          test "$(git hash-object lean-toolchain)" = 00f848359b1cdaf7c12cd6b7acc5b4364752e154
+          test "$(git hash-object lakefile.toml)" = f20722854a25fe571c9f852145a75bc8e27bbc5c
+          test "$(git hash-object FraudLib/EditorialStatus.lean)" = a1fd50f4ea97ea34113b24fe99771c68c7aaab9d
+          test "$(git hash-object FraudLib.lean)" = 05521746b97422092ecc1db643a9042752a16605
+          test "$(git hash-object docs/record-status.mjs)" = 85f46a342a511381a45f70d6150b4ff7aa7329d2
+          test "$(git hash-object docs/record-status-app.mjs)" = 88bfd652b1249e1f56ae749b8bf91b4ad9d560b0
+          test "$(git hash-object docs/record-status.html)" = 4f7776dd883d6a94016f110e5c23d40d9cec2cab
+          test "$(git hash-object docs/record-status.css)" = a5b4565f55fced5312af6faa39e921b1ad0a77c0
+          test "$(git hash-object scripts/record-status.test.mjs)" = 29d75d5bc77ee765f915737eeaf0cfbac1835260
+          test "$(git hash-object observatory/record-status/README.md)" = 17520ad01366de1105f1869141c8dbd3f6468f5a
+          test "$(git hash-object observatory/record-status/verify.sh)" = 15fea594a00ac7a1d324bd9b005d751326133b75
+          test "$(git hash-object observatory/record-status/browser.py)" = 6e119a27e379502484bfd134d2d8b4247997003f
+          bash observatory/record-status/verify.sh
+      - name: Check synthetic desk at 320, 390 and 1280 CSS pixels
+        run: |
+          node --check docs/record-status-app.mjs
+          python3 -m pip install --quiet playwright==1.62.0
+          python3 observatory/record-status/browser.py
