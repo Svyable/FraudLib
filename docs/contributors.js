@@ -50,19 +50,19 @@ if(typeof document!=='undefined'){
  async function papers(){
  root.textContent='Opening the figure index…'
  if(!coverage){
-  const r=await fetch('coverage.gz')
+  const r=await fetch('coverage.gz?v=2')
   if(!r.ok)throw Error('Index unavailable')
   const bytes=new Uint8Array(await r.arrayBuffer())
   coverage=bytes[0]===31?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json():JSON.parse(new TextDecoder().decode(bytes))
  }
  if(tab!=='papers')return
  const rows=coverage.papers
- root.innerHTML='<h2>Paper index</h2><p class=note>Inclusion means a paper matched one of eight PLOS cancer queries mentioning western blot. It carries no judgment. Screening describes processing only. No unverified match or personal ranking is published here.</p><p>'+fmt(rows.length)+' papers · '+fmt(coverage.count)+' figure DOIs · '+fmt(coverage.scanned)+' screened · '+fmt(coverage.failed)+' unavailable · '+fmt(coverage.count-coverage.scanned-coverage.failed)+' pending</p><div class=flex><input type=search id=query aria-label="Search papers" placeholder="Paper title, DOI, topic or PMCID"><select id=mode aria-label="Coverage"><option>All papers</option><option>Pending</option><option>Screened in full</option><option>Unavailable figures</option></select></div><p class=muted>Screened means the image entered the feature and matching pass. A partial or negative result cannot authenticate the figure. Open a row for each figure’s state.</p><div id=results></div>'
+ root.innerHTML='<h2>Paper index</h2><p class=note>Inclusion means a paper matched one of eight PLOS cancer queries mentioning western blot. It carries no judgment. Screening describes processing only. No unverified match or personal ranking is published here.</p><p>'+fmt(rows.length)+' papers · '+fmt(coverage.count)+' figure DOIs · '+fmt(coverage.scanned)+' screened · '+fmt(coverage.failed)+' unavailable · '+fmt(coverage.limited||0)+' insufficient features · '+fmt(coverage.count-coverage.scanned-coverage.failed-(coverage.limited||0))+' pending</p><div class=flex><input type=search id=query aria-label="Search papers" placeholder="Paper title, DOI, topic or PMCID"><select id=mode aria-label="Coverage"><option>All papers</option><option>Pending</option><option>Screened in full</option><option>Unavailable figures</option><option>Insufficient features</option></select></div><p class=muted>Screened means the detector extracted at least five keypoints and indexed the image for matching. Images with fewer keypoints cannot pass the geometry test. A partial or negative result cannot authenticate the figure. Open a row for each figure’s state.</p><div id=results></div>'
  let cap=25
  function draw(){
  const q=$('query').value.trim().toLowerCase(),m=$('mode').selectedIndex
- const found=rows.filter(x=>x.slice(0,4).join(' ').toLowerCase().includes(q)&&(!m||[false,x[4].some(t=>t.endsWith('P')),x[4].length>0&&x[4].every(t=>t.endsWith('S')),x[4].some(t=>t.endsWith('U'))][m]))
- $('results').innerHTML=fmt(found.length)+' results'+found.slice(0,cap).map(([id,title,topics,pm,figs])=>'<details><summary>'+esc(title)+'<br><small>'+esc(id)+' · '+figs.filter(t=>t.endsWith('S')).length+' / '+figs.length+' screened</small></summary><p>'+doi(id)+(pm?' · '+link('https://pmc.ncbi.nlm.nih.gov/articles/'+pm+'/',pm):'')+'</p>'+figs.map(k=>'<article class=row>'+doi(id+'.'+k.slice(0,-1))+'<span class=pill>'+({S:'Screened',U:'Unavailable',P:'Pending'}[k.slice(-1)])+'</span></article>').join('')+'</details>').join('')+(found.length>cap?'<button id=more>Show more</button>':'')
+ const found=rows.filter(x=>x.slice(0,4).join(' ').toLowerCase().includes(q)&&(!m||[false,x[4].some(t=>t.endsWith('P')),x[4].length>0&&x[4].every(t=>t.endsWith('S')),x[4].some(t=>t.endsWith('U')),x[4].some(t=>t.endsWith('L'))][m]))
+ $('results').innerHTML=fmt(found.length)+' results'+found.slice(0,cap).map(([id,title,topics,pm,figs])=>'<details><summary>'+esc(title)+'<br><small>'+esc(id)+' · '+figs.filter(t=>t.endsWith('S')).length+' / '+figs.length+' screened</small></summary><p>'+doi(id)+(pm?' · '+link('https://pmc.ncbi.nlm.nih.gov/articles/'+pm+'/',pm):'')+'</p>'+figs.map(k=>'<article class=row>'+doi(id+'.'+k.slice(0,-1))+'<span class=pill>'+({S:'Screened',U:'Unavailable',L:'Insufficient features',P:'Pending'}[k.slice(-1)])+'</span></article>').join('')+'</details>').join('')+(found.length>cap?'<button id=more>Show more</button>':'')
  if($('more'))$('more').onclick=()=>{cap+=25;draw()}
  }
  $('query').oninput=$('mode').onchange=()=>{cap=25;draw()};draw()

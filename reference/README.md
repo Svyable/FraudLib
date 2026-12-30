@@ -12,9 +12,10 @@ The check fails when a page is out of date, a theorem name is missing from its L
 ## Rules for entries
 
 1. IDs are permanent. Do not reuse one, even after a withdrawal.
-2. A comparison that names a paper needs ordinary explanations, the records that would settle it, the notice status and a route to reply. Use the DOI, never author names.
-3. A theorem needs its assumptions, a case that meets it, a case that breaks it and credit to earlier work.
-4. State what a figure cannot show.
+2. A page that questions a named paper needs an entry in `cases.json`: what was seen, ordinary explanations, the records that would settle it and the notice status. The build adds the route to reply. Use the DOI, never author names.
+3. Give each entry a `state` of `open`, `explained` or `corrected`. Papers named by a public authority go in `records`, in the authority's terms. Only a document from that authority puts a paper there.
+4. A theorem needs its assumptions, a case that meets it, a case that breaks it and credit to earlier work.
+5. State what a figure cannot show.
 
 ## Making a release that can be cited
 

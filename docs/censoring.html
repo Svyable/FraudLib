@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who left the risk set? · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#153743;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+nav,main{width:min(1000px,92%);margin:auto}nav,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{background:#123443;padding:16px 0}nav a{color:#cdf5e6}a{color:#00645a}h1,h2,.num{font:normal clamp(35px,5vw,58px)/1.1 Georgia;margin:12px 0}h2{font-size:28px}section{margin:25px 0;padding-bottom:22px;border-bottom:1px solid #bccbc4}p{max-width:82ch}
+article{background:white;border-radius:12px;padding:18px;margin:12px 0}
+small,label,.tag{font-weight:650;font-size:13px}.tag{letter-spacing:1.3px;color:#116859}
+select,input{display:block;width:100%;margin-top:6px;font:inherit;accent-color:#087666}select,button{padding:10px;background:white;border:1px solid #96aea9;border-radius:6px}button{font:inherit;cursor:pointer}label{flex:1;min-width:min(240px,100%)}
+.line{margin:16px 0}.rail{height:13px;background:#eef0ea;border-radius:3px;margin-top:5px}.bar{height:100%;background:#176c63}.second{background:#a45926}
+#result{background:#e1eee7;padding:18px;border-radius:10px;margin-top:14px}summary{cursor:pointer}
+</style>
+<header><nav><a href="./">FraudLib / Board</a><a href="survival.html">Six-curve audit ↗</a></nav></header>
+<main><section><div class="tag">MELANOMA · SECONDARY ANALYSIS REVIEW</div>
+<h1>Who left the risk set?</h1>
+<p>In a progression-free survival analysis, a person can leave observation without a recorded progression or death. The trial’s risk table counts who remains under observation. The survival curve treats those departures differently.</p>
+<h2>A check that needs no image measurements</h2>
+<p>In the combination arm, 116 of 314 remained at risk at month 11. The reported median was 11.5 months, so estimated survival was still above half. Under standard Kaplan–Meier accounting, at least <strong>42 of the 198 departures</strong> must have been censorings. The corresponding minimum in the overlapping PD-L1-negative subgroup is 27 of 131.</p>
+</section>
+<section><div class="tag">FIGURE 1 AGAINST FIGURES 8 AND 9</div>
+<h2>Compare the month 12 readings</h2>
+<p>The green bar shows a conservative lower threshold from the original trial plot between months 12 and 13. The brown bar shows the 2019 paper’s plotted step around month 12.5. Both use a 0–100% scale. The risk counts come from month 12. The original survival curve cannot increase, so a later lower threshold also applies at month 12.</p>
+<div class="row"><label>Population<select id="group"><option>Overall · 945 participants</option><option>PD-L1 negative · 620 participants</option></select></label>
+<label>Lower every threshold by <span id="shift"></span><input type="range" min="0" max="15" value="0" id="margin"></label></div>
+<div id="result" aria-live="polite"></div><p><small>The subgroup overlaps the overall sample. Do not add the two totals. The slider is a sensitivity check, not a confidence interval.</small></p>
+<div id="charts"></div>
+<button id="save">Export calculation ↓</button>
+</section>
+<section><h2>What would resolve the difference?</h2>
+<p>All six secondary steps lie below the conservative trial thresholds at the default settings. A different data cutoff, a reconstructed cohort or different handling of censoring could change the comparison. To resolve it, check the data version, event and censoring counts, and code used for the plots and tests.</p>
+<p>These are conditional bounds on follow-up, with no individual classification. The calculations do not reproduce the secondary logrank tests, identify intent, or revise the trial’s treatment conclusions.</p>
+<details><summary>How the lower bound works</summary>
+<p>Let N start follow-up and R remain at risk. If C were censored, N − R − C events occurred. For fixed counts, putting every event before every censoring maximizes the Kaplan–Meier product. That maximum is (R + C) / N. A survival floor L therefore requires at least max(0, ⌈NL⌉ − R) censorings. This is sharp using only those counts and the floor. It assumes a common start, no delayed entry or return, unweighted follow-up and a compatible time boundary.</p></details>
+<p><a href="https://cinj.org/sites/cinj/files/documents/Combined%20Nivolumab%20and%20Ipilimumab%20or%20Monotherapy%20in%20Untreated%20Melanoma.pdf#page=6">Trial Figure 1, page 28</a> · <a href="https://doi.org/10.1371/journal.pone.0224137">Secondary study</a> · <a href="https://github.com/Svyable/FraudLib/tree/main/evidence/censoring">Data and replay</a> · <a href="https://github.com/Svyable/FraudLib/issues/new">Submit a correction</a></p></section></main>
+<script type="application/json" id="inputs">[[[316,50,40,890],[315,24,15,973],[314,65,45,840]],[[208,31,30,898],[202,12,10,1011],[210,42,40,848]]]</script>
+<script>
+const el=id=>document.getElementById(id)
+const data=JSON.parse(el('inputs').textContent)
+function draw(){
+ const group=el('group').selectedIndex, margin=Number(el('margin').value)
+ el('shift').textContent=margin+' percentage points'
+ const rows=data[group].map(([n,r,floor,pixel],i)=>{
+   const threshold=floor-margin, secondary=100*(1052.5-pixel)/1025
+   const minimum=Math.max(0,Math.floor((threshold*n+99)/100)-r)
+   return {arm:['Nivolumab','Ipilimumab','Combination'][i],n,r,floor,threshold,secondary,pixel,minimum}
+ })
+ const total=rows.reduce((a,b)=>a+b.minimum,0)
+ el('result').innerHTML='<b class="num">'+total+'</b> minimum censorings across the three arms by the month 12 risk count'
+ el('charts').innerHTML=rows.map(a=>'<article><div class="row"><strong>'+a.arm+'</strong><b>At least '+a.minimum+' censored</b></div>'+
+ '<small>'+a.r+' of '+a.n+' at risk ('+(100*a.r/a.n).toFixed(2)+'%)</small>'+
+ [['Trial lower threshold',a.threshold,''],['Secondary step',a.secondary,'second']].map(([name,x,cls])=>
+ '<div class="line">'+name+' · '+x.toFixed(2)+'%<div class="rail"><div class="bar '+cls+'" style="width:'+x+'%"></div></div></div>').join('')+'</article>').join('')
+ el('save').onclick=()=>{
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([JSON.stringify({population:el('group').selectedOptions[0].text,margin,total,rows,units:'Survival in percent. Conditional minima. Populations overlap.',trial:'10.1056/NEJMoa1504030',secondary:'10.1371/journal.pone.0224137'},null,2)],{type:'application/json'}))
+   a.download='censoring-bounds.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+}
+el('group').onchange=draw
+el('margin').oninput=draw
+draw()
+</script></html>

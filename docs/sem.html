@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How large can a standard error be? · FraudLib</title>
+<meta name="description" content="Check whether reported standard errors are possible for bounded values, allowing for rounding and alternative replicate counts.">
+<style>
+:root{--paper:#f7f7f1;--ink:#143e37;--green:#056358;--line:#bbd0c8;--amber:#93411c;--muted:#46635c}
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(16px,4vw,52px);max-width:1100px;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui;font-variant-numeric:tabular-nums}
+a{color:var(--green);text-underline-offset:3px}
+nav,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:15px}
+nav{justify-content:flex-start;gap:9px 21px;border-bottom:1px solid var(--line);padding-bottom:16px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.02em}
+h1{font-size:clamp(41px,6.7vw,68px);max-width:20ch;margin:.5em 0 .27em}
+h2{font-size:clamp(26px,3vw,35px);margin:1.3em 0 .5em}
+p{max-width:78ch;margin:12px 0}
+.lede{font-size:20px}
+.case{margin:28px 0;background:#e5eee7;padding:clamp(17px,3vw,32px);border-left:4px solid var(--green)}
+.case h2{margin:9px 0 15px}
+.case b,.alert{color:var(--amber)}
+small{color:var(--muted);font-size:14px;line-height:1.5}
+.meter{margin:20px 0 10px;display:grid;grid-template-columns:minmax(132px,auto) 1fr auto;align-items:center;gap:12px;font-size:15px}
+.meter>span{height:14px;background:#d2dfd5;border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green)}
+#minimum{background:var(--amber);width:30.3125%}
+input{accent-color:var(--green);width:100%;margin:6px 0;min-height:26px}
+button{background:var(--green);color:white;border:none;padding:10px 14px;border-radius:5px;font:600 14px system-ui;cursor:pointer}
+button:hover{background:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+.math{font:22px/1.5 Georgia,serif}
+.scroll{overflow-x:auto;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}
+caption{color:var(--muted);text-align:left;font-size:14px;padding:0 0 10px}
+th,td{padding:12px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:#e5eee7}
+tbody th{font-weight:500;min-width:155px}
+td small,th small{display:block;overflow-wrap:anywhere}
+td:nth-child(2){min-width:155px;max-width:260px;overflow-wrap:anywhere}
+tr:hover{background:#edf1ea}
+td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+td:last-child,th:last-child{text-align:left;min-width:124px}
+footer{border-top:1px solid var(--line);margin-top:25px;padding-top:15px;font-size:15px}
+@media(max-width:600px){.meter{font-size:13px;grid-template-columns:102px 1fr auto;gap:8px}.case p,.case label{font-size:15px}body{font-size:16px}.lede{font-size:18px}}
+</style>
+</head>
+<body>
+<nav aria-label="Related evidence"><a href="./">FraudLib</a><a href="semantics.html">Measurement review</a><a href="ratio.html">Rate audit</a><a href="simulations.html">Simulations</a></nav>
+<main>
+<h1>How large can a standard error be?</h1>
+<p class="lede">For a proportion close to one, even the most variable collection of runs has a limit on its standard error. Compare that limit with the spread printed in each table.</p>
+<section class="case" aria-labelledby="example">
+<small>Cox-TOTEM · Table 1 · Homo-W · Sensitivity</small>
+<h2>0.977 (0.049) across 100 runs</h2>
+<p>For 100 replications, the standard error of the mean (SEM) can be <strong>at most 0.01524</strong>, rounding the upper bound outward. The reported value requires <b>at least 0.0485</b> after allowing for rounding. Even <strong>11 runs</strong> would rule it out under this interpretation.</p>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7865037/">Published table ↗</a> · <a href="semantics.html#entry=PMC7865037-0-16">View measurement cues</a></p>
+<div class="meter">
+<label for="runs">SEM ceiling</label><span><i id="ceiling" style="width:9.525%"></i></span><strong id="limit">0.01524</strong>
+<div>Minimum implied SEM</div><span><i id="minimum"></i></span><b>0.04850</b>
+</div>
+<label for="runs">Try a different number of runs · <output id="n" for="runs">100</output></label>
+<input id="runs" type="range" min="2" max="100" value="100" step="1">
+<div class="controls"><strong id="answer" role="status">Excluded at 100 runs</strong><button id="reset" type="button">Reset to 100</button></div>
+</section>
+<p><strong>Could the spread be SD?</strong> Yes. With 10 true predictors, 80 runs detecting all 10, 17 detecting nine and three detecting eight give mean sensitivity 0.977, sample SD 0.04894 and SEM 0.00489. This constructed example tests a possible label change. It does not recover the original data.</p>
+<details>
+<summary>Why the ceiling works</summary>
+<p>Express each run’s value on a scale from 0 to 1. Let <i>L</i> and <i>H</i> be the lower and upper rounding endpoints of the displayed mean, including both ties and clipping the lower endpoint at zero. Let <i>n</i> count the runs contributing to that mean.</p>
+<p class="math">SEM ≤ √[H(1 − L) / (n − 1)]</p>
+<p>Every value satisfies x² ≤ x. The variance with divisor <i>n</i> is at most μ(1 − μ), which is at most H(1 − L). Dividing by <i>n</i> − 1 gives the bound on the squared SEM. Percentages are divided by 100 for the test and rescaled for display.</p>
+<p>In this example, <i>L</i> = 0.9765 and <i>H</i> = 0.9775. The greatest integer <i>n</i> allowed by this bound is 10. A smaller sample can pass this particular check without establishing feasibility.</p>
+</details>
+<h2>Review the published pairs</h2>
+<p>This check assumes the ordinary unweighted sample standard deviation divided by √<i>n</i>. Missing replications, a different unit of analysis, weighting or a model-based standard error can change the result. An exclusion gives a reason to check the calculation and its definition. It establishes no cause or intent.</p>
+<div class="controls"><strong id="status" role="status">Loading reviewed cells…</strong><button id="toggle" type="button" disabled aria-controls="entries" aria-pressed="false">Show all pairs</button></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Results table, scroll horizontally on small screens">
+<table>
+<caption>Values use the original reporting units. XML row and cell indices start at zero. Exclusions appear first.</caption>
+<thead><tr><th scope="col">Source</th><th scope="col">Measure</th><th scope="col">Runs</th><th scope="col">Mean</th><th scope="col">SE</th><th scope="col">Ceiling</th><th scope="col">Max runs</th><th scope="col">Bound check</th></tr></thead>
+<tbody id="entries"></tbody>
+</table>
+</div>
+<p><small>Max runs is the largest integer allowed by the bound at the lowest SE that could round to the printed value. “None” means no admissible count of at least two. “Unbounded” means rounding allows a zero SE. The displayed ceiling may be rounded. Decisions use the source precision.</small></p>
+<p>The two modified false discovery rates additionally assume a mean of bounded per-run fractions. For false discovery rates, check how runs with no selections were handled. These descriptive results concern a selected subset of the screened decimal pairs. They cannot estimate a rate of errors across the literature.</p>
+<noscript>Enable JavaScript to explore the run counts and table, or <a href="sem.json">read the data</a>.</noscript>
+</main>
+<footer><a href="https://github.com/Svyable/FraudLib/blob/main/observatory/followup/counts/SEM.md">Methods and verification ↗</a> · <a href="sem.json">Source data (JSON)</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+function update(){
+  const n=Number($("runs").value);
+  const u=Math.sqrt(.9775*.0235/(n-1));
+  $("n").textContent=n;
+  $("ceiling").style.width=100*u/.16+"%";
+  $("limit").textContent=(Math.ceil(u*100000)/100000).toFixed(5);
+  $("answer").textContent=(u<.0485?"Excluded":"Not excluded")+" at "+n+" runs";
+}
+$("runs").oninput=update;
+$("reset").onclick=()=>{$("runs").value=100;update()};
+update();
+function tag(name,text){const el=document.createElement(name);el.textContent=text;return el}
+function link(text,url){const a=tag("a",text);a.href=url;return a}
+function render(rows){
+  const hits=rows.filter(r=>r.excluded);
+  const rest=rows.filter(r=>!r.excluded);
+  const toggle=$("toggle");
+  function show(all){
+    const visible=all?hits.concat(rest):hits;
+    $("status").textContent=hits.length+" of "+rows.length+" excluded under these assumptions";
+    toggle.setAttribute("aria-pressed",String(all));
+    toggle.textContent=all?"Show exclusions only":"Show all pairs";
+    toggle.disabled=false;
+    $("entries").replaceChildren();
+    for(const r of visible){
+      const tr=document.createElement("tr"),src=document.createElement("th");
+      src.scope="row";
+      src.append(link(r.pmc,"https://pmc.ncbi.nlm.nih.gov/articles/"+encodeURIComponent(r.pmc)+"/"),tag("small",r.table+" · row "+r.row+" · cell "+r.col),tag("small",r.doi));
+      const metric=tag("td",r.metric+(Number(r.scale)===100?" (%)":""));
+      if(r.context)metric.append(tag("small",r.context));
+      const status=tag("td",r.excluded?"Excluded":"Not excluded");
+      if(r.excluded)status.className="alert";
+      const ref=tag("small","");
+      ref.append(link("Inspect cues","semantics.html#entry="+encodeURIComponent(r.id)));
+      if(r.pdfPage) ref.append(" · ",link("PDF p. "+r.pdfPage,"https://pmc.ncbi.nlm.nih.gov/articles/"+encodeURIComponent(r.pmc)+"/pdf/#page="+r.pdfPage));
+      status.append(ref);
+      tr.append(src,metric,...[r.n,r.mean,r.spread,r.ceiling,r.maxN===null?"Unbounded":r.maxN<2?"None":r.maxN].map(x=>tag("td",x)),status);
+      $("entries").append(tr);
+    }
+  }
+  toggle.onclick=()=>show(toggle.getAttribute("aria-pressed")!=="true");
+  show(hits.length===0);
+}
+fetch("sem.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>render(data.rows)).catch(()=>{$("status").textContent="The table could not load. See the source data below."});
+</script></body></html>

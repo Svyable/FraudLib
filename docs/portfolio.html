@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Portfolio review · FraudLib</title>
+<meta name="description" content="Find publication affiliations, award records, journal notices and federal references. Check a list of identifiers locally.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio-model.js"></script>
+<script defer src="portfolio.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">Fraud<span>Lib</span></a>
+    <nav aria-label="Related tools"><a href="world.html">Global records</a><a href="monitor.html#exposure">Exposure</a><a href="network.html">Funding</a><a href="actions.html">ORI follow-up</a><a href="institutions.html">Profiles</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div id="loading" role="status">Opening the public records…<noscript>Enable JavaScript to check identifiers in your browser.</noscript></div>
+  <div id="app" hidden>
+    <section id="start">
+      <div class="intro">
+        <div>
+          <div class="eyebrow">Research integrity &nbsp; / &nbsp; Portfolio review</div>
+          <h1>Check the <em>record.</em></h1>
+          <p>Look up an institution, follow a grant or check papers before a decision. See how each record is connected and what still needs verification.</p>
+        </div>
+        <aside id="coverage" aria-label="Indexed sources"></aside>
+      </div>
+      <div class="box search">
+        <nav class="modes" aria-label="Search by">
+          <a href="#institution">Institutions</a><a href="#grant">Awards</a><a href="#journal">Journals</a><a href="#list">DOI / PMID list</a>
+        </nav>
+        <div id="directory">
+          <div class="row">
+            <label class="expand"><span id="hint">Name or identifier</span>
+              <input id="query" type="search" autocomplete="off" spellcheck="false">
+            </label>
+            <label id="facet">Source<select id="source"></select></label>
+          </div>
+          <p id="definition" class="muted"></p>
+          <div class="between"><span id="count" role="status"></span><div id="browse"></div></div>
+          <div id="results"></div>
+        </div>
+        <div id="batch" hidden>
+          <label for="lines">One DOI or PMID per line · Up to 5,000 distinct identifiers</label>
+          <textarea id="lines" rows="5" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="none" placeholder="10.1017/cem.2017.354&#10;30439868"></textarea>
+          <p class="muted">Check a bibliography from any institution. Use public identifiers only. The list stays in this tab. Source links open external websites when you select them.</p>
+          <div class="row"><button class="solid" id="run">Check identifiers</button><button id="example">Load example</button><button id="clear">Clear list</button></div>
+          <p id="validation" role="alert"></p>
+        </div>
+      </div>
+      <p class="rule">An affiliation or award describes a relationship. A correction or retraction alone does not establish misconduct. No match gives no assurance of a clean record.</p>
+    </section>
+    <section id="profile" hidden>
+      <div class="between tools">
+        <a href="#institution" id="back">← New search</a>
+        <div class="row"><button id="compare">Compare earlier file</button><input type="file" id="file" hidden accept=".json,application/json"><button id="save" class="solid">Export review</button><button id="print">Print</button></div>
+      </div>
+      <p id="message" role="status"></p>
+      <div id="identity"></div>
+      <div id="delta" hidden></div>
+      <div class="layout">
+        <div>
+          <div class="between"><h2>Source records</h2><span id="shown" role="status"></span></div>
+          <div class="row tools">
+            <label class="expand">Find within records<input id="within" type="search" autocomplete="off" spellcheck="false" placeholder="Journal, identifier or year"></label>
+            <label>Show<select id="kind"></select></label>
+          </div>
+          <div id="cards"></div>
+          <div id="paging" class="between tools"></div>
+        </div>
+        <aside>
+          <div class="box guide">
+            <div class="eyebrow">Next steps</div>
+            <label>Reviewing as<select id="role"></select></label>
+            <div id="checklist"></div>
+            <p class="muted">Checks stay in this tab unless you export. They record steps taken, never a verdict.</p>
+          </div>
+          <div class="box">
+            <h3>Found an error?</h3>
+            <p>Use the release date, record ID, disputed field and authoritative source for <a href="https://github.com/Svyable/FraudLib/issues/new" rel="noreferrer" target="_blank">public data corrections ↗</a>. Keep names, allegations and confidential materials out of public issues. Use your institution’s private integrity channel for concerns.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <details id="methods" class="box">
+      <summary>Coverage, source dates and limits</summary>
+      <div id="receipts"></div>
+      <p>OpenAlex lists affiliations on selected medical articles. Institutions, hospitals and campuses can have separate records. Sample selection, publication volume, monitoring and time since publication affect counts. Comparing raw counts cannot measure institutional integrity.</p>
+      <p>Crossref and the Center for Scientific Integrity supply Retraction Watch catalog entries. Exact identifiers can cover several documents. Check the title, corrected version, date and publisher. A date is withheld when either date is flagged as uncertain. Each record keeps its own type. A reinstatement can concern only a particular version.</p>
+      <p>PubMed links to selected U.S. Federal Register documents identify references. A cited paper may supply background. Only the decision and any later amendments establish who and what it covers. Check <a href="https://ori.hhs.gov/content/case_summary">current U.S. ORI summaries</a> separately. The register is incomplete.</p>
+      <p>The NIH register and medical cohort are fixed snapshots. Other award feeds and the all-field catalog can refresh independently. Records can leave a rolling sample. Read the <a href="https://github.com/Svyable/FraudLib/blob/main/observatory/INSTITUTIONS.md">method and reproduction guide</a> and <a href="https://github.com/Svyable/FraudLib/tree/main/observatory/ingest">feed selection rules</a>.</p>
+    </details>
+  </div>
+</main>
+<footer class="wrap"><a href="./">FraudLib</a> &nbsp; / &nbsp; <a href="https://github.com/Svyable/FraudLib/blob/main/EVIDENCE.md">Evidence standard</a> &nbsp; / &nbsp; <a href="review.html">Plan a review</a></footer>
+</body>
+</html>

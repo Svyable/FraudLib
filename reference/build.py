@@ -4,9 +4,9 @@
 
 python3 reference/build.py             write the pages
 python3 reference/build.py --check     fail if a page is stale or a claim no longer matches its source
-python3 reference/build.py --manifest  write docs/data/manifest.json for the files being published
+python3 reference/build.py --manifest  write docs/data/manifest.json and docs/sitemap.xml for the files being published
 """
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
@@ -97,8 +97,31 @@ def pairs(items):
     return '<dl>' + ''.join(f'<dt>{k}</dt><dd>{v}</dd>' for k, v in items) + '</dl>'
 
 
-def entry(i, title, body):
-    return f'<article class="entry" id="{i}"><p class="id"><a href="#{i}" aria-label="Permanent link to {i}">{i}</a></p><h3>{rich(title)}</h3>{body}</article>'
+def when(day):
+    return f'{date.fromisoformat(day):%-d %B %Y}'
+
+
+def issue(form, i, text):
+    return link(f'{REPO}/issues/new?template={form}.yml&title={i}%3A%20', text)
+
+
+def case(c, last):
+    """One named paper: the observation, its innocent explanations and the way to answer."""
+    pubmed = lambda i: link(f'https://pubmed.ncbi.nlm.nih.gov/{i}/', f'PMID {i}')
+    paper = link('https://doi.org/' + c['doi'], c['doi']) if c.get('doi') else ', '.join(map(pubmed, c['papers'])) if c.get('papers') else link(c['url'], c['url'])
+    return entry(c['id'], f"{c['topic']}, {c['item']}", pairs([
+        ('Paper or record', paper), ('What the check saw', rich(c['observed'])),
+        ('Ordinary explanations', rich(c['explanations'])), ('What would settle it', rich(c['settles'])),
+        ('Correction or notice', rich(c['notice'])),
+        ('Status', f'<span class="state" data-state="{c["state"]}">{rich(load("cases.json")["states"][c["state"]][0])}</span> Last checked {when(c.get("checked", last))}.'),
+        ('More', link(c['where'], 'See it on the site') + ' · ' + link(f"{REPO}/blob/main/{c['method']}", 'Method and receipt')
+         + ' · ' + issue('right-of-reply', c['id'], 'Reply') + ' · ' + issue('correction', c['id'], 'Report an error')),
+    ]), ' '.join(str(c[k]) for k in ('doi', 'pmc', 'pmid') if c.get(k)))
+
+
+def entry(i, title, body, keys=''):
+    keys = f' data-keys="{escape(keys)}"' if keys else ''
+    return f'<article class="entry" id="{i}"{keys}><p class="id"><a href="#{i}" aria-label="Permanent link to {i}">{i}</a></p><h3>{rich(title)}</h3>{body}</article>'
 
 
 def references(body):
@@ -130,14 +153,16 @@ def fragments(claims, cases, sets):
     figures = ''.join(entry(f['id'], f['value'], f"<p>{rich(f['says'])}</p>" + pairs([
         ('Source', rich(f['source'])), ('Limit', rich(f['limit'])), ('Shown on', link(f['where'], f['where'])),
     ])) for f in claims['figures'])
-    named = ''.join(entry(c['id'], f"{c['topic']}, {c['item']}", pairs([
-        ('Paper', link('https://doi.org/' + c['doi'], c['doi'])), ('What the check saw', rich(c['observed'])),
-        ('Ordinary explanations', rich(c['explanations'])), ('What would settle it', rich(c['settles'])),
-        ('Correction or notice', rich(c['notice'])),
-        ('Author reply', 'None received. This repository has no record that the authors were asked.'),
-        ('Status', f"Open question, last checked {c.get('checked', cases['asOf'])}"),
-        ('More', link(c['where'], 'See it on the site') + ' · ' + link(f"{REPO}/blob/main/{c['method']}", 'Method and receipt')),
-    ])) for c in cases['cases'])
+    named = {k: ''.join(case(c, cases['asOf']) for c in cases['cases'] if c['state'] == k) for k in cases['states']}
+    count = {k: sum(c['state'] == k for c in cases['cases']) for k in cases['states']}
+    official = ''.join(entry(r['id'], r['name'], pairs([
+        ('Record', link(r['source'], r['sourceName'])), ('What it says', rich(r['says'])), ('What it does not settle', rich(r['limit'])),
+        ('More', link(r['where'], 'See it on the site') + ' · ' + issue('right-of-reply', r['id'], 'Reply') + ' · ' + issue('correction', r['id'], 'Report an error')),
+    ]) + f"<details><summary>Papers named, {len(r['papers'])}</summary><ul>" + ''.join(
+        '<li>' + link(*(('https://doi.org/' + x['doi'], x['doi']) if x.get('doi') else (f"https://pubmed.ncbi.nlm.nih.gov/{x['pmid']}/", f"PMID {x['pmid']}")))
+        + f", {rich(x['topic'])}</li>" for x in r['papers']) + '</ul></details>') for r in cases['records'])
+    legend = '<dl class="legend">' + ''.join(
+        f'<dt><span class="state" data-state="{k}">{rich(v[0])}</span></dt><dd>{rich(v[1])}</dd>' for k, v in cases['states'].items()) + '</dl>'
     data = ''
     for d in sets['datasets']:
         pin = d.get('sha256')
@@ -151,7 +176,12 @@ def fragments(claims, cases, sets):
         'revision': rev, 'short': rev[:7], 'site': SITE,
         'claims_toc': ''.join(f'<li><a href="#{x["id"]}">{x["id"]}</a> {rich(x.get("name") or x["value"])}</li>'
                               for x in claims['theorems'] + claims['figures']),
-        'theorems': theorems, 'figures': figures, 'cases': named, 'datasets': data,
+        'theorems': theorems, 'figures': figures, 'datasets': data,
+        'open': named['open'], 'resolved': named['corrected'] + named['explained'], 'official': official, 'legend': legend,
+        'n_cases': str(len(cases['cases'])), 'n_open': str(count['open']), 'n_corrected': str(count['corrected']),
+        'n_explained': str(count['explained']), 'n_records': str(len(cases['records'])),
+        'n_official': str(sum(len(r['papers']) for r in cases['records'])), 'last_record': cases['records'][-1]['id'],
+        'checked': when(cases['asOf']),
         'last_theorem': claims['theorems'][-1]['id'], 'last_figure': claims['figures'][-1]['id'],
         'last_case': cases['cases'][-1]['id'], 'last_dataset': sets['datasets'][-1]['id'],
     }
@@ -207,7 +237,7 @@ def figure_block(cases):
 def outputs():
     claims, cases, sets, data = load('claims.json'), load('cases.json'), load('datasets.json'), record()
     out = {'data/affiliation-rates-2010-2019.csv': rates(data), 'data/journal-notices.csv': journals(data)}
-    out['data/register.json'] = json.dumps({'asOf': cases['asOf'], 'site': SITE, **claims, 'cases': cases['cases'], **sets}, ensure_ascii=False, indent=1) + '\n'
+    out['data/register.json'] = json.dumps({'asOf': cases['asOf'], 'site': SITE, **claims, 'states': cases['states'], 'cases': cases['cases'], 'records': cases['records'], **sets}, ensure_ascii=False, indent=1) + '\n'
     parts = fragments(claims, cases, sets)
     for name in PAGES:
         body = (HERE / 'pages' / f'{name}.html').read_text(encoding='utf-8')
@@ -219,9 +249,6 @@ def outputs():
     new, hits = re.subn(r'/\* cases: generated.*?/\* end cases \*/', lambda _: figure_block(cases), old, flags=re.S)
     assert hits == 1, 'record.html has no generated cases block'
     out['record.html'] = new
-    pages = OTHER + [f'{n}.html' for n in PAGES]
-    out['sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                          + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n')
     return out
 
 
@@ -267,11 +294,11 @@ def check_claims():
     says('FL-N07', count('Retraction'), len(works), count('Other notice', 'Reinstatement'), count('Unmatched DOI'), count('No DOI'))
     b = json.loads((DOCS / 'credits.json').read_text(encoding='utf-8'))['benchmark']['All']
     says('FL-N08', b['TP'], b['TP'] + b['FN'], b['FP'], b['FP'] + b['TN'])
-    tables = (ROOT / 'observatory/tables/results.json').read_text(encoding='utf-8')
     for c in cases['cases']:
-        assert c['doi'] in tables or c['where'].startswith('record.html'), c['id']
+        assert c['state'] in cases['states'] and (c.get('doi') or c.get('papers') or c.get('url')), c['id']
+        assert all(c[k].strip() for k in ('observed', 'explanations', 'settles', 'notice')), (c['id'], 'needs every part')
         assert (ROOT / c['method']).exists(), c['id']
-    ids = [x['id'] for x in claims['theorems'] + claims['figures'] + cases['cases'] + load('datasets.json')['datasets']]
+    ids = [x['id'] for x in claims['theorems'] + claims['figures'] + cases['cases'] + cases['records'] + load('datasets.json')['datasets']]
     assert len(ids) == len(set(ids)), 'duplicate ID'
 
 
@@ -292,7 +319,9 @@ def check_links(out):
                 continue
             path, _, anchor = href.partition('#')
             target = 'index.html' if path in ('./', '.') else path or name
-            if target == 'data/manifest.json':
+            if target.endswith('/'):
+                target += 'index.html'
+            if target in ('data/manifest.json', 'sitemap.xml', 'award-timing.html'):  # written during the site build
                 continue
             assert target in out or (DOCS / target).exists(), (name, href, 'missing file')
             if anchor and target in pages:
@@ -306,6 +335,9 @@ def manifest():
         raw = (DOCS / d['path']).read_bytes()
         files.append({'id': d['id'], 'path': d['path'], 'bytes': len(raw), 'sha256': sha256(raw).hexdigest()})
     built = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
+    pages = sorted(str(p.relative_to(DOCS)).removesuffix('index.html') for p in DOCS.rglob('*.html'))
+    (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n', encoding='utf-8')
     (DOCS / 'data/manifest.json').write_text(json.dumps({'commit': commit, 'built': built, 'files': files}, indent=1) + '\n', encoding='utf-8')
 
 

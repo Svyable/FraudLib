@@ -24,6 +24,8 @@ python3 refresh.py --freeze live --as-of 2026-12-29 --out graph.json
 python3 refresh.py --replay live --as-of 2026-12-29 --public --out public.json
 ```
 
-Preserve receipt modification times and use the same date and sample years on replay. Raw receipts, private graphs and snapshot checks are excluded from public source control. The 2026-12-29 sample screened 3,000 article records and linked 1,979 DOIs to 1,827 grants through 3,025 distinct pairs. Their combined round value was AUD 2,871,560,126.29.
+Preserve receipt modification times and use the same date and sample years on replay. Raw receipts, private graphs and snapshot checks are excluded from public source control. An earlier 2026-12-29 sample screened 3,000 article records and linked 1,979 DOIs to 1,827 grants through 3,025 distinct pairs. Their combined round value was AUD 2,871,560,126.29.
+
+A subsequent 2026-12-29 baseline linked 1,978 DOIs to 1,825 grants through 3,023 distinct pairs, with AUD 2,881,782,381.68 in round values. These overlapping samples must never be added.
 
 Two spot checks against Research Data Australia illustrate why the amount basis matters. [1196900](https://purl.org/au-research/grants/nhmrc/1196900) agreed at AUD 2,500,000. [1127060](https://researchdata.edu.au/aspree-completion-project/947914) listed AUD 4,877,579.35 compared with AUD 4,796,724.60 in the round extract. The difference remains unexplained. Only the round value enters totals. Registry values may reflect a different reporting period.

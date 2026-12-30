@@ -1,0 +1,13 @@
+{
+  "pmid": "22442395",
+  "correction": "https://doi.org/10.2337/dc13-er12c",
+  "journal": "https://doi.org/10.2337/dc11-1468",
+  "indexed": 10037,
+  "qaly": 0.14,
+  "rows": [
+    ["Health system", 1748, 12878],
+    ["Modified societal", 3202, 23597],
+    ["Societal", 2688, 19812]
+  ],
+  "example": 0.1357
+}

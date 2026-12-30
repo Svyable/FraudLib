@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FraudLib · Measurement review</title>
+<meta name="description" content="Check the quantity, unit and spread behind a published table entry before applying an integer variance test.">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="semantics.css">
+<script src="semantics.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="31" height="31">Fraud<span>Lib</span></a>
+<nav aria-label="Related evidence"><a href="simulations.html">Simulation audit</a><a href="counts.html">Scenario C</a><a href="modelsize.html">Model size</a><a href="sem.html">SEM bounds</a><a href="ratio.html">Rate audit</a><a href="#inventory">All tables</a><a href="#method">Method</a><a href="https://github.com/Svyable/FraudLib/blob/main/observatory/followup/counts/SEMANTICS.md">Source ↗</a></nav>
+</div></header>
+<main>
+<section class="intro">
+<div>
+<p class="eyebrow">Table evidence / Measurement review</p>
+<h1>What did the table <em>measure?</em></h1>
+<p class="lede">A small spread can be impossible for integer counts and ordinary for an average. Trace each pair to the reported quantity, unit and spread before using the arithmetic test. Labels are suggestions. Only reviewed units can enter the count test.</p>
+<p><a href="reconstruction.html">Recover a missing result from the other rows →</a><br><a href="modelsize.html">Compare 10 model sizes with public results →</a><br><a href="ratio.html">Test two ways to average 16 rates →</a><br><a href="sem.html">Check standard errors for bounded outcomes →</a></p>
+</div>
+<figure aria-label="Quantity classifications" hidden id="distribution">
+<figcaption><strong id="total"></strong> numerical pairs</figcaption>
+<div id="bars" aria-hidden="true"></div>
+<div id="legend"></div>
+<p id="coverage"></p>
+</figure>
+</section>
+<noscript>This explorer requires JavaScript. The <a href="simulations.html">simulation audit</a> and <a href="counts.html">Scenario C review</a> are also available as text.</noscript>
+<p id="loading" role="status">Loading measurement evidence…</p>
+<section id="desk" hidden aria-label="Review workspace">
+<div class="examples">
+<b class="eyebrow">Compare cases</b>
+<button id="factor">Factor counts · 1.85 (0.30) <span>↗</span></button>
+<button id="molecule">Bound molecules · 39.40 ± 0.45 <span>↗</span></button>
+</div>
+<form id="filters" role="search" aria-label="Filter table entries">
+<label>Find evidence<input type="search" autocomplete="off" id="query" placeholder="DOI, PMC ID, label or cue"></label>
+<label>Quantity<select id="quantity"><option value="">Any quantity</option></select></label>
+<label>Spread<select id="stat"><option value="">Any spread</option></select></label>
+<label>Integer SD test<select id="decision"><option value="">All entries</option><option value="eligible">Eligible</option><option value="held">Withheld</option><option value="conflict">Conflicting cues</option></select></label>
+<button type="reset">Reset</button>
+</form>
+<div id="feedback" role="status"></div>
+<div class="workspace">
+<section class="list" aria-label="Matching entries">
+<div class="tools"><b id="matches" role="status"></b><button type="button" id="csv">Export matches ↓</button></div>
+<div id="entries"></div>
+<div class="pager"><button id="back">← Prev</button><span id="range"></span><button id="next">Next →</button></div>
+</section>
+<article id="detail" tabindex="-1" aria-label="Selected entry">
+<div class="tools"><b class="eyebrow">Selected entry</b><button id="copy">Copy link</button></div>
+<div id="facts"></div>
+<details id="try">
+<summary>Try a different interpretation</summary>
+<p>Hypothetical only. Changing the assumptions here leaves the source record and export untouched.</p>
+<label>Quantity<select id="tryQuantity"></select></label>
+<label>Spread<select id="tryStat"></select></label>
+<label class="tick"><input type="checkbox" id="unit">The observation unit is verified</label>
+<label class="tick"><input type="checkbox" id="conflict">Evidence conflicts</label>
+<p id="outcome" role="status"></p>
+<button id="restore">Restore source assumptions</button>
+</details>
+</article>
+</div>
+</section>
+<section id="inventory">
+<p class="eyebrow">All 2,990 tables · 1,580 articles</p>
+<h2>What the decimal screen missed</h2>
+<p>Only 526 tables had a recognized pair of decimals. Review the captions, notes and column headings across the full set. A single table can mention multiple statistics, including simulation inputs. These cues describe the table as a whole and cannot establish what a cell means.</p>
+<div class="filters">
+<label>Table cue<select id="cue"><option value="">Any cue</option><option value="count">Count</option><option value="proportion">Proportion</option><option value="continuous">Continuous</option><option value="timeAverage">Time average</option><option value="sd">SD</option><option value="se">SE</option><option value="sem">Explicit SEM</option></select></label>
+<label>Decimal pairs<select id="paired"><option value="none">None extracted</option><option value="some">One or more</option><option value="all">All tables</option></select></label>
+<button id="saveTables" disabled>Export table cues ↓</button>
+</div>
+<p id="coverageTotal" role="status">Loading table inventory…</p>
+<ul id="tablePreview"></ul>
+<p><a href="table-cues.json">Full inventory (JSON)</a></p>
+</section>
+<section id="method">
+<div><p class="eyebrow">How to read a decision</p>
+<h2>When the test applies</h2>
+<p>The rule needs an integer count, a standard deviation (SD), a reviewed observation unit and no conflicting evidence. A standard error of the mean (SEM) depends on the number of observations. SEM also includes a standard error explicitly tied to a mean. Other standard errors are kept separate. An average over time can be fractional.</p></div>
+<div>
+<p>For a mean between consecutive integers <i>k</i> and <i>k</i> + 1, the smallest possible population variance is <span class="math">(μ − k)(k + 1 − μ)</span>. The test allows for rounding of both displayed numbers. Passing this lower bound does not guarantee a feasible dataset.</p>
+<p>Read the cited source before drawing conclusions. Classification can miss units, signs and qualifiers. A conditional arithmetic exclusion cannot establish intent.</p>
+<a href="https://github.com/Svyable/FraudLib/tree/main/observatory/followup">Review the Lean proofs and extraction code ↗</a>
+</div>
+</section>
+</main>
+</body>
+</html>

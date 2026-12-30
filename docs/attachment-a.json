@@ -1,0 +1,1306 @@
+{
+  "date": "2026-12-29",
+  "sourceRun": 52674327534,
+  "group1": [
+    "P01CA078378",
+    "P01CA155258",
+    "P50CA100707",
+    "R01CA050947",
+    "R01CA178264",
+    "R01CA207237"
+  ],
+  "projectColumns": [
+    "application",
+    "project",
+    "core",
+    "FY",
+    "recipient",
+    "awardUSD",
+    "subproject"
+  ],
+  "linkColumns": [
+    "PMID",
+    "core",
+    "application"
+  ],
+  "links": [
+    [
+      37890146,
+      "R50CA251956",
+      11383126
+    ],
+    [
+      32060401,
+      "R01CA207237",
+      9969570
+    ],
+    [
+      30135465,
+      "R01CA207237",
+      9969570
+    ],
+    [
+      37890146,
+      "R01CA207237",
+      9969570
+    ],
+    [
+      37890146,
+      "R01CA127612",
+      9283431
+    ],
+    [
+      30135465,
+      "R01CA124929",
+      8228158
+    ],
+    [
+      27668268,
+      "R01CA124929",
+      8228158
+    ],
+    [
+      30135465,
+      "R01CA050947",
+      9487995
+    ],
+    [
+      27418644,
+      "R01CA050947",
+      9487995
+    ],
+    [
+      32060401,
+      "R01CA050947",
+      9487995
+    ],
+    [
+      27287071,
+      "R01CA050947",
+      9487995
+    ],
+    [
+      37890146,
+      "R01CA050947",
+      9487995
+    ],
+    [
+      30135465,
+      "P50CA100707",
+      10653104
+    ],
+    [
+      37890146,
+      "P50CA100707",
+      10653104
+    ],
+    [
+      27287071,
+      "P50CA100707",
+      10653104
+    ],
+    [
+      32060401,
+      "P50CA100707",
+      10653104
+    ],
+    [
+      24569262,
+      "P50CA100707",
+      10653104
+    ],
+    [
+      27418644,
+      "P50CA100707",
+      10653104
+    ],
+    [
+      27668268,
+      "P01CA155258",
+      11535381
+    ],
+    [
+      30135465,
+      "P01CA155258",
+      11535381
+    ],
+    [
+      24569262,
+      "P01CA155258",
+      11535381
+    ],
+    [
+      30872779,
+      "P01CA155258",
+      11535381
+    ],
+    [
+      32060401,
+      "P01CA155258",
+      11535381
+    ],
+    [
+      37890146,
+      "P01CA155258",
+      11535381
+    ],
+    [
+      32060401,
+      "P01CA078378",
+      8650267
+    ],
+    [
+      30135465,
+      "P01CA078378",
+      8650267
+    ],
+    [
+      27287071,
+      "P01CA078378",
+      8650267
+    ],
+    [
+      27418644,
+      "P01CA078378",
+      8650267
+    ],
+    [
+      30872779,
+      "I01BX001584",
+      11264864
+    ]
+  ],
+  "applications": [
+    [
+      11535381,
+      "3P01CA155258-14S1",
+      "P01CA155258",
+      2026,
+      "DANA-FARBER CANCER INST",
+      161714,
+      null
+    ],
+    [
+      10894591,
+      "5P01CA155258-12",
+      "P01CA155258",
+      2024,
+      "DANA-FARBER CANCER INST",
+      2281230,
+      null
+    ],
+    [
+      10653104,
+      "5P50CA100707-20",
+      "P50CA100707",
+      2023,
+      "DANA-FARBER CANCER INST",
+      2257199,
+      null
+    ],
+    [
+      10555730,
+      "2P01CA155258-11",
+      "P01CA155258",
+      2023,
+      "DANA-FARBER CANCER INST",
+      2498796,
+      null
+    ],
+    [
+      10449079,
+      "5P50CA100707-19",
+      "P50CA100707",
+      2022,
+      "DANA-FARBER CANCER INST",
+      2257199,
+      null
+    ],
+    [
+      10194383,
+      "5P50CA100707-18",
+      "P50CA100707",
+      2021,
+      "DANA-FARBER CANCER INST",
+      2257199,
+      null
+    ],
+    [
+      10226185,
+      "5P01CA155258-10",
+      "P01CA155258",
+      2021,
+      "DANA-FARBER CANCER INST",
+      2065928,
+      null
+    ],
+    [
+      9969570,
+      "5R01CA207237-05",
+      "R01CA207237",
+      2020,
+      "DANA-FARBER CANCER INST",
+      395166,
+      null
+    ],
+    [
+      9987267,
+      "5P01CA155258-09",
+      "P01CA155258",
+      2020,
+      "DANA-FARBER CANCER INST",
+      2065928,
+      null
+    ],
+    [
+      9994177,
+      "5P50CA100707-17",
+      "P50CA100707",
+      2020,
+      "DANA-FARBER CANCER INST",
+      2349611,
+      null
+    ],
+    [
+      9719778,
+      "5R01CA207237-04",
+      "R01CA207237",
+      2019,
+      "DANA-FARBER CANCER INST",
+      383310,
+      null
+    ],
+    [
+      9788053,
+      "5P01CA155258-08",
+      "P01CA155258",
+      2019,
+      "DANA-FARBER CANCER INST",
+      2065928,
+      null
+    ],
+    [
+      9791853,
+      "2P50CA100707-16A1",
+      "P50CA100707",
+      2019,
+      "DANA-FARBER CANCER INST",
+      2276698,
+      null
+    ],
+    [
+      9542749,
+      "5R01CA178264-05",
+      "R01CA178264",
+      2018,
+      "DANA-FARBER CANCER INST",
+      353291,
+      null
+    ],
+    [
+      9518657,
+      "5R01CA207237-03",
+      "R01CA207237",
+      2018,
+      "DANA-FARBER CANCER INST",
+      395166,
+      null
+    ],
+    [
+      9487995,
+      "5R01CA050947-26",
+      "R01CA050947",
+      2018,
+      "DANA-FARBER CANCER INST",
+      301545,
+      null
+    ],
+    [
+      9530577,
+      "5P01CA155258-07",
+      "P01CA155258",
+      2018,
+      "DANA-FARBER CANCER INST",
+      2065928,
+      null
+    ],
+    [
+      9748804,
+      "3P01CA155258-07S1",
+      "P01CA155258",
+      2018,
+      "DANA-FARBER CANCER INST",
+      264750,
+      null
+    ],
+    [
+      9748803,
+      "3P01CA155258-07S2",
+      "P01CA155258",
+      2018,
+      "DANA-FARBER CANCER INST",
+      88250,
+      null
+    ],
+    [
+      9314558,
+      "5R01CA207237-02",
+      "R01CA207237",
+      2017,
+      "DANA-FARBER CANCER INST",
+      395166,
+      null
+    ],
+    [
+      9320918,
+      "5R01CA178264-04",
+      "R01CA178264",
+      2017,
+      "DANA-FARBER CANCER INST",
+      353291,
+      null
+    ],
+    [
+      9265785,
+      "5R01CA050947-25",
+      "R01CA050947",
+      2017,
+      "DANA-FARBER CANCER INST",
+      301545,
+      null
+    ],
+    [
+      9325435,
+      "5P50CA100707-15",
+      "P50CA100707",
+      2017,
+      "DANA-FARBER CANCER INST",
+      2300000,
+      null
+    ],
+    [
+      9209424,
+      "2P01CA155258-06",
+      "P01CA155258",
+      2017,
+      "DANA-FARBER CANCER INST",
+      2086676,
+      null
+    ],
+    [
+      9153292,
+      "1R01CA207237-01",
+      "R01CA207237",
+      2016,
+      "DANA-FARBER CANCER INST",
+      395166,
+      null
+    ],
+    [
+      9127920,
+      "5R01CA178264-03",
+      "R01CA178264",
+      2016,
+      "DANA-FARBER CANCER INST",
+      353291,
+      null
+    ],
+    [
+      9096089,
+      "5R01CA050947-24",
+      "R01CA050947",
+      2016,
+      "DANA-FARBER CANCER INST",
+      301545,
+      null
+    ],
+    [
+      9122363,
+      "4P50CA100707-14",
+      "P50CA100707",
+      2016,
+      "DANA-FARBER CANCER INST",
+      2162000,
+      null
+    ],
+    [
+      8916052,
+      "5R01CA178264-02",
+      "R01CA178264",
+      2015,
+      "DANA-FARBER CANCER INST",
+      353291,
+      null
+    ],
+    [
+      8854039,
+      "5R01CA050947-23",
+      "R01CA050947",
+      2015,
+      "DANA-FARBER CANCER INST",
+      301545,
+      null
+    ],
+    [
+      8931915,
+      "5P01CA155258-05",
+      "P01CA155258",
+      2015,
+      "DANA-FARBER CANCER INST",
+      1988528,
+      null
+    ],
+    [
+      8928557,
+      "5P50CA100707-13",
+      "P50CA100707",
+      2015,
+      "DANA-FARBER CANCER INST",
+      2185000,
+      null
+    ],
+    [
+      8757662,
+      "1R01CA178264-01A1",
+      "R01CA178264",
+      2014,
+      "DANA-FARBER CANCER INST",
+      353291,
+      null
+    ],
+    [
+      8650267,
+      "5P01CA078378-15",
+      "P01CA078378",
+      2014,
+      "DANA-FARBER CANCER INST",
+      1885301,
+      null
+    ],
+    [
+      8697235,
+      "2R01CA050947-22A1",
+      "R01CA050947",
+      2014,
+      "DANA-FARBER CANCER INST",
+      301545,
+      null
+    ],
+    [
+      8733602,
+      "5P01CA155258-04",
+      "P01CA155258",
+      2014,
+      "DANA-FARBER CANCER INST",
+      1932302,
+      null
+    ],
+    [
+      8737174,
+      "5P50CA100707-12",
+      "P50CA100707",
+      2014,
+      "DANA-FARBER CANCER INST",
+      2162001,
+      null
+    ]
+  ],
+  "papers": [
+    {
+      "topic": "Lenalidomide Polarizes Th1",
+      "pmid": "27668268",
+      "doi": "10.4172/2329-6917.1000178",
+      "pmcid": "PMC5032910",
+      "citedByCount": 9,
+      "commentCorrectionList": null,
+      "pubTypeList": {
+        "pubType": [
+          "research-article",
+          "Journal Article"
+        ]
+      },
+      "grants": [
+        "R01 CA124929",
+        "P01 CA155258"
+      ],
+      "relations": [
+        {},
+        null,
+        null
+      ],
+      "medline": {
+        "pmid": "27668268",
+        "grants": [
+          "P01 CA155258",
+          "R01 CA124929"
+        ],
+        "types": [
+          "Journal Article"
+        ],
+        "links": []
+      }
+    },
+    {
+      "topic": "Differentiation of BCMA-specific induced",
+      "pmid": "37890146",
+      "doi": "10.1182/blood.2023020528",
+      "pmcid": "PMC10940063",
+      "citedByCount": 10,
+      "commentCorrectionList": {
+        "commentCorrection": [
+          {
+            "source": "MED",
+            "id": "38451513",
+            "reference": "Blood. 2024 Mar 7;143(10):840-841. doi: 10.1182/blood.2023023037.",
+            "type": "Comment in",
+            "orderIn": 1
+          }
+        ]
+      },
+      "pubTypeList": {
+        "pubType": [
+          "Research Support, Non-U.S. Gov't",
+          "research-article",
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ]
+      },
+      "grants": [
+        "P01 CA155258",
+        "R01 CA207237",
+        "R01 CA050947",
+        "R50 CA251956",
+        "R01 CA127612",
+        "I01 BX001584",
+        "P50 CA100707"
+      ],
+      "relations": [
+        {},
+        null,
+        null
+      ],
+      "medline": {
+        "pmid": "37890146",
+        "grants": [
+          "I01 BX001584",
+          "R01 CA050947",
+          "R01 CA207237",
+          "P50 CA100707",
+          "P01 CA155258",
+          "R01 CA127612",
+          "R50 CA251956"
+        ],
+        "types": [
+          "Journal Article",
+          "Research Support, Non-U.S. Gov't",
+          "Research Support, N.I.H., Extramural"
+        ],
+        "links": [
+          [
+            "CommentIn",
+            "38451513"
+          ]
+        ]
+      }
+    },
+    {
+      "topic": "A novel BCMA PBD-ADC",
+      "pmid": "32060401",
+      "doi": "10.1038/s41375-020-0745-9",
+      "pmcid": "PMC7392808",
+      "citedByCount": 58,
+      "commentCorrectionList": null,
+      "pubTypeList": {
+        "pubType": [
+          "Research Support, Non-U.S. Gov't",
+          "research-article",
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ]
+      },
+      "grants": [
+        "P01 CA078378",
+        "R01 CA207237",
+        null,
+        "P50 CA100707",
+        "P50 CA100707",
+        "P01 CA155258",
+        "RO1 CA 207237",
+        "P01CA155258",
+        "R01 CA050947"
+      ],
+      "relations": [
+        {},
+        null,
+        null
+      ],
+      "medline": {
+        "pmid": "32060401",
+        "grants": [
+          "P01 CA078378",
+          "P01 CA155258",
+          "R01 CA050947",
+          "R01 CA207237",
+          "P50 CA100707"
+        ],
+        "types": [
+          "Journal Article",
+          "Research Support, N.I.H., Extramural",
+          "Research Support, Non-U.S. Gov't"
+        ],
+        "links": []
+      }
+    },
+    {
+      "topic": "APRIL signaling via TACI",
+      "pmid": "30135465",
+      "doi": "10.1038/s41375-018-0242-6",
+      "pmcid": "PMC6367000",
+      "citedByCount": 74,
+      "commentCorrectionList": null,
+      "pubTypeList": {
+        "pubType": [
+          "Research Support, Non-U.S. Gov't",
+          "research-article",
+          "Journal Article"
+        ]
+      },
+      "grants": [
+        "R01 CA050947",
+        "P50-100007",
+        "PO1-155258",
+        "R01 CA207237",
+        "RO1-124929",
+        "P01 CA155258",
+        "P50-100007",
+        "PO1-155258",
+        "RO1-50947",
+        "RO1-50947",
+        "RO1-124929",
+        "P01 CA078378",
+        "P50 CA100707"
+      ],
+      "relations": [
+        {},
+        null,
+        null
+      ],
+      "medline": {
+        "pmid": "30135465",
+        "grants": [
+          "PO1-155258",
+          "P01 CA078378",
+          "P01 CA155258",
+          "RO1-50947",
+          "R01 CA050947",
+          "R01 CA207237",
+          "RO1-124929",
+          "P50 CA100707",
+          "P50-100007"
+        ],
+        "types": [
+          "Journal Article",
+          "Research Support, Non-U.S. Gov't"
+        ],
+        "links": []
+      }
+    },
+    {
+      "topic": "Selective targeting of multiple myeloma by B cell maturation",
+      "pmid": "30872779",
+      "doi": "10.1038/s41375-019-0414-z",
+      "pmcid": "PMC6728221",
+      "citedByCount": 23,
+      "commentCorrectionList": null,
+      "pubTypeList": {
+        "pubType": [
+          "research-article",
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ]
+      },
+      "grants": [
+        null,
+        "I01 BX001584",
+        "P01 CA155258"
+      ],
+      "relations": [
+        {},
+        null,
+        null
+      ],
+      "medline": {
+        "pmid": "30872779",
+        "grants": [
+          "I01 BX001584",
+          "P01 CA155258"
+        ],
+        "types": [
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ],
+        "links": []
+      }
+    },
+    {
+      "topic": "Dual NAMPT and BTK",
+      "pmid": "27287071",
+      "doi": "10.1158/1078-0432.ccr-16-0630",
+      "pmcid": "PMC5771267",
+      "citedByCount": 24,
+      "commentCorrectionList": null,
+      "pubTypeList": {
+        "pubType": [
+          "research-article",
+          "Journal Article"
+        ]
+      },
+      "grants": [
+        "P01 CA078378",
+        "R01 CA050947",
+        "P50 CA100707"
+      ],
+      "relations": [
+        {
+          "has-preprint": [
+            {
+              "id-type": "doi",
+              "id": "10.1158/1078-0432.22467756.v1",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.1158/1078-0432.c.6526731",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.1158/1078-0432.22467756",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.1158/1078-0432.22467753",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.1158/1078-0432.c.6526731.v1",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.1158/1078-0432.22467753.v1",
+              "asserted-by": "object"
+            }
+          ]
+        },
+        null,
+        null
+      ],
+      "medline": {
+        "pmid": "27287071",
+        "grants": [
+          "P01 CA078378",
+          "P50 CA100707",
+          "R01 CA050947"
+        ],
+        "types": [
+          "Journal Article"
+        ],
+        "links": []
+      }
+    },
+    {
+      "topic": "Osteoclasts promote immune suppressive",
+      "pmid": "27418644",
+      "doi": "10.1182/blood-2016-03-707547",
+      "pmcid": "PMC5034739",
+      "citedByCount": 169,
+      "commentCorrectionList": null,
+      "pubTypeList": {
+        "pubType": [
+          "research-article",
+          "Journal Article"
+        ]
+      },
+      "grants": [
+        "P50 CA100707",
+        "R01 CA050947"
+      ],
+      "relations": [
+        {},
+        null,
+        null
+      ],
+      "medline": {
+        "pmid": "27418644",
+        "grants": [
+          "P50 CA100707",
+          "R01 CA050947"
+        ],
+        "types": [
+          "Journal Article"
+        ],
+        "links": []
+      }
+    },
+    {
+      "topic": "GSK2857916 selectively induces killing",
+      "pmid": "24569262",
+      "doi": "10.1182/blood-2013-10-535088",
+      "pmcid": "PMC4023420",
+      "citedByCount": 420,
+      "commentCorrectionList": {
+        "commentCorrection": [
+          {
+            "source": "MED",
+            "id": "24832938",
+            "reference": "Blood. 2014 May 15;123(20):3062-3. doi: 10.1182/blood-2014-04-560342",
+            "type": "Comment in",
+            "orderIn": 1
+          }
+        ]
+      },
+      "pubTypeList": {
+        "pubType": [
+          "Research Support, Non-U.S. Gov't",
+          "research-article",
+          "Journal Article",
+          "Research Support, N.I.H., Extramural"
+        ]
+      },
+      "grants": [
+        "P50 CA100707",
+        "P01 CA155258",
+        "P50CA100707",
+        "P01-78378",
+        "R01 50947"
+      ],
+      "relations": [
+        {},
+        null,
+        null
+      ],
+      "medline": {
+        "pmid": "24569262",
+        "grants": [
+          "R01 50947",
+          "P01-78378",
+          "P50CA100707",
+          "P01 CA155258",
+          "P50 CA100707"
+        ],
+        "types": [
+          "Journal Article",
+          "Research Support, N.I.H., Extramural",
+          "Research Support, Non-U.S. Gov't"
+        ],
+        "links": [
+          [
+            "CommentIn",
+            "24832938"
+          ]
+        ]
+      }
+    }
+  ],
+  "assets": [
+    [
+      "27668268_PMC5032910.1_nihms730632f3.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f3.jpg",
+      "cef612a2ee3dbff0f64d49ca91e9ea5f82bf770703481af6639ccf359a2f7121"
+    ],
+    [
+      "27668268_PMC5032910.1_nihms730632f1.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f1.jpg",
+      "787d8ffe02b77358af8a24b0c8d5304a9cd807b646be8c1a4ac4d7b988f73412"
+    ],
+    [
+      "27668268_PMC5032910.1_nihms730632f2.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f2.jpg",
+      "b36e6b50ead5d33de821f1e09be81d6bff661e29bbd0acf404101f9b80cf47cb"
+    ],
+    [
+      "27668268_PMC5032910.1_nihms730632f5a.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f5a.jpg",
+      "9a2dfaa818ec2ba9fb849b25f00f6bcc75a5db10e7976c80ee4e1376657d7b5a"
+    ],
+    [
+      "27668268_PMC5032910.1_nihms730632f4.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f4.jpg",
+      "c9630ac264f0f0197a278d88b6a040c21feb054f8db1ab9ae63c38e5b35ac539"
+    ],
+    [
+      "27668268_PMC5032910.1_nihms730632f5b.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f5b.jpg",
+      "87584ff802417046f620ccf0c38b98a3422e9e0316f580fa67a143c90cf792bc"
+    ],
+    [
+      "27668268_PMC5032910.1_nihms730632f7.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f7.jpg",
+      "798f1b8ceb6d5df71086f278d02024b96a3276c1c88cea36c2f61ea8b40261a3"
+    ],
+    [
+      "27668268_PMC5032910.1_nihms730632f6.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f6.jpg",
+      "b4c38acae30a40186eb316fd4e9c04be10b9869a522902bbfebcc01bc3b8ad59"
+    ],
+    [
+      "27668268_PMC5032910.1_nihms730632f8.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC5032910.1/nihms730632f8.jpg",
+      "aae00a1c45871754dfe6fc1b973735dceb2adfaba3523e8767a0f3bd11e7db9b"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr1.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr1.jpg",
+      "bcc05048cde87b3c8c5c714b657e30f21313aab8ba046e4871f1059418ca0997"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr2.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr2.jpg",
+      "6f0096cce3cd92be659349278338165a733ea3a77d6f877ae802c577a9727da6"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-ga1.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-ga1.jpg",
+      "d92d363773e086fe6aaf74807e3d002d402bc4c828941bc147f4deae24def8ab"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr3.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr3.jpg",
+      "2a752f06994735b7594e904711f8ab30c75f2e83e35bd7621d7be50858dcf2e7"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr4ad.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr4ad.jpg",
+      "935b2c90a91bfe10d2b9a49c7759a80ddf0ca613848a20a1ae9fb77698e36565"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr4ef.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr4ef.jpg",
+      "b7f73fffea76296a2fef8da561a6c9da94bfb164b95c78dc0afae815c401208f"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr4h.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr4h.jpg",
+      "2d3a7dc46f387e96b6e6e763326be8dcde4b52b9f3b25bc5347a0349a7d378f1"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr5.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr5.jpg",
+      "0c03298252e3708db8d1c05f9246449d064b6b875c5028af1bba60fbefefb369"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr4g.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr4g.jpg",
+      "f0e6b0e289149f573b851085a4fc1723289610cce691346b1e4cc4ca919b9798"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr7.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr7.jpg",
+      "24063cd09f5308b70c11a196f279975a2c66458bd9bab179d93c7fc914288660"
+    ],
+    [
+      "37890146_PMC10940063.1_BLOOD_BLD-2023-020528-gr6.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC10940063.1/BLOOD_BLD-2023-020528-gr6.jpg",
+      "2b52ea5616ca582fa10b4213de4a8c778620190be6ad20a8805b9124f5e0c31c"
+    ],
+    [
+      "32060401_PMC7392808.1_nihms-1557423-f0001.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7392808.1/nihms-1557423-f0001.jpg",
+      "c3b02f64bb6b9ae01882e4de4a9094f114c685b18e3c93dade9118b1e3c7d401"
+    ],
+    [
+      "32060401_PMC7392808.1_nihms-1557423-f0002.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7392808.1/nihms-1557423-f0002.jpg",
+      "939429fef41fdae5fe55bc4edc0f2240d5f348aad8381592ea2d4a098d8a089d"
+    ],
+    [
+      "32060401_PMC7392808.1_nihms-1557423-f0003.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7392808.1/nihms-1557423-f0003.jpg",
+      "a5d00396a5620bc2cf37feccffeabfa008dfbf5132650d3712c8285d454d1a60"
+    ],
+    [
+      "32060401_PMC7392808.1_nihms-1557423-f0004.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7392808.1/nihms-1557423-f0004.jpg",
+      "7943c9e4bfb1732c8014c24f5bdd2abc6dbfcd973992d52c2511eb082bd9f13c"
+    ],
+    [
+      "32060401_PMC7392808.1_nihms-1557423-f0006.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7392808.1/nihms-1557423-f0006.jpg",
+      "22c4cbe3ca25014e380ac8b2919e8c9e0f5c2b5abe5461c7cd2198037a9ba5b7"
+    ],
+    [
+      "32060401_PMC7392808.1_nihms-1557423-f0005.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7392808.1/nihms-1557423-f0005.jpg",
+      "8eb05f0bae592a5fa1dae79a5e372d16ccca099e414166cc2517887cf94927de"
+    ],
+    [
+      "32060401_PMC7392808.1_nihms-1557423-f0007.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC7392808.1/nihms-1557423-f0007.jpg",
+      "7fa138879e18a4a63626a27de0eba9f9fbeed805eefc53f7057c81a83fff27a6"
+    ],
+    [
+      "30135465_PMC6367000.1_nihms-1500763-f0001.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6367000.1/nihms-1500763-f0001.jpg",
+      "f8a684375cb8d23d75ac969133650eb7c97d45197847772a804cb74f6931553d"
+    ],
+    [
+      "30135465_PMC6367000.1_nihms-1500763-f0002.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6367000.1/nihms-1500763-f0002.jpg",
+      "59d3c4e586dfd6d717d7d7b947908e8f10fe5417877f1ddeb5d55ec2d4d18419"
+    ],
+    [
+      "30135465_PMC6367000.1_nihms-1500763-f0003.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6367000.1/nihms-1500763-f0003.jpg",
+      "263acfa76431ee6e572d014ac1cd18c0bf25fe6abdc4c2f4449e8916019e769c"
+    ],
+    [
+      "30135465_PMC6367000.1_nihms-1500763-f0004.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6367000.1/nihms-1500763-f0004.jpg",
+      "af2c3d4a84798804694efc58a33988ef9991f14352d7b01c4a6f7f73e8b898d5"
+    ],
+    [
+      "30135465_PMC6367000.1_nihms-1500763-f0005.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6367000.1/nihms-1500763-f0005.jpg",
+      "dc421e9dbbefe2446993152b7da43992103776bef74acce2d8be52139152aa0e"
+    ],
+    [
+      "30135465_PMC6367000.1_nihms-1500763-f0006.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6367000.1/nihms-1500763-f0006.jpg",
+      "410eb779c36e1eee710d757d25107d6dd724ac2eaa937f3e73c86e6c3979da96"
+    ],
+    [
+      "30135465_PMC6367000.1_nihms-1500763-f0007.jpg",
+      "https://pmc-oa-opendata.s3.amazonaws.com/PMC6367000.1/nihms-1500763-f0007.jpg",
+      "cb753345b567d934021e740abde5cf50b5980682e34a71009de7fc812c407c98"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0001.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/2eefd006def2/nihms-1034857-f0001.jpg",
+      "e8445a1e0db96db3e31547fc0efc185117da4c8db2298e7449cccd039f5eb336"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0002.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/24c1434289e1/nihms-1034857-f0002.jpg",
+      "ceb074d29a893ce7408746432e2c39b6ecc2e339b75da26e079282a89fd344a0"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0003.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/46c6d9c53613/nihms-1034857-f0003.jpg",
+      "a4b0d7bae1ae56ff9eae9b7e7a38dd33007486e25fe4ae03c106aa213e4164d2"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0004.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/5f39b7caa256/nihms-1034857-f0004.jpg",
+      "0333c77a5f89a23103dda8299779b35d43588e23206219462306ede2a2e37b02"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0005.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/2cf07cccbbca/nihms-1034857-f0005.jpg",
+      "e2774130e78367307f00811590a010d772ff9191f751356466b7a8f4b1c7e640"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0006.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/07ffcdc93979/nihms-1034857-f0006.jpg",
+      "a37b6d887b76dd011d08c0bd9e19c359492b2606117e7081ac001c06e3a65366"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0007.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/27ccc10623fb/nihms-1034857-f0007.jpg",
+      "612384e631fd95375e927b4aa653c8aa556fe5548b1f90c3d78eccb00d884dd7"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0008.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/f16291cf57f0/nihms-1034857-f0008.jpg",
+      "bd1c56035c6548767a4ca5795a04dc43f16f80213e6df2b23845c1ec33a4b2da"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0009.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/dc5bb508efcc/nihms-1034857-f0009.jpg",
+      "d00cd0548f6fd0a487e11ac5c0376a517f8380b266a8af51ef4e0b53a5cb6e2c"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0010.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/69bdf821d268/nihms-1034857-f0010.jpg",
+      "10cb35e725d39aa67ba76c6c06efbc60a7e5aa50866c386891f6a0206fe3d2ab"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0011.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/7c1224b9a488/nihms-1034857-f0011.jpg",
+      "d5cd3b6ea9f9ceedbdf336f84954069bd9622e5293057542dd9595767efbf66b"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0012.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/74a40c5d9798/nihms-1034857-f0012.jpg",
+      "bac55ca0184f098c862ecaa132b2f38e5d69b7d6e3f9c6287155cad570025b3e"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0013.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/6b05f5328992/nihms-1034857-f0013.jpg",
+      "1c41e534a22c7d1adbe8856ded4549778eb824b272a812326778e2a2d10ceaa9"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0014.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/007940d91cf7/nihms-1034857-f0014.jpg",
+      "6f7984893f9952e96fbc7986cf2627d919f8a6b7226d2d681515c68952b38147"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0015.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/61cc130d217f/nihms-1034857-f0015.jpg",
+      "7aff9e441860199ecc79dde40885e80abc2fab53f009df4cd6eba8e273a6f9be"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0016.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/c17d9b9f52a4/nihms-1034857-f0016.jpg",
+      "f6f6ca25a1cb25ce182a55a18e64780df0f599a14245e2a90762b91207955291"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0017.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/b4b11563d793/nihms-1034857-f0017.jpg",
+      "a3577600980b24edb32d5863dbb98e62d1923eef1de33b20d21b9b9cbec0c3ef"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0018.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/7d8b91c656ff/nihms-1034857-f0018.jpg",
+      "993f50941c2694a7f40029d3e94677a40f7d955471b9e09ea94e2b2f41ce397f"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0019.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/afe604899aed/nihms-1034857-f0019.jpg",
+      "28946c9690838b87451c35b0694fcc9b8951871b9f3aacc743ee48549f58b1bb"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0020.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/7f32f4004aed/nihms-1034857-f0020.jpg",
+      "9b022598e6171b01a298369e5be1a528fdf7bfa754477552c4fcb3f40ee79b7c"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0021.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/cc804ce7c0ec/nihms-1034857-f0021.jpg",
+      "75f75faff885cea4109810a2e0801c426409ecaef62aeb48eb35cf78a48cde62"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0022.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/42f0e96dc4c2/nihms-1034857-f0022.jpg",
+      "694d27ed7b2f2e2600f61206df31f9a032b0a2f7fd058a5d98fcf0ec651a535c"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0023.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/23d9b4d3830c/nihms-1034857-f0023.jpg",
+      "ad4870c02ec3e87fa2231b4b000bb483d61931f1d23f401767a13fdb72f53905"
+    ],
+    [
+      "30872779_PMC6728221.nlm_nihms-1034857-f0024.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/41aa/6728221/2cd74fc93293/nihms-1034857-f0024.jpg",
+      "dcb00bc593a9d1a13f7a67e63e187e59786e6fcc9f18e6f2dc68b13ce84075ff"
+    ],
+    [
+      "27287071_PMC5771267.nlm_nihms795276f1.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8f3e/5771267/d82d592cffc5/nihms795276f1.jpg",
+      "f124e8db82e813970612d1897c0c7be4b9dc89b4de46d1b14153012b7353fdf8"
+    ],
+    [
+      "27287071_PMC5771267.nlm_nihms795276f3.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8f3e/5771267/599e6a620048/nihms795276f3.jpg",
+      "0fde51b76c328da6cb86473eac41a79798562e44b2cd5edc335d2bf211cba5d5"
+    ],
+    [
+      "27287071_PMC5771267.nlm_nihms795276f2.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8f3e/5771267/bde48494a00a/nihms795276f2.jpg",
+      "585aaa5cdd90d441ec5583f2fcaf1945091924abc69a65b6c39ed89ae7518df0"
+    ],
+    [
+      "27287071_PMC5771267.nlm_nihms795276f4.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8f3e/5771267/6aed109ce1bb/nihms795276f4.jpg",
+      "1b6f9ef54b144b40d3598918e10f37e323c1b226241e1054ca0271a964d6869e"
+    ],
+    [
+      "27287071_PMC5771267.nlm_nihms795276f5.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8f3e/5771267/aba3f5c4bea1/nihms795276f5.jpg",
+      "c3f5ed93a82c3cb4a724fcded164a5ba72cdcbcbbe94c8d6d0eb4227ca8c07d3"
+    ],
+    [
+      "27287071_PMC5771267.nlm_nihms795276f6.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/8f3e/5771267/5e19e8b506a6/nihms795276f6.jpg",
+      "8206f711e90295d97d3f31585092e1b190dd95570c0b18dfac917b43ebd27122"
+    ],
+    [
+      "27418644_PMC5034739.nlm_1590f1.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/806bd20e4fcc/1590f1.jpg",
+      "f09b00c17d692ffd101cfb22c4b3e7df27a7eddf00b8c5732f0711abd187f010"
+    ],
+    [
+      "27418644_PMC5034739.nlm_1590f2.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/dcdbf44db920/1590f2.jpg",
+      "492ac2db4574a0a567ba30c7a9f4b500f1f3aa786f8426cd6c64d2e27dda897f"
+    ],
+    [
+      "27418644_PMC5034739.nlm_1590f3.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/c24d225b41c0/1590f3.jpg",
+      "48d9b45bc48329804c6b475556f23bb7c7de1883db700e336f5ab0b8f566f77d"
+    ],
+    [
+      "27418644_PMC5034739.nlm_1590f4.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/1cf46ca55e42/1590f4.jpg",
+      "944224f10f99f34a95c9ee3daf917c188a20e54acd67e991e1e2e71378ba04ec"
+    ],
+    [
+      "27418644_PMC5034739.nlm_1590f5.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/d54aa6c09d8e/1590f5.jpg",
+      "91810edb595157db97cd14b8b9d4426804346b437d1863b34b1a832db3d51bd6"
+    ],
+    [
+      "27418644_PMC5034739.nlm_1590f6.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/50f0710edaa4/1590f6.jpg",
+      "d2c6d1cab11fbef0f277d2c50d227e364311cae95a74e3f0b38a3b8b32f29842"
+    ],
+    [
+      "27418644_PMC5034739.nlm_1590f7.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/3f09/5034739/46f1373e56d4/1590f7.jpg",
+      "2cea8f98c68053072d19c9e32793851320df32f18f045aaf7283a204429f53b3"
+    ],
+    [
+      "24569262_PMC4023420.nlm_3128f1.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/945bbc91b9cc/3128f1.jpg",
+      "c29d55bd35d70f3b990d0d7da2cad159734fc370178c4967414b9eb40e92a59c"
+    ],
+    [
+      "24569262_PMC4023420.nlm_3128f2.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/7abdbc4a40a1/3128f2.jpg",
+      "df6ff6114d78cfe2ce1df885c2b69503e4117e182e0ff0455ce303c28a5b040b"
+    ],
+    [
+      "24569262_PMC4023420.nlm_3128f3.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/44e43acb72ca/3128f3.jpg",
+      "a702d7294ef259ad1f554776cb650e57e29718017c0bf59f8d443dc6ce9b39ae"
+    ],
+    [
+      "24569262_PMC4023420.nlm_3128f4.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/5e186f1ebe1b/3128f4.jpg",
+      "fda8efbabc71af61d3c521d609bc17bf687a6737c06d1b74b916c5893b24b1bd"
+    ],
+    [
+      "24569262_PMC4023420.nlm_3128f5.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/af1e20923fb5/3128f5.jpg",
+      "4829f5aefae7dd8641cbd8b41bc026458215259520a4cf389305ae2908b55157"
+    ],
+    [
+      "24569262_PMC4023420.nlm_3128f6.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/0cc14ead71f6/3128f6.jpg",
+      "0101bfa550fa1b79e6711488467318facabc245fca504a39de6946e26633fd29"
+    ],
+    [
+      "24569262_PMC4023420.nlm_3128f7.jpg",
+      "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/1adf/4023420/0200bb8657f4/3128f7.jpg",
+      "e408526acba01aeedce5af0ee1ceedef47c71555a270af25b16b485db55b7d0b"
+    ]
+  ],
+  "assetColumns": [
+    "filename",
+    "url",
+    "sha256"
+  ],
+  "assetSourceRun": 52674603676
+}

@@ -1,0 +1,27 @@
+name: Recheck survival bounds
+on:
+  pull_request:
+    paths: ['evidence/censoring/**', 'docs/censoring.html', '.github/workflows/censoring.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -m pip install --quiet Pillow==11.3.0 numpy==2.2.6 requests==2.32.5
+          python evidence/censoring/check.py
+          python -u evidence/censoring/source.py
+          python -m pip install --quiet playwright==1.62.0
+          python evidence/censoring/browser.py

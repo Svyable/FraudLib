@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two dishes, two comparisons · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#123639;background:#f8f7f0;font:17px/1.55 system-ui;font-variant-numeric:tabular-nums}main,nav{max-width:960px;margin:auto;padding:20px}header{background:#123639;color:white}a{color:#006559;text-underline-offset:4px}nav a{color:#acedd3}small,nav{font:700 13px/1.6 monospace;letter-spacing:.06em}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:clamp(42px,7vw,76px);margin:24px 0}h2{font-size:32px}p{max-width:720px}section{border-top:1px solid #b4c4ba;margin-top:32px;padding:12px 0}.pairs,.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair{background:#123639;padding:16px;color:white;border-radius:8px;gap:10px}.pair b,.pair span{grid-column:1/-1}.pair b{color:#acedd3}svg{display:block;width:100%;margin:4px 0}.pair a{color:white}button{border:1px solid #006559;color:#006559;border-radius:22px;background:transparent;padding:10px 16px;margin-bottom:14px;font-weight:bold;cursor:pointer}button[aria-pressed=true]{color:white;background:#006559}.mono svg{filter:grayscale(1)}.line{height:14px;background:#dde4db;margin:6px 0 16px}.line i{background:#097a69;display:block;height:100%}summary{cursor:pointer}details img{width:100%;background:white}footer{font-size:14px;margin:32px 0} @media(max-width:660px){.pairs{grid-template-columns:1fr}}
+</style>
+<header><nav><a href="../">← FRAUDLIB</a> / BREAST CANCER &nbsp; · &nbsp; FIGURE REVIEW</nav></header>
+<main><small>OPEN QUESTION &nbsp; / &nbsp; 29 DEC 2026</small>
+<h1>Two dishes, two comparisons</h1>
+<p>In a study of breast cancer cells, two colony photographs appear again when the authors introduce paclitaxel. Both pairs show the same labeled conditions. Shared photographs can be appropriate. Do the two charts summarize the same plates?</p>
+<button aria-pressed="false" onclick="this.setAttribute('aria-pressed',document.getElementById('pairs').classList.toggle('mono'))">Show both in grayscale</button>
+<div id="pairs" class="pairs">
+<div class="pair"><b>Control siRNA</b>
+<a href="pone.0041171.g001.jpg">Fig. 1D<svg viewBox="240 344 50 50" aria-label="Control colony detail in Figure 1D"><image href="pone.0041171.g001.jpg" width="790" height="642"/></svg></a>
+<a href="pone.0041171.g007.jpg">Fig. 7A − drug<svg viewBox="158 122 68 68" aria-label="Control colony detail in Figure 7A"><image href="pone.0041171.g007.jpg" width="780" height="400"/></svg></a><span>0.955 correlation</span></div>
+<div class="pair"><b>eEF-2K siRNA</b>
+<a href="pone.0041171.g001.jpg">Fig. 1D<svg viewBox="328 344 50 50" aria-label="Knockdown colony detail in Figure 1D"><image href="pone.0041171.g001.jpg" width="790" height="642"/></svg></a>
+<a href="pone.0041171.g007.jpg">Fig. 7A − drug<svg viewBox="158 244 71 71" aria-label="Knockdown colony detail in Figure 7A"><image href="pone.0041171.g007.jpg" width="780" height="400"/></svg></a><span>0.975 correlation</span></div></div>
+<p>We searched 20 dish pairs at 31 sizes. The strongest of the other 18 scored 0.493. These are enlarged interiors. Open either crop to check its labels.</p>
+<details><summary>Inspect both original figures</summary><img src="pone.0041171.g001.jpg" alt="Figure 1, including the three MDA-MB-231 dishes in panel D"><img src="pone.0041171.g007.jpg" alt="Figure 7, paclitaxel absent at left and present at right"></details>
+<section><small>CHART CHECK / SAME CELL LINE, NO PACLITAXEL</small><h2>Knockdown as a share of control</h2>
+Figure 1D &nbsp; · &nbsp; 30 / 105 pixels &nbsp; <b>28.6%</b><div class="line"><i style="width:28.57%"></i></div>
+Figure 7B &nbsp; · &nbsp; 81 / 215 pixels &nbsp; <b>37.7%</b><div class="line"><i style="width:37.67%"></i></div>
+<p>Each track spans 0–100%. Dividing by the control in each plot removes a common scale factor. Even a two-pixel change to each bar leaves the ratios apart. Different replicates or averaging by plate could explain the difference.</p>
+<p><b>What would resolve it?</b> Match the image IDs to the plate map, then recalculate both charts from replicate counts using the original normalization order. These observations establish neither falsification nor intent.</p></section>
+<section><small>NIH / AWARD RECORD</small><h2>$323,320 in fiscal 2011</h2>
+<p>The paper credits GM59802. <a href="https://pubmed.ncbi.nlm.nih.gov/22911754/">PubMed</a> lists R01 GM059802. NIH RePORTER links the paper to <a href="https://reporter.nih.gov/project-details/8130662">5R01GM059802-09</a> at the University of Texas at Austin. The amount covers the award year. The cost of these experiments is unknown.</p>
+<p><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/figure-review">Replay the measurements and inspect the NIH source rows ↗</a></p></section>
+<footer>Figures © 2012 <a href="https://doi.org/10.1371/journal.pone.0041171">Tekedereli et al., PLOS ONE</a>, Creative Commons Attribution. Display changes include cropping, enlargement and optional grayscale. No linked PubMed editorial notice in the snapshot. Priority of observation unknown.</footer></main></html>

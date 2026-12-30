@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Action leaderboard · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3eb;color:#142f3b;font:16px/1.5 system-ui}header{background:#102e3a;color:#fff9ed;padding:25px 0 44px}main,.wrap{width:min(1130px,92%);margin:auto}nav,.flex{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}a{color:#006452;text-underline-offset:3px;overflow-wrap:anywhere}header a{color:#91e5d4}small,label,summary{font-weight:650;font-size:14px}h1,h2,strong{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(38px,6vw,74px);letter-spacing:-.04em;line-height:1.03;margin:40px 0 14px}h2{font-size:29px;margin:0}p{max-width:78ch}#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 0}strong{display:block;color:#93ebd1;font-size:42px}section,aside,article{background:white;padding:22px;border-radius:12px;margin:14px 0;overflow-wrap:anywhere}aside{background:#fce6bf}button,select,input{font:inherit;color:inherit;border:1px solid #97aca9;background:white;padding:10px;border-radius:7px;min-height:44px;max-width:100%}button,summary{cursor:pointer}button:hover,button[aria-pressed=true],.export{background:#10564d;color:white}#queues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}#queues button{display:flex;justify-content:space-between;text-align:left;gap:10px;align-items:center}#queues b{font-size:23px}label{display:block;flex:auto}input,select{display:block;width:100%;margin-top:5px}#records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}article{margin:0;border-top:4px solid #008976}article.pending{border-color:#bf7006}article p{margin:9px 0}article a{display:inline-block;padding:4px 0}details{margin:12px 0}summary{padding:8px 0}code{font-size:14px}footer{padding:25px 0 50px}#band{display:flex;height:12px;gap:3px;margin-top:18px}#band span{border-radius:3px}#status{font-weight:600}li{margin-bottom:8px}
+@media(max-width:720px){#metrics{grid-template-columns:1fr 1fr}#records,#queues{grid-template-columns:1fr}article,section,aside{padding:15px}.flex>*{min-width:0}label{width:100%}nav{font-size:14px}}
+
+#chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#chain div{background:#edf4f0;border-top:3px solid #187469;padding:12px;border-radius:6px;font-variant-numeric:tabular-nums}
+#chain a{display:block;padding:6px 0}#ledger summary{font-size:16px}
+@media print{button,nav,#queues,input,select,label{display:none}#records{display:block}article{break-inside:avoid}}
+</style>
+<header><div class="wrap">
+<nav><a href="./">FraudLib / Evidence desk</a><a href="contributors.html">Contributor leaderboard</a><a href="https://ori.hhs.gov/content/case_summary">ORI directory ↗</a></nav>
+<h1>Follow the finding<br>to the paper.</h1>
+<p>Action leaderboard · 29 December 2026</p>
+<p>Which records need a second look after a federal finding? Compare U.S. Office of Research Integrity summaries with PubMed and the publisher. The board orders review tasks by volume. It assigns no score to people or institutions.</p>
+<div id="metrics"></div><div id="band"></div><p id="legend"></p>
+</div></header>
+<main>
+<aside><b>Five retracted studies underpin one review.</b> ORI links all five to the 2019 review. Check the review separately. Three of the eight open papers have earlier editorial material. We could not verify final journal responses for any of the eight.</aside>
+<section id="trace"><div class="flex"><h2>From five studies to one review</h2><a href="https://ori.hhs.gov/content/case-summary-armstead-william-m">ORI finding ↗</a></div><p>All five source studies have retraction notices. The 2019 review has a separate DOI and remains open for verification.</p><div id="chain"></div><p><a href="https://pubmed.ncbi.nlm.nih.gov/30928388/">Read the review · PMID 30928388 ↗</a></p></section>
+<section id="focus"><h2>Eight follow-ups by institution</h2><p>Choose a records office to narrow the open checks. Counts describe this selected workload only.</p><div class="flex"><button data-office="Rice University">Rice · 6</button><button data-office="Purdue University">Purdue · 1</button><button data-office="University of Pennsylvania">Penn · 1</button><button data-office="">Reset · 8</button></div>
+<p><a href="https://github.com/Svyable/FraudLib/tree/main/observatory/outcomes">Public evidence packets and source checks</a></p></section>
+<section><div class="flex"><h2>Review queues</h2><button id="all">All papers</button><button id="directory">ORI source index</button></div>
+<div id="queues"></div>
+<p>Queues overlap. A paper can need a citation repair and have a linked notice.</p>
+<div class="flex"><label>Search DOI, PMID, source code or funding reference<input id="query" type="search" placeholder="Try 27912253 or GM072614"></label>
+<label>Prepare a checklist for<select id="role"><option>University integrity office</option><option>Agency reviewer</option><option>Journal editor</option></select></label>
+<button class="export" id="download">Export filtered packet</button></div>
+<p id="task"></p></section>
+<p id="status" role="status"></p><div id="records"></div><section id="ledger" hidden></section>
+<footer><b>Scope and corrections</b>
+<p>This is a selected U.S. follow-up sample. ORI lists administrative actions and removes expired entries. Check current terms, disputes and amendments at source. A notice may predate an action or cover a different issue. A case reference does not implicate every contributor, institution or award. No amounts or financial losses are attributed.</p>
+<a href="https://github.com/Svyable/FraudLib/blob/main/observatory/actions.md">Selection, replay and amendment guide</a> · <a href="actions-data.js">Source inventory</a> · <a href="network.html">Funding network</a></footer>
+</main>
+<script src="actions-data.js"></script>
+<script src="outcomes-data.js"></script>
+<script src="outcomes.js"></script>
+<script src="actions.js"></script></html>

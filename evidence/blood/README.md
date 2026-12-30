@@ -1,0 +1,12 @@
+# Two Blood articles · reproducible figure review
+
+[Open the review queue](https://svyable.github.io/FraudLib/blood.html#o1f) · [Source and measurements](../../docs/blood.json)
+
+Use Python 3.12 with the pinned dependencies in [the workflow](../../.github/workflows/blood-review.yml). From the repository root run `python evidence/blood/focus.py`, then `python evidence/blood/browser.py` with Chrome installed. The browser test uses locally verified source bytes. The public page retrieves the published figure from NLM. Run `python evidence/blood/review.py` to repeat the broader source search and SIFT screen. Retrieval is best effort for secondary locations. Images retain their original rights.
+
+1. [Discovery screen](https://github.com/Svyable/FraudLib/actions/runs/52687063917) checks all fourteen JPEGs. The adjacent 1F strips were identified by visual inspection, outside the ranked SIFT list. This is an exploratory selection.
+2. [Offset search](https://github.com/Svyable/FraudLib/actions/runs/52687329308) finds the same shift independently on three nested or overlapping analyses of one figure. A shift of 29 is measured between y=2015 and y=2044 at x=69, width 382 and height 19. The two short sensitivity windows are disjoint from one another.
+3. [Replay](https://github.com/Svyable/FraudLib/actions/runs/52687637199) uses Pillow and statistics.correlation separately from OpenCV and NumPy. Decoders may share native JPEG libraries. The observations come from one published file. For each of 15 pairs the reference starts at x=69 with top coordinates 1952, 1984, 2015, 2045, 2075 and 2108 respectively. Search ±4 pixels in each direction on the second strip. Detail and centered correlations are computed at the raw-score optimum. All measurements are descriptive. Adjacent pixels and these comparisons are dependent.
+4. The candidate has different target labels and close fine detail, including in the faint region. Grade 3 describes this observed discrepancy. No inference of authorship, intent, financial impact or first discovery. OpenAlex flagged neither DOI as retracted on retrieval. PubPeer endpoints returned 403, DataCite timed out and original acquisition files were unavailable. The institutional agreement is not a panel-specific finding.
+
+Report a correction with DOI, source version, figure coordinates and any primary notice. Preserve the older measurements and link the superseding evidence.

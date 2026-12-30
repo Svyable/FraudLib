@@ -1,0 +1,30 @@
+const assert = require("node:assert/strict")
+const d = require("../../docs/attachment-a.json")
+const main = d.applications.filter(a=>a[6]===null && a[3]>=2014 && a[3]<=2024)
+assert.equal(main.length,36)
+assert.equal(new Set(main.map(a=>a[0])).size,36)
+assert.equal(main.reduce((n,x)=>n+x[5],0),46734606)
+const links=d.links.filter(x=>d.group1.includes(x[1]))
+assert.equal(new Set(links.map(x=>x.slice(0,2).join('/'))).size,24)
+assert.equal(new Set(links.map(x=>x[1])).size,5)
+assert.equal(new Set(links.map(x=>x[0])).size,8)
+assert.equal(links.filter(x=>x[2]===11535381).length,6)
+for(const p of d.papers){
+ const index=new Set(p.medline.grants.map(g=>g.replaceAll(' ','')).filter(g=>d.group1.includes(g)))
+ const actual=new Set(links.filter(x=>String(x[0])===p.pmid).map(x=>x[1]))
+ assert.deepEqual([...index].filter(x=>!actual.has(x)),[])
+ assert.deepEqual([...actual].filter(x=>!index.has(x)),p.pmid==='27418644'?['P01CA078378']:[])
+ assert.ok(p.medline.links.every(x=>x[0]==='CommentIn'))
+ assert.ok(!p.medline.types.some(t=>/retract/i.test(t)))
+}
+
+assert.equal(d.assets.length,78)
+assert.equal(new Set(d.assets.map(x=>x[0])).size,78)
+const linked=new Set(links.map(x=>x[1]))
+assert.equal(main.filter(x=>linked.has(x[2])).reduce((s,x)=>s+x[5],0),44968151)
+const page=require('node:fs').readFileSync(__dirname+'/../../docs/attachment-a.html','utf8')
+for (const [name,url,h] of d.assets){
+ assert.match(h,/^[a-f0-9]{64}$/)
+ assert.ok(page.includes(url)&&page.includes(h))
+}
+for(const p of d.papers)assert.ok(page.includes(p.doi)&&d.assets.some(x=>x[0].startsWith(p.pmid+'_')))

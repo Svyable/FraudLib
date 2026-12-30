@@ -1,0 +1,56 @@
+name: Evidence recovery
+on:
+  pull_request:
+    paths: ['evidence/recovery/**', 'docs/evidence-map*', '.github/workflows/evidence-recovery.yml']
+  push:
+    branches: [main]
+    paths: ['evidence/recovery/**', 'docs/evidence-map*', '.github/workflows/evidence-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: bash evidence/recovery/verify.sh
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests playwright
+          python3 evidence/recovery/replay.py
+          python3 evidence/recovery/browser.py
+          python3 evidence/recovery/source.py
+  discovery:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests
+          python3 -u evidence/trial-risk/scan.py
+          python3 -u evidence/recovery/scan.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longitudinal
+          path: longitudinal.json

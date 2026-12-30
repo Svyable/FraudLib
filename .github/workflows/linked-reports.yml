@@ -1,0 +1,65 @@
+name: Linked trial reports
+on:
+  push:
+    branches: [main]
+    paths: ['evidence/linked-reports/**', 'docs/reports/**', 'docs/evidence-map.json', '.github/workflows/linked-reports.yml']
+  pull_request:
+    paths: ['evidence/linked-reports/**', 'docs/reports/**', 'docs/evidence-map.json', '.github/workflows/linked-reports.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - run: |
+          python3 evidence/linked-reports/build.py
+          git diff --exit-code -- docs/reports/plan.json evidence/linked-reports/Snapshot.lean
+          bash evidence/linked-reports/verify.sh
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 evidence/linked-reports/check.py
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+          python3 evidence/linked-reports/browser.py
+  refresh:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests
+          python3 evidence/linked-reports/index.py
+          python3 evidence/linked-reports/reverse.py metadata.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pubmed-candidate
+          path: |
+            metadata.json
+            links.json
+      - name: Flag differences for manual review
+        run: |
+          cmp docs/reports/metadata.json metadata.json
+          cmp docs/reports/links.json links.json

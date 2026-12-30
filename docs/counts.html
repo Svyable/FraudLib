@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integer counts · FraudLib</title>
+<style>
+body{max-width:780px;padding:4vw;margin:auto;background:#f7f6f1;color:#18332e;font:17px/1.55 system-ui}a{color:#11655c}h1{font:clamp(34px,6vw,56px)/1.05 Georgia;margin:.55em 0}h2{font-size:22px;margin-top:2em}small{letter-spacing:.06em}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #c8d1c9;padding:10px 5px}summary{cursor:pointer;color:#11655c;font-weight:600}details{padding:14px 0;border-bottom:1px solid #c8d1c9}strong{color:#843f17}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px} @media(max-width:480px){table{font-size:14px}}
+</style>
+<header><a href="./">← FraudLib</a><a href="semantics.html">Measurement review</a><small>METHODS / DISCRETE DATA</small></header>
+<h1>Can 100 counts produce these statistics?</h1>
+<p>Two of 36 mean and standard deviation pairs in <a href="https://link.springer.com/article/10.1007/s10260-026-00861-0/tables/1">published Table 1</a> cannot come from 100 integer estimates under nearest rounding. The other 34 admit explicit examples. This check concerns simulated factor counts. It makes no finding about intent or the EEG data.</p>
+<h2>Scenario C · group sizes 40 and 80</h2>
+<table><thead><tr><th>Factor</th><th>Mean</th><th>SD</th><th>Result</th></tr></thead><tbody>
+<tr><td>Shared</td><td>0.73</td><td>0.64</td><td><strong>Parity conflict</strong></td></tr>
+<tr><td>Group 1</td><td>1.85</td><td>0.30</td><td><strong>Below minimum</strong></td></tr>
+<tr><td>Group 2</td><td>1.14</td><td>0.65</td><td>Compatible</td></tr></tbody></table>
+<p>Both exclusions hold with variance divisors 99 and 100. The <a href="https://github.com/XuanyeDai/BMGFFM/blob/526dadac41cf017a08fdd390261bed1519748f81/BMGFFM_helper_functions.R#L33-L58">reference code</a> takes one modal configuration per replicate and uses sample SD.</p>
+<details open><summary>Why the shared count fails</summary><p>The total must be 73. A sample SD within 0.005 of 0.64 puts the sum of squares between 93.209275 and 94.476475. Only 94 fits. Each integer has the same parity as its square, so the sum must be odd. This depends on the denominator. With 99 observations, 37 zeros, 52 ones and 10 twos reproduce both displayed values.</p></details>
+<details><summary>Why Group 1 fails</summary><p>For a total of 185 the tightest cluster has 15 ones and 85 twos. Its sample SD is √(12.75/99), about 0.359. Even the population SD exceeds 0.357. Neither rounds to 0.30. This conflict survives any change in sample size. A mean μ between 1.845 and 1.855 requires population variance at least (μ−1)(2−μ), which exceeds 0.12. An SD at most 0.305 would imply variance below 0.094.</p></details>
+<details><summary>Construct a compatible Group 2</summary><p>Take 15 zeros, 56 ones and 29 twos. Their sum is 114 and their squares sum to 172. The sample SD rounds to 0.65. This is a constructed example, not recovered data.</p></details>
+<h2>Version and review status</h2>
+<p id="journal">The <a href="https://doi.org/10.1007/s10260-026-00861-0">journal article</a> describes 100 replicates. All 72 decimal values in the publisher’s 12 rows match <a href="https://arxiv.org/pdf/2604.00961#page=17">preprint v1, page 17</a> in order. The flagged pairs occur in the last row of both versions. <a href="https://github.com/Svyable/FraudLib/blob/main/observatory/followup/counts/publisher.json">Source digest and values</a>.</p>
+<p>The public example runs Scenario A. The original Scenario C draws are unavailable. To resolve the discrepancy, compare the final typeset row with the original 100 modal triples, inclusion rules and table script. Transcription, a different estimator or a changed denominator could explain it.</p>
+<h2>Independent Gibbs replay</h2>
+<p>Across 100 simulated datasets the most frequent factor configuration matched the generating counts (0, 2, 2) <b>20 times</b>. In 70 datasets the modal estimate included a shared factor despite no shared signal. This describes one fixed set of latent curves with repeated noise, not 100 independently chosen populations.</p>
+<table><thead><tr><th>Factor</th><th>Published</th><th>Replay mean (SD)</th></tr></thead><tbody>
+<tr><td>Shared</td><td>0.73 (0.64)</td><td>0.90 (0.70)</td></tr>
+<tr><td>Group 1</td><td>1.85 (0.30)</td><td>1.87 (0.34)</td></tr>
+<tr><td>Group 2</td><td>1.14 (0.65)</td><td>0.99 (0.69)</td></tr></tbody></table>
+<details open><summary>Joint modal estimates across datasets</summary>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>1 · 2 · 1</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:100%;height:12px"></span></span><b>40</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>0 · 2 · 2</span><span style="background:#e3e6df"><span style="display:block;background:#a05018;width:50%;height:12px"></span></span><b>20</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>2 · 2 · 0</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:45%;height:12px"></span></span><b>18</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>1 · 1 · 1</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:17.5%;height:12px"></span></span><b>7</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>0 · 2 · 1</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:15%;height:12px"></span></span><b>6</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>0 · 1 · 2</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:7.5%;height:12px"></span></span><b>3</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>1 · 2 · 0</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:5%;height:12px"></span></span><b>2</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>2 · 1 · 0</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:5%;height:12px"></span></span><b>2</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>1 · 1 · 0</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:2.5%;height:12px"></span></span><b>1</b></div>
+<div style="display:grid;grid-template-columns:80px 1fr 38px;gap:6px;align-items:center"><span>0 · 2 · 0</span><span style="background:#e3e6df"><span style="display:block;background:#12695e;width:2.5%;height:12px"></span></span><b>1</b></div>
+<p>Labels give the shared, first-group and second-group counts. The orange row is the generating configuration.</p></details>
+<p>Each fit used 20,000 indexed states, discarding 10,000. All 100 joint modes agreed between the two 5,000-draw halves. A stable mode alone cannot establish convergence. The implementation uses independent seeds and a blocked Gaussian sampler. Differences from the reported means are not themselves evidence of error.</p>
+<p><a href="https://github.com/Svyable/FraudLib/actions/runs/52690608798">Four completed runs</a> · <a href="https://github.com/Svyable/FraudLib/blob/main/observatory/followup/counts/fits.json">All 100 frequency tables</a></p>
+<h2>External checks</h2>
+<p>All 16 item summaries in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5944940/">PMC5944940 Table 1</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13853198/">PMC13853198 Table 6</a> admit separate integer examples under the 1–5 scale, 100 responses per item and sample SD. Compatibility cannot authenticate a dataset.</p>
+<p><a href="https://github.com/Svyable/FraudLib/tree/main/observatory/followup/counts">Reproduce the screen</a> · <a href="https://github.com/Svyable/FraudLib/blob/main/observatory/followup/Discrete.lean">Lean proof</a> · <a href="https://github.com/Svyable/FraudLib/pull/66">Review history</a></p></html>

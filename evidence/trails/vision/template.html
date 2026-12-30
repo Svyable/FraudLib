@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When two benchmarks trade places · FraudLib</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f8f7f1;color:#132f31;font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:auto;max-width:960px;padding:0 clamp(16px,5vw,56px) 64px}
+nav{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #b8cac5;font-size:15px}
+a,summary{color:#006b60;text-underline-offset:.18em;font-weight:600}
+h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:500;letter-spacing:-.03em;margin:.3em 0}
+h1{font-size:clamp(42px,7vw,74px);max-width:17ch;text-wrap:balance}h2{font-size:clamp(29px,5vw,42px)}
+.kicker{font-size:12px;letter-spacing:.13em;font-weight:750;text-transform:uppercase;color:#006b60;margin:38px 0 10px}
+p{max-width:72ch}header>p:last-child{font-size:20px}
+figure{background:#132f31;color:white;margin:24px 0;padding:clamp(16px,4vw,32px);border-radius:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+figure h3{font-size:15px;margin:0 0 10px;font-weight:500;color:#cfdfda}
+figure strong{display:block;font-size:clamp(26px,4vw,38px);font-weight:600;letter-spacing:-.04em}
+figure strong:first-of-type{color:#91e9ce}
+figcaption{padding-top:16px;margin-top:14px;border-top:1px solid #456364;color:#def1eb;font-size:15px}
+details{border:1px solid #b8cac5;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer}table{border-collapse:collapse;font-size:15px;width:100%;margin:14px 0}
+td,th{border-bottom:1px solid #c4d3ce;text-align:right;padding:8px 5px}td:first-child,th:first-child{text-align:left}
+.hit,.note{color:#aa411b;font-weight:650}.scroll{overflow-x:auto}
+footer{border-top:1px solid #b8cac5;margin-top:40px;font-size:15px}li{margin:10px 0}
+code{overflow-wrap:anywhere}
+@media(max-width:560px){body{font-size:16px}.duo{grid-template-columns:1fr;gap:15px}figure strong{font-size:24px}th,td{font-size:14px}header>p:last-child{font-size:18px}}
+</style>
+</head>
+<body>
+<nav><a href="../../">FraudLib</a><a href="../">← Evidence trails</a></nav>
+<main>
+<header>
+<p class="kicker">Computer vision · Cityscapes · 2021–2025</p>
+<h1>Two methods trade places</h1>
+<p>A 2025 image segmentation study compares two earlier methods, GtA and UA. Its summary scores put UA ahead. Averaging the 19 class scores in the same table puts GtA ahead, even after allowing for rounding.</p>
+</header>
+<figure>
+<div class="duo">
+<div><h3>Printed scores · Table 1</h3><strong>UA &nbsp; 53.7</strong><strong>GtA &nbsp; 53.4</strong></div>
+<div><h3>Mean of the printed classes</h3><strong>GtA &nbsp; 53.8895</strong><strong>UA &nbsp; 53.7211</strong></div>
+</div>
+<figcaption>Higher scores are better. The study’s own method, UITI, stays ahead of both at 58.3. The table alone cannot tell us which values reflect the underlying experiments.</figcaption>
+</figure>
+<p>Each score measures how well predicted regions overlap labeled regions. The benchmark gives each class equal weight in the mean intersection over union (mIoU). The GtA classes total 1,023.9 and the UA classes total 1,020.7. Their difference divided by 19 is 0.1684 points.</p>
+<p>Each one-decimal entry can move by up to 0.05 points under nearest rounding. Even moving both means toward each other leaves a gap of at least <b>13/190 points</b>, about 0.0684, in GtA’s favor.</p>
+<details><summary>Inspect all 19 class scores</summary>
+<table><thead><tr><th>GTA5 → Cityscapes</th><th>GtA</th><th>UA</th></tr></thead><tbody>@CELLS@</tbody></table>
+<a href="https://www.nature.com/articles/s41598-025-05648-z/tables/1">Source table in Scientific Reports</a>
+</details>
+<section>
+<p class="kicker">01 · Baseline choice</p>
+<h2>How much did UITI improve?</h2>
+<p>The 2021 GtA paper tests a model with and without a component called cPAE. The 2025 study uses the same GtA label for two different rows. Every GTA5 number matches the version with cPAE. Every SYNTHIA number matches the version without it.</p>
+<p>Here is how the reported relative improvement changes if we use the 2021 model with cPAE for both datasets. We hold UITI’s printed scores fixed and use printed baseline scores throughout.</p>
+<div class="scroll"><table>
+<thead><tr><th>Dataset</th><th>UITI</th><th>Published gain</th><th>Gain with cPAE baseline</th></tr></thead>
+<tbody>
+<tr><td>GTA5 · 19</td><td>58.3</td><td>9.2%</td><td>9.2%</td></tr>
+<tr><td>SYNTHIA · 16</td><td>53.4</td><td>11.0%</td><td class="note">2.7%</td></tr>
+<tr><td>SYNTHIA · 13</td><td>61.3</td><td>10.5%</td><td class="note">2.0%</td></tr>
+</tbody></table></div>
+<p>For SYNTHIA, the baselines change from 48.1 and 55.5 to 52.0 and 60.1. Each gain equals 100 × (UITI / baseline − 1). This sensitivity check leaves the direction of improvement unchanged. The intended choice of baseline needs clarification.</p>
+</section>
+<section>
+<p class="kicker">02 · Follow the numbers</p>
+<h2>Where the rows recur</h2>
+<p><b>2021 · ICCV.</b> In <a href="https://arxiv.org/pdf/2108.11249#page=17">Generalize then Adapt</a>, 7 of 54 reported means across 39 rows lie outside the rounding range. In all seven cases the printed mean is lower. The paper’s GTA5 group summaries also disagree with some class scores.</p>
+<details><summary>Check all 54 means</summary>
+<p>Rows follow the order of arXiv Tables 11 and 12. A uses DeepLabv2 with ResNet-101. B uses FCN8s with VGG-16. “Fits” means the intervals overlap. A gap indicates disjoint intervals.</p>
+<div class="scroll"><table><thead><tr><th>Table · row</th><th>Model</th><th>Classes</th><th>Printed</th><th>Mean</th><th>Test</th></tr></thead><tbody>@LEDGER@</tbody></table></div>
+</details>
+<details><summary>See 15 group mismatches in 85 comparisons</summary>
+<p>For 17 matched rows we applied the five groups from <a href="https://arxiv.org/pdf/2108.11249#page=6">footnote 2</a> to Table 11 and compared each mean with Table 1. DACS lacks a matching row. In row 12 the person, car, truck and bus scores average 62.9, while the grouped Dynamic Stuff score is 66.4.</p>
+<table><thead><tr><th>Table 1 row</th><th>Group</th><th>Printed</th><th>Mean</th></tr></thead><tbody>@GROUPS@</tbody></table>
+</details>
+<p><b>2023 · IEEE TIP.</b> The <a href="https://www.pure.ed.ac.uk/ws/files/397665034/Uncertainty-Aware_LU_DOA11072023_AFV_CC_BY.pdf#page=8">UA study</a> lists GtA without cPAE in Tables II and III. Its separately reproduced rows carry a dagger and are excluded here. The UA scores in both tables match the later study.</p>
+<p><b>2025 · Scientific Reports.</b> The <a href="https://www.nature.com/articles/s41598-025-05648-z">UITI study</a> repeats the 2021 GtA rows in <a href="https://www.nature.com/articles/s41598-025-05648-z/tables/1">Table 1</a> and <a href="https://www.nature.com/articles/s41598-025-05648-z/tables/2">Table 2</a>. All three UA means and all three UITI means fit the rounding test. Row matches establish numerical agreement, without determining how the numbers moved between papers.</p>
+</section>
+<section>
+<p class="kicker">03 · Scope and replay</p>
+<h2>What would resolve the discrepancy?</h2>
+<p>Per-class evaluation logs, matched model checkpoints and the rule for averaging runs would distinguish a transcription error from a change in runs or aggregation. These checks establish arithmetic under stated assumptions. They cannot determine intent or reconstruct model performance.</p>
+<details><summary>Reproduce the audit offline</summary>
+<p>Use the <a href="https://github.com/Svyable/FraudLib/tree/main/evidence/trails/vision">versioned data and script</a> from the repository root.</p>
+<code>python3 -B evidence/trails/vision/check.py</code>
+<p>The script compares integer tenths, including ties as possible. For SYNTHIA, the 13-class mean excludes wall, fence and pole. A dash indicates missing data. Repeated values across papers do not count as additional independent findings.</p>
+</details>
+</section>
+</main>
+<footer>
+<p><b>Prior work.</b> <a href="https://errata-hunt-site-a23432.gitlab.io/">Errata Hunt, entry 3767</a> previously identified the 53.4 versus 53.89 difference in the SFDASEG row of <a href="https://arxiv.org/pdf/2406.06813">Stable Neighbor Denoising</a>. This audit traces that row to the <a href="https://openaccess.thecvf.com/content/ICCV2021/supplemental/Kundu_Generalize_Then_Adapt_ICCV_2021_supplemental.pdf#page=7">ICCV supplement</a> and examines its effects on later comparisons.</p>
+</footer>
+</body>
+</html>

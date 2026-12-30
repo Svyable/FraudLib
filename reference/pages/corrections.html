@@ -19,11 +19,27 @@
 <p>IDs are never reused. A withdrawn comparison leaves the site, and its ID, date and reason stay in the log. This process is run by the maintainer, not by an independent body. A concern about research conduct belongs with the journal or the institution, not here.</p>
 
 <h2 id="status">Papers examined and their status</h2>
-<p>These seven comparisons name a published paper. None of them is a finding of misconduct. Records were checked on 29 December 2026.</p>
-{{cases}}
+<p>{{n_cases}} entries name a paper or a trial registry record that a FraudLib check looked at closely: {{n_open}} open, {{n_corrected}} corrected and {{n_explained}} explained. They were chosen by hand, so the counts say nothing about how common problems are. None is a finding of misconduct.</p>
+<p>No author has replied to any entry, and this repository has no record that any author was asked. Papers linked elsewhere on the site as sources, comparisons or controls are not listed, because no question is raised about them.</p>
+{{legend}}
+<div class="find" id="find" hidden><label for="q">Find a paper</label> <input id="q" type="search" autocomplete="off" placeholder="DOI, PMID, journal, topic or ID"> <span id="found" role="status"></span></div>
+<h2 id="official">Papers named in an official record</h2>
+<p>{{n_records}} public records name {{n_official}} papers. Each entry repeats what the record says and what it leaves open.</p>
+{{official}}
+<h2 id="resolved">Corrected or explained</h2>
+{{resolved}}
+<h2 id="open">Open questions</h2>
+<p>Entries follow the order they were added, not their seriousness.</p>
+{{open}}
 
 <h2 id="log">Change log</h2>
 <p>Changes to claims, figures, wording about named papers and data, newest first. Every edit to the site is also in the <a href="https://github.com/Svyable/FraudLib/commits/main">public commit history</a>.</p>
+<h3><time datetime="2026-12-30">30 December 2026</time></h3>
+<ul>
+<li>FL-C08 to {{last_case}}: added an entry for each paper or registry record questioned on the newer pages, with ordinary explanations, what would settle it, the notice status and a way to reply.</li>
+<li>FL-R01 to {{last_record}}: added the papers named in public records, kept apart from FraudLib’s own checks.</li>
+<li>Every entry now carries one of four statuses: open, explained, corrected or named in an official record.</li>
+</ul>
 <h3><time datetime="2026-12-29">29 December 2026</time></h3>
 <ul>
 <li>FL-C01 to FL-C04: added ordinary explanations, the records that would settle each question, the notice status and a route to reply. The earlier page showed the image comparisons without them.</li>

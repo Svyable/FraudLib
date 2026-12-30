@@ -4,7 +4,41 @@
 
 FraudLib is an open Lean library for reproducible statistical and data-integrity checks. It is not a list of alleged wrongdoers, a clinical advice system, or an automated misconduct adjudicator. A kernel can certify a contradiction in a specified mathematical model; it cannot establish intent, data provenance, or clinical truth from arithmetic alone.
 
+[Recover a missing result](https://svyable.github.io/FraudLib/reconstruction.html) · [Reproduction notes](evidence/reconstruction/)
+
+[Audit a survey](https://svyable.github.io/FraudLib/measurement/) · [Measurement methods, source replay and Lean proofs](evidence/measurement/)
+
 [Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Guides by reader](https://svyable.github.io/FraudLib/guides.html) · [Methods and limitations](https://svyable.github.io/FraudLib/methods.html) · [Claims you can cite](https://svyable.github.io/FraudLib/claims.html) · [Corrections and replies](https://svyable.github.io/FraudLib/corrections.html) · [Cite](https://svyable.github.io/FraudLib/cite.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
+
+## Evidence trails
+
+[Trace the cardiovascular estimate](https://svyable.github.io/FraudLib/trails/) · [GPT-3 accuracy](https://svyable.github.io/FraudLib/trails/gpt3/) · [Cityscapes baselines](https://svyable.github.io/FraudLib/trails/vision/) · [Reproduce the checks](evidence/trails/)
+
+A 2015 review assigns a risk ratio of 0.33 to ADVANCE in prose. Its own appendix gives 0.82 for ADVANCE. The 0.33 and both interval endpoints match the adjacent HOT subgroup. Replay all 32 comparisons, including four explained by time-to-event methods. No inference about intent or clinical guidance follows.
+
+## Global research records
+
+[Find an institution worldwide](https://svyable.github.io/FraudLib/world.html) · [Verify an ORCID assertion](https://svyable.github.io/FraudLib/world.html#orcid) · [Track PubMed corrections](https://svyable.github.io/FraudLib/world.html#changes) · [Methods and Lean proofs](observatory/world/)
+
+Look up a ROR ID, inspect direct publication links and compare indexed roles across releases. The directory includes organizations outside the publication sample. Historical names assist discovery only. An affiliation cannot assign responsibility.
+
+## Institutional review
+
+[Check an institution](https://svyable.github.io/FraudLib/institutions.html) · [Check a publication list locally](https://svyable.github.io/FraudLib/portfolio.html#list) · [Awards](https://svyable.github.io/FraudLib/portfolio.html#grant) · [Journals](https://svyable.github.io/FraudLib/portfolio.html#journal) · [Reproduce the review](observatory/INSTITUTIONS.md)
+
+Review selected affiliations and award organizations separately. Inspect article and notice identifiers, corrections, reinstatements and references to federal documents. Save a dated report and compare it on a later visit. An article link cannot establish institutional responsibility or determine an individual decision.
+
+## Open investigation · Award and notice timing
+
+[Interactive study](https://svyable.github.io/FraudLib/award-timing.html) · [Global sensitivity](https://svyable.github.io/FraudLib/sensitivity.html) · [Reproduce the analysis](observatory/economics/) · [Subfield and year methods](observatory/SENSITIVITY.md)
+
+Five publication links point to four distinct NIH application records. Counting a shared application twice adds $569,142. No paper-level spending or financial loss is established. A separate analysis compares federal publication dates with journal events. The two samples have no shared article PMID in the frozen wider NIH index.
+
+## Calibrate a screen
+
+[Open the calibration desk](https://svyable.github.io/FraudLib/calibration/) · [Review assumptions and reproduce the calculations](docs/calibration/)
+
+Find the largest possible overlap of false alarms, test a precision target across a range of rates and allocate a limited review budget. The desk uses synthetic examples and exact integer arithmetic. Each exported calculation includes the assumptions and a reproducible result.
 
 ## Founding scope
 
@@ -15,7 +49,7 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 An inconsistent reported summary may result from rounding conventions, transcription, missing observations, different denominators, weighting, or other legitimate explanations. A compatible summary does not prove the underlying study is authentic. The same observed evidence can be consistent with both honest and dishonest latent histories.
 
-**Status:** founding Lean proof core passed a full Std-only build, warning-fatal source/test, 29 named standard-only audits and fresh transitive kernel replay ([focused receipt](https://github.com/Svyable/FraudLib/actions/runs/52402672938), source `d7a9979e`). The proof covers the exact rounded-mean feasibility check for nonempty bounded nonnegative integer observations with half-up rounding, constructive attainable totals, and an observation-only intent non-identifiability result. The library and the two desks use invented examples only. Other pages use public records about published papers, awards and payments, and contain no patient records. The calculator uses exact BigInt arithmetic on synthetic or voluntarily supplied aggregate numbers, entirely in the browser; it is not itself a Lean kernel.
+**Status:** founding Lean proof core passed a full Std-only build, warning-fatal source/test, 29 named standard-only audits and fresh transitive kernel replay ([focused receipt](https://github.com/Svyable/FraudLib/actions/runs/52402672938), source `d7a9979e`). The proof covers the exact rounded-mean feasibility check for nonempty bounded nonnegative integer observations with half-up rounding, constructive attainable totals, and an observation-only intent non-identifiability result. The library and the calculators start with invented examples. Other pages use public records about published papers, awards and payments, and contain no patient records. The calculator uses exact BigInt arithmetic on synthetic or voluntarily supplied aggregate numbers, entirely in the browser; it is not itself a Lean kernel.
 
 ## Cite and correct
 
@@ -52,3 +86,9 @@ Compare selected institutional affiliations, 220 country and territory codes and
 ## Private review of proof receipts
 
 [Review and routing guide](referrals/) · Proof CI records a digest for independently replayed examples. Keep source review and recipient authorization private. A green run establishes only the encoded mathematical result.
+
+[PubMed update review](observatory/pubmed/README.md) · [Search official editorial records](docs/pubmed.html)
+
+[Annual PubMed coverage and PMID lookup](https://svyable.github.io/FraudLib/pubmed-index.html) · [Daily ingestion and replay](observatory/pubmed/ANNUAL.md)
+
+[Review planner](https://svyable.github.io/FraudLib/review.html) · [Comparison method, allocation proof and field protocol](observatory/global/REVIEW.md)

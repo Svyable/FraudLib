@@ -10,7 +10,7 @@ PIN = '624f13c29fade7d0fd91a9a569b9dca5e914e48a'
 CSV = 'https://raw.githubusercontent.com/'+REPO+'/'+PIN+'/inputs/NHMRC_Grants_2013_2025_merged.csv'
 HASH = '3d497d4b798e0ab16199f69b8bcbfacef325d2b11a9f9f0265dc510679e00953'
 FUNDER = '10.13039/501100000925'
-ENDPOINT = 'https://api.crossref.org/funders/501100000925/works?rows=1000&select=DOI,funder,published&sort=published&order=desc&filter='
+ENDPOINT = 'https://api.crossref.org/funders/501100000925/works?rows=1000&select=DOI,funder,published,container-title,ISSN&sort=published&order=desc&filter='
 D = decimal.Decimal
 
 def check(ok, message):
@@ -133,7 +133,7 @@ def collect(args):
                         counter['pre_start_year']+=1
                         continue
                     pairs.setdefault((key,doi), dict(doi=doi,pmid='',title='',url='https://doi.org/'+quote(doi,safe='/'),
-                        award=raw_id.strip(),published=published,source='Crossref funder and award'))
+                        award=raw_id.strip(),journal=(paper.get('container-title') or [''])[0],year=y,issn=(paper.get('ISSN') or [''])[0],published=published,source='Crossref funder and award'))
     check(pairs,'No unambiguous NHMRC paper links')
     grants={}
     for (k,doi),paper in sorted(pairs.items()):
