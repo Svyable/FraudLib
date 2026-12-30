@@ -25,6 +25,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           bash observatory/followup/verify.sh
+          bash evidence/trails/verify.sh
   pooling:
     runs-on: ubuntu-latest
     timeout-minutes: 15

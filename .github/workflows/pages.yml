@@ -138,6 +138,7 @@ jobs:
           python3 observatory/timelines/browser.py
           python3 observatory/followup/counts/ui_check.py
           python3 evidence/reconstruction/browser.py
+          python3 -B evidence/trails/browser.py
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3
