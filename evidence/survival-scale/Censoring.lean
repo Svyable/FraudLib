@@ -109,4 +109,9 @@ theorem subgroup : minimum 208 31 30 100 + minimum 202 12 10 100 +
 theorem radiotherapy : minimum 361 126 111 200 = 75 ∧
     minimum 314 48 47 200 = 26 ∧ minimum 317 103 143 200 = 124 := by decide
 
+theorem colorectal : minimum 62 15 107 200 = 19 ∧ minimum 138 44 141 200 = 54 ∧
+    minimum 63 19 155 200 = 30 ∧ minimum 138 52 169 200 = 65 := by decide
+
+theorem nestedAge (stageTwo : Nat) : stageTwo + 92 ≠ 58 := by omega
+
 end FraudLib.Censoring

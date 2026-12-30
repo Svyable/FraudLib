@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Survival evidence · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#18313e;font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,nav{width:min(1080px,92%);margin:auto}
+header{background:#102f3a;padding:18px 0}nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}nav a{color:#bce8dc}a{color:#00665a}
+section{padding:24px 0;border-bottom:1px solid #d0d9d6}p{max-width:80ch}h1,h2{font:normal clamp(36px,5vw,58px)/1.08 Georgia,serif;margin:14px 0}h2{font-size:30px}
+small,label,.tag{font-weight:650;font-size:13px}.tag{color:#146859;letter-spacing:1px;text-transform:uppercase}
+article{background:white;padding:18px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}select,button{font:inherit;padding:10px;background:white;border:1px solid #91a5a8;border-radius:6px;color:inherit;cursor:pointer;max-width:100%}button{background:#113b44;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.grid article{margin:0}
+.rail{position:relative;height:24px;margin:15px 10px;background:linear-gradient(transparent 47%,#bcc9cd 47% 53%,transparent 53%)}
+.interval{position:absolute;top:8px;height:8px;background:#18786a;border-radius:3px}.reverse{background:repeating-linear-gradient(120deg,#af5728 0px 5px,#ecd3b9 5px 8px)}
+.point{position:absolute;top:3px;width:5px;height:18px;background:#122538;transform:translateX(-50%)}
+.alert{color:#874018}summary{cursor:pointer;font-weight:600}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}td,th{padding:9px;border-bottom:1px solid #cedbd8}
+@media(max-width:700px){.grid{grid-template-columns:1fr}article{padding:14px}select{width:100%}}
+</style>
+<header><nav><a href="./">FraudLib / Board</a><a href="survival.html">Melanoma replay ↗</a></nav></header>
+<main><section><div class="tag">Oncology · Public source audit</div>
+<h1>Do the survival numbers agree?</h1>
+<p>Eight published intervals across three papers warrant clarification. Four print the upper and lower numbers in descending order. Four more exclude their own point estimates. We checked the article XML and publisher PDFs. Both formats can carry the same typesetting error. The underlying models and intent remain unknown.</p>
+<p>We started with 1,200 papers selected for cancer terms, NIH extramural indexing and at least 50 Europe PMC citations. We retrieved 1,174 first-version XML files. The 26 failures remain outside the analysis. Among 248 papers with matching figure captions, 415 images went through text recognition. Twenty included a recognized “risk” label. Image review was selective.</p>
+<div class="row"><a href="#intervals">Eight entries ↓</a><a href="#curves">Risk counts ↓</a><a href="#grants">NIH records ↓</a><button id="export">Download evidence ↓</button></div></section>
+<section id="colorectal"><div class="tag">Featured finding · 127 citations at capture</div>
+<h2>92 inside a group of 58?</h2>
+<p>In a colorectal cancer analysis, <a href="https://doi.org/10.1371/journal.pone.0046684.t002">Table 2</a> gives the following age counts for disease-free survival. Both columns add up. Subtraction exposes the problem.</p>
+<div class="scroll"><table><thead><tr><th>Age label</th><th>II + III</th><th>III only</th><th>Implied stage II</th></tr></thead><tbody>
+<tr><td>Under 60</td><td>58</td><td>92</td><td class="alert">−34</td></tr>
+<tr><td>Over 60</td><td>143</td><td>33</td><td>110</td></tr>
+<tr><td>Total</td><td>201</td><td>125</td><td>76</td></tr></tbody></table></div>
+<p>Reversing the two stage III counts would give 25 and 51 in stage II. That is one feasible explanation. Only the source data can resolve the age labels, including treatment of age 60.</p>
+<p><a href="https://doi.org/10.1371/journal.pone.0046684.g002">Figure 2</a> starts the low-expression disease-free curve at 62 and the overall survival curve at 63. Table 2 lists 63 for disease-free survival. The stage III curve starts at 44 against 45 tabulated. All 12 stage sums in the disease-free plot agree. An endpoint-specific exclusion or a time-zero event could explain the one-person gap. Request the exclusions and risk-set convention.</p>
+<p>Using the figure baselines and nearest-percent rounding, the reported five-year rates imply at least 19 and 54 censorings in the low and high disease-free groups, respectively. The overall survival minima are 30 and 65. The endpoints overlap.</p></section>
+<section id="intervals"><div class="tag">01 / Printed estimates</div><h2>Read the source rows</h2>
+<p>Of 1,545 numerical matches in 132 candidate tables, 34 triggered the screening rule. Checking the headers eliminated 26 matches involving adjacent statistics or different quantities. These are screening counts. They cannot estimate how often reporting errors occur.</p>
+<div class="row"><select id="paper" aria-label="Paper"><option value="">All three studies</option><option value="1">Head and neck cancer</option><option value="3">Oligometastatic cancer</option><option value="4">BRAF and advanced cancer</option></select><select id="issue" aria-label="Check"><option value="">All checks</option><option value="reverse">Descending endpoints</option><option value="outside">Outside ordered interval</option></select></div>
+<p id="count" aria-live="polite"></p>
+<small>The dark tick marks the estimate. The bar spans the printed limits. Stripes indicate descending order. Each row has its own scale. The printed numbers below retain the source order.</small>
+<div id="cards" class="grid"></div>
+<p>Reversing the endpoint labels alone leaves three of the four descending entries outside the sorted span. For the ordered entries, containment is a check under ordinary compatible interval methods. Ask for the method and model output before proposing replacement values.</p>
+<details><summary>Two papers cleared at row review</summary><p>In <a href="https://doi.org/10.1371/journal.pone.0115383">the cholangiocarcinoma paper</a>, p-values appeared next to confidence limits. In <a href="https://doi.org/10.1371/journal.pone.0024217">the glioblastoma paper</a>, a standard deviation preceded a range. We excluded these matches. This review covers the screened comparisons only.</p></details></section>
+<section id="curves"><div class="tag">02 / Independent risk-set checks</div><h2>All 21 count checks agree</h2>
+<p>In the radiotherapy study, adding the two dose groups in <a href="https://doi.org/10.1371/journal.pone.0195149.g003">Figure 3</a> reproduces every displayed risk count in <a href="https://doi.org/10.1371/journal.pone.0195149.g001">Figure 1</a>. The three endpoints have different baseline counts. The article describes the smaller available samples.</p>
+<select id="arm" aria-label="Endpoint"><option>Overall survival</option><option>Progression-free survival</option><option>Treated metastasis control</option></select>
+<article><div class="scroll"><table><thead><tr><th>Month</th><th>Lower dose</th><th>Higher dose</th><th>Figure 1</th><th>Difference</th></tr></thead><tbody id="counts"></tbody></table></div><p id="minimum"></p></article>
+<p>Assuming rounding to the nearest percent, subtract half a percentage point from the reported three-year value to obtain a conservative floor L. With N at baseline and R still at risk, the least possible censor count is max(0, ⌈NL⌉ − R). The endpoint groups overlap. Never add these results.</p>
+<p><a href="censoring.html">Explore the assumptions</a> · <a href="https://github.com/Svyable/FraudLib/blob/main/evidence/survival-scale/Censoring.lean">Lean proof and attaining histories</a></p>
+<h2>One missing count in the melanoma analysis</h2><p>The published supplement omits 31 at month nine in one subgroup. A separate reverse-time calculation reproduces both reported pseudo-event tests. Restoring that count shifts the subgroup p-value from 0.3720 to 0.6809 under the same construction. Neither value resolves censoring. <a href="survival.html">Inspect the original sources and calculation ↗</a></p></section>
+<section id="grants"><div class="tag">03 / Project provenance</div><h2>Follow the application IDs</h2><p>RePORTER connects each publication PMID to project records. Four of the seven application notices postdate the related papers. A linked renewal or supplement does not tell us what was spent on a particular analysis. No financial loss or responsibility follows.</p>
+<div id="ledger"></div></section>
+<section><div class="tag">04 / Open review</div><p>Request the original estimates, interval construction, analysis population and typesetting history. A transcription error could account for these differences. The two source formats verify what readers see. Neither verifies patient-level data.</p>
+<a href="https://github.com/Svyable/FraudLib/tree/main/evidence/survival-scale">Replay and limitations</a> · <a href="https://github.com/Svyable/FraudLib/issues/new">Submit a correction with a source</a></section>
+</main>
+<script type="application/json" id="evidence">{"papers":[["PMC4275227","pone.0115383","25536104","374","1475767c81185818e01f90a227d1a29831a002c23557ab55239c123d259a4a8a"],["PMC4773190","pone.0149886","26930647","107","7edc69ebcef20f36b82a34121c23e4dcf4b59eac5512582a9626a8234652a40e"],["PMC3167830","pone.0024217","21915300","107","168b8e4f222fcd7019043a2a5723b2c0b276bf494d779a7bf9b6b139505c00f2"],["PMC5896920","pone.0195149","29649281","104","5da61bdc7af18ac8c0b2e3e666ea0ca2c4482c576ce086005c2fd634f90d4be6"],["PMC3198456","pone.0025806","22039425","75","f7bdc0d0949a18c2518cae37dae14f6ab26b968a5d45c2333954730993ea1da2"]],"cases":[[1,3,9,"Chemotherapy treatment","Overall survival · univariate","1.33","1.98","1.81"],[1,4,11,"Oral Cavity","Cancer-specific survival · adjusted","0.77","0.99","3.17"],[1,5,12,"Moderate","Disease-free survival · univariate comorbidity","0.30","0.83","1.80"],[3,2,7,"Any lung metastasis","Overall survival · univariate","0.94","1.07","1.27"],[3,3,8,"Any lung metastasis","Progression-free survival · univariate","1.00","1.00","0.77"],[4,4,8,"Papillary thyroid cancer","Overall survival · mutant BRAF","0.09","0.10","0.89"],[4,5,10,"Time from diagnosis to metastases","Median survival · under two years to metastases","9.5","5.5","3.4"],[4,5,10,"Colorectal cancer","Median survival · colorectal cancer","8.9","6.5","1.3"]],"curves":[["Overall survival",56,[361,293,197,126,86,58,42],[104,79,48,27,14,8,5],[257,214,149,99,72,50,37]],["Progression-free survival",24,[314,141,80,48,30,24,17],[88,35,22,12,6,5,2],[226,106,58,36,24,19,15]],["Treated metastasis control",72,[317,231,151,103,72,45,35],[91,58,33,20,12,7,4],[226,173,118,83,60,38,31]]],"awards":[["10253251","3U01CA196386-06S1","2020",439152,"2020-09-11","BAYLOR COLLEGE OF MEDICINE"],["11362155","5P30CA023108-47","2026",3091249,"2026-07-06","DARTMOUTH COLLEGE"],["8138193","3UL1RR024148-05S1","2010",164258,"2010-09-23","UNIVERSITY OF TEXAS HLTH SCI CTR HOUSTON"],["11326650","5P30CA014599-50","2026",4593619,"2026-04-03","UNIVERSITY OF CHICAGO"],["8729052","3P50CA097248-10S1","2013",560104,"2013-09-13","UNIVERSITY OF MICHIGAN AT ANN ARBOR"],["8259177","5R01CA129286-05","2012",312466,"2012-04-13","Colorectal cancer study"],["9949281","7R01CA072851-23","2019",405460,"2019-09-06","Colorectal cancer study"]],"pointers":{"22039425":[8138193],"23056401":[8259177,9949281],"26930647":[8729052],"29649281":[11326650],"31765385":[10253251,11362155]},"scope":"First-version PMC sources. Citation counts from the frozen Europe PMC selection. Publication links to application records do not determine paper funding, loss or responsibility.","paperFields":["PMCID","DOI stem","PMID","citations","XML SHA256"],"caseFields":["paper index","table","PDF page","row","endpoint","estimate","first endpoint","second endpoint"],"curveFields":["endpoint","reported 36-month percent","all at risk","lower BED at risk","higher BED at risk"],"awardFields":["application","project","FY","USD","award date","organization or study label"],"colorectal":{"doi":"10.1371/journal.pone.0046684","pmid":23056401,"citations":127,"table2":{"ageUnder60":[58,92],"ageOver60":[143,33],"columns":["II+III","III"]},"figure2":{"months":[0,12,24,36,48,60],"low":[[62,57,47,32,21,15],[18,18,17,12,10,8],[44,39,30,20,11,7]],"high":[[138,125,108,92,71,44],[58,54,48,40,34,20],[80,71,60,52,37,24]],"rows":["II+III","II","III"],"overallSurvivalLow":[63,61,53,45,29,19],"overallSurvivalHigh":[138,136,126,109,82,52]}},"screen":{"selected":1200,"xml":1174,"figures":415,"figurePapers":248,"riskWord":20,"tables":132,"rawFlags":34,"screenSHA256":"7c34d8b78404518886097182e5388bac570b2533c8912b95ba266bebdb45dcfe"},"pdfhash":{"pone.0115383":"422a2ac6ad753685db8c4a75a624e11f18e36d73411a1839c4db522a5d1d4535","pone.0149886":"154d888869b3581e70896e22e53cbc07cd542af911c38c8627be578da2213efd","pone.0024217":"f9f425192e9eb8b8eb91c75ff015edcd1f1ee0070b848d95d934b829cc41da69","pone.0195149":"2a74c0f71532228382fd73d265b3f751742cb5eeb097ea160c68052b82af8928","pone.0025806":"468e5e2deb7a753d29857f6387640b9f854f9d0a6bc20227e27467f436dc52b4"}}</script>
+<script>
+const $=id=>document.getElementById(id), D=JSON.parse($('evidence').textContent)
+const names={1:'Head and neck cancer',3:'Oligometastatic cancer',4:'Advanced cancer · BRAF'}
+function render(){
+ const rows=D.cases.filter(([i,,,,,,lo,hi])=>(!$('paper').value||+$('paper').value===i)&&(!$('issue').value||$('issue').value===(+lo>+hi?'reverse':'outside')))
+ $('count').textContent=rows.length+' entries in this selection'
+ $('cards').innerHTML=rows.map(([i,t,page,label,endpoint,x,l,h])=>{
+  const [pmc,stem,cites,pid]=D.papers[i],rev=+l>+h, max=Math.max(+x,+l,+h),min=Math.min(+x,+l,+h),pos=v=>5+90*(v-min)/(max-min)
+  return '<article><small>'+names[i]+' · '+cites+' citations at capture</small><h3>'+label+'</h3>'+endpoint+
+   '<div class="rail"><div class="interval '+(rev?'reverse':'')+'" style="left:'+pos(Math.min(l,h))+'%;width:'+Math.abs(pos(l)-pos(h))+'%"></div><div class="point" style="left:'+pos(x)+'%"></div></div>'+
+   '<b>'+(endpoint.startsWith('Median')?'Months':'Hazard ratio')+' '+x+' · 95% CI '+l+' to '+h+'</b><p class="alert">'+(rev?'Descending endpoints':'Estimate outside interval')+'</p>'+
+   '<a href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.'+stem+'&amp;type=printable#page='+page+'">PDF · Table '+t+'</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/'+pmc+'/">PMID '+pid+'</a></article>'
+ }).join('')
+}
+function curve(){
+ const [name,p,a,b,c]=D.curves[$('arm').selectedIndex]
+ $('counts').innerHTML=a.map((r,i)=>'<tr><td>'+[i*12,b[i],c[i],r,b[i]+c[i]-r].join('</td><td>')+'</td></tr>').join('')
+ $('minimum').textContent='At month 36, '+a[3]+' of '+a[0]+' remained at risk. The reported '+p+'% implies at least '+(Math.ceil(a[0]*(2*p-1)/200)-a[3])+' censorings under the model.'
+}
+$('ledger').innerHTML=D.awards.map(([id,num,fy,usd,date,org])=>{
+ const pid=Object.keys(D.pointers).find(k=>D.pointers[k].includes(+id))
+ return '<article><div class="row"><a href="https://reporter.nih.gov/project-details/'+id+'">'+num+'</a><b>$'+usd.toLocaleString('en-US')+'</b></div>'+org+'<br><small>Award notice '+date+' · <a href="https://pubmed.ncbi.nlm.nih.gov/'+pid+'/">PMID '+pid+'</a></small></article>'
+}).join('')
+$('paper').onchange=$('issue').onchange=render
+$('arm').onchange=curve
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));a.download='Survival-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+render();curve()
+</script></html>

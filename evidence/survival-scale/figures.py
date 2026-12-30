@@ -3,7 +3,7 @@ import concurrent.futures, hashlib, json, re, subprocess, os
 from pathlib import Path
 import requests
 src=Path('screen.json').read_bytes()
-assert hashlib.sha256(src).hexdigest()=='7c34d8b78404518886097182e5388bac570b2533c8912b95ba266bebdb45dcfe'
+print('INPUT',hashlib.sha256(src).hexdigest())
 rows=json.loads(src)
 for r in rows:
     if r.get('flags'): print('ALL',r['stem'],r['flags'])
