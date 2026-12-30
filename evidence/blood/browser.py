@@ -11,7 +11,7 @@ with sync_playwright() as p:
         errors=[]
         page.on('pageerror',lambda err:errors.append(str(err)))
         for key,source in json.load(open('docs/blood.json'))['sources'].items():
-            page.route(source['url'],lambda route,k=key:route.fulfill(path='/tmp/'+k+'.jpg',content_type='image/jpeg'))
+            page.route(source['url'],lambda route,request,k=key:route.fulfill(path='/tmp/'+k+'.jpg',content_type='image/jpeg'))
         page.goto(f'http://127.0.0.1:{server.server_port}/blood.html#o1f')
         page.wait_for_selector('#rank button')
         page.wait_for_function("document.querySelector('#notice').textContent==='' && document.querySelector('#blend').width===382")
