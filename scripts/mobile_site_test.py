@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['world.html', 'portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['monitor.html', 'world.html', 'portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,61 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "monitor.html":
+        import json
+        expect(page.locator("#hits")).to_contain_text("matches", timeout=30000)
+        page.fill("#query", "056d84691")
+        page.locator("#options button").first.click()
+        expect(page.locator("#detail")).to_contain_text("Karolinska")
+        page.click("#subscribe")
+        expect(page.locator("#subscribe")).to_have_text("Unsubscribe")
+        page.reload()
+        expect(page.locator("#subscribe")).to_have_text("Unsubscribe", timeout=30000)
+        expect(page.locator("#detail a[href='feeds/056d84691.atom']")).to_have_count(1)
+        if width == 1280:
+            # Exercise a later publication while the page is open without sending an alert.
+            def simulate(route):
+                payload = dict(schema=1,registry="2.17",checked="2099-01-01T12:00:00.000Z",
+                    since="2026-12-28",rolesAt=dict(date="2026-12-29"),fixed="2026-12-29",
+                    meta={},warnings=[],topics=["056d84691"],paused=[],history=[],records=[],
+                    events=[dict(key="056d84691",id="fixture",at="2099-01-01T12:00:00.000Z",
+                        type="Added to index",after=dict(label="test notice",url="https://example.org/"),
+                        before=None,**{"from":"2026-12-29"})])
+                route.fulfill(json=payload)
+            page.route("**/monitor.gz",simulate)
+            page.route("**/monitor-version.json",simulate)
+            page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+            expect(page.locator("#detail")).to_contain_text("test notice")
+            page.get_by_text("Mark 1 read",exact=True).click()
+            expect(page.locator("#detail")).to_contain_text("0 unread")
+        page.click("#subscribe")
+        expect(page.locator("#subscribe")).to_have_text("Watch on this device")
+        assert page.evaluate("localStorage.getItem('FraudLib.monitor.v1')") is None
+        page.click('a[href="#identities"]')
+        page.click("#identities [data-id-example]")
+        expect(page.locator("#identities [data-id-summary]")).to_contain_text("publisher-authenticated")
+        expect(page.locator("#identities [data-id-result]")).to_contain_text("Author position")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width+1
+        page.click('a[href="#accountability"]')
+        page.fill("#accountability input[type=search]","056d84691")
+        expect(page.locator("#accountability")).to_contain_text("anonymous reporting")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width+1
+        page.click('a[href="#exposure"]')
+        expect(page.locator("#exposure .ex-status")).to_contain_text("awards", timeout=30000)
+        page.select_option("#exposure .ex-feed","ukri")
+        page.fill("#exposure .ex-search","MR/L012618/1")
+        expect(page.locator("#exposure .ex-list")).to_contain_text("Correction")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width+1
+        with page.expect_download() as file:
+            page.click("#exposure .ex-export")
+        assert any(x['eventId']==8073 for x in json.loads(file.value.path().read_text())['records'])
+        page.click('a[href="#references"]')
+        expect(page.locator("#references")).to_contain_text("matching notices", timeout=30000)
+        page.fill("#references input","absent-fixture-000")
+        expect(page.locator("#references")).to_contain_text("0 matching notices")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width+1
+        assert not errors, errors
+        return
     if path == "world.html":
         import json, os
         probe = width == 1280 and os.environ.get("GITHUB_ACTIONS") == "true"

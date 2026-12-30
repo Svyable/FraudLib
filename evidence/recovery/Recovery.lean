@@ -64,10 +64,13 @@ theorem s0016Fifteen : Feasible 360 171 316 239 139 13 l ↔ 126 ≤ l ∧ l ≤
 
 theorem direction :
     Rounded 322 360 89 ∧ ¬ Rounded 322 360 99 ∧
-    Rounded 215 360 60 ∧ ¬ Rounded 215 360 50 := by decide
+    Rounded 215 360 60 ∧ ¬ Rounded 215 360 50 := by
+  unfold Rounded
+  decide
 
 theorem shareConflict : ¬ ∃ n, Rounded 262 n 83 ∧ Rounded 41 n 8 ∧ Rounded 13 n 2 := by
-  simp only [Rounded]
+  rintro ⟨n, h1, h2, h3⟩
+  unfold Rounded at h1 h2 h3
   omega
 
 end FraudLib.Recovery

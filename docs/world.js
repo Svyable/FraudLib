@@ -166,6 +166,7 @@ function profile(r) {
     ' articles from 2015–2020.</p>' : '<p>Outside the selected 2015–2020 medical affiliation panel.</p>';
   $('record').innerHTML = '<div class="box"><div class="eyebrow">' + esc(r.status) + ' · ' + esc(r.types.join(' / ')) +
     '</div><h2>' + esc(r.name) + '</h2>' + esc(locationText(r)) + ' · ' + link('https://ror.org/' + r.id, 'ROR ' + r.id) +
+    '<div class="links"><a href="monitor.html#watch/' + esc(r.id) + '">Watch changes →</a> <a href="monitor.html#accountability/' + esc(r.id) + '">Corrections and public responses →</a></div>' +
     (r.aliases.length ? '<details><summary>Other names and aliases</summary>' + r.aliases.map(esc).join(' · ') + '</details>' : '') +
     fixed + '<p class="rule">A publication can list several institutions. Verify the specific campus, dates and contribution. No match is inconclusive.</p></div>' +
     articleGains(r.id) + '<div class="box"><h2>Editorial records</h2><p>' + fmt(rows.length) +
