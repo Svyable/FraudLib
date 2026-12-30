@@ -1,0 +1,20 @@
+name: Recheck simulation table sources
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['observatory/followup/counts/recover.py']
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests
+          cd observatory/followup/counts
+          python3 -u recover.py
