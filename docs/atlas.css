@@ -83,7 +83,7 @@
 .nav nav{flex-wrap:wrap}
 @media(min-width:801px){
   .hero.lead{row-gap:44px}
-  .lead .ledger{display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:6px 24px;align-items:center}
-  .lead .ledger .kicker,.lead .ledger small,.lead .ledger .segments{grid-column:1/-1;margin:0}
-  .lead .ledger h2{margin:0}.lead .ledger>a{border:0}
+  .lead .ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;align-items:center}
+  .lead .ledger .kicker,.lead .ledger h2,.lead .ledger small,.lead .ledger .segments{grid-column:1/-1;margin:0}
+  .lead .ledger>a{border:0}
 }

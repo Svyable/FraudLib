@@ -492,6 +492,14 @@ def check_page(page, url, path, width):
     elif path == "":
         expect(page.locator("#front-map svg")).to_be_visible(timeout=30000)
         expect(page.locator("#front-map [data-say]")).to_contain_text("retraction notices recorded by")
+        # The map sits beside the opening text on a wide screen and under it on a phone. The case panel follows both.
+        text, map_, cases = (page.locator(q).bounding_box() for q in (".lead h1", "#front-map .map", ".lead .ledger"))
+        if width > 800:
+            assert map_["x"] > text["x"] + text["width"] / 2 and map_["y"] < 850, (text, map_)
+        else:
+            assert map_["y"] >= text["y"] + text["height"], (text, map_)
+        assert map_["width"] >= min(width * .85, 420) and cases["y"] >= map_["y"] + map_["height"], (map_, cases)
+        print("Home layout", width, *({k: round(v) for k, v in b.items()} for b in (text, map_, cases)))
         page.locator(".more summary").click()
         expect(page.locator(".more a").first).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, "home map overflow"
