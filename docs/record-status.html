@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Editorial observation history · FraudLib</title>
+<meta name="description" content="Resolve versioned source assertions without changing the editorial history or conflating missing data with clearance.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="record-status.css">
+<script type="module" src="record-status-app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="./"><img src="mark.svg" alt="" width="34" height="34">Fraud<span>Lib</span></a>
+<nav aria-label="Research records"><a href="world.html#changes">Correction history</a><a href="pubmed-index.html">PubMed index</a></nav>
+</div></header>
+<main class="wrap">
+<section class="record-hero">
+<div class="eyebrow">FraudLib / Source provenance</div>
+<h1>What did this source <em>last assert?</em></h1>
+<p>Compare immutable observations of the same source record. A later observed version supersedes an earlier assertion, while contradictory assertions at the same observation cut remain unresolved.</p>
+<p class="rule">A source assertion is not a verdict. A missing record is unknown, not cleared; a correction or retraction does not establish misconduct. This teaching tool uses synthetic examples only.</p>
+</section>
+<noscript>This local resolver needs JavaScript. No data are uploaded.</noscript>
+<section class="box status-controls" aria-labelledby="input-title">
+<h2 id="input-title">Explore the observation ledger</h2>
+<label>Load synthetic example<select id="scenario">
+<option value="revision">Later observation changes a retraction assertion to a concern</option>
+<option value="conflict">Contradictory assertions at the same cut</option>
+<option value="missing">No matching source record</option>
+<option value="withdrawn">Explicit no-assertion observation</option>
+</select></label>
+<div class="status-keys">
+<label>Source<input id="source" type="text" autocomplete="off" spellcheck="false"></label>
+<label>Source-record ID<input id="recordId" type="text" autocomplete="off" spellcheck="false"></label>
+</div>
+<label>Observation history (JSON)<textarea id="ledger" rows="10" spellcheck="false" autocomplete="off" aria-describedby="input-help"></textarea></label>
+<p class="sub" id="input-help">Each row has source, recordId, ordinal, digest and status. The ordinal must come from a trusted snapshot ledger, not an editorial date, fetch order or editable timestamp. Digests are checked for syntax only. All calculations remain in this tab.</p>
+<button id="resolve" class="solid" type="button">Resolve selected record</button>
+</section>
+<section class="box record-result" aria-labelledby="result-title">
+<h2 id="result-title">Current source assertion</h2>
+<p id="result" role="status" aria-live="polite">Select a synthetic example.</p>
+<p id="result-detail"></p>
+<h3>Preserved observation history</h3>
+<ol id="history"></ol>
+</section>
+<section class="box">
+<h2>What this shows</h2>
+<ul>
+<li>Ordering applies only to an exact source and source-record ID. Separate publisher notices cannot overwrite each other.</li>
+<li>History remains available; repeats or stale observations cannot escalate the current assertion.</li>
+<li>When a source is absent, unknown is the only conclusion. An explicit no-assertion observation is not proof of clearance.</li>
+<li>The model does not infer publication truth, authorship responsibility, misconduct or clinical safety.</li>
+</ul>
+<p><a href="https://www.niso.org/publications/rp-45-2024-crec">NISO CREC recommended practice (2024)</a> describes the importance of communicating editorial changes to humans and machines. The local ordinal rule is FraudLib's explicit modeling choice.</p>
+<p><a href="https://github.com/Svyable/FraudLib/blob/main/FraudLib/EditorialStatus.lean">Lean specification</a> · <a href="https://github.com/Svyable/FraudLib/blob/main/observatory/record-status/README.md">Reproduce the controls</a></p>
+</section>
+</main>
+<footer class="wrap record-footer">FraudLib · <a href="https://svyable.github.io/LibLib/">Explore LibLib</a></footer>
+</body></html>
