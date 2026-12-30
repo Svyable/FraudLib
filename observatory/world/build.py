@@ -2,6 +2,7 @@
 """Rebuild the world directory, proof inputs and editorial change ledger."""
 import array
 import collections
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import gzip
 import hashlib
@@ -65,6 +66,7 @@ def ror(value):
 
 def directory():
     raw = source(REGISTRY, '99b2e03542483b8a10ad1747db09af67208e17c7')
+    require(digest(raw) == '7811484f69ecc2db94d1ecf2f74a7a6e82d0103722295c36094cda9c996392e8', 'ROR archive SHA-256')
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         files = [f for f in z.namelist() if f.endswith('.json') and '__MACOSX' not in f]
         require(len(files) == 1, 'expected one ROR JSON file')
@@ -213,6 +215,9 @@ def ledger():
     second = snapshot(AFTER)
     frames = [first[0], second[0]]
     steps = [compare(first, second)]
+    proof = Path(__file__).with_name('Longitudinal.lean').read_text().split('theorem december :')[1]
+    encoded = [list(map(int, v.split(','))) for v in re.findall(r'Valid ⟨([\d,]+)⟩', proof)]
+    require(encoded == [r + [steps[0]['population']] for r in steps[0]['totals']], 'Lean witnesses differ')
     del first
     warning = ''
     # One stable reference interval plus a moving comparison. Only public, committed blocks.
@@ -228,13 +233,14 @@ def ledger():
             warning = 'Latest replay unavailable. Only the pinned comparison is shown.'
             print('::warning::' + warning, type(exc).__name__)
     save('editorial-changes.gz', dict(roles=ROLES, frames=frames, intervals=steps, warning=warning))
+    return second[1]
 
 
 def normalize_doi(s):
     return re.sub(r'^https?://(?:dx\.)?doi\.org/', '', (s or '').lower()).strip()
 
 
-def matches(records, requested, orgs):
+def matches(records, requested, orgs, events):
     candidates = collections.defaultdict(list)
     for record in records:
         doi = normalize_doi(record.get('doi'))
@@ -242,62 +248,101 @@ def matches(records, requested, orgs):
             continue
         work = record['id'].rstrip('/').split('/')[-1]
         require(re.fullmatch(r'W\d+', work), 'OpenAlex ID')
-        # Only the institutions listed directly on authorships are eligible.
         places = {ror(inst.get('ror')) for author in record.get('authorships', [])
                   for inst in author.get('institutions', [])} & orgs
-        candidates[doi].append([doi, work, sorted(places)])
-    return [items[0] for items in candidates.values() if len(items) == 1 and items[0][2]]
+        raw = str((record.get('ids') or {}).get('pmid') or '')
+        pmid = raw.rstrip('/').split('/')[-1]
+        candidates[doi].append([doi, work, sorted(places), pmid])
+    for doi, items in candidates.items():
+        if len(items) != 1:
+            continue
+        _, work, places, pmid = items[0]
+        ids = {e[5] for e in events[doi] if e[5]}
+        if len(ids) > 1 or (ids and pmid and pmid not in ids) or not places:
+            continue
+        yield [doi, work, places, events[doi], pmid]
 
 
-def sample(orgs):
-    db = json.loads(gzip.decompress((DOCS/'network.gz').read_bytes()))
-    catalog = db['feeds']['rw']
-    excluded = set(json.loads((ROOT/'observatory/economics/references.json').read_bytes())['excluded'])
+def mask(blocks, pmid):
+    if not pmid or not pmid.isdigit():
+        return 0
+    k,i = divmod(int(pmid), 100000)
+    return int.from_bytes(blocks.get(k, b'')[2*i:2*i+2], 'little')
+
+
+def selection(catalog, excluded, blocks):
     events = collections.defaultdict(list)
     for rid, doi, pmid, nd, np, kind, date, _, _, reasons, journal, *_ in catalog['rows']:
-        if kind not in ('Correction', 'Reinstatement') or rid in excluded:
+        if rid in excluded or not doi or not nd or doi == nd or (pmid and pmid == np):
             continue
-        if not doi or not nd or doi == nd or (pmid and pmid == np) or '|' in doi or ',' in doi:
+        if '|' in doi or ',' in doi:
+            continue
+        if kind in ('Retraction', 'Expression of concern'):
+            bit = 3 if kind == 'Retraction' else 7
+            if not (mask(blocks, pmid) & (1 << bit) and mask(blocks, np) & (2 << bit)):
+                continue
+        elif kind not in ('Correction', 'Reinstatement'):
             continue
         when = '' if any(re.search('date.*unknown', r, re.I) for r in reasons) else date
         events[doi].append([rid, kind, when, nd, journal, pmid, np])
+    return events
+
+
+def sample(orgs, blocks):
+    db = json.loads(gzip.decompress((DOCS/'network.gz').read_bytes()))
+    catalog = db['feeds']['rw']
+    excluded = set(json.loads((ROOT/'observatory/economics/references.json').read_bytes())['excluded'])
+    events = selection(catalog, excluded, blocks)
     keys = sorted(events)
-    signature = digest(json.dumps([catalog['revision'], keys, sorted(excluded)]).encode())
-    links, receipts, failures = [], [], 0
+    signature = digest(json.dumps([catalog['revision'], keys, sorted(excluded), AFTER]).encode())
+    print('Eligible', len(keys), 'DOIs', dict(collections.Counter(e[1] for a in events.values() for e in a)), flush=True)
     if os.getenv('GITHUB_ACTIONS'):
         try:
-            saved = json.loads(gzip.decompress(get('https://svyable.github.io/FraudLib/repair-links.gz',
-                                                   8000000, 12, 0)))
-            if (saved['schema'] == 1 and saved['target'] == signature and not saved['failed']
+            saved = json.loads(gzip.decompress(get('https://svyable.github.io/FraudLib/world-links.gz',
+                                                   15000000, 20, 0)))
+            if (saved['schema'] == 2 and saved['target'] == signature and not saved['failed']
                     and saved['rows'] and all(row[0] in events and row[3] == events[row[0]]
                     and set(row[2]) <= orgs and re.fullmatch(r'W\d+', row[1]) for row in saved['rows'])):
-                print('Reusing complete pinned DOI selection', len(saved['rows']), 'linked works')
-                save('repair-links.gz', saved)
+                print('Reusing completed selection', len(saved['rows']), 'linked works', flush=True)
+                save('world-links.gz', saved)
                 return
         except Exception:
             pass
-    for start in range(0, len(keys), 40):
-        subset = keys[start:start+40]
+    links, receipts, failures = [], [], 0
+
+    def batch(subset):
         url = 'https://api.openalex.org/works?' + urllib.parse.urlencode({
             'filter': 'doi:' + '|'.join(subset), 'per_page': 100, 'include_pulled': 'true',
-            'select': 'id,doi,authorships'}, safe=':/')
+            'select': 'id,doi,ids,authorships'}, safe=':/')
+        if len(url) > 3650 and len(subset) > 1:
+            i = len(subset)//2
+            return batch(subset[:i]) + batch(subset[i:])
         try:
-            raw = get(url, 28000000, 22, 1)
+            time.sleep(.55)
+            raw = get(url, 40000000, 28, 1)
             page = json.loads(raw)
             require(len(page['results']) == page['meta']['count'], 'truncated work page')
-            hits = matches(page['results'], set(subset), orgs)
-            links.extend([d,w,p,events[d]] for d,w,p in hits)
-            receipts.append([url, digest(raw), len(hits)])
+            hits = list(matches(page['results'], set(subset), orgs, events))
+            return [([url, digest(raw), len(hits)], hits)]
         except Exception as exc:
-            failures += 1
-            receipts.append([url, '', type(exc).__name__])
-            print('::warning::OpenAlex batch', start, type(exc).__name__)
-            if failures >= 3:
-                break
-        time.sleep(.35)
+            return [([url, '', type(exc).__name__], [])]
+
+    groups = [keys[i:i+75] for i in range(0,len(keys),75)]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for start in range(0, len(groups), 12):
+            for bundle in pool.map(batch, groups[start:start+12]):
+                for info, hits in bundle:
+                    if not info[1]:
+                        failures += 1
+                    receipts.append(info)
+                    links.extend(hits)
+            require(failures < 6, 'OpenAlex unavailable or budget exhausted')
+    counts = collections.Counter(e[1] for row in links for e in row[3])
+    places = {key for row in links for key in row[2]}
     print('OpenAlex public DOI selection', len(keys), 'linked', len(links),
-          'RORs', len({key for row in links for key in row[2]}), 'failed batches', failures, flush=True)
-    save('repair-links.gz', dict(schema=1, revision=catalog['revision'], target=signature, total=len(keys),
+          'RORs', len(places), 'failed batches', failures, 'linked events', dict(counts), flush=True)
+    require(len(links) > 1000 and len({r[0] for r in links}) == len(links), 'coverage or uniqueness failure')
+    save('world-links.gz', dict(schema=2, revision=catalog['revision'], target=signature, total=len(keys),
          checked=dt.datetime.now(dt.timezone.utc).date().isoformat(), failed=failures,
          receipts=receipts, rows=links))
 
@@ -305,5 +350,4 @@ def sample(orgs):
 if __name__ == '__main__':
     orgs = directory()
     controls(orgs)
-    ledger()
-    sample(orgs)
+    sample(orgs, ledger())

@@ -68,8 +68,9 @@ theorem compose (x y : Counts) (hx : Valid x) (hy : Valid y)
   omega
 
 /-- A source must authenticate the exact submitted iD in the same author slot. -/
-def accepts (wanted : String) (rows : List (String × Bool)) : Bool :=
-  rows.any (fun row => row.1 == wanted && row.2)
+def accepts (wanted : String) : List (String × Bool) → Bool
+  | [] => false
+  | (s,b) :: xs => (wanted == s && b) || accepts wanted xs
 
 theorem accepts_iff (wanted : String) (rows : List (String × Bool)) :
     accepts wanted rows = true ↔ (wanted,true) ∈ rows := by
@@ -77,10 +78,23 @@ theorem accepts_iff (wanted : String) (rows : List (String × Bool)) :
   | nil => simp [accepts]
   | cons x xs ih =>
     rcases x with ⟨s,b⟩
-    unfold accepts at *
-    cases b <;> simp [ih, eq_comm]
+    cases b <;> simp [accepts, ih]
 
 theorem different_slot :
     accepts "A" [("A",false),("B",true)] = false := by decide
+
+/-- Pinned 28–29 December comparison. The build checks all six numerical
+fields of each witness against verified blocks, in source role order. -/
+theorem december :
+    Valid ⟨36444,36470,36444,26,0,41613212⟩ ∧
+    Valid ⟨35070,35100,35070,30,0,41613212⟩ ∧
+    Valid ⟨357914,358066,357914,152,0,41613212⟩ ∧
+    Valid ⟨219319,219514,219319,195,0,41613212⟩ ∧
+    Valid ⟨4846,4849,4846,3,0,41613212⟩ ∧
+    Valid ⟨4268,4274,4268,6,0,41613212⟩ ∧
+    Valid ⟨0,0,0,0,0,41613212⟩ ∧
+    Valid ⟨1714,1714,1714,0,0,41613212⟩ := by
+  unfold Valid
+  decide
 
 end FraudLib.Longitudinal

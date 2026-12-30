@@ -19,6 +19,7 @@ import Longitudinal
 #print axioms FraudLib.Longitudinal.accepts
 #print axioms FraudLib.Longitudinal.accepts_iff
 #print axioms FraudLib.Longitudinal.different_slot
+#print axioms FraudLib.Longitudinal.december
 LEAN
 lean -DwarningAsError=true "$out/Audit.lean" | tee "$out/log"
 python3 - "$out" <<'PY'
@@ -26,13 +27,13 @@ import sys,re,pathlib
 folder=pathlib.Path(sys.argv[1])
 names=re.findall(r'^#print axioms (\S+)', (folder/'Audit.lean').read_text(), re.M)
 log=(folder/'log').read_text()
-assert len(names)==len(set(names))==11
+assert len(names)==len(set(names))==12
 for name in names:
     m=re.search(re.escape("'"+name+"' depends on axioms: [")+r'([^\]]*)\]',log)
     if m:
         assert set(a.strip() for a in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'},name
     else:
         assert f"'{name}' does not depend on any axioms" in log, name
-print('11 named axiom checks passed.')
+print('12 named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Longitudinal
