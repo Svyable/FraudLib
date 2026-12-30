@@ -21,6 +21,7 @@ jobs:
       - run: node evidence/attachment-a/check.cjs
       - run: python -u evidence/attachment-a/sources.py
       - run: python -u evidence/attachment-a/alternate.py
+      - run: python -u evidence/attachment-a/between.py
       - run: python -u evidence/attachment-a/compare.py
       - run: python -u evidence/attachment-a/context.py
       - run: python -u evidence/attachment-a/notices.py
