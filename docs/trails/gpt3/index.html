@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can 73.4% of 558 questions be correct? · FraudLib</title>
+<style>
+:root{--ink:#132f31;--green:#006b60;--copper:#aa411b;--line:#c9d4ca;--paper:#f8f7f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1040px,92%);margin:auto}
+nav,footer{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 0;font-size:15px}
+nav{border-bottom:1px solid var(--line)}
+nav a:first-child{font-weight:800;text-decoration:none;color:var(--ink)}
+a{color:var(--green);text-underline-offset:.2em}
+a:hover{color:var(--copper)}
+header{padding:clamp(28px,6vw,60px) 0 17px}
+.tag{font-size:13px;letter-spacing:.12em;font-weight:750;text-transform:uppercase;color:var(--green)}
+h1,h2{font:normal clamp(40px,6vw,72px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:14px 0 20px;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-top:0}
+p{max-width:74ch}
+header p{font-size:clamp(18px,2.2vw,22px);margin-bottom:0}
+figure{background:#fffef9;margin:13px 0 28px;padding:clamp(16px,3vw,34px);border:1px solid var(--line);border-radius:12px}
+figcaption{font-size:15px;color:#455b56}
+.rulers{display:grid;grid-template-columns:1fr 1fr;gap:7%;margin-bottom:18px}
+.ruler b{font:normal 29px Georgia,serif;display:block;margin-top:4px}
+.ruler{color:var(--copper)}
+.ruler .tag{color:var(--ink);letter-spacing:.06em}
+.track{margin:34px 20px 0;height:2px;background:var(--ink);position:relative}
+.track i{position:absolute;top:-9px;height:20px;left:var(--start);right:var(--end);background:#f1c7ad;border-inline:2px solid var(--copper)}
+.track:before,.track:after{content:"";position:absolute;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--ink);left:-6px}
+.track:after{left:auto;right:-6px}
+.ticks{margin:16px 3px 0;display:flex;justify-content:space-between;color:var(--ink)}
+.ticks span{display:flex;flex-direction:column}
+.ticks span:last-child{text-align:right}
+.ticks small{font-size:14px;color:#455b56}
+.bounds{font-size:15px;margin-top:9px;font-weight:650}
+.total{padding-top:15px;border-top:1px solid var(--line);font-size:16px;margin-bottom:10px;color:var(--green)}
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+details{margin-top:16px}
+summary{font-weight:700;color:var(--green);cursor:pointer}
+summary:hover{text-decoration:underline}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:10px}
+th:first-child{text-align:left}
+td small,th small{font-weight:400;color:#53615d}
+.flag{color:var(--copper);background:#faede2;font-weight:700}
+fieldset{border:none;margin:22px 0 0;padding:0;min-inline-size:0}
+legend{font-weight:700;margin-bottom:14px}
+input{position:absolute;opacity:0}
+label{display:inline-block;cursor:pointer;padding:8px 14px;border:1px solid var(--green);border-radius:24px;font-size:15px;margin:0 4px 7px 0;color:var(--green)}
+input:checked+label{background:var(--green);color:white}
+input:focus-visible+label{outline:3px solid var(--copper);outline-offset:3px}
+.alt{display:none;padding:16px 22px;margin-top:10px;background:#e7eee7;border-left:4px solid var(--green)}
+.alt p{margin:0 0 6px}
+#runs:checked~.runs,#split:checked~.split,#units:checked~.units{display:block}
+code{font-size:.9em;overflow-wrap:anywhere}
+li{margin-bottom:.45em}
+@media(max-width:690px){.rulers{grid-template-columns:1fr;gap:24px}.bounds{font-size:14px}body{font-size:16px}h1{font-size:39px}figure{margin-top:6px}.alt{padding:14px}}
+@media print{.alt{display:block}.scroll{overflow:visible}table{font-size:9px}th,td{padding:4px}}
+</style>
+</head>
+<body>
+<nav aria-label="Breadcrumb"><a href="../../">FraudLib</a><a href="../">← Evidence trails</a></nav>
+<main>
+<header>
+<div class="tag">GPT-3 &nbsp; / &nbsp; MultiRC &nbsp; / &nbsp; NeurIPS 2020</div>
+<h1>Can 73.4% of 558 questions be correct?</h1>
+<p>If GPT-3 got 409 questions right, its accuracy would round to 73.3%. One more would give 73.5%. Neither MultiRC subgroup can produce its printed score if each question counts once.</p>
+</header>
+<figure>
+<div class="rulers">
+<div class="ruler">
+<span class="tag">With training text overlap</span>
+<b>73.4% of 558</b>
+<div class="track" aria-hidden="true" style="--start:29.3%;--end:14.9%"><i></i></div>
+<div class="ticks"><span>409<small>73.2975%</small></span><span>410<small>73.4767%</small></span></div>
+<div class="bounds">Required count &nbsp; 409.293 to 409.851</div>
+</div>
+<div class="ruler">
+<span class="tag">Without detected overlap</span>
+<b>75.3% of 395</b>
+<div class="track" aria-hidden="true" style="--start:23.75%;--end:36.75%"><i></i></div>
+<div class="ticks"><span>297<small>75.1899%</small></span><span>298<small>75.4430%</small></span></div>
+<div class="bounds">Required count &nbsp; 297.2375 to 297.6325</div>
+</div>
+</div>
+<div class="total"><strong>The overall score fits.</strong> Exactly 707 of 953 questions would give 74.2% after rounding.</div>
+<figcaption>Each dot marks a whole number of correctly answered questions. The shaded band covers every count that would round to the published percentage, allowing ties at both ends.</figcaption>
+</figure>
+<section>
+<h2>What does the paper count?</h2>
+<p><a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Supplemental.pdf#page=6">Table C.2</a> labels the metric <strong>acc</strong>. <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Supplemental.pdf#page=18">Figure G.15</a> counts a MultiRC question as correct only when the model labels every answer option correctly. The table divides the 953 questions according to whether a 13-word sequence also appeared in training data. Overlap alone cannot establish memorization.</p>
+<p>Weight the two printed rates by the sizes of their groups and the result is 74.1875%, rounded here to four decimal places. That passes an ordinary average check. The problem appears only when we require a whole number of successes in each group.</p>
+<details>
+<summary>See the exact rounding rule</summary>
+<p>Let <i>s</i> be the score in tenths of a percent, so 73.4% gives 734. For <i>n</i> questions we check every integer <i>k</i> from zero to <i>n</i> against <strong>|2000k − 2sn| ≤ n</strong>. We also require the two subgroup counts of correct answers to sum to a possible overall count.</p>
+</details>
+</section>
+<section>
+<h2>What could explain the two scores?</h2>
+<p>The result rules out a single unweighted evaluation under the printed counts and metric. An alternative is a metric label mix-up. <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Supplemental.pdf#page=27">Table H.1</a> distinguishes accuracy from F1 over answer options. The overlap study used a different random seed, so the other table cannot tell us which metric was used here.</p>
+<fieldset>
+<legend>Explore a hypothetical way to reproduce all three rates</legend>
+<input id="runs" type="radio" name="model" checked><label for="runs">Three runs</label>
+<input id="split" type="radio" name="model"><label for="split">Different split</label>
+<input id="units" type="radio" name="model"><label for="units">Answer options</label>
+<div class="alt runs">
+<p>Average three evaluations with the same 558 and 395 questions in each run.</p>
+<strong>1,229 / 1,674</strong> and <strong>892 / 1,185</strong> give <strong>2,121 / 2,859</strong> overall.
+</div>
+<div class="alt split">
+<p>Move three questions into the overlap group, keeping 953 questions in total.</p>
+<strong>412 / 561</strong> and <strong>295 / 392</strong> give <strong>707 / 953</strong> overall.
+</div>
+<div class="alt units">
+<p>Score the <a href="https://huggingface.co/datasets/aps/super_glue/blob/main/README.md">4,848 validation answer options</a> separately. Their actual overlap split is unknown.</p>
+<strong>2,083 / 2,839</strong> and <strong>1,512 / 2,009</strong> give <strong>3,595 / 4,848</strong> overall.
+</div>
+</fieldset>
+<p>Each example yields 73.4%, 75.3% and 74.2%. These are constructed examples. Resolving the ambiguity requires the metric key, the scoring unit, the run count and unrounded subgroup results. The arithmetic establishes nothing about intent or the model’s headline performance.</p>
+</section>
+<section>
+<h2>One row out of 32</h2>
+<p>Of 95 printed accuracy values, 93 admit at least one whole count. All 31 other rows also admit counts that add up. We excluded four F1 rows, six BLEU rows and one blank score. We checked only the reported accuracies and counts.</p>
+<details>
+<summary>Inspect all 32 rows and their possible counts</summary>
+<p>Each sum shows one possible combination of correct counts. Several rows allow multiple combinations. The final row has no examples with detected overlap.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Accuracy rows from Table C.2">
+<table>
+<thead><tr><th scope="col">Task</th><th scope="col">All</th><th scope="col">Overlap</th><th scope="col">No overlap</th><th scope="col">Possible counts</th></tr></thead>
+<tbody>
+<!-- begin rows -->
+<tr><th scope="row">Symbol Insertion <small>dev</small></th><td>66.9% <small>of 10,000</small></td><td>66.8% <small>of 8,565</small></td><td>67.1% <small>of 1,435</small></td><td>5,722 + 963 = 6,685</td></tr>
+<tr><th scope="row">ReCoRD <small>dev</small></th><td>89.5% <small>of 10,000</small></td><td>90.3% <small>of 6,110</small></td><td>88.2% <small>of 3,890</small></td><td>5,515 + 3,430 = 8,945</td></tr>
+<tr><th scope="row">Winograd <small>test</small></th><td>88.6% <small>of 273</small></td><td>90.2% <small>of 164</small></td><td>86.2% <small>of 109</small></td><td>148 + 94 = 242</td></tr>
+<tr><th scope="row">BoolQ <small>dev</small></th><td>76.0% <small>of 3,270</small></td><td>75.8% <small>of 1,955</small></td><td>76.3% <small>of 1,315</small></td><td>1,481 + 1,003 = 2,484</td></tr>
+<tr class="flag"><th scope="row">MultiRC <small>dev</small></th><td>74.2% <small>of 953</small></td><td>73.4% <small>of 558</small></td><td>75.3% <small>of 395</small></td><td>No joint count</td></tr>
+<tr><th scope="row">RACE-h <small>test</small></th><td>46.8% <small>of 3,498</small></td><td>47.0% <small>of 1,580</small></td><td>46.7% <small>of 1,918</small></td><td>742 + 895 = 1,637</td></tr>
+<tr><th scope="row">LAMBADA <small>test</small></th><td>86.4% <small>of 5,153</small></td><td>86.9% <small>of 2,209</small></td><td>86.0% <small>of 2,944</small></td><td>1,919 + 2,531 = 4,450</td></tr>
+<tr><th scope="row">LAMBADA (No Blanks) <small>test</small></th><td>77.8% <small>of 5,153</small></td><td>78.5% <small>of 2,209</small></td><td>77.2% <small>of 2,944</small></td><td>1,733 + 2,274 = 4,007</td></tr>
+<tr><th scope="row">WSC <small>dev</small></th><td>76.9% <small>of 104</small></td><td>73.8% <small>of 42</small></td><td>79.0% <small>of 62</small></td><td>31 + 49 = 80</td></tr>
+<tr><th scope="row">PIQA <small>dev</small></th><td>82.3% <small>of 1,838</small></td><td>89.9% <small>of 526</small></td><td>79.3% <small>of 1,312</small></td><td>473 + 1,040 = 1,513</td></tr>
+<tr><th scope="row">RACE-m <small>test</small></th><td>58.5% <small>of 1,436</small></td><td>53.0% <small>of 366</small></td><td>60.4% <small>of 1,070</small></td><td>194 + 646 = 840</td></tr>
+<tr><th scope="row">WebQs <small>test</small></th><td>41.5% <small>of 2,032</small></td><td>41.6% <small>of 428</small></td><td>41.5% <small>of 1,604</small></td><td>178 + 665 = 843</td></tr>
+<tr><th scope="row">ANLI R1 <small>test</small></th><td>36.8% <small>of 1,000</small></td><td>40.5% <small>of 200</small></td><td>35.9% <small>of 800</small></td><td>81 + 287 = 368</td></tr>
+<tr><th scope="row">ANLI R2 <small>test</small></th><td>34.0% <small>of 1,000</small></td><td>29.4% <small>of 177</small></td><td>35.0% <small>of 823</small></td><td>52 + 288 = 340</td></tr>
+<tr><th scope="row">TriviaQA <small>dev</small></th><td>71.2% <small>of 7,993</small></td><td>70.8% <small>of 1,390</small></td><td>71.3% <small>of 6,603</small></td><td>984 + 4,705 = 5,689</td></tr>
+<tr><th scope="row">ANLI R3 <small>test</small></th><td>40.2% <small>of 1,200</small></td><td>38.3% <small>of 196</small></td><td>40.5% <small>of 1,004</small></td><td>75 + 407 = 482</td></tr>
+<tr><th scope="row">WiC <small>dev</small></th><td>51.4% <small>of 638</small></td><td>53.1% <small>of 49</small></td><td>51.3% <small>of 589</small></td><td>26 + 302 = 328</td></tr>
+<tr><th scope="row">RTE <small>dev</small></th><td>71.5% <small>of 277</small></td><td>71.4% <small>of 21</small></td><td>71.5% <small>of 256</small></td><td>15 + 183 = 198</td></tr>
+<tr><th scope="row">CB <small>dev</small></th><td>80.4% <small>of 56</small></td><td>100.0% <small>of 4</small></td><td>78.8% <small>of 52</small></td><td>4 + 41 = 45</td></tr>
+<tr><th scope="row">Anagrams 2 <small>dev</small></th><td>40.2% <small>of 10,000</small></td><td>76.2% <small>of 705</small></td><td>37.4% <small>of 9,295</small></td><td>537 + 3,478 = 4,015</td></tr>
+<tr><th scope="row">Reversed Words <small>dev</small></th><td>0.4% <small>of 10,000</small></td><td>1.5% <small>of 660</small></td><td>0.3% <small>of 9,340</small></td><td>10 + 25 = 35</td></tr>
+<tr><th scope="row">OpenBookQA <small>test</small></th><td>65.4% <small>of 500</small></td><td>58.1% <small>of 31</small></td><td>65.9% <small>of 469</small></td><td>18 + 309 = 327</td></tr>
+<tr><th scope="row">ARC (Easy) <small>test</small></th><td>70.1% <small>of 2,268</small></td><td>77.5% <small>of 89</small></td><td>69.8% <small>of 2,179</small></td><td>69 + 1,520 = 1,589</td></tr>
+<tr><th scope="row">Anagrams 1 <small>dev</small></th><td>15.0% <small>of 10,000</small></td><td>49.8% <small>of 327</small></td><td>13.8% <small>of 9,673</small></td><td>163 + 1,332 = 1,495</td></tr>
+<tr><th scope="row">COPA <small>dev</small></th><td>93.0% <small>of 100</small></td><td>100.0% <small>of 3</small></td><td>92.8% <small>of 97</small></td><td>3 + 90 = 93</td></tr>
+<tr><th scope="row">ARC (Challenge) <small>test</small></th><td>51.6% <small>of 1,144</small></td><td>45.2% <small>of 31</small></td><td>51.8% <small>of 1,113</small></td><td>14 + 576 = 590</td></tr>
+<tr><th scope="row">HellaSwag <small>dev</small></th><td>79.3% <small>of 10,042</small></td><td>86.2% <small>of 152</small></td><td>79.2% <small>of 9,890</small></td><td>131 + 7,828 = 7,959</td></tr>
+<tr><th scope="row">NQs <small>test</small></th><td>29.9% <small>of 3,610</small></td><td>32.7% <small>of 52</small></td><td>29.8% <small>of 3,558</small></td><td>17 + 1,061 = 1,078</td></tr>
+<tr><th scope="row">Cycled Letters <small>dev</small></th><td>38.6% <small>of 10,000</small></td><td>20.5% <small>of 73</small></td><td>38.7% <small>of 9,927</small></td><td>15 + 3,840 = 3,855</td></tr>
+<tr><th scope="row">SAT Analogies <small>dev</small></th><td>65.8% <small>of 374</small></td><td>100.0% <small>of 2</small></td><td>65.6% <small>of 372</small></td><td>2 + 244 = 246</td></tr>
+<tr><th scope="row">StoryCloze <small>test</small></th><td>87.7% <small>of 1,871</small></td><td>100.0% <small>of 2</small></td><td>87.6% <small>of 1,869</small></td><td>2 + 1,638 = 1,640</td></tr>
+<tr><th scope="row">Winogrande <small>dev</small></th><td>77.7% <small>of 1,267</small></td><td>— <small>n = 0</small></td><td>77.7% <small>of 1,267</small></td><td>0 + 984 = 984</td></tr>
+<!-- end rows -->
+</tbody>
+</table>
+</div>
+</details>
+</section>
+<section>
+<h2>Replay the arithmetic</h2>
+<p>Brown et al., <cite>Language Models are Few-Shot Learners</cite>. The <a href="https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Supplemental.pdf#page=6">conference supplement, p. 6</a> and <a href="https://arxiv.org/pdf/2005.14165v4#page=45">arXiv v4, p. 45</a> agree on the 32 rows. The table numbers differ between versions.</p>
+<p>From the <a href="https://github.com/Svyable/FraudLib/tree/main/evidence/trails/gpt3">FraudLib repository</a> root, run <code>python3 -B evidence/trails/gpt3/check.py</code> with standard Python 3. The check uses the <a href="https://github.com/Svyable/FraudLib/blob/main/evidence/trails/gpt3/scores.csv">transcribed scores</a> and needs no network access.</p>
+</section>
+</main>
+<footer><a href="../">← Evidence trails</a><span>Source review · 30 December 2026</span></footer>
+</body>
+</html>

@@ -1,0 +1,782 @@
+{
+  "pins": {
+    "https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/TjDzC7rzm3WzCDHFC4sJhQ": "d178cd5b601dfd0ceeeaa1e7c40060d850e079a44c624d830bfb4fec30e7d786",
+    "https://www.uspreventiveservicestaskforce.org/Home/GetFile/1/4260/type2finales/pdf": "77bd3bcb16614256c990719ff2504f6f2eef702a5dfa86f235ea78cfa59537c4"
+  },
+  "table": [
+    {
+      "trial": "ABCD (H)",
+      "ref": 79,
+      "sample": 470,
+      "endpoint": "all",
+      "arms": [
+        [
+          13,
+          237,
+          6
+        ],
+        [
+          25,
+          233,
+          10
+        ]
+      ],
+      "estimate": [
+        "0.51",
+        "0.27",
+        "0.97"
+      ]
+    },
+    {
+      "trial": "ABCD (H)",
+      "ref": 79,
+      "sample": 470,
+      "endpoint": "mi",
+      "arms": [
+        [
+          16,
+          237,
+          7
+        ],
+        [
+          14,
+          233,
+          6
+        ]
+      ],
+      "estimate": [
+        "1.12",
+        "0.56",
+        "2.25"
+      ]
+    },
+    {
+      "trial": "ABCD (H)",
+      "ref": 79,
+      "sample": 470,
+      "endpoint": "kidney",
+      "arms": [
+        [
+          16,
+          237,
+          7
+        ],
+        [
+          23,
+          233,
+          10
+        ]
+      ],
+      "estimate": [
+        "0.68",
+        "0.37",
+        "1.26"
+      ]
+    },
+    {
+      "trial": "ABCD (N)",
+      "ref": 78,
+      "sample": 480,
+      "endpoint": "all",
+      "arms": [
+        [
+          18,
+          237,
+          8
+        ],
+        [
+          20,
+          243,
+          8
+        ]
+      ],
+      "estimate": [
+        "0.92",
+        "0.50",
+        "1.70"
+      ]
+    },
+    {
+      "trial": "ABCD (N)",
+      "ref": 78,
+      "sample": 480,
+      "endpoint": "cv",
+      "arms": [
+        [
+          13,
+          237,
+          5
+        ],
+        [
+          9,
+          243,
+          4
+        ]
+      ],
+      "estimate": [
+        "1.48",
+        "0.65",
+        "3.40"
+      ]
+    },
+    {
+      "trial": "ABCD (N)",
+      "ref": 78,
+      "sample": 480,
+      "endpoint": "stroke",
+      "arms": [
+        [
+          4,
+          237,
+          2
+        ],
+        [
+          13,
+          243,
+          5
+        ]
+      ],
+      "estimate": [
+        "0.32",
+        "0.10",
+        "0.95"
+      ]
+    },
+    {
+      "trial": "ABCD (N)",
+      "ref": 78,
+      "sample": 480,
+      "endpoint": "mi",
+      "arms": [
+        [
+          19,
+          237,
+          8
+        ],
+        [
+          15,
+          243,
+          6
+        ]
+      ],
+      "estimate": [
+        "1.30",
+        "0.68",
+        "2.50"
+      ]
+    },
+    {
+      "trial": "ABCD (N)",
+      "ref": 78,
+      "sample": 480,
+      "endpoint": "chf",
+      "arms": [
+        [
+          12,
+          237,
+          5
+        ],
+        [
+          11,
+          243,
+          5
+        ]
+      ],
+      "estimate": [
+        "1.12",
+        "0.50",
+        "2.49"
+      ]
+    },
+    {
+      "trial": "ACCORD",
+      "ref": 71,
+      "sample": 4732,
+      "endpoint": "all",
+      "arms": [
+        [
+          150,
+          2363,
+          6
+        ],
+        [
+          144,
+          2371,
+          6
+        ]
+      ],
+      "estimate": [
+        "1.11",
+        "0.89",
+        "1.38"
+      ]
+    },
+    {
+      "trial": "ACCORD",
+      "ref": 71,
+      "sample": 4732,
+      "endpoint": "cv",
+      "arms": [
+        [
+          60,
+          2363,
+          3
+        ],
+        [
+          58,
+          2372,
+          2
+        ]
+      ],
+      "estimate": [
+        "1.04",
+        "0.73",
+        "1.48"
+      ]
+    },
+    {
+      "trial": "ACCORD",
+      "ref": 71,
+      "sample": 4732,
+      "endpoint": "stroke",
+      "arms": [
+        [
+          36,
+          2363,
+          2
+        ],
+        [
+          62,
+          2371,
+          3
+        ]
+      ],
+      "estimate": [
+        "0.58",
+        "0.39",
+        "0.88"
+      ]
+    },
+    {
+      "trial": "ACCORD",
+      "ref": 71,
+      "sample": 4732,
+      "endpoint": "mi",
+      "arms": [
+        [
+          126,
+          2362,
+          5
+        ],
+        [
+          146,
+          2371,
+          6
+        ]
+      ],
+      "estimate": [
+        "0.87",
+        "0.69",
+        "1.09"
+      ]
+    },
+    {
+      "trial": "ACCORD",
+      "ref": 71,
+      "sample": 4732,
+      "endpoint": "hf",
+      "arms": [
+        [
+          83,
+          2363,
+          4
+        ],
+        [
+          90,
+          2371,
+          4
+        ]
+      ],
+      "estimate": [
+        "0.93",
+        "0.69",
+        "1.24"
+      ]
+    },
+    {
+      "trial": "ACCORD",
+      "ref": 71,
+      "sample": 4732,
+      "endpoint": "vision",
+      "arms": [
+        [
+          819,
+          2339,
+          35
+        ],
+        [
+          849,
+          2352,
+          36
+        ]
+      ],
+      "estimate": [
+        "0.97",
+        "0.90",
+        "1.05"
+      ]
+    },
+    {
+      "trial": "ACCORD",
+      "ref": 71,
+      "sample": 4732,
+      "endpoint": "screen",
+      "arms": [
+        [
+          722,
+          1353,
+          53
+        ],
+        [
+          781,
+          1388,
+          56
+        ]
+      ],
+      "estimate": [
+        "0.95",
+        "0.89",
+        "1.02"
+      ]
+    },
+    {
+      "trial": "ADVANCE",
+      "ref": 72,
+      "sample": 11140,
+      "endpoint": "all",
+      "arms": [
+        [
+          408,
+          5569,
+          7
+        ],
+        [
+          471,
+          5571,
+          9
+        ]
+      ],
+      "estimate": [
+        "0.87",
+        "0.76",
+        "0.98"
+      ]
+    },
+    {
+      "trial": "ADVANCE",
+      "ref": 72,
+      "sample": 11140,
+      "endpoint": "cv",
+      "arms": [
+        [
+          211,
+          5569,
+          4
+        ],
+        [
+          257,
+          5571,
+          5
+        ]
+      ],
+      "estimate": [
+        "0.82",
+        "0.69",
+        "0.98"
+      ]
+    },
+    {
+      "trial": "ADVANCE",
+      "ref": 72,
+      "sample": 11140,
+      "endpoint": "renal",
+      "arms": [
+        [
+          1243,
+          5569,
+          22
+        ],
+        [
+          1500,
+          5571,
+          27
+        ]
+      ],
+      "estimate": [
+        "0.83",
+        "0.78",
+        "0.89"
+      ]
+    },
+    {
+      "trial": "ADVANCE",
+      "ref": 72,
+      "sample": 11140,
+      "endpoint": "retina",
+      "arms": [
+        [
+          289,
+          5569,
+          5
+        ],
+        [
+          286,
+          5571,
+          5
+        ]
+      ],
+      "estimate": [
+        "1.01",
+        "0.86",
+        "1.19"
+      ]
+    },
+    {
+      "trial": "ADVANCE",
+      "ref": 72,
+      "sample": 11140,
+      "endpoint": "kidney",
+      "arms": [
+        [
+          181,
+          5569,
+          3
+        ],
+        [
+          216,
+          5571,
+          4
+        ]
+      ],
+      "estimate": [
+        "0.84",
+        "0.69",
+        "1.02"
+      ]
+    },
+    {
+      "trial": "HOT",
+      "ref": 74,
+      "sample": 1501,
+      "endpoint": "all",
+      "arms": [
+        [
+          17,
+          499,
+          3
+        ],
+        [
+          59,
+          1002,
+          6
+        ]
+      ],
+      "estimate": [
+        "0.58",
+        "0.34",
+        "0.94"
+      ]
+    },
+    {
+      "trial": "HOT",
+      "ref": 74,
+      "sample": 1501,
+      "endpoint": "cv",
+      "arms": [
+        [
+          7,
+          499,
+          1
+        ],
+        [
+          42,
+          1002,
+          4
+        ]
+      ],
+      "estimate": [
+        "0.33",
+        "0.15",
+        "0.74"
+      ]
+    },
+    {
+      "trial": "HOT",
+      "ref": 74,
+      "sample": 1501,
+      "endpoint": "stroke",
+      "arms": [
+        [
+          12,
+          499,
+          2
+        ],
+        [
+          30,
+          1002,
+          3
+        ]
+      ],
+      "estimate": [
+        "0.80",
+        "0.41",
+        "1.56"
+      ]
+    },
+    {
+      "trial": "HOT",
+      "ref": 74,
+      "sample": 1501,
+      "endpoint": "mi",
+      "arms": [
+        [
+          15,
+          499,
+          3
+        ],
+        [
+          34,
+          1002,
+          3
+        ]
+      ],
+      "estimate": [
+        "0.89",
+        "0.49",
+        "1.61"
+      ]
+    },
+    {
+      "trial": "UKPDS 8y",
+      "ref": 75,
+      "sample": 1148,
+      "endpoint": "all",
+      "arms": [
+        [
+          134,
+          758,
+          18
+        ],
+        [
+          83,
+          390,
+          21
+        ]
+      ],
+      "estimate": [
+        "0.83",
+        "0.65",
+        "1.06"
+      ]
+    },
+    {
+      "trial": "UKPDS 8y",
+      "ref": 75,
+      "sample": 1148,
+      "endpoint": "stroke",
+      "arms": [
+        [
+          38,
+          758,
+          5
+        ],
+        [
+          34,
+          390,
+          9
+        ]
+      ],
+      "estimate": [
+        "0.58",
+        "0.37",
+        "0.90"
+      ]
+    },
+    {
+      "trial": "UKPDS 8y",
+      "ref": 75,
+      "sample": 1148,
+      "endpoint": "mi",
+      "arms": [
+        [
+          107,
+          758,
+          14
+        ],
+        [
+          69,
+          390,
+          18
+        ]
+      ],
+      "estimate": [
+        "0.80",
+        "0.60",
+        "1.05"
+      ]
+    },
+    {
+      "trial": "UKPDS 8y",
+      "ref": 75,
+      "sample": 1148,
+      "endpoint": "dm",
+      "arms": [
+        [
+          82,
+          758,
+          11
+        ],
+        [
+          62,
+          390,
+          16
+        ]
+      ],
+      "estimate": [
+        "0.68",
+        "0.50",
+        "0.92"
+      ]
+    },
+    {
+      "trial": "UKPDS 16y",
+      "ref": 76,
+      "sample": 1148,
+      "endpoint": "all",
+      "arms": [
+        [
+          373,
+          758,
+          49
+        ],
+        [
+          211,
+          390,
+          54
+        ]
+      ],
+      "estimate": [
+        "0.89",
+        "0.75",
+        "1.06"
+      ]
+    },
+    {
+      "trial": "UKPDS 16y",
+      "ref": 76,
+      "sample": 1148,
+      "endpoint": "stroke",
+      "arms": [
+        [
+          90,
+          758,
+          12
+        ],
+        [
+          58,
+          390,
+          15
+        ]
+      ],
+      "estimate": [
+        "0.77",
+        "0.55",
+        "1.07"
+      ]
+    },
+    {
+      "trial": "UKPDS 16y",
+      "ref": 76,
+      "sample": 1148,
+      "endpoint": "mi",
+      "arms": [
+        [
+          205,
+          758,
+          27
+        ],
+        [
+          115,
+          390,
+          29
+        ]
+      ],
+      "estimate": [
+        "0.90",
+        "0.71",
+        "1.13"
+      ]
+    },
+    {
+      "trial": "UKPDS 16y",
+      "ref": 76,
+      "sample": 1148,
+      "endpoint": "dm",
+      "arms": [
+        [
+          203,
+          758,
+          27
+        ],
+        [
+          122,
+          390,
+          31
+        ]
+      ],
+      "estimate": [
+        "0.84",
+        "0.67",
+        "1.05"
+      ]
+    }
+  ],
+  "prose": [
+    {
+      "trial": "ACCORD",
+      "endpoint": "all",
+      "estimate": [
+        "1.11",
+        "0.89",
+        "1.38"
+      ]
+    },
+    {
+      "trial": "ACCORD",
+      "endpoint": "cv",
+      "estimate": [
+        "1.04",
+        "0.73",
+        "1.48"
+      ]
+    },
+    {
+      "trial": "ADVANCE",
+      "endpoint": "all",
+      "estimate": [
+        "0.87",
+        "0.76",
+        "0.98"
+      ]
+    },
+    {
+      "trial": "ADVANCE",
+      "endpoint": "cv",
+      "estimate": [
+        "0.33",
+        "0.15",
+        "0.74"
+      ]
+    }
+  ]
+}

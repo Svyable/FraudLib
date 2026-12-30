@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which trial does 0.33 belong to? · FraudLib</title>
+<meta name="description" content="Trace cardiovascular mortality estimates from the 2015 diabetes screening review back to the ADVANCE and HOT trial counts.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="trails.css">
+<script defer src="trails.js"></script>
+</head>
+<body>
+<header><a href="../" class="brand"><img src="../mark.svg" alt="" width="31" height="31">FraudLib</a>
+<nav><a href="#ledger">All 32 estimates</a><a href="#related">AI papers</a><a href="https://github.com/Svyable/FraudLib/tree/main/evidence/trails">Code ↗</a></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Evidence trails &nbsp; / &nbsp; 01 &nbsp; &nbsp; Clinical research</div>
+<h1>Which trial does <em>0.33</em> belong to?</h1>
+<p class="lead">A 2015 systematic review attributes a <strong>67% relative reduction</strong> in cardiovascular mortality to ADVANCE. The original trial reported <strong>18%</strong>. The review’s estimate and both confidence limits match the next study in its table.</p>
+<p class="links"><a href="https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/TjDzC7rzm3WzCDHFC4sJhQ#page=4">Article, p. 768 ↗</a><a href="https://www.uspreventiveservicestaskforce.org/home/getfilebytoken/TjDzC7rzm3WzCDHFC4sJhQ#page=22">Appendix Table 4 ↗</a><a href="https://pubmed.ncbi.nlm.nih.gov/17765963/">Original trial ↗</a></p>
+</section>
+<section class="panel" aria-labelledby="plot-title">
+<div class="bar"><h2 id="plot-title">Follow the estimate</h2><label>Review sentence
+<select id="statement"><option value="3">ADVANCE · cardiovascular</option><option value="2">ADVANCE · all deaths</option><option value="1">ACCORD · cardiovascular</option><option value="0">ACCORD · all deaths</option></select></label></div>
+<p class="note">Risk ratio and 95% interval. The dotted line at 1 means equal risk.</p>
+<div id="plot"></div>
+<div role="status" id="result">Loading the pinned table…</div>
+<noscript>Enable JavaScript to replay the table. The main findings and source links are available below.</noscript>
+</section>
+<section class="pair">
+<div><span class="eyebrow">ADVANCE · 11,140 people</span><h3>211 / 5,569 vs 257 / 5,571</h3>
+<p>Dividing the two risks gives 0.82131. The review’s appendix reports <b>0.82 (0.69–0.98)</b>. The trial reports 0.82 (0.68–0.98). The one-hundredth difference in lower limits is compatible with using different methods.</p></div>
+<div><span class="eyebrow">HOT · 1,501 people with diabetes</span><h3>7 / 499 vs 42 / 1,002</h3>
+<p>The review pools two comparator groups. This gives 0.33467 and a reconstructed interval of 0.15144–0.73957. The rounded result <b>0.33 (0.15–0.74)</b> matches all three numbers in the sentence about ADVANCE.</p></div>
+</section>
+<aside><b>What changes?</b> The magnitude attributed to one trial changes by 49 percentage points on the relative reduction scale. Both estimates are below 1. This check neither changes the trial data nor establishes an effect on screening recommendations or patient outcomes.</aside>
+<section>
+<h2>Where the accounts diverge</h2>
+<ol>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/17765963/">ADVANCE, 2007</a> and its <a href="https://pubmed.ncbi.nlm.nih.gov/19483505/">2009 analysis</a> report an 18% reduction. These are references 72 and 73 in the review.</li>
+<li><a href="https://www.uspreventiveservicestaskforce.org/Home/GetFile/1/4260/type2finales/pdf#page=20">Evidence Synthesis 117, p. 13</a> gives 0.33 for HOT. <a href="https://www.uspreventiveservicestaskforce.org/Home/GetFile/1/4260/type2finales/pdf#page=34">Page 27</a> gives 0.82 for ADVANCE. <a href="https://www.uspreventiveservicestaskforce.org/Home/GetFile/1/4260/type2finales/pdf#page=84">Table 10</a> places the trials on consecutive pages.</li>
+<li>The <a href="https://doi.org/10.7326/M14-2221">2015 Annals review</a> and <a href="https://uspstf.ahrq.gov/uspstf/index.php/document/evidence-summary25/screening-for-abnormal-blood-glucose-and-type-2-diabetes-october-2015">archived USPSTF summary</a> associate 0.33 with the 11,140-person trial in prose. Both preserve the separate estimates in Appendix Table 4. These are versions of the same review.</li>
+</ol>
+<p>A transfer between adjacent rows would explain the match. The production history is unknown. As of 30 December 2026, our searches found no correction addressing this attribution. Prior recognition remains possible.</p>
+</section>
+<section id="ledger">
+<div class="eyebrow">Replay &nbsp; / &nbsp; Appendix Table 4</div>
+<h2>Check every comparison</h2>
+<p>Of 32 printed ratios, 27 match crude risks and 24 also match both reconstructed confidence limits. The four UKPDS follow-up ratios come from <a href="https://doi.org/10.1056/NEJMoa0806359">time-to-event analysis</a>. Method differences alone do not establish errors.</p>
+<div class="bar filters"><label>Study or outcome<input id="query" type="search" placeholder="Try stroke or HOT"></label>
+<label>Show<select id="scope"><option value="all">All comparisons</option><option value="ratio">Point estimate differs</option><option value="ci">Only interval differs</option><option value="percent">Arm percentage differs</option><option value="size">Arms exceed stated total</option></select></label>
+<a download href="appendix.json">Source data ↓</a></div>
+<p class="note" id="count" aria-live="polite"></p>
+<div id="table"></div>
+<details><summary>How the checks work</summary>
+<p>Divide the event fraction in the first arm by that in the second. The point and percentage checks use exact integer cross products with both half-unit rounding ties included. The confidence interval uses the Katz log approximation and 1.959964 standard errors in either direction. Other methods may differ. The displayed results use each printed denominator, even where the sum exceeds the study size.</p>
+<p>The matching step searches the same outcome for all three printed numbers. It keeps multiple matches and reports missing matches. This is an exploratory comparison. A match cannot identify how an estimate entered a document.</p>
+</details>
+</section>
+<section id="other">
+<div class="eyebrow">Source checks &nbsp; / &nbsp; Separate questions</div>
+<h2>What else needs clarification?</h2>
+<details open><summary>ACCORD BP · Mortality in the review</summary>
+<p>150/2,363 versus 144/2,371 gives a crude risk ratio of <strong>1.0452</strong> with a reconstructed interval of 0.84–1.30. The review gives <strong>1.11</strong> (0.89–1.38). Neither 2,362 nor 2,363 in the first arm, with 2,371 or 2,372 in the second, can yield 1.11. The trial reports a hazard ratio of 1.07 (0.85–1.35), a different quantity. All three intervals contain 1. The review’s calculation warrants clarification.</p>
+<p>The <a href="https://www.uspreventiveservicestaskforce.org/Home/GetFile/1/4260/type2finales/pdf#page=199">long report, Appendix B10</a> also prints 2% alongside both 521/2,363 and 551/2,371. Those fractions are 22.05% and 23.24%. The trial reports 5.10 and 5.31 percent per year for a broader composite label. Annual rates and fractions of participants are different measures.</p></details>
+<details><summary>ACCORD BP · Dizziness in the original trial</summary>
+<p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4123215/">Table 2</a> prints 217/501 as 44.3%. The fraction rounds to <b>43.3%</b>. The other arm’s 188/467 rounds to 40.3%. The displayed difference of 4.0 points becomes 3.06 using counts. A two-sided Fisher test yields 0.3614, consistent with the printed 0.36. This supports checking the percentage first. It does not establish which entry is wrong.</p>
+<p>Table 2 gives 2,362 and 2,371 participants, consistent with 4,733 randomized. Table 3 gives 2,363 and 2,371. The condensed review lists 4,732. The trial’s primary analysis cannot be reconstructed from these headers.</p></details>
+<details><summary>ADVANCE glucose arm · Can missing observations explain 1.6%?</summary>
+<p>A <a href="https://research-repository.griffith.edu.au/bitstreams/5f1f7db9-47f2-4cb9-bd02-0d99c30c80b2/download#page=7">different ADVANCE paper, Table 1</a> gives 80 people taking modified-release gliclazide at follow-up as 1.6%. For ordinary nearest rounding this requires <b>4,849 to 5,161</b> observations. At most 4,741 attended in that arm. Missing observations only raise the fraction.</p>
+<p>Using all 5,026 survivors would fit, as would truncating 80/4,741. Either would require clarifying the denominator or rounding convention. This is a medication-use entry, separate from the cardiovascular finding.</p></details>
+</section>
+<section id="related">
+<div class="eyebrow">Evidence trails &nbsp; / &nbsp; AI research</div>
+<h2>Two more ways to check a table</h2>
+<div class="pair"><a class="card" href="gpt3/"><b>02 &nbsp; GPT-3 · MultiRC ↗</b><h3>Can 73.4% of 558 questions be correct?</h3>Test 95 rates and explore alternative scoring assumptions.</a><a class="card" href="vision/"><b>03 &nbsp; Cityscapes ↗</b><h3>Which baseline comes out ahead?</h3>Follow a benchmark across three papers and test the effect of rounding.</a></div>
+</section>
+</main>
+<footer><b>FraudLib · Evidence trails</b><p>Public aggregate numbers only. These checks establish no intent or misconduct. They are not clinical guidance.</p>
+<a href="https://github.com/Svyable/FraudLib/tree/main/evidence/trails">Sources and replay ↗</a> &nbsp; <a href="https://github.com/Svyable/FraudLib/blob/main/evidence/trails/Trails.lean">Lean proofs ↗</a></footer>
+</body></html>

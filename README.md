@@ -6,6 +6,12 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 [Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
+## Evidence trails
+
+[Trace the cardiovascular estimate](https://svyable.github.io/FraudLib/trails/) · [GPT-3 accuracy](https://svyable.github.io/FraudLib/trails/gpt3/) · [Cityscapes baselines](https://svyable.github.io/FraudLib/trails/vision/) · [Reproduce the checks](evidence/trails/)
+
+A 2015 review assigns a risk ratio of 0.33 to ADVANCE in prose. Its own appendix gives 0.82 for ADVANCE. The 0.33 and both interval endpoints match the adjacent HOT subgroup. Replay all 32 comparisons, including four explained by time-to-event methods. No inference about intent or clinical guidance follows.
+
 ## Global research records
 
 [Find an institution worldwide](https://svyable.github.io/FraudLib/world.html) · [Verify an ORCID assertion](https://svyable.github.io/FraudLib/world.html#orcid) · [Track PubMed corrections](https://svyable.github.io/FraudLib/world.html#changes) · [Methods and Lean proofs](observatory/world/)
