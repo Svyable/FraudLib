@@ -15,10 +15,35 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - run: |
-          python3 -m pip install requests
-          python3 -u evidence/trial-risk/scan.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           name: trial-risk
-          path: trials.json.gz
+          run-id: 52651607364
+          github-token: ${{ github.token }}
+      - run: python3 -u evidence/trial-risk/audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extracted-tables
+          path: tables.jsonl.gz
+  curves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: trial-risk
+          run-id: 52651607364
+          github-token: ${{ github.token }}
+      - run: |
+          python3 -m pip install requests
+          sudo apt-get update -qq
+          sudo apt-get install -y tesseract-ocr
+          python3 -u evidence/trial-risk/curves.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: curve-rows
+          path: curves.json
