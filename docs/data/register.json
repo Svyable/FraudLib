@@ -1507,6 +1507,41 @@
      "This table"
     ]
    ]
+  },
+  {
+   "id": "FL-D08",
+   "path": "atlas.json",
+   "name": "World map counts by place, day and type of notice",
+   "source": "Retraction Watch through Crossref, with OpenAlex rates from FL-D01",
+   "termsName": "Source terms",
+   "terms": "https://github.com/Svyable/FraudLib/blob/main/observatory/ingest/README.md",
+   "changes": "Rebuilt on each deployment from the notices in FL-D04. Save the file and its hash if you cite it",
+   "columns": [
+    [
+     "snapshot",
+     "The exact release that was counted: source, revision, SHA-256 and time"
+    ],
+    [
+     "kinds",
+     "Retraction, expression of concern, correction and reinstatement, in that order"
+    ],
+    [
+     "days",
+     "Every notice date in the release"
+    ],
+    [
+     "places",
+     "Name, two-letter code, then for each kind a list of pairs: steps forward in days, and records on that day. A record that names two countries counts once in each, and once in World"
+    ],
+    [
+     "unmapped",
+     "Country names with no place on the map. They stay in the tables"
+    ],
+    [
+     "rates",
+     "From FL-D01: articles, flagged articles, rate for each 10,000 articles and its 95% interval"
+    ]
+   ]
   }
  ]
 }

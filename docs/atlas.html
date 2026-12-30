@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World map of journal notices · FraudLib</title>
+<meta name="description" content="Every retraction, correction, concern and reinstatement in one public snapshot, by country and by day, with the record behind each."><link rel="canonical" href="https://svyable.github.io/FraudLib/atlas.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FraudLib"><meta property="og:title" content="World map of journal notices"><meta property="og:description" content="Every retraction, correction, concern and reinstatement in one public snapshot, by country and by day, with the record behind each."><meta property="og:url" content="https://svyable.github.io/FraudLib/atlas.html">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="reference.css"><link rel="stylesheet" href="atlas.css"><link rel="icon" href="mark.svg" type="image/svg+xml">
+</head>
+<body class="ref wide"><a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="./"><img src="mark.svg" alt="">Fraud<span>Lib</span></a><nav aria-label="Reference"><a href="atlas.html" aria-current=page>Map</a><a href="guides.html">Guides</a><a href="methods.html">Methods</a><a href="claims.html">Claims</a><a href="sources.html">Sources</a><a href="corrections.html">Corrections</a><a href="cite.html">Cite</a><a href="pages.html">All pages</a></nav></header>
+<main id="main" tabindex="-1"><h1>See where the record changed</h1><p class="lead">Every retraction, correction, concern and reinstatement in one public snapshot, by country and by day, with the record behind each.</p>
+<div class="note"><p>A notice means a journal changed the published record. Honest errors, publisher mistakes and misconduct all lead to notices, so a count here is not a count of fraud. More notices can also mean that a place corrects its record more carefully.</p></div>
+
+<section class="atlas" id="atlas" aria-label="Map and charts">
+<p id="wait" role="status">Loading the map.</p>
+<noscript><p>The map needs JavaScript. The same data are in the files under <a href="#data">The exact data</a>.</p></noscript>
+<div id="body" hidden>
+<div class="controls">
+<label class="whole">Show<select id="show">
+<option value="0">Retractions</option><option value="1">Expressions of concern</option><option value="2">Corrections</option><option value="3">Reinstatements</option><option value="4">All four types</option>
+<option value="rate">Retracted articles per 10,000 published</option></select></label>
+<label class="whole">Place<select id="country"></select></label>
+<label>From year<input id="from" type="number" inputmode="numeric"></label>
+<label>To year<input id="to" type="number" inputmode="numeric"></label>
+<button type="button" id="reset">Reset</button>
+</div>
+<p class="sr" id="say" role="status"></p>
+<div class="regions" role="group" aria-label="Zoom to a region"></div>
+<div class="map"></div>
+<div class="key"></div>
+<p id="range" class="when">Select a place on the map or in the list. The snapshot’s newest weeks are always incomplete, because notices take time to be recorded.</p>
+
+<div class="place"><h2 id="place-name" tabindex="-1">The whole world</h2><p class="when"><span id="years"></span> <span id="early"></span></p>
+<dl class="facts" id="facts"></dl><p id="rate"></p></div>
+
+<h2 id="charts-title">Running totals, day by day</h2>
+<p>Each step is the day a notice is dated. The four charts have separate scales. Totals start from zero at the first year you choose.</p>
+<div class="charts" id="charts"></div>
+<details id="by-year"><summary>The same totals by year, as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Notices by year"><table><thead><tr><th scope="col">Year</th><th scope="col" class="n">Retractions</th><th scope="col" class="n">Expressions of concern</th><th scope="col" class="n">Corrections</th><th scope="col" class="n">Reinstatements</th></tr></thead><tbody></tbody></table></div></details>
+<div id="peaks"><h3>What made the steep steps</h3>
+<p>Publishers often post notices in batches, so one decision about one conference or journal can lift a whole country’s line in a day.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Days with the most notices"><table><thead><tr><th scope="col">Day</th><th scope="col" class="n">Notices, all types</th><th scope="col">Largest single source</th><th scope="col" class="n">Journals or proceedings</th></tr></thead><tbody></tbody></table></div></div>
+
+<h2 id="records-title">The records behind this view</h2>
+<p>Open the list to read each journal’s own notice. The file is about 4 MB. This list leaves out the reason codes that the source adds, because a short code beside a paper is easy to misread. The notice itself gives the reason.</p>
+<div class="pager"><button type="button" id="open">Load the records</button><button type="button" id="save-days">Download the daily totals (CSV)</button></div>
+<p id="records-say" role="status"></p>
+<div id="records" hidden><div class="scroll rows" tabindex="0" role="region" aria-label="Notices in this view"><table><thead><tr><th scope="col">Date of notice</th><th scope="col">Type</th><th scope="col">Journal</th><th scope="col">Countries</th><th scope="col">Read it</th></tr></thead><tbody></tbody></table></div>
+<div class="pager"><button type="button" id="newer">Newer</button><button type="button" id="older">Older</button></div></div>
+
+<h2 id="table-title">Every place, in alphabetical order</h2>
+<p>This is the map as a table. It is not sorted by size, because these counts do not rank anyone. A larger country publishes more and so has more to correct.</p>
+<details><summary>Open the table</summary><div class="scroll" tabindex="0" role="region" aria-label="Every place"><table id="places"><thead></thead><tbody></tbody></table></div></details>
+</div>
+</section>
+
+<h2 id="status">What each status means</h2>
+<p>Three different kinds of statement appear on this site. They come from different people and never turn into one another.</p>
+<h3>What a journal did</h3>
+<div class="legend">
+<div class="entry"><p><b>Retraction</b></p><p>The journal says the article should no longer be relied on. The reason may be an honest mistake.</p></div>
+<div class="entry"><p><b>Expression of concern</b></p><p>The journal has told readers about a doubt it has not settled yet.</p></div>
+<div class="entry"><p><b>Correction</b></p><p>The journal fixed part of the article. The source lists only some corrections, so this count is far too low.</p></div>
+<div class="entry"><p><b>Reinstatement</b></p><p>The journal took back an earlier notice. The article stands again, and that matters as much as the notice did.</p></div>
+</div>
+<h3>What a check on this site found</h3>
+<div class="legend">
+<div class="entry"><p><span class="state" data-state="open">Open question</span></p><p>The check found something the paper alone does not explain. Every one has at least one ordinary explanation.</p></div>
+<div class="entry"><p><span class="state" data-state="explained">Explained</span></p><p>An ordinary explanation fits, so the check leaves no question.</p></div>
+<div class="entry"><p><span class="state" data-state="corrected">Corrected</span></p><p>The journal has corrected the item. Read the paper with its correction.</p></div>
+<div class="entry"><p><span class="state" data-state="official">In an official record</span></p><p>A public authority named the paper. FraudLib repeats what the record says and nothing more.</p></div>
+</div>
+<h3>What an authority decided</h3>
+<p>Only a university, funder, court or research integrity office can make a finding about a person or an institution. This site links to the official notice and repeats what it says. It adds no finding of its own.</p>
+
+<h2 id="correct">See something wrong?</h2>
+<p>Tell the journal or its publisher if a notice is wrong. If an entry in Retraction Watch’s database looks wrong or is missing, <a href="https://retractionwatch.com/retraction-watch-database-user-guide/">its user guide ↗</a> says how to reach the team. If this site is wrong, or a paper of yours is discussed here, please use one of these.</p>
+<p class="links"><a class="primary" href="corrections.html">Send a correction or a reply</a><a href="https://github.com/Svyable/FraudLib/issues/new?template=correction.yml">Report an error on GitHub ↗</a></p>
+
+<h2 id="data">The exact data</h2>
+<p>Every number and line above comes from one fixed copy of the source, named here.</p>
+<div id="snapshot"><p>The details appear once the map has loaded.</p></div>
+<ul>
+<li><a href="atlas.json">atlas.json</a> has the daily counts for every place and type.</li>
+<li><a href="network.gz">network.gz</a> has the records, including the source’s own reason codes.</li>
+<li><a href="data/affiliation-rates-2010-2019.csv">affiliation-rates-2010-2019.csv</a> has the rates and intervals (<a href="cite.html#FL-D01">FL-D01</a>).</li>
+</ul>
+<p>To rebuild the map file and count every record again a second way, run these in a copy of the repository. The third line starts from the original source file instead.</p>
+<pre data-copy="commands">python3 observatory/atlas/build.py
+python3 observatory/atlas/build.py --check
+python3 observatory/atlas/build.py --raw retraction_watch.csv</pre>
+<details><summary>How places and dates are counted</summary>
+<ul>
+<li>A record with authors in two countries counts once in each, so the places add up to more than the world total.</li>
+<li>Country means the authors’ affiliations at publication as Retraction Watch recorded them. It says nothing about nationality.</li>
+<li>The day is the date on the notice. It can be years after the article.</li>
+<li>Rates use articles from 2010 to 2019 in OpenAlex and its own retraction flag, so they do not match the notice counts. Places with fewer than 10,000 articles have no rate.</li>
+<li>On the rate map, a hatched place has an interval that reaches three or more colour bands. Its true position is too uncertain to colour.</li>
+<li>Outlines are from Natural Earth, which is in the public domain, in the Equal Earth projection of Šavrič, Patterson and Jenny. Borders and names follow those sources and take no position on any dispute.</li>
+</ul></details>
+<p>We thank the Retraction Watch team, whose database Crossref now publishes openly, and OpenAlex and Natural Earth.</p>
+</main>
+<footer><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a> · <a href="corrections.html">Report an error or reply</a> · <a href="cite.html">Cite this site</a> · <a href="https://github.com/Svyable/FraudLib">Source on GitHub</a><p>A flag is a question, not a verdict. Nothing here is a finding of misconduct, legal advice or medical advice.</p></footer>
+<script src="reference.js"></script><script src="atlas.js"></script></body></html>

@@ -1,0 +1,661 @@
+{
+  "schema": "fraudlib-source-coverage-v1",
+  "asOf": "2026-12-29",
+  "auditedMain": "eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1",
+  "statusDefinitions": {
+    "rolling-wired": "Code and released/frozen baseline observed; scheduled collection is wired, not actual completeness or current uptime.",
+    "bounded-snapshot": "Reviewed source capture or documented scoped cohort; not complete source inventory.",
+    "candidate": "Official public source/access documentation inspected; no dedicated main collector observed.",
+    "permission-conditional": "Some retrieval paths require permission; use only already permitted public access.",
+    "parallel-work": "Separate work observed; avoid overlap; no verified deployed coverage claimed.",
+    "active-pr": "Observed in open pull request work (draft or ready), not counted as deployed."
+  },
+  "sources": [
+    {
+      "id": "pubmed",
+      "kind": "publication",
+      "status": "rolling-wired",
+      "jurisdiction": "International biomedical citations",
+      "scope": "2026 annual baseline plus ordered daily files through 1781 on 2026-12-28; 41,605,223 live PMIDs, 29,787,625 abstract-bearing, 333,580 test-eligible; aggregate only.",
+      "keys": "PMID; ordered XML event and source hash",
+      "access": "NLM baseline/update XML; E-utilities for selected records",
+      "cadence": "Daily workflow 18:47 UTC; new annual baseline requires separate namespace.",
+      "rights": "NLM terms; abstracts copyrighted where applicable; no public full text or paper-level screen flags.",
+      "authority": "Citation/index metadata; not full-text evidence or misconduct judgment.",
+      "official": [
+        "https://pubmed.ncbi.nlm.nih.gov/download/",
+        "https://www.ncbi.nlm.nih.gov/home/about/policies/"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/f80772c7c5bf615537eb76ce9d6205a4895d93bb/coverage.json",
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/pubmed/ANNUAL.md"
+      ],
+      "next": "Retain complete ordered receipts; review 2027 rollover separately."
+    },
+    {
+      "id": "pmc",
+      "kind": "publication",
+      "status": "bounded-snapshot",
+      "jurisdiction": "International biomedical full text",
+      "scope": "Individual reviewed article and figure receipts; not a complete PMC corpus. Main includes a current S3 versioned article PDF reference.",
+      "keys": "PMCID.version; file MD5, SHA-256, license, article version class; DOI/PMID when explicit",
+      "access": "Authorized AWS Cloud S3/HTTPS; OAI-PMH; E-utilities; BioC. No automated HTML scraping. Legacy dataset files removed Aug 2026.",
+      "cadence": "Daily S3 inventory; in-place updates and removals possible, no explicit removal notification.",
+      "rights": "Per-version license and third-party asset rights. OAI-PMH <=3 requests/s, no concurrency, >100 requests off peak. E-utilities <=3/s without key, default <=10/s with key; combined budget.",
+      "authority": "Repository copy may be manuscript, final or versioned preprint; deposition sequence is not publication chronology.",
+      "official": [
+        "https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/oai/",
+        "https://pmc.ncbi.nlm.nih.gov/tools/openftlist",
+        "https://pmc.ncbi.nlm.nih.gov/about/copyright",
+        "https://ncbiinsights.ncbi.nlm.nih.gov/2018/08/14/release-plan-for-e-utility-api-keys/"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/scripts/figure_check.py",
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/evidence/PMC6345402/README.md"
+      ],
+      "next": "Coordinate existing image-review work; add bounded inventory-to-file provenance, never equate indexed citations with images reviewed."
+    },
+    {
+      "id": "europe-pmc",
+      "kind": "publication",
+      "status": "bounded-snapshot",
+      "jurisdiction": "International biomedical articles and preprints",
+      "scope": "Selected MED affiliation/title cohorts, metadata spot checks and source comparisons.",
+      "keys": "Source namespace + ID; PMID; PMCID; DOI; version date",
+      "access": "REST, OAI, authorized OA full-text exports",
+      "cadence": "Request-based; pin captures",
+      "rights": "Article-level rights, metadata reuse terms; do not copy non-reusable full text.",
+      "authority": "Aggregated source metadata; may share upstream records with PubMed.",
+      "official": [
+        "https://europepmc.org/RestfulWebService",
+        "https://www.ebi.ac.uk/training/online/courses/europepmc-quick-tour/what-is-europe-pmc/"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/README.md"
+      ],
+      "next": "Keep shared-upstream dependency, compare actual publisher record."
+    },
+    {
+      "id": "crossref-rw",
+      "kind": "editorial",
+      "status": "rolling-wired",
+      "jurisdiction": "Global scholarly publications",
+      "scope": "75,022 RW snapshot records on 2026-12-28; daily working-day notice CSV refresh, all disciplines; default health filter. Corrections and concerns incomplete.",
+      "keys": "RW Record ID; original/notice DOI; event type/date",
+      "access": "Pinned CSV Git repository and Crossref REST update metadata",
+      "cadence": "RW working days; FraudLib Pages scheduled daily 11:17 UTC",
+      "rights": "Crossref reuse terms; cite RW; omit names and separate original from notice.",
+      "authority": "Curated editorial status, not authority finding of misconduct.",
+      "official": [
+        "https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/",
+        "https://gitlab.com/crossref/retraction-watch-data"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/README.md",
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/daily.py"
+      ],
+      "next": "Keep event versions and reinstatement; distinguish publisher assertions from curator records."
+    },
+    {
+      "id": "crossref-publisher",
+      "kind": "editorial",
+      "status": "bounded-snapshot",
+      "jurisdiction": "Global DOI deposits and publisher notices",
+      "scope": "Crossref selected source checks and funder matching; distinct comprehensive publisher-update graph not observed.",
+      "keys": "Original/update DOI, relation direction, source, indexed date; ISSN",
+      "access": "Public REST; annual public file; publisher originals per rights.",
+      "cadence": "Request-based metadata; annual dataset; publisher events as deposited.",
+      "rights": "Metadata largely reusable except abstracts and linked content; publisher notices need current version/reuse review.",
+      "authority": "Publisher deposition, not independently authenticated study truth.",
+      "official": [
+        "https://www.crossref.org/documentation/retrieve-metadata/",
+        "https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-metadata-license-information/"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/README.md"
+      ],
+      "next": "Bounded publisher-versus-RW update concordance after editorial direction work #23/#27."
+    },
+    {
+      "id": "openalex",
+      "kind": "publication",
+      "status": "bounded-snapshot",
+      "jurisdiction": "International metadata",
+      "scope": "5,716,263 article works, Medicine primary field, publication years 2015–20; 4,987 flags, 220 country codes, 1,420 education IDs in 110 codes. Distinct cohorts not summed.",
+      "keys": "OpenAlex work/institution IDs; normalized DOI; country and ROR when present",
+      "access": "Works API grouped numerator/denominator queries",
+      "cadence": "Frozen queries 2026-12-29; not full daily census.",
+      "rights": "CC0 metadata; no individual blame or causal inference from affiliations.",
+      "authority": "Index flags, coverage biases and overlapping affiliations.",
+      "official": [
+        "https://help.openalex.org/data/works/attributes/",
+        "https://help.openalex.org/api/grouping/"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/global/README.md"
+      ],
+      "next": "Extend joint year/subfield frames only with matched denominators and provenance."
+    },
+    {
+      "id": "datacite",
+      "kind": "identity",
+      "status": "candidate",
+      "jurisdiction": "International datasets, software and research outputs",
+      "scope": "No dedicated collector observed in audited main.",
+      "keys": "DOI; RelatedIdentifier relationType; repository ID; version",
+      "access": "Public REST GET, OAI-PMH, annual public data file",
+      "cadence": "Annual baseline; API request-based updates",
+      "rights": "CC0 waiver for DataCite metadata only; linked datasets and privacy rights separate.",
+      "authority": "Depositor assertions about data/version relations, not replication.",
+      "official": [
+        "https://support.datacite.org/docs/harvesting-datacite-doi-metadata",
+        "https://support.datacite.org/docs/connecting-to-works",
+        "https://support.datacite.org/docs/datacite-data-file-use-policy"
+      ],
+      "evidence": [],
+      "next": "Pilot exact DOI-version and data availability links, never infer that data were verified."
+    },
+    {
+      "id": "ror",
+      "kind": "identity",
+      "status": "candidate",
+      "jurisdiction": "International research organizations",
+      "scope": "Existing OpenAlex ROR values; no independent full authority dump collector observed.",
+      "keys": "ROR ID; active/inactive/withdrawn status; successor/parent links",
+      "access": "Versioned Zenodo data dump; REST for narrow lookup",
+      "cadence": "Typically at least monthly",
+      "rights": "CC0; preserve history and ambiguity; do not join institution labels by similarity alone.",
+      "authority": "Organization identifier authority, not affiliations or responsibility.",
+      "official": [
+        "https://ror.readme.io/docs/data-dump",
+        "https://ror.readme.io/docs/rest-api"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/README.md"
+      ],
+      "next": "Pin one dump and reconcile stated ROR IDs without individual rankings."
+    },
+    {
+      "id": "orcid",
+      "kind": "identity",
+      "status": "candidate",
+      "jurisdiction": "International researcher identifiers",
+      "scope": "Explicit ORCID metadata used in private selected NHMRC joins; independent full authority ingest not observed.",
+      "keys": "Checksum-valid ORCID iD; explicit relationship and source",
+      "access": "Annual public data file; public records only",
+      "cadence": "Annual",
+      "rights": "CC0 public-data waiver subject to visibility settings; no personal dossier or private attributes.",
+      "authority": "Self/contributor-provided identifiers do not prove authorship or affiliation at paper date.",
+      "official": [
+        "https://info.orcid.org/orcid-public-data-file/"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/nhmrc/README.md"
+      ],
+      "next": "Resolve explicit source-backed IDs in private; keep public aggregates and role-local keys."
+    },
+    {
+      "id": "clinicaltrials-gov",
+      "kind": "trial",
+      "status": "bounded-snapshot",
+      "jurisdiction": "Global studies submitted to US NLM registry",
+      "scope": "14,319 completed interventional studies with first results posted 2023–25; 4,257 eligible for baseline mean screen. 89 later two-capture checks; no complete version-history access.",
+      "keys": "NCT; group ID; endpoint definition/time/unit; capture timestamp and digest",
+      "access": "Official v2 API and downloadable public study protocol/SAP; original history only if accessible",
+      "cadence": "Daily source updates; frozen captures in main",
+      "rights": "Registry terms; exclude participant-level info and private case material; respect blocked history access.",
+      "authority": "Sponsor-submitted metadata/results; not independent clinical truth.",
+      "official": [
+        "https://clinicaltrials.gov/data-api/api",
+        "https://clinicaltrials.gov/terms-conditions",
+        "https://clinicaltrials.gov/study-basics/how-to-read-study-record"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/registry/README.md",
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/followup/history/README.md"
+      ],
+      "next": "Use time-stamped protocol/SAP and actual history, classify prespecified adaptive changes separately."
+    },
+    {
+      "id": "who-ictrp",
+      "kind": "trial",
+      "status": "permission-conditional",
+      "jurisdiction": "WHO primary registry network",
+      "scope": "No collector observed.",
+      "keys": "Original registry ID + namespace, secondary ID, processing date",
+      "access": "Public portal search CSV/XML; institutional download or partner service requires authorization",
+      "cadence": "As supplied by participating registries; preserve processed date",
+      "rights": "Attribute WHO ICTRP under its terms; no logo/endorsement; no unapproved crawling.",
+      "authority": "Cross-registry discovery, not substitute for versioned original results.",
+      "official": [
+        "https://www.who.int/tools/clinical-trials-registry-platform/data",
+        "https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database",
+        "https://www.who.int/tools/clinical-trials-registry-platform/the-ictrp-search-portal/ictrp-search-portal-web-service"
+      ],
+      "evidence": [],
+      "next": "Use permitted bounded export to discover duplicate registrations, investigate at original registry."
+    },
+    {
+      "id": "isrctn",
+      "kind": "trial",
+      "status": "candidate",
+      "jurisdiction": "UK and international health studies",
+      "scope": "No collector observed.",
+      "keys": "ISRCTN; registration and update date; links to protocol/results",
+      "access": "Registry CSV search export and XML API",
+      "cadence": "Record updates; capture on retrieval",
+      "rights": "CC BY 4.0 contributor attribution per FAQ; no personal contact details in public index.",
+      "authority": "Registry metadata and submitted results links.",
+      "official": [
+        "https://www.isrctn.com/page/faqs",
+        "https://www.isrctn.com/page/about"
+      ],
+      "evidence": [],
+      "next": "Bounded clinical outcome crosswalk, denominator/timepoint first."
+    },
+    {
+      "id": "ema-ctis",
+      "kind": "trial",
+      "status": "candidate",
+      "jurisdiction": "EU/EEA medicinal product trials",
+      "scope": "No collector observed; CTIS covers applications from 2022-01-31; revised transparency effective 2024-06-18. Legacy EudraCT separate.",
+      "keys": "EU trial number; EudraCT; document type/version",
+      "access": "Public trial portal HTML and PDF downloads; legacy EU CTR results",
+      "cadence": "As published by authority, quarter reports for reporting compliance",
+      "rights": "Respect publication timelines, redactions and commercial confidentiality; no restricted workspace.",
+      "authority": "Regulatory trial record; missing public fields may be withheld.",
+      "official": [
+        "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/clinical-trials-human-medicines/clinical-trials-information-system-ctis",
+        "https://www.ema.europa.eu/system/files/documents/other/ctis-public-portal-full-trial-information-en_0.pdf",
+        "https://www.clinicaltrialsregister.eu/ctr-search/search"
+      ],
+      "evidence": [],
+      "next": "Test a small public EU trial-number and NCT/DOI correspondence, not a scrape."
+    },
+    {
+      "id": "anzctr",
+      "kind": "trial",
+      "status": "candidate",
+      "jurisdiction": "Australia/New Zealand; international registrations",
+      "scope": "No collector observed; registry established 2005.",
+      "keys": "ACTRN; secondary registry IDs; dates",
+      "access": "Search-result Excel export",
+      "cadence": "Registry updates; bounded manual export",
+      "rights": "Verify current export terms; exclude contacts and patient-level data.",
+      "authority": "Original registry, not independent study results.",
+      "official": [
+        "https://anzctr.org.au/Faq.aspx"
+      ],
+      "evidence": [],
+      "next": "Choose a bounded public export and compare protocol endpoints."
+    },
+    {
+      "id": "ori-federal-register",
+      "kind": "official",
+      "status": "active-pr",
+      "jurisdiction": "US PHS/HHS research integrity",
+      "scope": "Main references ORI boundary; #23/#27 federal reference taxonomy and #31 nine-paper federal citation pilot are open PRs at audit pin, not deployed as comprehensive corpus.",
+      "keys": "Federal Register document number; official action type/date/scope; DOI only if explicit",
+      "access": "ORI current case summaries; Federal Register public document archive; publisher notices",
+      "cadence": "As official notices published; current ORI list is not historical census",
+      "rights": "Keep case-level official text context; do not infer intent from article flags; no names in new register.",
+      "authority": "Actual authority decision only if document explicitly establishes it. Administrative actions not automatically criminal guilt.",
+      "official": [
+        "https://ori.hhs.gov/content/case_summary",
+        "https://ori.hhs.gov/administrative-actions",
+        "https://www.federalregister.gov/developers/api/v1"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/pull/23",
+        "https://github.com/Svyable/FraudLib/pull/27",
+        "https://github.com/Svyable/FraudLib/pull/31",
+        "https://github.com/Svyable/FraudLib/commit/35c2fca411b9345f46865f24fcd98eda7b740a9c",
+        "https://github.com/Svyable/FraudLib/commit/9221b7d6dd9389bef66672bf171af1e89ae7e7c8",
+        "https://github.com/Svyable/FraudLib/commit/e3917a0ffd0e5e8bfae003a7188e58b3b8cd9fbb"
+      ],
+      "next": "Continue current owner review; do not duplicate."
+    },
+    {
+      "id": "nsf-oig",
+      "kind": "official",
+      "status": "candidate",
+      "jurisdiction": "US NSF program investigations",
+      "scope": "No dedicated closeout collector observed. Official public index categorizes redacted closed cases, including unsubstantiated outcomes.",
+      "keys": "Case Number + close date + document hash; classifications and outcomes distinct",
+      "access": "Public redacted Case Closeout Memoranda index and source PDFs; semiannual reports",
+      "cadence": "As closed cases published; semiannual reports",
+      "rights": "Do not reconstruct redacted identities or link anonymous case to a person/institution. Review publication rights; record factual metadata only.",
+      "authority": "NSF OIG investigation closeout; distinguish NSF adjudication, recommendation, questioned practice, unsubstantiated, civil/criminal action.",
+      "official": [
+        "https://oig.nsf.gov/home/group/investigations/page/case-closeout-memoranda?viewReport=false",
+        "https://oig.nsf.gov/home/group/investigations/page/what-we-do-inv"
+      ],
+      "evidence": [],
+      "next": "Priority 1: capture first consecutive 25 listed closeouts under fixed date/order, hash public PDFs, independently verify official categories, report aggregate/anonymous metadata only. No de-anonymization."
+    },
+    {
+      "id": "fda-bimo",
+      "kind": "official",
+      "status": "candidate",
+      "jurisdiction": "US regulated clinical investigations",
+      "scope": "No collector observed.",
+      "keys": "Official proceeding/inspection document ID, decision/status date",
+      "access": "FDA clinical investigations compliance/enforcement directories",
+      "cadence": "As proceedings/decisions published",
+      "rights": "Public document metadata; no personal profiles; regulatory restrictions not evidence of guilt.",
+      "authority": "Inspection, allegation, proceeding, warning, restriction and final action are distinct.",
+      "official": [
+        "https://www.fda.gov/science-research/clinical-trials-and-human-subject-protection/clinical-investigations-compliance-enforcement",
+        "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/compliance-actions-and-activities/clinical-investigators-disqualification-proceedings"
+      ],
+      "evidence": [],
+      "next": "Aggregate verified final and open statuses separately."
+    },
+    {
+      "id": "doj-hhs-oig",
+      "kind": "official",
+      "status": "candidate",
+      "jurisdiction": "US federal civil/criminal enforcement",
+      "scope": "No comprehensive official settlement/enforcement feed observed.",
+      "keys": "Official document/case ID, action date, disposition, admitted facts only when explicit",
+      "access": "Official DOJ release and HHS OIG enforcement sources; underlying public agreement/judgment where available",
+      "cadence": "As official publications appear",
+      "rights": "Do not conflate alleged claims, settlements, admissions, judgments, payments or losses; public metadata only.",
+      "authority": "Authority action; not automatic finding against each paper/affiliation.",
+      "official": [
+        "https://www.justice.gov/news/press-releases",
+        "https://www.oig.hhs.gov/fraud/enforcement/about/",
+        "https://oig.hhs.gov/fraud/enforcement/"
+      ],
+      "evidence": [],
+      "next": "Define outcome categories before a bounded public decision sample."
+    },
+    {
+      "id": "canada-rcr",
+      "kind": "official",
+      "status": "candidate",
+      "jurisdiction": "Canada Tri-Agency responsible conduct",
+      "scope": "No collector observed.",
+      "keys": "Published file-summary number and version/date",
+      "access": "Official deidentified public file summaries",
+      "cadence": "As published",
+      "rights": "Preserve anonymization; breaches span more than fabrication/falsification.",
+      "authority": "Agency-file summary; not public identifiable institution findings.",
+      "official": [
+        "https://rcr.ethics.gc.ca/eng/education_summaries-dossiers.html",
+        "https://rcr.ethics.gc.ca/eng/interpretations_breach-violation.html"
+      ],
+      "evidence": [],
+      "next": "Aggregate published classes only."
+    },
+    {
+      "id": "uk-concordat",
+      "kind": "official",
+      "status": "candidate",
+      "jurisdiction": "UK government research integrity process",
+      "scope": "No collector observed.",
+      "keys": "Official annual statement URI, organization and reporting year",
+      "access": "Government department annual integrity statements",
+      "cadence": "Annual",
+      "rights": "High-level anonymized process data; no inference from investigation count alone.",
+      "authority": "Process assurance/annual reporting, not misconduct-rate census.",
+      "official": [
+        "https://www.gov.uk/government/publications/implementing-the-concordat-to-support-research-integrity-within-government"
+      ],
+      "evidence": [],
+      "next": "Compare availability and stated reporting scope only."
+    },
+    {
+      "id": "australia-aric",
+      "kind": "official",
+      "status": "candidate",
+      "jurisdiction": "Australia NHMRC/ARC-funded institutions",
+      "scope": "No collector observed.",
+      "keys": "Annual report URI and financial year",
+      "access": "ARIC de-identified annual sector reports",
+      "cadence": "At least annual",
+      "rights": "Reviews confidential; public deidentified summaries only; no re-identification.",
+      "authority": "Institutional investigation process review, not merits adjudication.",
+      "official": [
+        "https://www.nhmrc.gov.au/research-policy/research-integrity/australian-research-integrity-committee-aric",
+        "https://www.nhmrc.gov.au/research-policy/research-integrity/research-integrity-australia-roles-and-responsibilities"
+      ],
+      "evidence": [],
+      "next": "Aggregate process-review outcomes only."
+    },
+    {
+      "id": "nih",
+      "kind": "funding",
+      "status": "rolling-wired",
+      "jurisdiction": "US NIH and relevant federal awards",
+      "scope": "Daily amounts for 157 selected application IDs; other selected histories 1,958 distinct application IDs FY1985–2026, not all awards.",
+      "keys": "Application ID, core project number, FY; explicit publication pointer",
+      "access": "RePORTER API POST, ExPORTER annual project/publication/link tables",
+      "cadence": "FraudLib daily narrow refresh; ExPORTER annual editions",
+      "rights": "No more than 1 request/s recommended, large jobs off peak; no personal payment inference or allocation of whole grant to paper.",
+      "authority": "Award metadata/association, not actual paper spending or losses.",
+      "official": [
+        "https://api.reporter.nih.gov/",
+        "https://reporter.nih.gov/exporter/linktables"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/README.md",
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/README.md"
+      ],
+      "next": "Seed broader historical link index using bounded ExPORTER years separately from daily cohort."
+    },
+    {
+      "id": "ukri",
+      "kind": "funding",
+      "status": "rolling-wired",
+      "jurisdiction": "UK",
+      "scope": "Selected eight MRC themes, bounded first eight qualifying grants/fellowships per topic, not all UKRI funding.",
+      "keys": "GtR project ID, organization ID, DOI",
+      "access": "Gateway to Research v3 public API; old endpoints retired; bulk export for larger retrieval",
+      "cadence": "Daily bounded refresh",
+      "rights": "Open Government Licence v3.0 per current collector; preserve source terms.",
+      "authority": "Award/project-output association.",
+      "official": [
+        "https://gtr.ukri.org/find-research-and-innovation/getting-started-with-the-gtr-api",
+        "https://gtr.ukri.org/openapi.yaml",
+        "https://gtr.ukri.org/terms-of-use-for-gtr"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/ukri/README.md"
+      ],
+      "next": "Keep distinct scoped samples and monetary basis."
+    },
+    {
+      "id": "cihr",
+      "kind": "funding",
+      "status": "rolling-wired",
+      "jurisdiction": "Canada",
+      "scope": "Matched references from complete annual workbook + PubMed screen and fixed controls; 126 FRNs/134 papers in documented 29 Dec 2026 snapshot.",
+      "keys": "Grant reference, source row, DOI/PMID",
+      "access": "Latest workbook plus PubMed",
+      "cadence": "Daily bounded refresh",
+      "rights": "Open Government Licence Canada per collector; no identified private profiles.",
+      "authority": "Grant linkage, not paper-specific expenditure.",
+      "official": [
+        "https://open.canada.ca/data/en/dataset/49edb1d7-5cb4-4fa7-897c-515d1aad5da3",
+        "https://open.canada.ca/en/open-government-licence-canada"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/cihr/README.md"
+      ],
+      "next": "Track workbook revision and date, matched and unmatched separate."
+    },
+    {
+      "id": "nhmrc",
+      "kind": "funding",
+      "status": "rolling-wired",
+      "jurisdiction": "Australia",
+      "scope": "2013–25 pinned Australian BioCommons extract; official spreadsheet access unavailable on prior capture; latest documented rolling sample 1,825 grants/1,978 DOIs.",
+      "keys": "Grant ID, round source row, DOI",
+      "access": "Pinned donor extract + Crossref funding metadata; official award records for comparison",
+      "cadence": "Daily publication sample; award pin change requires review",
+      "rights": "Respect extract/original terms; no attribution of round totals to papers.",
+      "authority": "Round-basis grant metadata from derivative source; registration amounts may differ.",
+      "official": [
+        "https://www.nhmrc.gov.au/funding/data-research/outcomes"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/nhmrc/README.md"
+      ],
+      "next": "Reconcile official round data independently, no silent change to basis."
+    },
+    {
+      "id": "cordis",
+      "kind": "funding",
+      "status": "rolling-wired",
+      "jurisdiction": "EU Horizon Europe",
+      "scope": "1,803 health/medical projects, 36 coordinator countries, 9,823 links on 2026-12-29; not all programme years/instruments.",
+      "keys": "CORDIS project ID, acronym, coordinator organization ID, DOI",
+      "access": "Official project and publications ZIP CSV",
+      "cadence": "Daily poll; source release schedule",
+      "rights": "CORDIS reuse notice, distinguish coordinator amount from full commitment.",
+      "authority": "Project-reported outputs/maximum contribution, not actual spend.",
+      "official": [
+        "https://cordis.europa.eu/projects",
+        "https://cordis.europa.eu/about/legal/en"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/eu/README.md"
+      ],
+      "next": "Consider H2020 and earlier releases separately."
+    },
+    {
+      "id": "snsf",
+      "kind": "funding",
+      "status": "rolling-wired",
+      "jurisdiction": "Switzerland",
+      "scope": "616 awards, 2,055 DOIs, 2,243 incidences (2026-12-29); Swiss-hosted health grants since 2018 and selected recent outputs.",
+      "keys": "GrantNumber, institution label, DOI",
+      "access": "SNSF official grants/persons/outputs CSV; public projection excludes investigator names",
+      "cadence": "Daily bounded refresh; source timestamps matched",
+      "rights": "CC BY-SA 4.0, attribution and share-alike for adaptation.",
+      "authority": "Approved whole-award value and reported outputs.",
+      "official": [
+        "https://data.snf.ch/datasets",
+        "https://data.snf.ch/about/open-data-policy"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/snsf/README.md"
+      ],
+      "next": "Maintain award scope and reporting currency."
+    },
+    {
+      "id": "kaken",
+      "kind": "funding",
+      "status": "rolling-wired",
+      "jurisdiction": "Japan",
+      "scope": "200 PubMed cancer hits sampled, 44 reference lookups, 32 accepted projects linked to 125 DOIs at 2026-12-29.",
+      "keys": "KAKEN project number and source DOI/PMID; local NII role ID",
+      "access": "Public project metadata and PubMed grant tags",
+      "cadence": "Daily bounded sample; pauses and source failures observed",
+      "rights": "NII terms; no reports/full text republication; no name-based joins.",
+      "authority": "Grant budget and cited or listed output, not spending on paper.",
+      "official": [
+        "https://kaken.nii.ac.jp/en/",
+        "https://support.nii.ac.jp/index.php/en/kaken/about/terms"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/ingest/kaken/README.md"
+      ],
+      "next": "Keep publication listing vs acknowledgement explicit."
+    },
+    {
+      "id": "cms-open-payments",
+      "kind": "funding",
+      "status": "bounded-snapshot",
+      "jurisdiction": "US industry transfers",
+      "scope": "2021–25 six selected profile matches and one 2019–25 study-wide NCT query, not general payments database coverage.",
+      "keys": "Dataset + record ID; role/class; date; exact NCT",
+      "access": "Public CMS API/exports",
+      "cadence": "Program-year releases and revisions; scope frozen",
+      "rights": "Aggregate with source roles, no personal financial dossiers or inference of misconduct.",
+      "authority": "Reported transfers, distinct from NIH award or direct recipient spending.",
+      "official": [
+        "https://openpaymentsdata.cms.gov/about/api"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/observatory/README.md"
+      ],
+      "next": "Reconcile overlap using exact record IDs; do not combine with grant totals."
+    },
+    {
+      "id": "nsf-awards",
+      "kind": "funding",
+      "status": "candidate",
+      "jurisdiction": "US NSF research awards",
+      "scope": "No dedicated NSF feed observed among current seven.",
+      "keys": "NSF award number, award fiscal year and institutional identifier",
+      "access": "Official award search export and annual zipped XML",
+      "cadence": "Fiscal-year releases/queries",
+      "rights": "NSF award metadata public domain; exclude investigator profiling.",
+      "authority": "Award metadata, not evidence of research fraud.",
+      "official": [
+        "https://www.nsf.gov/funding/award-search"
+      ],
+      "evidence": [],
+      "next": "Integrate separately from redacted closeouts; never re-identify redacted parties."
+    },
+    {
+      "id": "usaspending",
+      "kind": "funding",
+      "status": "candidate",
+      "jurisdiction": "US federal spending",
+      "scope": "No dedicated transaction feed observed.",
+      "keys": "Prime award ID, assistance transaction key, UEI, action date, award type",
+      "access": "REST API and award/transaction CSV download",
+      "cadence": "Agency reporting cycles; preserve transaction revisions",
+      "rights": "Public metadata; separate grant obligation from outlay, subaward, settlement, and paper costs.",
+      "authority": "Administrative financial transactions, not determinations of loss.",
+      "official": [
+        "https://api.usaspending.gov/docs/endpoints",
+        "https://www.usaspending.gov/federal-spending-guide"
+      ],
+      "evidence": [],
+      "next": "Bounded exact grant-ID cross-check, not bulk personal data."
+    },
+    {
+      "id": "biofors",
+      "kind": "benchmark",
+      "status": "parallel-work",
+      "jurisdiction": "Benchmark, international open-source biomedical image material",
+      "scope": "No benchmark collector observed in audited main; separate image-benchmark Work activity exists, so coordinate.",
+      "keys": "Dataset release, split, image/panel key, ground truth type, licence",
+      "access": "Published benchmark and official repository",
+      "cadence": "Pinned benchmark version, not daily feed",
+      "rights": "Repo CC0 licence label does not override underlying third-party image rights. Keep images private or license-compatible.",
+      "authority": "Benchmark detection evaluation, not evidence against any paper or researcher.",
+      "official": [
+        "https://github.com/vimal-isi-edu/BioFors",
+        "https://arxiv.org/abs/2108.12961"
+      ],
+      "evidence": [],
+      "next": "Reuse held-out source families, distinguish natural and synthetic controls; no duplicate agent build."
+    },
+    {
+      "id": "publisher-archive",
+      "kind": "primary-evidence",
+      "status": "bounded-snapshot",
+      "jurisdiction": "Publisher-specific and public archival snapshots",
+      "scope": "Individual published-figure and archive receipts; offline pixel comparison requires exact image hashes. No broad archival coverage claim.",
+      "keys": "DOI; exact version/figure locator; byte hash; archived URL/timestamp",
+      "access": "Public publisher terms and permitted archive CDX/replay routes only; no bypass",
+      "cadence": "On selected reviewed record; preserve capture and later correction",
+      "rights": "Per-item rights, no unapproved republication; avoid third-party identifying data.",
+      "authority": "Primary artifact or replay of it; archive availability alone is not proof and originals may be absent.",
+      "official": [
+        "https://archive.org/"
+      ],
+      "evidence": [
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/scripts/figure_check.py",
+        "https://github.com/Svyable/FraudLib/blob/eabeca5f49cebd9bf9462fbf6a5c4fd0b55a23a1/evidence/paired-panels/README.md"
+      ],
+      "next": "Use explicit reuse permission and preserve source context; coordinate active image owner."
+    }
+  ]
+}

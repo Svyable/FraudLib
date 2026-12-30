@@ -10,7 +10,7 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 [Audit a survey](https://svyable.github.io/FraudLib/measurement/) · [Measurement methods, source replay and Lean proofs](evidence/measurement/)
 
-[Public audit desk](https://svyable.github.io/FraudLib/) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Guides by reader](https://svyable.github.io/FraudLib/guides.html) · [Methods and limitations](https://svyable.github.io/FraudLib/methods.html) · [Claims you can cite](https://svyable.github.io/FraudLib/claims.html) · [Corrections and replies](https://svyable.github.io/FraudLib/corrections.html) · [Cite](https://svyable.github.io/FraudLib/cite.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
+[Public audit desk](https://svyable.github.io/FraudLib/) · [World map](https://svyable.github.io/FraudLib/atlas.html) · [Source registry](https://svyable.github.io/FraudLib/sources.html) · [All pages](https://svyable.github.io/FraudLib/pages.html) · [Cross-table desk](https://svyable.github.io/FraudLib/tables.html) · [Guides by reader](https://svyable.github.io/FraudLib/guides.html) · [Methods and limitations](https://svyable.github.io/FraudLib/methods.html) · [Claims you can cite](https://svyable.github.io/FraudLib/claims.html) · [Corrections and replies](https://svyable.github.io/FraudLib/corrections.html) · [Cite](https://svyable.github.io/FraudLib/cite.html) · [Task board](docs/tasks.md) · [Evidence standard](EVIDENCE.md) · [Source recon](SOURCES.md) · [LibLicense](LIBLICENSE.md)
 
 ## Evidence trails
 

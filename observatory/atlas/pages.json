@@ -1,0 +1,64 @@
+{
+ "note": "Every published page belongs here once. A page that is missing still appears on the site, under New pages, with its own title.",
+ "groups": [
+  {"title": "Start here", "pages": [
+   ["", "Home", "Current checks, the investigation board and the rounded mean check."],
+   ["atlas.html", "World map of notices", "Retractions, corrections and concerns by place and day, with every record behind them."],
+   ["guides.html", "Guides by reader", "Eight short paths for researchers, regulators, students, professors, administrators, doctors, funders and founders."],
+   ["sources.html", "Source registry", "Which public records the site reads, how fresh they are and what each can settle."],
+   ["pages.html", "All pages", "This list."]]},
+  {"title": "Check a number yourself", "pages": [
+   ["tables.html", "Table check", "Test whether three yes or no tables can describe the same people."],
+   ["measurement/", "Survey check", "Test whether a variance and a reliability value can both be right."],
+   ["sem.html", "Standard error check", "Find the largest standard error that bounded values allow."],
+   ["semantics.html", "Measurement check", "Work out what a table measured before testing it."],
+   ["calibration/", "False alarm calculator", "See how often many checks at once would flag honest work."],
+   ["review.html", "Review planner", "Choose what to read first with limited time."]]},
+  {"title": "Look up a record", "pages": [
+   ["world.html", "Institution directory", "Find a research organization and the publication records linked to it."],
+   ["institutions.html", "Institution review", "Review publications, awards and notices for a selected institution."],
+   ["portfolio.html", "Portfolio check", "Check a list of article identifiers on your own device."],
+   ["monitor.html", "Institution monitor", "Follow changes for an institution, with feeds."],
+   ["network.html", "Funding network", "Trace an award to its institution and publications."],
+   ["pubmed.html", "PubMed changes", "Recent changes to PubMed's correction and retraction records."],
+   ["pubmed-index.html", "PubMed coverage", "How much of PubMed has been read, day by day."],
+   ["recovery.html", "Correction trail", "Follow one correction through the public indexes."],
+   ["timelines/", "Notice histories", "What happened after an expression of concern."]]},
+  {"title": "Trends and rates", "pages": [
+   ["record.html", "Retraction rates", "Rates by country, field and institution, with intervals and exact denominators."],
+   ["observatory.html", "Medical research observatory", "Publication and funding records in medicine."],
+   ["sensitivity.html", "How stable is a gap?", "Test whether a difference between two rates survives changes in its assumptions."],
+   ["grant-outcomes.html", "Cancer research funding", "What journals corrected in selected funded work."],
+   ["contributors.html", "Contributors", "Public credit for reproductions, corrections and tools."],
+   ["actions.html", "Action list", "Work that has been checked and what followed."]]},
+  {"title": "Read a worked check", "pages": [
+   ["citation-audit/", "A retracted trial in a review", "What changes when one trial leaves a pooled estimate."],
+   ["evidence-map.html", "One trial, three reports", "Two follow-up percentages that disagree with their counts."],
+   ["reports/", "Later trial reports", "Follow results across corrections and longer follow-up."],
+   ["trails/", "A copied estimate", "Trace one number from a review back to its trial."],
+   ["trails/gpt3/", "A language model score", "Test whether an accuracy fits its number of questions."],
+   ["trails/vision/", "Two image benchmarks", "See two methods change places between benchmarks."],
+   ["oropharynx.html", "A risk group count", "Test every reading of a published risk rule."],
+   ["trial-risk.html", "Trial risk tables", "Recalculate intervals from posted counts."],
+   ["survival-scale.html", "Survival evidence", "Compare survival figures with their own tables."],
+   ["survival.html", "Survival or follow-up?", "Tell which quantity a published curve shows."],
+   ["censoring.html", "Who left the risk set?", "Bound how many patients left a trial early."],
+   ["curve-audit.html", "Censoring and ordering", "See how missing outcomes could change a comparison."],
+   ["counts.html", "Integer counts", "Test whether whole counts can give a published spread."],
+   ["simulations.html", "Simulation tables", "Test a simulation's spread against its counts."],
+   ["ratio.html", "Which average is the rate?", "Compare two ways to average a rate."],
+   ["modelsize.html", "Which column gave the spread?", "Trace a spread to the column that explains it."],
+   ["reconstruction.html", "Recover a missing result", "Rebuild an unreported result from its neighbours."]]},
+  {"title": "Read a figure check", "pages": [
+   ["attachment-a.html", "Eight papers in a federal settlement", "Open image questions about papers that a public agreement lists."],
+   ["blood.html", "Blood figure", "Compare figure panels side by side."],
+   ["colonies/", "Two dishes", "Compare two colony images and the charts beside them."],
+   ["cross-strips.html", "Bands in two papers", "Compare strips that look alike."],
+   ["sim2/", "Bar heights in two conditions", "Compare 26 bars and the statistics printed with them."]]},
+  {"title": "Trust, cite and correct", "pages": [
+   ["methods.html", "Methods and limits", "What is proved, what is counted and what none of it can show."],
+   ["claims.html", "Claims with permanent IDs", "The main theorems and figures, each with its assumptions."],
+   ["corrections.html", "Corrections and replies", "Report an error, reply as an author or read a paper's status."],
+   ["cite.html", "Cite and download", "Citation text, data files, a dictionary and licences."]]}
+ ]
+}
