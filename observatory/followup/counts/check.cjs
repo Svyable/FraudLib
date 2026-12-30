@@ -51,6 +51,16 @@ for(const [name,b,...pairs] of [...preprint.map(([name,...v])=>[name,100,...v]),
     if(!lo && m>500) throw Error('extend sum search')
     const w=[99,100].map(d=>check(m,r,b,d,lo,5))
     console.log(JSON.stringify({name,item:i/2+1,m,r,b,lo,w}))
+    if(lo && !Array.isArray(w[0])) throw Error('survey control')
+    if(!lo && name===preprint[11][0] && i<4 && (w[0]!==null || w[1]!==null)) throw Error('exclusion')
     if(!lo && (Array.isArray(w[0]) !== !(name===preprint[11][0] && i<4))) throw Error(name)
   }
 }
+
+// One missing replicate can change the parity conclusion.
+const counts = [...Array(37).fill(0),...Array(52).fill(1),...Array(10).fill(2)]
+const sum = counts.reduce((a,x)=>a+x,0)
+const squares = counts.reduce((a,x)=>a+x*x,0)
+const varianceNumerator=99*squares-sum*sum
+if(Math.abs(200*sum-146*99)>99 || 40000*varianceNumerator<127**2*99*98 ||
+   40000*varianceNumerator>129**2*99*98) throw Error('99-count control')

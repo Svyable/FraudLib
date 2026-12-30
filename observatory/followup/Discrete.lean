@@ -66,4 +66,25 @@ theorem firstGroup (d : Nat) (hd : d = 99 ∨ d = 100) :
   subst s
   rcases hd with rfl | rfl <;> omega
 
+
+/-- Even dropping replicates cannot explain the first-group pair. -/
+theorem anySize (n d : Nat) (hd : d ≤ n) :
+    ¬ Possible n 100 d 185 30 := by
+  apply reject
+  intro s q
+  rintro ⟨⟨hn, _, _, hlo, hhi, _, hv⟩, _, hq⟩
+  change 369*n ≤ 200*s at hlo
+  change 200*s ≤ 371*n at hhi
+  change 40000*(n*q) ≤ 3721*n*d + 40000*(s*s) at hv
+  have a := Nat.mul_le_mul_left n hlo
+  have b := Nat.mul_le_mul_left s hhi
+  have c := Nat.mul_le_mul_left n hq
+  have e := Nat.mul_le_mul_left n hd
+  have hp := Nat.mul_pos hn hn
+  rw [Nat.mul_left_comm n 369, Nat.mul_left_comm n 200] at a
+  rw [Nat.mul_left_comm s 200, Nat.mul_left_comm s 371, Nat.mul_comm s n] at b
+  rw [Nat.mul_left_comm n 3, Nat.mul_add, Nat.mul_left_comm n 2] at c
+  rw [Nat.mul_assoc 3721] at hv
+  omega
+
 end FraudLib.Discrete

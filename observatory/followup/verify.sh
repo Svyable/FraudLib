@@ -6,10 +6,6 @@ trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out"
 lean --version
 node counts/check.cjs
-# One-time public source check for this review. An unavailable publisher is not a match.
-if [[ "${GITHUB_HEAD_REF:-}" == "audit/discrete-moments-v1" ]]; then
-  python3 counts/journal.py || echo 'Journal table not verified'
-fi
 lean -j1 -DwarningAsError=true -o "$out/Dispersion.olean" Dispersion.lean
 lean -j1 -DwarningAsError=true -o "$out/Margins.olean" Margins.lean
 lean -j1 -DwarningAsError=true -o "$out/Discrete.olean" Discrete.lean
@@ -17,6 +13,7 @@ cat > "$out/Audit.lean" <<'LEAN'
 import Dispersion
 import Margins
 import Discrete
+#print axioms FraudLib.Discrete.anySize
 #print axioms FraudLib.Discrete.one
 #print axioms FraudLib.Discrete.moments
 #print axioms FraudLib.Discrete.reject
@@ -48,14 +45,14 @@ import sys,re,pathlib
 folder=pathlib.Path(sys.argv[1])
 names=re.findall(r'^#print axioms (\S+)', (folder/'Audit.lean').read_text(), re.M)
 log=(folder/'log').read_text()
-assert len(names)==len(set(names))==24
+assert len(names)==len(set(names))==25
 for name in names:
     m=re.search(re.escape("'"+name+"' depends on axioms: [")+r'([^\]]*)\]',log)
     if m:
         assert set(a.strip() for a in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'},name
     else:
         assert f"'{name}' does not depend on any axioms" in log, name
-print('24 named axiom checks passed.')
+print('25 named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Dispersion
 leanchecker --fresh --verbose Margins
