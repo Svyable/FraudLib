@@ -145,3 +145,4 @@ if __name__=='__main__':
         summarize()
     replay()
     read_curves()
+    subprocess.run(["python", str(Path(__file__).with_name("supplement_replay.py"))], check=True)
