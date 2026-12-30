@@ -740,6 +740,37 @@
    "settles": "A statement in either paper that the sample is shared. Until then, do not count them as independent studies.",
    "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
    "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C48",
+   "state": "open",
+   "doi": "10.1186/s40001-024-01838-z",
+   "pmc": "PMC11025279",
+   "pmid": 38637853,
+   "topic": "Review of trials, dexmedetomidine and cognition after surgery",
+   "item": "Figure 4, one subgroup sentence",
+   "where": "citation-audit/",
+   "method": "evidence/citation-audit/README.md",
+   "observed": "One of the seven pooled rows comes from a trial retracted in March 2024. Without that row, the random-effects interval for this outcome includes 1. The estimate stays on the same side. Separately, the text prints p = .03 beside a risk ratio of 0.84 (0.60–1.19).",
+   "explanations": "The notice is dated after the review was submitted and 22 days before it was accepted, so the analysis may already have been fixed. The p-value matches the test for differences between the trials, not the test of the effect.",
+   "settles": "A note from the authors or journal on whether the pooled result was updated, and which test the p-value belongs to.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C49",
+   "state": "corrected",
+   "doi": "10.1001/jama.2013.430",
+   "pmid": 23423413,
+   "topic": "Review of trials, hydroxyethyl starch and mortality",
+   "item": "Figure 2",
+   "where": "citation-audit/",
+   "method": "evidence/citation-audit/benchmark.md",
+   "observed": "The mortality estimates in the abstract and in the retrieved figure differ slightly. The page uses the review as a worked example of a sensitivity analysis.",
+   "explanations": "The retrieved image may come from a different version than the text. The review itself planned and reported the analysis without seven earlier trials.",
+   "settles": "Settled by the 2013 correction, which covers Figure 2. Read the paper with its correction.",
+   "notice": "Corrected in March 2013 (10.1001/jama.2013.2529).",
+   "checked": "2026-12-30"
   }
  ],
  "states": {
