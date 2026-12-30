@@ -2,6 +2,12 @@
 
 [Explorer](https://svyable.github.io/FraudLib/semantics.html) · [Original screen](SCREEN.md) · [Model size](MODEL_SIZE.md) · [Rate audit](https://svyable.github.io/FraudLib/ratio.html)
 
+## All tables
+
+The [full inventory](https://svyable.github.io/FraudLib/semantics.html#inventory) indexes 2,990 tables from 1,580 papers before requiring decimal pairs. Across the captions, notes and headers the extractor found count language in 78 tables, proportions in 645, SD in 373 and explicit SEM in 11. These groups overlap. A single replication number was detected for 394 tables. Those numbers are cues, not verified denominators. A reported n can be a sample size inside each run. The full inventory and its CSV preserve the source version, table coordinates and cue location. A second [bounded SEM test](SEM.md) makes use of run counts after additional checks on individual pairs.
+
+1,579 article digests match the original screen. One article, [PMC13254330](https://pmc.ncbi.nlm.nih.gov/articles/PMC13254330/), changed at the same S3 key. The inventory uses the separately fingerprinted replacement after rechecking the DOI, Table 2 label and simulation caption. Its original row contains no paired decimals. The sample retains the original digest. No arithmetic check depends on the replacement.
+
 ## Evidence and decision
 
 The original sample includes 2,990 tables with simulation language. Of these, 526 tables in 331 articles contain 23,076 paired decimal strings. This pass covers those pairs. A decimal pair is an extraction candidate. It need not be a mean and spread. No rate of publication errors can be inferred.
@@ -40,7 +46,8 @@ Each entry of rate_rows.json includes a synthetic histogram of triples [true cou
 From this folder with Python 3.10 or later, the first block retrieves public files without executing upstream code. A missing or changed source prevents a successful comparison.
 
 ```sh
-python3 collect.py
+python3 collect.py --all
+python3 inventory.py --xml
 python3 semantics.py --verify-xml
 python3 -c 'from evidence_check import xml_check; xml_check()'
 python3 replay_model_size.py --fetch
@@ -50,7 +57,7 @@ Proof CI uses the frozen evidence without network access. From repository root, 
 
 ```sh
 bash observatory/followup/verify.sh
-(cd observatory/followup/counts && python3 semantics.py && python3 summaries.py)
+(cd observatory/followup/counts && python3 semantics.py && python3 summaries.py && python3 sem.py --build && python3 inventory.py --build)
 python3 observatory/followup/counts/ui_check.py
 ```
 

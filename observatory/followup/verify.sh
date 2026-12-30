@@ -20,10 +20,14 @@ lean -j1 -DwarningAsError=true -o "$out/Proportion.olean" Proportion.lean
   cd counts
   python3 -B evidence_check.py "$out/route.log"
   python3 -B replay_model_size.py
+  python3 -B sem.py --lean "$out/SEMExamples.lean"
+  python3 -B inventory.py
   python3 -B rates.py "$out/RateExamples.lean"
 )
-lean -DwarningAsError=true "$out/RateExamples.lean"
-lean -DwarningAsError=true "$out/Eligible.lean"
+lean -j1 -DwarningAsError=true -o "$out/BoundedSEM.olean" BoundedSEM.lean
+lean --root="$out" -DwarningAsError=true -o "$out/SEMExamples.olean" "$out/SEMExamples.lean"
+lean --root="$out" -DwarningAsError=true -o "$out/RateExamples.olean" "$out/RateExamples.lean"
+lean --root="$out" -DwarningAsError=true -o "$out/Eligible.olean" "$out/Eligible.lean"
 cat > "$out/Audit.lean" <<'LEAN'
 import Dispersion
 import Margins
@@ -32,6 +36,13 @@ import IntegerFloor
 import Batch
 import Semantics
 import Proportion
+import BoundedSEM
+#print axioms FraudLib.BoundedSEM.bounds
+#print axioms FraudLib.BoundedSEM.upper
+#print axioms FraudLib.BoundedSEM.necessary
+#print axioms FraudLib.BoundedSEM.reject
+#print axioms FraudLib.BoundedSEM.example977
+#print axioms FraudLib.BoundedSEM.controls
 #print axioms FraudLib.Semantics.route_iff
 #print axioms FraudLib.Semantics.flag_iff
 #print axioms FraudLib.Semantics.withhold
@@ -80,20 +91,26 @@ import sys,re,pathlib
 folder=pathlib.Path(sys.argv[1])
 names=re.findall(r'^#print axioms (\S+)', (folder/'Audit.lean').read_text(), re.M)
 log=(folder/'log').read_text()
-assert len(names)==len(set(names))==41
+assert len(names)==len(set(names))==47
 for name in names:
     m=re.search(re.escape("'"+name+"' depends on axioms: [")+r'([^\]]*)\]',log)
     if m:
         assert set(a.strip() for a in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'},name
     else:
         assert f"'{name}' does not depend on any axioms" in log, name
-print('41 named axiom checks passed.')
+print('47 named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Dispersion
 leanchecker --fresh --verbose Margins
 leanchecker --fresh --verbose Discrete
 leanchecker --fresh --verbose IntegerFloor
 leanchecker --fresh --verbose Batch
-leanchecker --fresh --verbose Semantics
-leanchecker --fresh --verbose Proportion
+# Replay all three measurement modules and all 437 named decisions from scratch.
+cat > "$out/MeasurementReplay.lean" <<'LEAN'
+import SEMExamples
+import RateExamples
+import Eligible
+LEAN
+lean --root="$out" -DwarningAsError=true -o "$out/MeasurementReplay.olean" "$out/MeasurementReplay.lean"
+leanchecker --fresh --verbose MeasurementReplay
 bash ../recovery/verify.sh

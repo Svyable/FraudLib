@@ -41,5 +41,5 @@ if __name__=='__main__':
         checks=['import Proportion','open FraudLib.Proportion']
         for r in records:
             rate=int(F(r['fdr'])*10000)
-            checks.append(f"example : overlap {r['a']} {r['b']} {rate} = {str(r['overlap']).lower()} := by decide")
+            checks.append(f"theorem pooled_{r['table']}_{r['row']} : overlap {r['a']} {r['b']} {rate} = {str(r['overlap']).lower()} := by decide")
         Path(sys.argv[1]).write_text('\n'.join(checks)+'\n')

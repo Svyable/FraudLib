@@ -1,0 +1,104 @@
+{
+  "tables": {
+    "PMC11842445-1": [
+      "abd7c265bf4c7492ed7a472afc937c4ef5b7d8aa7e6105d31a63cac345205a23",
+      100,
+      1
+    ],
+    "PMC11842445-2": [
+      "abd7c265bf4c7492ed7a472afc937c4ef5b7d8aa7e6105d31a63cac345205a23",
+      100,
+      1
+    ],
+    "PMC11842445-3": [
+      "abd7c265bf4c7492ed7a472afc937c4ef5b7d8aa7e6105d31a63cac345205a23",
+      100,
+      1
+    ],
+    "PMC11842445-4": [
+      "abd7c265bf4c7492ed7a472afc937c4ef5b7d8aa7e6105d31a63cac345205a23",
+      100,
+      1
+    ],
+    "PMC9080177-0": [
+      "0eb2db082d964c71e8cf28d9f22c17781ba18b839d201063dd2eb72750c28197",
+      200,
+      100
+    ],
+    "PMC8288516-0": [
+      "240abbbc44d982e640a3e98a8aedd3fcc1fbc70a1c5556c99c56fda085049c69",
+      100,
+      1
+    ],
+    "PMC8288516-1": [
+      "240abbbc44d982e640a3e98a8aedd3fcc1fbc70a1c5556c99c56fda085049c69",
+      100,
+      1
+    ],
+    "PMC8288516-2": [
+      "240abbbc44d982e640a3e98a8aedd3fcc1fbc70a1c5556c99c56fda085049c69",
+      100,
+      1
+    ],
+    "PMC8288516-3": [
+      "240abbbc44d982e640a3e98a8aedd3fcc1fbc70a1c5556c99c56fda085049c69",
+      100,
+      1
+    ],
+    "PMC7865037-0": [
+      "c7ea605aeede395f2ca4450e35c919766b889528ebfbe35ceaddd54a3f907a74",
+      100,
+      1
+    ],
+    "PMC9664829-2": [
+      "c66a18c99363faee862131b12cc13b702f06d928ac7c689813b6db6b58c0b9bd",
+      200,
+      1
+    ]
+  },
+  "matches": {
+    "PMC11842445-1-48": [
+      12,
+      "MD-SS · C = 16 · variance 1"
+    ],
+    "PMC11842445-2-61": [
+      13,
+      "MD-BLASSO · C = 20 · variance 1"
+    ],
+    "PMC11842445-2-65": [
+      13,
+      "MD-BLASSO · C = 20 · variance 10"
+    ],
+    "PMC9080177-0-1": [
+      9,
+      "Proposed method · Model (9) · sample size 100"
+    ],
+    "PMC8288516-0-21": [
+      7,
+      "L-meta · M = 2 · π = 0.5"
+    ],
+    "PMC8288516-0-37": [
+      7,
+      "L-meta · M = 2 · π = 0.9"
+    ],
+    "PMC7865037-0-16": [
+      7,
+      "Cox-TOTEM · Homo-W"
+    ],
+    "PMC9664829-2-0": [
+      10,
+      "Grace-KO · if averaged over runs"
+    ],
+    "PMC9664829-2-2": [
+      10,
+      "Grace-AKO · if averaged over runs"
+    ]
+  },
+  "pdf": {
+    "PMC11842445": "ee1c35dc0329943c5547421ddb69074618352581333e49bb46661b429eab3d8b",
+    "PMC7865037": "6ca3b7e39717fafbe9921e3374b155041ff775db153cefeb786d198067960424",
+    "PMC8288516": "6093be41b3f96ae097c1b152eac7035e6efd4a142c784e0da8bd8eb1b02b5edb",
+    "PMC9080177": "7d08f9eea78b0150c6800c4da1efb4e3c088d4c1e85e063695b529f445029d90",
+    "PMC9664829": "a124811e8c892bcae8080524ad00f21fa699417eced6036d7cd9fe1d826b3d3e"
+  }
+}

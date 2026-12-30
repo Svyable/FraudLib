@@ -67,7 +67,7 @@ def check(routefile=None):
             if item['route']:
                 m,b=scaled(item['mean'])
                 r,c=scaled(item['spread'])
-                tests.append(f"example : flag ⟨.count, .sd, true, false⟩ {m} {b} {r} {c} = {str(item['below']).lower()} := by decide")
+                tests.append(f"theorem eligible_{item['id'].replace('-','_')} : flag ⟨.count, .sd, true, false⟩ {m} {b} {r} {c} = {str(item['below']).lower()} := by decide")
         assert len(tests)==80
         Path(routefile).with_name('Eligible.lean').write_text('\n'.join(tests)+'\n')
     print('Measurement control checks passed.')
