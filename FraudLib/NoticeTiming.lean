@@ -13,8 +13,9 @@ loss to `2 - r/h` times the hindsight optimum. No fixed waiting time does better
 and every other one, including never posting, does strictly worse.
 
 This is two-option ski rental. The factor 2 is due to Karlin, Manasse, Rudolph
-and Sleator (1988), and the residual-rate form is known from Lotker, Patt-Shamir
-and Rawitz (2008). The application and the uniqueness statement are spelled out
+and Sleator (1988). The two-option version with a residual rate is due to Lotker,
+Patt-Shamir and Rawitz (2008), and Cui and Dinitz (2025) state the deterministic
+ratio `2 - a` for residual rate `a`. The application and the uniqueness statement are spelled out
 here. Rates and cost are inputs. The theorem says nothing about guilt, and it
 does not cover randomized rules or evidence that arrives during the wait.
 -/

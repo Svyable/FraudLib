@@ -15,10 +15,10 @@ gains by moving alone to another case.
 * Paying only the reviewer who comes first in a priority order fixed in advance
   makes every settled assignment as good as the best one.
 
-The equal-split bound is an instance of Vetta's utility games (2002), and equal
-split of scientific credit is studied by Kleinberg and Oren (2011). Paying the
-marginal contribution is due to Marden and Wierman's distributed welfare games
-(2013). Values are common knowledge here, checks never fail, effort is free and each
+The equal-split value is known. Vetta's utility games (2002) give the limit 1/2,
+Kleinberg and Oren (2011) give the matching factor `2 - 1/k` for scientific credit,
+and Marden and Wierman (2013) give `k / (2k - 1)` for distributed welfare games and
+study ordered and marginal-contribution rules. Values are common knowledge here, checks never fail, effort is free and each
 reviewer takes one case. A second independent check of a case has no value in
 this model, so it should not be used to remove intended double reading.
 -/

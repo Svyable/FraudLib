@@ -1,0 +1,29 @@
+name: Investigation economics
+on:
+  push:
+    branches: [main]
+    paths: ['FraudLib/**', 'economics/**', 'lean-toolchain', 'lakefile*', '.github/workflows/economics.yml']
+  pull_request:
+    paths: ['FraudLib/**', 'economics/**', 'lean-toolchain', 'lakefile*', '.github/workflows/economics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proofs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Build, audit axioms, replay in a fresh kernel and compare with brute force
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          bash economics/verify.sh

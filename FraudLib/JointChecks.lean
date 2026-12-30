@@ -355,9 +355,9 @@ theorem one_at_a_time_fails (n : Nat) :
     simpa [stake] using this
   · rw [net_readAll]; simp [stake]
 
-/-- The additive portfolio of `FraudLib.AuditPortfolio` meets this case. With two
-checks, each one alone has the four masses 1, 1, 1, 1, so each benefit is zero and
-the portfolio buys neither at any budget. Read together they are worth half the stake. -/
+/-- The additive portfolio of `FraudLib.AuditPortfolio` meets this case. In the
+two-check design each check alone has the four masses 1, 1, 1, 1, and its standalone
+benefit is zero, although `one_at_a_time_fails 1` prices the pair at half the stake. -/
 theorem portfolio_blind :
     AuditPortfolio.benefit ⟨1, 1, 1, 1, 1, 1⟩ = 0 := by decide
 
