@@ -1,10 +1,6 @@
 name: Scenario C replication
 on:
   workflow_dispatch:
-  pull_request:
-    paths:
-      - 'observatory/followup/counts/gibbs.cpp'
-      - 'observatory/followup/counts/inputs.R'
 permissions:
   contents: read
 jobs:
