@@ -1,0 +1,29 @@
+name: Evidence recovery
+on:
+  pull_request:
+    paths: ['evidence/recovery/**', 'docs/evidence-map*', '.github/workflows/evidence-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: trial-risk
+          run-id: 52651607364
+          github-token: ${{ github.token }}
+      - run: |
+          python3 -m pip install requests
+          python3 -u evidence/recovery/scan.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longitudinal
+          path: longitudinal.json
