@@ -106,4 +106,7 @@ theorem overall : minimum 316 50 40 100 + minimum 315 24 15 100 +
 theorem subgroup : minimum 208 31 30 100 + minimum 202 12 10 100 +
     minimum 210 42 40 100 = 83 := by decide
 
+theorem radiotherapy : minimum 361 126 111 200 = 75 ∧
+    minimum 314 48 47 200 = 26 ∧ minimum 317 103 143 200 = 124 := by decide
+
 end FraudLib.Censoring
