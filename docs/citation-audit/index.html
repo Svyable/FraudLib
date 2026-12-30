@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What changes after retraction? · FraudLib</title>
+<meta name="description" content="Trace a retraction from a bibliography to a forest plot. Check the event counts, compare two models and inspect a sharp direction bound.">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="audit.js" defer></script>
+</head>
+<body>
+<header><nav><a class="brand" href="../">Fraud<span>Lib</span></a><span class="where">Citation audit</span>
+<a href="#case">Case</a><a href="#coverage">Coverage</a><a href="#methods">Methods</a><a class="code" href="https://github.com/Svyable/FraudLib/tree/main/evidence/citation-audit">Source ↗</a></nav></header>
+<main>
+<p class="tag">Evidence desk &nbsp; / &nbsp; Meta-analysis</p>
+<h1>What changes after retraction?</h1>
+<p class="lede">One omission brings 1 inside the random-effects interval. Reversing the fixed-effect estimate takes four row deletions.</p>
+<div id="error" role="alert"></div>
+<noscript>Enable JavaScript to compare estimates, or <a href="https://github.com/Svyable/FraudLib/tree/main/evidence/citation-audit">read the reconstruction</a>.</noscript>
+<section id="case">
+<div class="ruler"><span>01 &nbsp; / &nbsp; Recalculate</span><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/figure/Fig4/">Original Figure 4 ↗</a></div>
+<h2>Cognitive dysfunction seven days after surgery</h2>
+<p>In a <a href="https://doi.org/10.1186/s40001-024-01838-z">2024 review of dexmedetomidine</a>, reference 16 contributes <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7444346/">7 events among 53 participants in one arm and 19 among 53 in the other</a> (Table V). The publisher <a href="https://doi.org/10.3892/etm.2024.12492">retracted that trial report</a>. Recalculate the review with and without its row.</p>
+<div class="panel">
+<div class="controls">
+<label>Pooling model<select id="model"><option value="random">Random effects · Fig. 4</option><option value="fixed">Fixed effect · Fig. 9</option></select></label>
+<label>Reference 17 · two assessments<select id="assess"><option value="">Both as printed</option><option value="3">First only · Stroop</option><option value="2">Second only · MoCA</option><option value="2,3">Neither assessment</option></select></label>
+<button id="reset">Reset</button>
+</div>
+<div class="plot" id="plot" aria-label="Pooled risk ratios and 95% confidence intervals"></div>
+<div class="result" aria-live="polite" id="verdict"></div>
+<div class="foot">Risk ratios on a log scale. The vertical line at 1 means equal estimated risks. The bars show 95% confidence intervals. All variants are exploratory.</div>
+</div>
+<p class="note"><b>Why change the assessment?</b> The <a href="https://www.sciencedirect.com/science/article/pii/S111018491400035X">original trial’s Table 3</a> reports both tests on the same 50 people. The review’s seven rows represent six references. We know the two event counts in each arm but cannot tell how many people met both criteria. Neither test should be selected on the basis of its p-value.</p>
+<details><summary>Inspect the seven rows and individual omissions</summary>
+<p>Each line omits just that row from the full plot, keeping all other rows. The selected pooling model applies. The assessment selector above does not change this table.</p>
+<div class="scroll"><table><thead><tr><th>Row · ref.</th><th>Study arm</th><th>Control</th><th>RR after omission (95% CI)</th><th>p</th></tr></thead><tbody id="rowdata"></tbody></table></div>
+<a href="https://github.com/Svyable/FraudLib/blob/main/evidence/citation-audit/figure4.csv">Transcription ↗</a> · <a href="results.json" download>Full results JSON ↓</a></details>
+<article id="paired">
+<div class="pill">Exploratory outcome · reference 17</div>
+<h3>What if each participant counted once?</h3>
+<p>Suppose meeting <em>either</em> test criterion counts as an event. Replace the two test rows with one. This changes the outcome definition. It is a sensitivity exercise, not a proposed correction.</p>
+<p>Of 25 people per arm, 2 and 6 met the respective criteria in the study arm, and 10 and 5 in the control arm. The possible unions are 6–8 and 10–15. All 18 combinations are attainable.</p>
+<label>Pooling model for this grid<select id="pairmodel"><option value="random">Random effects</option><option value="fixed">Fixed effect</option></select></label>
+<p id="gridnote"></p>
+<div class="gridwrap"><div class="mini">Control arm · events out of 25 →</div>
+<div id="grid" aria-label="Upper confidence limits after omitting reference 16"></div>
+<p class="foot">Rows give study-arm events out of 25. Select any upper limit to inspect both estimates.</p></div>
+<div id="pairinfo" aria-live="polite"></div>
+<p class="foot">The closest limits are near 1. These scenarios share observations. They are neither independent replications nor equally likely outcomes. <a href="https://github.com/Svyable/FraudLib/blob/main/evidence/citation-audit/Influence.lean">Check the attainable counts ↗</a></p>
+</article>
+<div class="split">
+<article><h3>Which p-value belongs to the effect?</h3><p>The <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/">review text</a> places .03 beside the regional subgroup risk ratio of 0.84 (0.60–1.19). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11025279/figure/Fig9/">Figure 9</a> reports two different tests.</p><div id="tests"></div><p>The prose may refer to heterogeneity. Clarification would prevent readers from treating .03 as evidence of a subgroup effect.</p></article>
+<article><h3>When would direction reverse?</h3><p>Consider the fixed-effect estimate using every printed row. Even the three most influential deletions together leave it below 1. A fourth can move it above 1.</p>
+<div id="direction"></div><p>Each value is the remaining signed margin after removing the largest contributions in order. The margin is 246 times the difference between the fixed denominator and numerator. Zero is a tie. This bound applies to rows under fixed pooling only.</p>
+<a href="https://github.com/Svyable/FraudLib/blob/main/evidence/citation-audit/Influence.lean">Read the Lean proof ↗</a></article>
+</div>
+<h3>When did the notice appear?</h3>
+<ol class="timeline"><li>18 Mar 2023<b>Review received</b></li><li>19 Mar 2024<b>Ref. 16 retracted</b></li><li>10 Apr 2024<b>Review accepted</b></li><li>18 Apr 2024<b>Review published</b></li></ol>
+<p>These dates cannot establish when the analysis was locked or when the reviewers learned of the notice. A <a href="https://doi.org/10.3389/fphar.2024.1483859">second notice</a> came later, on 26 August 2024. It concerns reference 35, which contributes to another endpoint and has no row in Figure 4.</p>
+<details><summary>Check an example where the interval moves the other way</summary>
+<p>A <a href="https://jamanetwork.com/journals/jama/fullarticle/1653505">2013 JAMA review</a> tested what would happen without seven earlier trials. It described them as unretracted at the time. The <a href="https://doi.org/10.1001/jama.2013.2529">correction notice</a> covers Figure 2. This reconstruction uses the retrieved image and a fixed inverse-variance model. The abstract and image differ.</p>
+<div class="plot" id="history"></div><p>The interval moves from including 1 to excluding it. Both point estimates remain above 1. A sensitivity analysis can also reveal a stronger signal. It cannot tell us which studies to keep.</p><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/citation-audit/benchmark.md">Check the version and data ↗</a></details>
+</section>
+<section id="coverage">
+<div class="ruler"><span>02 &nbsp; / &nbsp; Screen</span><a href="coverage.json" download>Counts &amp; hashes ↓</a></div>
+<h2>How far does the evidence reach?</h2>
+<div class="line"><label>Article sample<select id="frame"><option value="synthesis">Meta-analysis search</option><option value="measurement">Measurement search</option></select></label><p id="scope"></p></div>
+<div id="counts" aria-live="polite"></div>
+<p class="note"><b>A citation can document an exclusion.</b> A <a href="https://doi.org/10.1007/s10815-025-03633-z">2025 review</a> explains beside its study flowchart why it left out references 87 and 88. The first already had a <a href="https://doi.org/10.1007/s00404-024-07767-w">retraction notice</a>. The second was excluded on other grounds, before its <a href="https://pubmed.ncbi.nlm.nih.gov/41785717/">2026 notice</a>. Both references match the index. Neither entered that synthesis.</p>
+<div class="split"><article><h3>When was the notice dated?</h3>
+<label>Reference location<select id="where"><option value="">All matches</option><option value="table">Table link present</option><option value="body">Other body link only</option><option value="unlinked">No resolved body link</option></select></label>
+<div id="timing" aria-live="polite"></div></article><article><h3>Where was the reference linked?</h3><div id="locations"></div><p id="cue"></p></article></div>
+<details><summary>How did the screen handle incomplete records?</summary><div id="ledger"></div>
+<p>The screen matches structured DOI and PMID fields in version-one PMC bibliographies against the <a href="https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/">Retraction Watch database via Crossref</a>. A notice may reflect replacement, withdrawal or other editorial action. Sample coverage, index latency and the choice of article version affect the results.</p>
+<p>Context cues only flag nearby words. Range citations may lack explicit links. A table can describe an exclusion. Review the exact source before interpreting any match.</p></details>
+</section>
+<section id="methods">
+<div class="ruler"><span>03 &nbsp; / &nbsp; Research methods</span><a href="methods.json" download>Source guide ↓</a></div>
+<h2>Borrow a check from another field</h2>
+<p>Fifteen projects offer ways to investigate the evidence and challenge a first impression. Five informed this audit. The other ten suggest further checks. Links credit the original work. No endorsement is implied.</p>
+<div class="filters"><label>Field<select id="field"><option value="">All fields</option></select></label><label>Search projects and contributors<input type="search" id="search" placeholder="Try images, GRIM or cohort"></label><output id="n"></output></div>
+<div id="cards"></div>
+</section>
+<footer><b>Interpretation limits</b><p>These checks cannot determine intent, clinical effectiveness or the validity of an individual trial. No authors are scored. Revisit the source version and analysis plan before drawing conclusions.</p>
+<a href="https://github.com/Svyable/FraudLib/tree/main/evidence/citation-audit">Methods, tests and assumptions ↗</a> · <a href="../">Return to FraudLib</a></footer>
+</main>
+</body></html>
