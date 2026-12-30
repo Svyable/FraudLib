@@ -26,7 +26,7 @@ abbrev Meets (n p s f a b : Nat) : Prop :=
 
 theorem flags_zero_iff (n p s f : Nat) :
     flags n p s f = 0 ↔ (p = 0 ∨ s = 0) ∧ (n ≤ p ∨ f = 0) := by
-  rw [flags, Nat.add_eq_zero, Nat.mul_eq_zero, Nat.mul_eq_zero, Nat.sub_eq_zero_iff_le]
+  rw [flags, Nat.add_eq_zero_iff, Nat.mul_eq_zero, Nat.mul_eq_zero, Nat.sub_eq_zero_iff_le]
 
 theorem undefined_fails {n p s f : Nat} (h : flags n p s f = 0) (a b : Nat) :
     ¬ Meets n p s f a b := by
@@ -101,7 +101,7 @@ theorem minimum {n s f a b : Nat} (hn : 0 < n) (hs : 0 < s) (hf : 0 < f)
   have hc : cutoff n s f a b ≤ n := cutoff_le hw
   have hpos (p : Nat) : 0 < flags n p s f := by
     apply Nat.pos_of_ne_zero
-    rw [flags_zero_iff]
+    simp only [Ne, flags_zero_iff]
     omega
   exact ⟨hc, (cutoff_iff hc hb hab hw).2 ⟨hpos _, Nat.le_refl _⟩,
     fun _ hp hm => ((cutoff_iff hp hb hab hw).1 hm).2⟩
@@ -124,7 +124,7 @@ theorem box_iff {n pl pu sl su fl fu a b : Nat}
       have h1 := Nat.ne_of_gt hl
       have h2 := Nat.ne_of_gt hu
       apply Nat.pos_of_ne_zero
-      rw [flags_zero_iff] at h1 h2 ⊢
+      simp only [Ne, flags_zero_iff] at h1 h2 ⊢
       omega
     refine ⟨hb, hab, hpos, (tradeoff hab).2 ?_⟩
     have hleft := Nat.mul_le_mul (show n - p ≤ n - pl by omega)
