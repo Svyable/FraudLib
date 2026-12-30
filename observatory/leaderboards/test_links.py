@@ -10,9 +10,9 @@ import unittest
 from unittest.mock import patch
 
 if __package__:
-    from . import links
+    from . import links, replay
 else:
-    import links
+    import links, replay
 
 
 def paper(pmid, *refs):
@@ -141,6 +141,16 @@ class LinkChecks(unittest.TestCase):
         self.assertEqual(result['checks'][self.key]['dois'], [['10.1234/abc'], []])
         again = links.check([self.pair], self.window, result)
         self.assertEqual(result['checks'], again['checks'])
+
+    def test_independent_replay(self):
+        raw = response(paper(1, ("UpdateIn", 2)), paper(2, ("UpdateOf", 1)))
+        batch = dict(ids=['1','2'], sha256=hashlib.sha256(raw).hexdigest(),
+                     pairs=[['1', '2', 'Retraction', ['UpdateIn'], ['UpdateOf'], [], []]])
+        with patch.object(replay, '_fetch', return_value=raw):
+            out = replay.replay({'batches':[batch]})
+            self.assertEqual(out['same directed fields'], 1)
+            batch['pairs'][0][-1] = ['10.1234/mismatch']
+            self.assertEqual(replay.replay({'batches':[batch]})['changed'], 1)
 
     def test_receipts(self):
         checks = links.seed(Path(__file__).with_name("relations.json"))["checks"]

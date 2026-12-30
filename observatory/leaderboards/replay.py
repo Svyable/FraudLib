@@ -7,7 +7,10 @@ import sys
 from xml.etree import ElementTree
 
 from hashlib import sha256
-from links import _fetch
+if __package__:
+    from .links import _fetch
+else:
+    from links import _fetch
 
 
 def replay(data):
@@ -19,7 +22,7 @@ def replay(data):
             e.text.lower().strip() for e in paper.findall(
                 './PubmedData/ArticleIdList/ArticleId[@IdType="doi"]') if e.text})
                 for paper in root.findall('PubmedArticle')}
-        refs = {
+        refs = {}
         for citation in root.findall('./PubmedArticle/MedlineCitation'):
             pmid = citation.findtext('PMID')
             if pmid in refs or pmid not in batch['ids']:
