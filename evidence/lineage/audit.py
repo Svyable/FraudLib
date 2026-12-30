@@ -6,9 +6,10 @@ from pathlib import Path
 from urllib.request import urlopen
 import bounds
 import delirium
+# Load the local transcription before screen adds its sibling paths.
+import replica
 import network
 from network import HERE, DOCS, fetch
-import replica
 
 FIRST='PMC11025279'
 SECOND='PMC10885557'
@@ -78,7 +79,7 @@ def source_replay(cache):
 
 def stable(v):
     if isinstance(v,float):
-        return round(v,11)
+        return float(format(v,'.11g'))
     if isinstance(v,dict):
         return {k:stable(x) for k,x in v.items()}
     if isinstance(v,(tuple,list)):
@@ -95,7 +96,9 @@ def build():
     lean=(HERE/'Overlap.lean').read_text().split('def sizes : List Nat :=')[1].split(']')[0]
     assert sizes==json.loads(lean+']')
     assert bounds.exhaustive()==(3164,87637)
-    return stable(dict(parent=d,regional=comparison,trail=read_trail()))
+    out=stable(dict(parent=d,regional=comparison,trail=read_trail()))
+    assert all(0<s['p']<=1 for s in out['parent']['scenarios'].values())
+    return out
 
 
 if __name__=='__main__':

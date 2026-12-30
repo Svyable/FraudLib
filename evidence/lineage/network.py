@@ -150,6 +150,11 @@ def corpus(cache):
                     raise ValueError('Article drift '+pid)
                 articles[pid]=collect(fetch.parse(raw,pid),db)
                 groups[name].add(pid)
+    # Negative control. Different outcomes can yield the same two rounded triples.
+    control=(('RR','1.08','1.04','1.12'),('RR','1.13','1.07','1.19'))
+    for pid in ('PMC11227242','PMC11162018'):
+        seq=articles[pid]['seq']
+        assert control in zip(seq,seq[1:])
     result=summarize(articles,groups['synthesis'])
     result.update(watch_sha256=screen.DIGEST,manifests={k:[screen.digest(p) for p in f] for k,f in screen.FRAMES.items()})
     return result

@@ -37,11 +37,14 @@ jobs:
           python-version: '3.12'
       - run: |
           python3 evidence/lineage/bounds.py
-          python3 -m pip install lxml playwright
+          python3 -m pip install lxml playwright scipy
           python3 evidence/lineage/network.py
           python3 evidence/lineage/scores.py
+          python3 evidence/lineage/baseline.py
           python3 evidence/lineage/reach.py
           python3 evidence/lineage/audit.py
+          python3 -m playwright install --with-deps chromium
+          python3 evidence/lineage/browser.py
   source-replay:
     if: github.event_name == 'workflow_dispatch'
     timeout-minutes: 60

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 from urllib.request import urlopen
+import baseline
 from network import DOCS, HERE, screen, fetch
 
 PDF='https://www.j-smu.com/CN/article/downloadArticleFile.do?attachType=PDF&id=18300'
@@ -48,6 +49,11 @@ def extract(cache):
     tables=[[[''.join(c.itertext()).strip() for c in r] for r in tw.iter('tr')] for tw in t.iter('table-wrap')]
     demo2=[re.sub(r'\s+','',c) for r in tables[0][1:7] for c in r[1:5]]
     assert demo2==demo
+    printed_p=[r[5] for r in tables[0][1:7]]
+    pdf_rows=text.split('Age (years)')[1].split('Operative time (h)')[0]
+    pdf_p=re.findall(r'0[.]\d{3}\s*$',pdf_rows,re.M)
+    last=text.split('Operative time (h)')[1].splitlines()[0].split()[-1]
+    assert [s.strip() for s in pdf_p]+['',last]==printed_p
     b={r[0]:[CELL.search(c).groups() for c in r[1:]] for r in tables[1][2:]}
     eb={r[0]:[EVENT.search(c)[1] for c in r[1:]] for r in tables[2][2:]}
     assert ea==eb
@@ -59,7 +65,7 @@ def extract(cache):
         row,=review.xpath('//table-wrap//tr[.//xref[@rid=$rid]]',rid=ref)
         counts.append(''.join(row[2].itertext()).strip())
     assert counts==['30/30/30/30','20/20/20/20']
-    return json.loads(json.dumps(dict(baseline=demo,groups=GROUPS,events=ea,
+    return json.loads(json.dumps(dict(baseline=demo,printed_p=printed_p,groups=GROUPS,events=ea,
                     tests={'25':a,'26':b},review_counts=counts,pdf=PDF_SHA,xml=XML_SHA)))
 
 
@@ -131,6 +137,7 @@ if __name__=='__main__':
     path=DOCS/'scores.json'
     data=extract(args.cache) if args.cache else json.loads(path.read_text())
     data['checks']=verify(data)
+    data['anova']=baseline.check(data)
     if args.cache and args.write:
         path.write_text(json.dumps(data,indent=2)+'\n')
     assert json.loads(path.read_text())==data
