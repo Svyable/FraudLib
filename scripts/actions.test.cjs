@@ -19,3 +19,5 @@ for(const p of papers)for(const id of p.sources){
 }
 assert.deepEqual(papers.find(p=>p.pmid===27780825).notices,[['Editor’s note',42219997]])
 console.log('Evidence inventory and article roles passed')
+
+require('./institutions.test.cjs')
