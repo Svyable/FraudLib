@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Institution review · FraudLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f34;background:#f6f6f0;font:16px/1.55 system-ui,sans-serif}main,nav{max-width:1140px;margin:auto;padding:20px}nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:14px}nav{border-bottom:1px solid #c3ceca}nav a:first-child{margin-right:auto;font-weight:850;font-size:21px;text-decoration:none}a,small{color:#006753}h1,h2{font:normal clamp(36px,5vw,64px)/1.06 Georgia,serif;margin:14px 0;letter-spacing:-.035em}h2{font-size:34px}h3{margin:6px 0}p{max-width:78ch;margin:10px 0}small,label{font-weight:650}input,select,button{font:inherit;color:inherit;border:1px solid #92aaa2;border-radius:7px;background:white;padding:11px;max-width:100%}input,select{width:100%;display:block;margin-top:5px}button{cursor:pointer;color:#005946;font-weight:650}button:hover,button[aria-current=true]{background:#075e50;color:white}.controls{display:grid;grid-template-columns:1fr 2fr 1fr;gap:12px;margin:24px 0 10px}.grid{display:grid;grid-template-columns:32% minmax(0,1fr);gap:22px;margin-top:18px}aside button{display:block;text-align:left;width:100%;margin:6px 0}aside span{display:block;font-size:13px;font-weight:400}article,section{overflow-wrap:anywhere}article{padding:22px;background:white;border:1px solid #d4dcd8;border-radius:12px}section{border-top:1px solid #cedbd7;margin-top:18px;padding-top:18px}.note{background:#e1f1e9;padding:14px;border-left:4px solid #00705b;margin:16px 0}.tag{color:#774f12;font-weight:bold}li{margin:6px 0}footer{padding:30px 0}summary{cursor:pointer}a{text-underline-offset:3px}
+@media(max-width:760px){.grid,.controls{grid-template-columns:1fr}aside{max-height:245px;overflow:auto}main,nav,article{padding:14px}}
+@media print{nav,aside,.controls,button,footer,#status,header{display:none}.grid{display:block}article{border:none;padding:0}section{break-inside:avoid}a{color:inherit}}
+</style></head><body>
+<nav><a href="./">FraudLib</a><a href="observatory.html">Observatory</a><a href="actions.html">ORI sources</a><a href="network.html">Funding network</a></nav>
+<main><header><small>RESEARCH INTEGRITY / INSTITUTIONS</small><h1>Check an institution’s records</h1>
+<p>Find a campus, trace a publication notice or check an award. An affiliation alone establishes no responsibility. A missing match gives no assurance about a person or institution.</p></header>
+<div class="controls"><label>Collection<select id="mode"><option>Medical publications</option><option>NIH awards</option><option>ORI follow-up</option></select></label>
+<label><span id="prompt">Institution, ROR, OpenAlex ID or DOI</span><input id="q" type="search" autocomplete="off" placeholder="Search the snapshot" disabled></label>
+<label>Reviewing as<select id="role"><option>Institution</option><option>Collaborator</option><option>NIH / funder</option><option>Journal</option><option>Student</option></select></label></div>
+<div id="status" role="status">Opening the public snapshot…</div>
+<div class="grid"><aside aria-label="Matches"><div id="list"></div><button id="more" hidden>More results</button></aside><article id="profile" tabindex="-1" hidden></article></div>
+<footer><details><summary>Coverage, privacy and corrections</summary>
+<p>OpenAlex Medicine articles from 2015–2020, sampled education entities only. Counts overlap across affiliations. Retraction Watch events use DOI matching and may share identifiers. NIH histories cover selected projects only. The collections use separate identifiers and are never joined by name.</p>
+<p>Search runs in this browser. Selecting a profile places its public ID in the URL fragment. Exports include the complete selected profile. Check current records before relying on a snapshot.</p>
+<p>For indexing errors, <a href="https://github.com/Svyable/FraudLib/issues/new">request a public correction</a> with public IDs and a dated source. Keep confidential reports and personal details out of public issues.</p></details></footer></main>
+<script src="actions-data.js"></script><script src="outcomes-data.js"></script><script src="institutions.js"></script></body></html>

@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: 0BSD
+const assert = require('node:assert/strict')
+const {readFileSync} = require('node:fs')
+const {gunzipSync} = require('node:zlib')
+const {directory,findRows,release} = require('../docs/institutions.js')
+const data = JSON.parse(gunzipSync(readFileSync(__dirname+'/../docs/'+release)))
+const [schools,recipients,offices] = directory(data,require('../docs/outcomes-data'),require('../docs/actions-data'))
+assert.equal(offices.flatMap(o=>o.records).length,8)
+assert.equal(findRows(offices,'30928388')[0].name,'University of Pennsylvania')
+assert(offices.every(o=>o.records.every(r=>r.sources.length && r.doi)))
+assert.equal(schools.length,1420)
+assert.equal(recipients.length,79)
+const source = new Map(data.schools.map(s=>['oa-'+s.id,s]))
+for(const s of schools){
+  const row=source.get(s.key)
+  assert.equal(s.records.length,row.count)
+  assert.equal(s.total,row.total)
+  s.records.forEach((r,i)=>{
+    const w=data.works[row.works[i]]
+    assert.equal(r.work,w[0])
+    assert.deepEqual(r.events.map(e=>[e.id,e.type,e.date,e.notice,e.pmid]),w[4].map(e=>e.slice(0,5)))
+  })
+}
+const apps = recipients.flatMap(s=>s.records)
+assert.equal(new Set(apps.map(a=>a.application)).size,1958)
+assert.deepEqual(apps.flatMap(a=>a.pmids.map(p=>[p,a.application])).sort(),data.nih.links.slice().sort())
+assert(findRows(recipients,'38840027').some(s=>s.records.some(a=>a.application===10411880)))
+assert.equal(findRows(schools,'unlisted-test-name-000').length,0)
+const [mini,grants]=directory({schools:[{id:'I1',name:'École',works:[0]}],works:[['W1','10.1/a',1,'Reinstatement',[[1,'Retraction','2018','10.1/b',123],[2,'Reinstatement','2019','10.1/c',124]]]],nih:{links:[],applications:[{ipf:1,org:'École',id:1}]}})
+for(const query of ['ecole','https://doi.org/10.1/A','10.1/c']) assert.equal(findRows(mini,query).length,1)
+assert.equal(findRows(grants,'10.1/a').length,0)
+assert.deepEqual(mini[0].records[0].events.map(e=>e.type),['Retraction','Reinstatement'])
+console.log('Institution review passed',schools.length,recipients.length,apps.length)
