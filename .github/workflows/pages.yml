@@ -87,7 +87,7 @@ jobs:
           python3 -B observatory/followup/test_screen.py
           python3 -B observatory/followup/build.py
           node --check docs/semantics.js
-          (cd observatory/followup/counts && python3 -B semantics.py && python3 -B summaries.py)
+          (cd observatory/followup/counts && python3 -B semantics.py && python3 -B summaries.py && python3 -B sem.py --build && python3 -B inventory.py --build)
           git diff --exit-code -- docs/modelsize.html docs/ratio.html
       - name: Verify funding projections, replay safety and snapshot
         run: |

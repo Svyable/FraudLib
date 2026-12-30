@@ -20,6 +20,15 @@ def check(browser, width, url):
     page.goto(url)
     expect(page.locator('#desk')).to_be_visible(timeout=20000)
     assert page.evaluate('document.documentElement.scrollWidth') == width
+    expect(page.locator('#coverageTotal')).to_contain_text('2,464')
+    page.select_option('#paired','all')
+    expect(page.locator('#coverageTotal')).to_contain_text('2,990')
+    page.select_option('#cue','sd')
+    with page.expect_download() as data:
+        page.click('#saveTables')
+    with data.value.path().open(encoding='utf-8-sig') as stream:
+        exported=list(csv.DictReader(stream))
+    assert exported and all('sd' in (r['caption']+' | '+r['note']+' | '+r['headers']).split(' | ') for r in exported)
     page.click('#factor')
     expect(page.locator('#facts')).to_contain_text('1.85')
     page.click('#molecule')
@@ -54,6 +63,17 @@ def check(browser, width, url):
         page.goto(url.replace('semantics.html',name+'.html'))
         assert page.locator('tbody tr').count()==count
         assert page.evaluate('document.documentElement.scrollWidth')==width
+    page.goto(url.replace('semantics.html','sem.html'))
+    expect(page.locator('#entries tr')).to_have_count(9)
+    assert page.evaluate('document.documentElement.scrollWidth')==width
+    page.locator('#toggle').click()
+    expect(page.locator('#entries tr')).to_have_count(343)
+    page.locator('#runs').fill('10')
+    expect(page.locator('#answer')).to_contain_text('Not excluded')
+    page.locator('#runs').fill('11')
+    expect(page.locator('#answer')).to_contain_text('Excluded')
+    page.locator('#reset').click()
+    expect(page.locator('#limit')).to_have_text('0.01524')
     assert not errors,errors
     page.close()
     print('PASS', width, 'px semantic review')

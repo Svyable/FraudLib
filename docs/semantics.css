@@ -116,3 +116,9 @@ details label{margin:10px 0}
   .tools button,.pager button{min-height:36px}
 }
 @media(max-width:360px){#legend{grid-template-columns:1fr}.entry{grid-template-columns:minmax(0,1fr) minmax(80px,42%)}}
+
+#inventory{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+#inventory .filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+#inventory h2{margin:8px 0;font-size:28px;letter-spacing:-.03em}
+#inventory p{max-width:80ch}
+#tablePreview{overflow-wrap:anywhere}

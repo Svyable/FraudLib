@@ -87,6 +87,7 @@ function choose(r,focus){
     el("p","Source indices from zero · row "+r.row+" · cell "+r.col,"location"));
   const links=el("div",undefined,"linkrow");
   links.append(link(r.source,"View source ↗"));
+  if(r.quantity==="proportion" && r.stat==="sem") links.append(link("sem.html","Bounded SEM method ↗"));
   if(r.doi===BMG) links.append(link("counts.html","Gibbs replay ↗"));
   if(r.pmc==="PMC7399191") links.append(link("simulations.html","SD and SEM check ↗"));
   if(r.pmc==="PMC7456085") links.append(link("modelsize.html","Model size replay ↗"));
@@ -183,3 +184,37 @@ init().catch(error=>{
   $("loading").textContent="The evidence could not be loaded or validated. Reload the page, or open the related audits above.";
   $("desk").hidden=true;
 });
+
+async function inventory(){
+  const response=await fetch('table-cues.json');
+  if(!response.ok) throw Error("Missing table inventory");
+  const tables=await response.json();
+  const fields=['pmc','doi','index','table','pairs','caption','note','headers','replicates','sourceHash','version'];
+  let rows=[];
+  function refresh(){
+    const key=$("cue").value, pairs=$("paired").value;
+    rows=tables.filter(r=>(!key||r.caption.includes(key)||r.note.includes(key)||r.headers.includes(key)) &&
+      (pairs==="all"||(pairs==="none"?r.pairs===0:r.pairs>0)));
+    $("saveTables").disabled=!rows.length;
+    $("coverageTotal").textContent=count(rows.length)+" tables in "+count(new Set(rows.map(r=>r.pmc)).size)+" articles. "+
+      (rows.length>5?"Showing the first five. Export for all matching rows.":"");
+    const list=$("tablePreview");
+    list.replaceChildren();
+    for(const r of rows.slice(0,5)){
+      const li=el("li");
+      li.append(link("https://pmc.ncbi.nlm.nih.gov/articles/"+encodeURIComponent(r.pmc)+"/",r.pmc+" · "+(r.table||"body index "+r.index)),
+        " · "+([...new Set([...r.caption,...r.note,...r.headers])].join(", ")||"No cue recognized"));
+      if(r.replicates.length) li.append(" · replication numbers "+r.replicates.join(", "));
+      list.append(li);
+    }
+  }
+  $("cue").onchange=$("paired").onchange=refresh;
+  $("saveTables").onclick=()=>{
+    const data=[fields,...rows.map(r=>fields.map(k=>r[k]))].map(line=>line.map(csvCell).join(",")).join("\r\n");
+    const url=URL.createObjectURL(new Blob(["\uFEFF",data],{type:"text/csv;charset=utf-8"}));
+    const a=el("a");a.href=url;a.download="FraudLib-table-cues.csv";a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+  };
+  refresh();
+}
+inventory().catch(()=>{$("coverageTotal").textContent="Table inventory unavailable."});

@@ -12,7 +12,7 @@
 <body>
 <header><div class="bar">
 <a class="brand" href="./"><img src="mark.svg" alt="" width="31" height="31">Fraud<span>Lib</span></a>
-<nav aria-label="Related evidence"><a href="simulations.html">Simulation audit</a><a href="counts.html">Scenario C</a><a href="modelsize.html">Model size</a><a href="ratio.html">Rate audit</a><a href="#method">Method</a><a href="https://github.com/Svyable/FraudLib/blob/main/observatory/followup/counts/SEMANTICS.md">Source ↗</a></nav>
+<nav aria-label="Related evidence"><a href="simulations.html">Simulation audit</a><a href="counts.html">Scenario C</a><a href="modelsize.html">Model size</a><a href="sem.html">SEM bounds</a><a href="ratio.html">Rate audit</a><a href="#inventory">All tables</a><a href="#method">Method</a><a href="https://github.com/Svyable/FraudLib/blob/main/observatory/followup/counts/SEMANTICS.md">Source ↗</a></nav>
 </div></header>
 <main>
 <section class="intro">
@@ -20,7 +20,7 @@
 <p class="eyebrow">Table evidence / Measurement review</p>
 <h1>What did the table <em>measure?</em></h1>
 <p class="lede">A small spread can be impossible for integer counts and ordinary for an average. Trace each pair to the reported quantity, unit and spread before using the arithmetic test. Labels are suggestions. Only reviewed units can enter the count test.</p>
-<p><a href="modelsize.html">Compare 10 model sizes with public results →</a><br><a href="ratio.html">Test two ways to average 16 rates →</a></p>
+<p><a href="modelsize.html">Compare 10 model sizes with public results →</a><br><a href="ratio.html">Test two ways to average 16 rates →</a><br><a href="sem.html">Check standard errors for bounded outcomes →</a></p>
 </div>
 <figure aria-label="Quantity classifications" hidden id="distribution">
 <figcaption><strong id="total"></strong> numerical pairs</figcaption>
@@ -66,6 +66,19 @@
 </details>
 </article>
 </div>
+</section>
+<section id="inventory">
+<p class="eyebrow">All 2,990 tables · 1,580 articles</p>
+<h2>What the decimal screen missed</h2>
+<p>Only 526 tables had a recognized pair of decimals. Review the captions, notes and column headings across the full set. A single table can mention multiple statistics, including simulation inputs. These cues describe the table as a whole and cannot establish what a cell means.</p>
+<div class="filters">
+<label>Table cue<select id="cue"><option value="">Any cue</option><option value="count">Count</option><option value="proportion">Proportion</option><option value="continuous">Continuous</option><option value="timeAverage">Time average</option><option value="sd">SD</option><option value="se">SE</option><option value="sem">Explicit SEM</option></select></label>
+<label>Decimal pairs<select id="paired"><option value="none">None extracted</option><option value="some">One or more</option><option value="all">All tables</option></select></label>
+<button id="saveTables" disabled>Export table cues ↓</button>
+</div>
+<p id="coverageTotal" role="status">Loading table inventory…</p>
+<ul id="tablePreview"></ul>
+<p><a href="table-cues.json">Full inventory (JSON)</a></p>
 </section>
 <section id="method">
 <div><p class="eyebrow">How to read a decision</p>
