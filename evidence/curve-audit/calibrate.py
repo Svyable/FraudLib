@@ -1,9 +1,9 @@
 """Inspect axis projections and color segmentation before choosing landmarks."""
-import hashlib,io,base64
+import hashlib,io
 import numpy as np
 from PIL import Image
 from read import figs
-import requests,xml.etree.ElementTree as ET
+import requests
 
 def source(i):
     pmc,ids,url,digest,_,_=figs[i]
@@ -12,18 +12,31 @@ def source(i):
     assert hashlib.sha256(r.content).hexdigest()==digest
     return np.asarray(Image.open(io.BytesIO(r.content)).convert('RGB')).astype(int)
 
+
+def sample(a,x0,top,bottom,dy=0):
+    data=[]
+    for m in range(1,61):
+        x=round(x0+m*215.2/12)
+        block=a[dy+190:dy+555,x-4:x+5,:]
+        color=block[:,:,2]-block[:,:,0]
+        pair=[]
+        for mask in (color>100,color< -100):
+            y=np.where(mask)[0]
+            pair.append(round(float(np.median(y))+dy+190,1) if y.size>=10 else None)
+        data.append(pair)
+    return data
+
 if __name__=='__main__':
-    for i in [8,9,71]:
-        a=source(i)
-        im=Image.fromarray(a.astype('uint8'))
-        im.thumbnail((1300,1200))
-        buf=io.BytesIO()
-        im.quantize(16).save(buf,format='PNG')
-        print('PANEL',i,base64.b64encode(buf.getvalue()).decode())
-        x=1002 if i==8 else 1054 if i==9 else 547
-        for dx,dy in ([(0,0),(1961,0)] if i==8 else [(0,1632),(2013,1632)] if i==9 else [(0,0)]):
-            crop=a[dy:dy+550,x+dx-3:x+dx+4] if i!=71 else a[1390:1720,x-3:x+4]
-            print('PIX',i,dx,[(j+dy,tuple(map(int,c[3]))) for j,c in enumerate(crop) if c[3].min()<180][:60])
-    for pmid in (38471061,41746629):
-        r=requests.post('https://api.reporter.nih.gov/v2/publications/search',json={'criteria':{'pmids':[pmid]},'limit':500},timeout=55)
-        print('PUB',pmid,[(x['coreproject'],x['applid']) for x in r.json()['results']][:20])
+    a=source(8)
+    for dx in (0,1961):
+        y=np.where((a[100:1015,451+dx:465+dx,:].max(axis=2)<145).sum(axis=1)>9)[0]+100
+        print('TICKS',dx,y.tolist())
+        d=sample(a,571+dx,218,1005)
+        print('TRACE',dx,d)
+        for x in (995,1002,1009):
+            b=a[300:500,x+dx-4:x+dx+5]
+            h=b[:,:,2]-b[:,:,0]
+            print('READ',x+dx,[np.median(np.where(mask)[0])+300 for mask in [h>100,h< -100]])
+    res=requests.post('https://api.reporter.nih.gov/v2/projects/search',json={'criteria':{'appl_ids':[11383577,9087307,11291204]},'limit':10},timeout=45)
+    for x in res.json()['results']:
+        print('AWARD',x['appl_id'],x['project_num'],x['organization']['org_name'],x['award_amount'],x['fiscal_year'])

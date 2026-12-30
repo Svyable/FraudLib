@@ -21,3 +21,14 @@ jobs:
           lint: false
           use-mathlib-cache: false
       - run: bash evidence/curve-audit/verify.sh
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests Pillow numpy
+          python3 -u evidence/curve-audit/calibrate.py
