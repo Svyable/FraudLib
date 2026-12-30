@@ -127,12 +127,15 @@ theorem crossing_possible_iff (n b t k : Nat) :
     · simp only [mass]
       omega
     · simp [Valid, root]
-    · simp only [firstHit, mass]
-      have hit : reaches id t (k * t) k = true := by simp [reaches]
-      rw [ite_eq_left hit]
-      by_cases h : reaches id t (k * t) (k + (n - k)) = true
-      · rw [ite_eq_left h]; omega
-      · rw [ite_eq_right h]; omega
+    · -- Split before reducing the child masses, keeping the decision
+      -- instance and the displayed condition definitionally aligned.
+      rw [firstHit]
+      split
+      · change k ≤ k + (n - k)
+        exact Nat.le_add_right _ _
+      · have hit : reaches id t (k * t) k = true := by simp [reaches]
+        rw [firstHit, ite_eq_left hit]
+        exact Nat.le_add_right _ _
 
 theorem crossing_attained (n b : Nat) {t : Nat} (ht : 0 < t) :
     ∃ s : Tree Nat, mass s = n ∧ Valid id s ∧ root s ≤ b ∧
