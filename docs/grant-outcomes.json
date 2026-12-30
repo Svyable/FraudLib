@@ -1,0 +1,152 @@
+{
+  "reviewDate": "2026-12-29",
+  "agreement": "https://www.justice.gov/d9/2025-12/usa_v._dana-farber_cancer_institute_-_settlement_agreement.pdf",
+  "group1": [
+    "P01CA078378",
+    "P01CA155258",
+    "P50CA100707",
+    "R01CA050947",
+    "R01CA178264",
+    "R01CA207237"
+  ],
+  "group2": [
+    "P01CA206978-1",
+    "P01CA206978-2",
+    "R01CA196783",
+    "R01CA248393"
+  ],
+  "papers": [
+    {
+      "pmid": "29487385",
+      "topic": "ACY241",
+      "pdfPage": 17,
+      "notice": "38622290",
+      "type": "Figure correction",
+      "scope": "Figure 6a"
+    },
+    {
+      "pmid": "27668268",
+      "topic": "Lenalidomide Polarizes Th1",
+      "pdfPage": 17,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    },
+    {
+      "pmid": "37890146",
+      "topic": "Differentiation of BCMA-specific induced",
+      "pdfPage": 17,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    },
+    {
+      "pmid": "36780189",
+      "topic": "BRD9 Degradation Disrupts Ribosome",
+      "pdfPage": 18,
+      "notice": "39224021",
+      "type": "Figure correction",
+      "scope": "Supplementary Fig. S1, flow cytometry"
+    },
+    {
+      "pmid": "31427721",
+      "topic": "BCMA peptide-engineered nanoparticles",
+      "pdfPage": 18,
+      "notice": "31949267",
+      "type": "Name only",
+      "scope": "Author name. Image question remains open in this review."
+    },
+    {
+      "pmid": "32898244",
+      "topic": "potency of AMG 701",
+      "pdfPage": 18,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    },
+    {
+      "pmid": "32060401",
+      "topic": "A novel BCMA PBD-ADC",
+      "pdfPage": 18,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    },
+    {
+      "pmid": "30135465",
+      "topic": "APRIL signaling via TACI",
+      "pdfPage": 18,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    },
+    {
+      "pmid": "30872779",
+      "topic": "Selective targeting of multiple myeloma by B cell maturation",
+      "pdfPage": 19,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    },
+    {
+      "pmid": "26338273",
+      "topic": "SAR650984 directly induces",
+      "pdfPage": 19,
+      "notice": "39438590",
+      "type": "Retraction",
+      "scope": "Journal retraction, October 2024"
+    },
+    {
+      "pmid": "28270494",
+      "topic": "Blockade of deubiquitylating enzyme USP1",
+      "pdfPage": 19,
+      "notice": "40370044",
+      "type": "Editor’s note",
+      "scope": "p21 and SOX-2 blot, repeated experiments supplied"
+    },
+    {
+      "pmid": "27287071",
+      "topic": "Dual NAMPT and BTK",
+      "pdfPage": 19,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    },
+    {
+      "pmid": "27418644",
+      "topic": "Osteoclasts promote immune suppressive",
+      "pdfPage": 20,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    },
+    {
+      "pmid": "24569262",
+      "topic": "GSK2857916 selectively induces killing",
+      "pdfPage": 20,
+      "notice": null,
+      "type": "Unverified",
+      "scope": "No disposition established by this review"
+    }
+  ],
+  "separateApplicationPaper": {
+    "doi": "10.1038/nm.3867",
+    "notice": "38273148",
+    "recital": "D.3.b"
+  },
+  "criminal": [
+    {
+      "source": "https://www.justice.gov/usao-edny/pr/former-stony-brook-university-professor-sentenced-prison-stealing-cancer-research-funds",
+      "orderedRestitutionCents": 22500000
+    },
+    {
+      "source": "https://www.justice.gov/usao-edpa/pr/cancer-research-doctor-sentenced-theft",
+      "orderedRestitutionCents": 6937902
+    }
+  ],
+  "civil": {
+    "principalCents": 1500000000,
+    "restitutionComponentCents": 857142857,
+    "relatorBasisPoints": 1750
+  }
+}
