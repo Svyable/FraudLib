@@ -6,6 +6,7 @@ trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out"
 lean --version
 node counts/check.cjs
+node counts/generate.cjs
 lean -j1 -DwarningAsError=true -o "$out/Dispersion.olean" Dispersion.lean
 lean -j1 -DwarningAsError=true -o "$out/Margins.olean" Margins.lean
 lean -j1 -DwarningAsError=true -o "$out/Discrete.olean" Discrete.lean

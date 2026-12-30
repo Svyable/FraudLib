@@ -64,3 +64,7 @@ const squares = counts.reduce((a,x)=>a+x*x,0)
 const varianceNumerator=99*squares-sum*sum
 if(Math.abs(200*sum-146*99)>99 || 40000*varianceNumerator<127**2*99*98 ||
    40000*varianceNumerator>129**2*99*98) throw Error('99-count control')
+
+const published=require('./publisher.json').rows
+const expected=preprint.map(row=>row.slice(1).map(x=>(x/100).toFixed(2)))
+if(JSON.stringify(expected)!==JSON.stringify(published)) throw Error('version difference')

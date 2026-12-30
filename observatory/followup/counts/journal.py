@@ -1,5 +1,6 @@
 """Compare publisher HTML with the frozen preprint. Never import remote code."""
-import hashlib, re, urllib.request
+import hashlib, re, urllib.request, json
+from pathlib import Path
 from html.parser import HTMLParser
 
 class Rows(HTMLParser):
@@ -28,3 +29,8 @@ if len(parser.rows) != 12:
     raise ValueError('Journal grid unavailable or layout changed. Inspect manually.')
 for i, row in enumerate(parser.rows):
     print(i+1, *row)
+
+snapshot = json.loads(Path(__file__).with_name('publisher.json').read_text())
+if url != snapshot['source'] or parser.rows != snapshot['rows']:
+    raise ValueError('Publisher cells changed. Preserve the snapshot and review the new version.')
+print('72 numerical values match the archived extraction.')
