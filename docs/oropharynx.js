@@ -124,3 +124,28 @@ if(typeof document!=='undefined'){
     setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
 }
+
+// Li et al. doi:10.1002/mc.22595 PMC6036627 Tables 2-4.
+// Each marker uses one of the two reported genotype bins as risk.
+// Ignore rs3218121 entirely. Low-risk patients still carry at most one
+// risk genotype across the remaining four. Each high contributes at most four.
+function capacity(raw, combined, expected) {
+  const pairs=parse(raw)
+  const [high,low]=parse(combined).map(([e,n])=>n-e)
+  const counts=pairs.map(([e,n])=>n-e)
+  let required=0
+  for(let i=0;i<8;i+=2){
+    check(counts[i]+counts[i+1]===high+low,'non-event margins')
+    required+=Math.min(counts[i],counts[i+1])
+  }
+  const lower=Math.ceil((required-high-low)/3)
+  check(lower===expected && required>4*high+low,'E2F2 capacity')
+  // Independent verification over every orientation of the four bins.
+  for(let m=0;m<16;m++){
+    const incidences=sum([0,1,2,3].map(i=>counts[2*i+bit(m,i)]))
+    check(incidences>4*high+low,'orientation')
+  }
+  console.log('E2F2 without recurrence',{required,lower,high,low})
+}
+capacity('88/474 93/534 138/603 43/405 128/461 53/547 63/415 118/593','73/247 108/761',202)
+capacity('24/157 21/167 41/196 4/128 39/146 6/178 17/135 28/189','26/82 19/242',68)
