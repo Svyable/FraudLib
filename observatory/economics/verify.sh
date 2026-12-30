@@ -12,3 +12,6 @@ python3 -B observatory/economics/render.py
 node --check docs/portfolio.js
 node scripts/portfolio.cjs
 node --test scripts/portfolio.test.cjs
+
+# Build world profiles and reconcile both immutable PubMed releases.
+python3 -B observatory/world/build.py
