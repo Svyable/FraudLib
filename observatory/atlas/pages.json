@@ -17,6 +17,7 @@
   {"title": "Look up a record", "pages": [
    ["world.html", "Institution directory", "Find a research organization and the publication records linked to it."],
    ["institutions.html", "Institution review", "Review publications, awards and notices for a selected institution."],
+   ["leaderboards/", "Daily review leaderboards", "Which notices and journals have records waiting for a second look, updated every day. The order is workload, not fault."],
    ["portfolio.html", "Portfolio check", "Check a list of article identifiers on your own device."],
    ["monitor.html", "Institution monitor", "Follow changes for an institution, with feeds."],
    ["network.html", "Funding network", "Trace an award to its institution and publications."],
@@ -32,6 +33,7 @@
    ["contributors.html", "Contributors", "Public credit for reproductions, corrections and tools."],
    ["actions.html", "Action list", "Work that has been checked and what followed."]]},
   {"title": "Read a worked check", "pages": [
+   ["lineage/", "How many people does the evidence represent?", "See when two reports may describe the same patients, and which estimate later papers repeat."],
    ["citation-audit/", "A retracted trial in a review", "What changes when one trial leaves a pooled estimate."],
    ["evidence-map.html", "One trial, three reports", "Two follow-up percentages that disagree with their counts."],
    ["reports/", "Later trial reports", "Follow results across corrections and longer follow-up."],
