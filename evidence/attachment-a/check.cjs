@@ -1,0 +1,18 @@
+const assert = require("node:assert/strict")
+const d = require("../../docs/attachment-a.json")
+const main = d.applications.filter(a=>a[6]===null && a[3]>=2014 && a[3]<=2024)
+assert.equal(main.length,36)
+assert.equal(new Set(main.map(a=>a[0])).size,36)
+assert.equal(main.reduce((n,x)=>n+x[5],0),46734606)
+const links=d.links.filter(x=>d.group1.includes(x[1]))
+assert.equal(new Set(links.map(x=>x.slice(0,2).join('/'))).size,24)
+assert.equal(new Set(links.map(x=>x[1])).size,5)
+assert.equal(new Set(links.map(x=>x[0])).size,8)
+assert.equal(links.filter(x=>x[2]===11535381).length,6)
+for(const p of d.papers){
+ const index=new Set(p.medline.grants.map(g=>g.replaceAll(' ','')).filter(g=>d.group1.includes(g)))
+ const actual=new Set(links.filter(x=>String(x[0])===p.pmid).map(x=>x[1]))
+ assert.deepEqual(index,actual)
+ assert.ok(p.medline.links.every(x=>x[0]==='CommentIn'))
+ assert.ok(!p.medline.types.some(t=>/retract/i.test(t)))
+}
