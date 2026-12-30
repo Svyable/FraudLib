@@ -126,7 +126,7 @@ def check_page(page, url, path, width):
         assert not errors, errors
         return
     if path == "world.html":
-        import json, os
+        import json
         probe = width == 1280 and os.environ.get("GITHUB_ACTIONS") == "true"
         expect(page.locator("#q")).to_be_visible(timeout=30000)
         expect(page.locator("#coverage")).to_contain_text("153,858")

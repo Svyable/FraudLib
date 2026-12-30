@@ -282,7 +282,7 @@ def directory():
         rel = str(path.relative_to(DOCS))
         if not re.fullmatch(r'[\w./-]+\.html', rel) or 'fixtures' in rel:
             continue
-        key = rel.removesuffix('index.html')
+        key = re.sub(r'(^|/)index\.html$', r'\1', rel)
         text = path.read_text(encoding='utf-8')
         found = re.search(r'<title>(.*?)</title>', text, re.S)
         about = re.search(r'<meta name="description" content="([^"]*)"', text)

@@ -341,7 +341,7 @@ def manifest():
         raw = (DOCS / d['path']).read_bytes()
         files.append({'id': d['id'], 'path': d['path'], 'bytes': len(raw), 'sha256': sha256(raw).hexdigest()})
     built = datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
-    pages = sorted(str(p.relative_to(DOCS)).removesuffix('index.html') for p in DOCS.rglob('*.html'))
+    pages = sorted(re.sub(r'(^|/)index\.html$', r'\1', str(p.relative_to(DOCS))) for p in DOCS.rglob('*.html'))
     (DOCS / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + ''.join(f'<url><loc>{SITE}{p}</loc></url>\n' for p in pages) + '</urlset>\n', encoding='utf-8')
     (DOCS / 'data/manifest.json').write_text(json.dumps({'commit': commit, 'built': built, 'files': files}, indent=1) + '\n', encoding='utf-8')
