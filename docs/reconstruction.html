@@ -19,7 +19,7 @@ details{margin:15px 0 0;font-size:.93rem}summary{cursor:pointer;color:#055d56;fo
 @media(max-width:840px){section{grid-template-columns:1fr}h2{max-width:none}header{padding:28px 0 15px}body{font-size:16px}}@media(max-width:460px){nav,.links{gap:8px 13px}td,th{font-size:.81rem;padding:7px 2px}.signs small{font-size:.75rem}.signs button{font-size:1.15rem}figure{font-size:.9rem}}
 </style></head>
 <body>
-<nav><a href="index.html">FraudLib</a><a href="semantics.html">Measurement checks</a><a href="#survey">Survey</a><a href="#cohort">Cohort</a><a href="#vision">Vision</a><a href="#control">Control</a></nav>
+<nav><a href="index.html">FraudLib</a><a href="semantics.html">Measurement checks</a><a href="#survey">Survey</a><a href="#coding">Coding</a><a href="#cohort">Cohort</a><a href="#vision">Vision</a><a href="#control">Control</a></nav>
 <main><header><p class="tag">Reconstruction studies &nbsp; / &nbsp; 30 December 2026</p>
 <h1>Recover the missing result</h1>
 <p>Hide a disputed number. Use the other rows to predict what it could be. Then check the publication and try a different explanation.</p>
@@ -48,6 +48,24 @@ details{margin:15px 0 0;font-size:.93rem}summary{cursor:pointer;color:#055d56;fo
 <p>The hidden t values are −3.25, −2.58 and −2.58. The negative signs agree with them. With only the three coefficient signs changed, a synthetic example fits all eight coefficients and t statistics across both groups of rows at a total of 812.55. Significance marks are outside this check.</p></details>
 <details><summary>How the bounds work</summary><p>Total variation equals between-group variation plus 856 times the residual mean square. Group counts and the remaining coefficient-to-t ratios bound the latter. We allow each printed two-decimal number to vary by 0.005 either way.</p><p>Bounds shown here are rounded for readability. The linked scripts compare fractions. Matching summaries cannot confirm the participants’ actual scores.</p></details>
 </article></section>
+<section id="coding"><div><p class="tag">Sensitivity &nbsp; / &nbsp; Score coding</p>
+<h2>Would fixing the signs be enough?</h2>
+<p>Now keep the three negative signs and ask what changes if every outcome is an integer. An integer score and its square always have the same parity. Both ways of grouping the same people must also preserve the sum and sum of squares.</p>
+<p>We tested every group sum that could produce the rounded coefficients, after removing an irrelevant whole-number shift. Under integer coding the two sets of possible moments do not overlap.</p>
+<aside><strong>Coding unconfirmed.</strong> A transformed outcome, different samples, nonstandard errors or a small change to another cell could change this result. The synthetic example covers just these eight rows.</aside>
+<div class="links"><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/reconstruction/IntegerOutcome.lean">Lean proof</a><a href="https://github.com/Svyable/FraudLib/blob/main/evidence/reconstruction/integer_scores.py">Exact search and example</a></div></div>
+<article><h3>Change one assumption at a time</h3>
+<p class="note">All three scenarios use negative signs for the first three mask coefficients. The controls below are independent of the sign buttons above.</p>
+<div class="row"><button id="continuous">Summary equations</button><button id="integer">Integer scores</button><button id="change">Integer scores with one edit</button></div>
+<output id="sensitivity" class="status" aria-live="polite"></output>
+<details><summary>Inspect all surviving moment pairs</summary>
+<p>Subtract an integer so the sum S lies between 0 and 860. Let Q be the sum of squares after that shift. The following necessary conditions use all eight t statistics after sign reversal.</p>
+<table><thead><tr><th>Grouping</th><th>S</th><th>Q candidates</th></tr></thead><tbody>
+<tr><td>Mask</td><td>482</td><td>1,084</td></tr><tr><td>Wash</td><td>482</td><td>1,086</td></tr>
+<tr><td>Wash</td><td>483</td><td>1,085 or 1,087</td></tr>
+<tr><td>Wash</td><td>484</td><td>1,086</td></tr></tbody></table>
+<p>For S = 482, Q differs by two. With an illustrative change to the Always handwashing t value, a common distribution on scores 0 through 4 is possible. Its counts are 581, 177, 4, 99 and 0. These numbers were constructed solely to test sensitivity.</p>
+</details></article></section>
 <section id="blind"><div><p class="tag">02 &nbsp; / &nbsp; Hold out an entire cell</p>
 <h2>Which side of zero?</h2><p>The earlier paper’s Table 5 groups 1,210 people by handwashing after touching contaminated objects. Hide the occasional group’s depression coefficient <em>and</em> its interval.</p>
 <p>R² of 0.012 and the first interval permit at most 13.365 units of between-group variation. A nonnegative coefficient would require more than 14.488. Even the lower bound exceeds the ceiling.</p>
@@ -167,4 +185,15 @@ function average(w){
 byId('equal').onclick=()=>average([1,1,1,1,1,1]);
 byId('alt').onclick=()=>average(weights);
 byId('equal').click();
+for(const [id,message] of Object.entries({
+ continuous:'Feasible as summaries. Both regressions allow a total sum of squares of 812.55. This check imposes no score grid.',
+ integer:'Incompatible for integer scores. Of 12 and 14 group-sum choices, no shared pair of moments survives the t and parity tests.',
+ change:'Feasible example. If the Always handwashing t were −3.62 instead of −3.61, one integer histogram fits both blocks. This is a sensitivity test, not a proposed correction.'
+})){
+ byId(id).onclick=()=>{
+   byId('sensitivity').textContent=message;
+   byId('sensitivity').className=id==='integer'?'status':'status pass';
+ };
+}
+byId('integer').click();
 </script></body></html>

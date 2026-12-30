@@ -32,10 +32,12 @@ lean --root="$out" -DwarningAsError=true -o "$out/Eligible.olean" "$out/Eligible
   cd ../../evidence/reconstruction
   python3 -B wang.py
   python3 -B same_outcome.py
+  python3 -B integer_scores.py
   python3 -B guan.py
   python3 -B replay_bdl.py
   python3 -B replay_llama.py
   lean -j1 -DwarningAsError=true -o "$out/BlindSign.olean" BlindSign.lean
+  lean -j1 -DwarningAsError=true -o "$out/IntegerOutcome.olean" IntegerOutcome.lean
   lean -j1 -DwarningAsError=true -o "$out/SameOutcome.olean" SameOutcome.lean
   lean -j1 -DwarningAsError=true -o "$out/Reconstruct.olean" Reconstruct.lean
 )
@@ -50,6 +52,7 @@ import Proportion
 import BoundedSEM
 import Reconstruct
 import SameOutcome
+import IntegerOutcome
 #print axioms FraudLib.BlindSign.squareFloor
 #print axioms FraudLib.BlindSign.lower
 #print axioms FraudLib.BlindSign.upper
@@ -68,6 +71,11 @@ import SameOutcome
 #print axioms FraudLib.SameOutcome.nn
 #print axioms FraudLib.SameOutcome.force
 #print axioms FraudLib.SameOutcome.recoverThree
+#print axioms FraudLib.IntegerOutcome.squareEven
+#print axioms FraudLib.IntegerOutcome.parity
+#print axioms FraudLib.IntegerOutcome.mask
+#print axioms FraudLib.IntegerOutcome.wash
+#print axioms FraudLib.IntegerOutcome.conflict
 #print axioms FraudLib.BoundedSEM.bounds
 #print axioms FraudLib.BoundedSEM.upper
 #print axioms FraudLib.BoundedSEM.necessary
@@ -122,14 +130,14 @@ import sys,re,pathlib
 folder=pathlib.Path(sys.argv[1])
 names=re.findall(r'^#print axioms (\S+)', (folder/'Audit.lean').read_text(), re.M)
 log=(folder/'log').read_text()
-assert len(names)==len(set(names))==65
+assert len(names)==len(set(names))==70
 for name in names:
     m=re.search(re.escape("'"+name+"' depends on axioms: [")+r'([^\]]*)\]',log)
     if m:
         assert set(a.strip() for a in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'},name
     else:
         assert f"'{name}' does not depend on any axioms" in log, name
-print('65 named axiom checks passed.')
+print('70 named axiom checks passed.')
 PY
 leanchecker --fresh --verbose Dispersion
 leanchecker --fresh --verbose Margins
@@ -140,6 +148,7 @@ leanchecker --fresh --verbose Batch
 cat > "$out/MeasurementReplay.lean" <<'LEAN'
 import Reconstruct
 import SameOutcome
+import IntegerOutcome
 import SEMExamples
 import RateExamples
 import Eligible

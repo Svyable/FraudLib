@@ -13,13 +13,13 @@ The main contribution is a way to adjudicate conflicting signs without trusting 
 From this directory use Python 3.10 or later with assertions enabled. No network or third-party Python packages are needed for the numerical checks.
 
 ```sh
-for script in wang.py same_outcome.py guan.py replay_bdl.py replay_llama.py
+for script in wang.py same_outcome.py integer_scores.py guan.py replay_bdl.py replay_llama.py
 do
   python3 -B "$script" || exit 1
 done
 ```
 
-Repeat with `--fetch` for each script to verify the source digests and extract again. This requires Poppler's pdftotext and access to the archives. A changed source or layout should stop the replay for inspection. CI runs the frozen evidence, without live downloads. For the exact proof build, use the repository's pinned Lean and run `bash observatory/followup/verify.sh` from the root with its usual prerequisites. It includes the axiom audit and fresh kernel replay. The Pages workflow separately exercises all three browser controls.
+Repeat with `--fetch` for each script except `integer_scores.py` (which consumes the same inputs as `same_outcome.py`) to verify the source digests and extract again. This requires Poppler's pdftotext and access to the archives. A changed source or layout should stop the replay for inspection. CI runs the frozen evidence, without live downloads. For the exact proof build, use the repository's pinned Lean and run `bash observatory/followup/verify.sh` from the root with its usual prerequisites. It includes the axiom audit and fresh kernel replay. The Pages workflow separately exercises the browser controls.
 
 Lean verifies integer and scaled rational implications. The files contain no participant data. The mappings from papers to equations, the OLS identities, the extraction code, the numerical t quantile bracket and the synthetic examples are outside the Lean kernel. The bounds use closed intervals, allowing either choice at a rounding tie. Nothing is inferred from a compatible rounding interval alone.
 
@@ -47,6 +47,27 @@ Give each printed number a radius of 0.005 except the exact reference zero. In t
 The tighter interval calculation in Python yields T ≤ 821.457 for washing and T > 858.546 for every mask choice containing a positive sign. The all-negative choice admits T = 812.55 in both sets of summary equations. After solving for E, all eight coefficients and all eight t values round as expected if the three signs are reversed. This last check uses the three previously hidden t values. Stars are excluded. The example does not jointly reconstruct subject assignments, score grids or raw outcomes. Request the original analysis output and case inclusion rules before proposing a specific correction.
 
 [wang.json](wang.json) stores both source digests and the follow-up scan as table, zero-based XML tr index including headers, and eight B/t tokens per row in survey order (impact, stress, anxiety, depression). A dot denotes an unavailable pair. [wang.py](wang.py) checks all 155 + 148 + 208 + 240 numeric pairs and matches each flagged line to the PDF. Two opposite signs occur in Table 1, eight in Table 4. The sign rule assumes a zero-null t test with positive SE. Four hours-at-home cells could be p-values in a t column, though neither the stars nor cross-paper category endpoints justify treating this as settled. Prior reports on these pairs receive full credit.
+
+### Are the three sign changes sufficient?
+
+[Integer proof](IntegerOutcome.lean) · [Independent enumeration and boundary example](integer_scores.py)
+
+**Only if the score model allows it.** A common total sum of squares in real-valued summary equations does not settle whether both sets of summaries arise from the same integer scores. The two papers discuss DASS subscales and severity categories. We do not know the exact modeled score or transformation. This is a separate, conditional sensitivity result, not an assertion that integer coding was used.
+
+For an integer score vector subtract a common whole number so the nine mask-reference observations sum to r in 0 through 8. This preserves the contrasts, t statistics and residuals. Within each partition let g be a group sum, n its size and Q the shifted sum of squares. With that partition's reference sum r, the coefficient is g/n − r/9. If RSS = Q − Σ g²/n over all five groups, then
+
+t² = 856 (9g − nr)² / [9n(n+9) RSS].
+
+The proof clears these denominators. Parity follows term by term on the whole score list. With negative signs, the four mask coefficients and just the first three mask t values force the shifted sum −379 and Q = 981. Using the same shift for washing, the four coefficients and first two t values already contradict these moments. No bounded support or exact patient scores are assumed.
+
+The independent Python search instead normalizes the reference separately per block. It exhausts 12 mask and 14 washing group-sum choices. It then tests all eight t values and parity. To compare across different shifts it uses (S mod 861, 861Q − S²). Expressed after shifting to 0 ≤ S < 861, the surviving necessary pairs are
+
+| Partition | (sum, sum of squares) |
+|---|---|
+| Mask | (482, 1084) |
+| Washing | (482, 1086), (483, 1085), (483, 1087), (484, 1086) |
+
+A single last-place edit illustrates fragility. Change the washing Always t from −3.61 to −3.62 in addition to the three sign reversals. The script checks two constructed five-by-five histograms with identical score margins on 0 through 4, the exact reported group sizes, coefficients and t rounding. Identical margins permit matching within each score, so these two blocks then admit a common integer sample. The constructed t lies between −3.61529 and −3.61528, just beyond the rounding boundary. The example only tests those two blocks. It does not identify an actual correction, reconstruct patient records or address the reported stars.
 
 ## 2. Withholding an entire cell
 
