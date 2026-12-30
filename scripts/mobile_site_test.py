@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +39,66 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "portfolio.html":
+        import json
+        requests = []
+        page.on("request", lambda r: requests.append(r.url))
+        expect(page.locator("#app")).to_be_visible(timeout=20000)
+        page.fill("#query", "03vek6s52")
+        expect(page.locator(".pick")).to_have_count(1)
+        page.locator(".pick").click()
+        expect(page.locator("#identity")).to_contain_text("55,450")
+        expect(page.locator("#identity")).to_contain_text("21")
+        page.select_option("#role", label="Student")
+        page.locator("#checklist input").first.check()
+        with page.expect_download() as download:
+            page.click("#save")
+        receipt = json.loads(download.value.path().read_text())
+        assert receipt["role"] == "Student" and receipt["steps"][0]["completed"]
+        assert receipt["subject"]["id"] == "I136199984" and len(receipt["items"]) == 21
+        receipt["items"].pop()
+        page.set_input_files("#file", dict(name="earlier.json", mimeType="application/json",
+                                           buffer=json.dumps(receipt).encode()))
+        expect(page.locator("#delta")).to_contain_text("1 row added or changed")
+        expect(page.locator("#cards article")).to_have_count(1)
+        page.click("#back")
+        page.click('a[href="#grant"]')
+        expect(page.locator("#hint")).to_contain_text("Award ID")
+        page.fill("#query", "9934527")
+        expect(page.locator(".pick")).to_have_count(1)
+        expect(page.locator(".pick")).to_contain_text("9934527")
+        page.locator(".pick").click()
+        expect(page).to_have_url(url + "portfolio.html#grant/nih%3A9934527")
+        expect(page.locator("#identity")).to_contain_text("U54HD087011")
+        page.select_option("#kind", value="Editorial records")
+        expect(page.locator("#cards article")).to_have_count(2)
+        expect(page.locator("#cards")).to_contain_text("Retract and Replace")
+        page.click("#back")
+        page.click('a[href="#journal"]')
+        expect(page.locator("#hint")).to_contain_text("Journal label")
+        page.fill("#query", "Canadian Journal of Emergency Medicine")
+        expect(page.locator(".pick")).to_have_count(1)
+        page.locator(".pick").first.click()
+        expect(page.locator("#identity")).to_contain_text("Canadian Journal")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.click("#back")
+        page.click('.modes a[href="#list"]')
+        page.fill("#lines", "unrecognized text")
+        page.click("#run")
+        expect(page.locator("#validation")).to_contain_text("line numbers 1")
+        page.click("#example")
+        page.click("#run")
+        expect(page.locator("#cards article")).to_have_count(3)
+        expect(page.locator("#cards")).to_contain_text("Reinstatement")
+        expect(page.locator("#cards")).to_contain_text("Federal reference")
+        assert "30439868" not in page.url
+        assert not [u for u in requests if "30439868" in u or "10.1017" in u]
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.click("#back")
+        page.click("#clear")
+        expect(page.locator("#lines")).to_have_value("")
+        assert not errors, errors
+        return
     if path == "colonies/":
         expect(page.locator("#pairs svg")).to_have_count(4)
         page.get_by_role("button", name="Show both in grayscale").click()

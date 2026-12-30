@@ -56,7 +56,26 @@ const scope = [
   'NIH RePORTER · selected project histories. A publication pointer is an index link. It does not establish spending on a paper, misuse or a connection to any flagged work.',
   'Selected ORI follow-up records. The office is a contact for verification. Journal correspondence and final publication outcomes remain unverified in this snapshot.'
 ]
-if (typeof module !== 'undefined') module.exports = {directory,findRows,release}
+// Resolve the fixed projection independently of the rolling portfolio catalog.
+function annotate(schools, refs) {
+  const withheld = new Set(refs?.excluded)
+  for (const school of schools) for (const r of school.records) {
+    const held = r.events.some(e=>withheld.has(e.id))
+    if (r.events.length && (!refs || held)) r.match = 'Review document roles'
+    for (const e of r.events) {
+      if (!refs || withheld.has(e.id)) {
+        e.type = refs ? 'Article and notice roles conflict · held' : 'Role check unavailable'
+        e.date = e.notice = e.pmid = ''
+        e.held = true
+      } else {
+        const flag = refs.caution[e.id]
+        if (flag?.unknown) e.date = ''
+        if (flag?.shared) e.shared = true
+      }
+    }
+  }
+}
+if (typeof module !== 'undefined') module.exports = {directory,findRows,release,annotate}
 else start().catch(()=>{document.getElementById('status').textContent='Snapshot unavailable. Reload in a current browser or open the Observatory.'})
 async function start(){
   const $ = id=>document.getElementById(id)
@@ -66,6 +85,8 @@ async function start(){
   const raw = new Blob([bytes]).stream()
   const data = await new Response(bytes[0]===31 ? raw.pipeThrough(new DecompressionStream('gzip')) : raw).json()
   const sets = directory(data,review,evidence)
+  const refs = await fetch('portfolio-references.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
+  annotate(sets[0], refs?.caution && refs?.excluded?.length ? refs : null)
   const profile = $('profile'), q = $('q'), mode = $('mode'), role = $('role')
   const add = (parent,tag,value,cls)=>{
     const el=document.createElement(tag)
@@ -109,6 +130,11 @@ async function start(){
       const api='https://api.openalex.org/works?filter=from_publication_date:2015-01-01,to_publication_date:2020-12-31,type:article,primary_topic.field.id:27,institutions.id:'+id
       link(profile,api+',is_retracted:true&include_pulled=true','Check live flags')
     }
+    if (m!==2) {
+      const route = m===1 ? 'recipient/nih%3A' : 'school/'
+      const label = m===1 ? 'Check wider publication pointers and notices →' : 'Check journal histories and federal references →'
+      add(profile,'a',label,'portfolio').href='portfolio.html#'+route+encodeURIComponent(id)
+    }
     add(profile,'p',scope[m]+' '+caution,'note')
     add(profile,'h3',role.selectedOptions[0].textContent+' review')
     const ol=add(profile,'ol','')
@@ -142,6 +168,8 @@ async function start(){
         add(box,'b','FY '+r.fy+' · '+r.number+' · '+r.recipient)
         const p=add(box,'p','')
         link(p,'https://reporter.nih.gov/project-details/'+r.application,'Application '+r.application)
+        add(p,'a','Check wider index').href='portfolio.html#grant/nih%3A'+encodeURIComponent(r.application)
+        p.append('  ')
         if(!r.pmids.length) p.append('No direct paper pointer in this sample.')
         r.pmids.forEach(i=>pub(p,i))
       }else{
@@ -150,7 +178,9 @@ async function start(){
         else box.append('DOI unavailable')
         add(box,'p','Retraction Watch · '+r.match,'tag')
         for(const e of r.events){
-          const p=add(box,'p',e.type+' · '+e.date+' · RW '+e.id+' ')
+          const p=add(box,'p',e.type+' · '+(e.date||'Date unverified')+' · RW '+e.id+' ')
+          if(e.held) continue
+          if(e.shared) p.append('Shared article and notice identifier. Verify the publisher history. ')
           if(e.notice) doi(p,e.notice)
           if(e.pmid) pub(p,e.pmid)
           if(!e.notice&&!e.pmid) p.append('Notice identifier unavailable')
