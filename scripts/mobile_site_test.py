@@ -10,9 +10,12 @@ from pathlib import Path
 from threading import Thread
 import shutil
 import sys
+import os
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['calibration/', 'monitor.html', 'world.html', 'portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+PAGES = ['contributors.html', 'calibration/', 'monitor.html', 'world.html', 'portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
+
+SHOTS = os.environ.get("SHOTS", "")
 
 def check_page(page, url, path, width):
     errors = []
@@ -39,6 +42,28 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>n.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "contributors.html":
+        expect(page.locator("#m-tabs button")).to_have_count(8)
+        expect(page.locator("#m-view h2")).to_have_text("How much has been read?")
+        expect(page.locator("#main")).to_contain_text("Separate leaderboards")
+        for view in ("confirmed", "official", "speed", "resolved", "reviewers", "findings", "sources"):
+            page.click(f'[data-measure="{view}"]')
+            expect(page.locator(f'[data-measure="{view}"]')).to_have_attribute("aria-pressed", "true")
+            assert f"measure={view}" in page.url
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (view, width)
+            if view in ("official", "speed", "findings"):
+                page.screenshot(path=f"{SHOTS}/{view}-{width}.png", full_page=False) if SHOTS else None
+        page.click('[data-measure="speed"]')
+        page.locator("#m-view select").first.select_option("country")
+        page.fill('#m-view input[type=search]', "norway")
+        expect(page.locator("#m-rows .mname")).to_have_count(1)
+        page.locator("#m-rows .mname").click()
+        expect(page.locator("#m-rows .mmore")).to_contain_text("Papers from this country alone")
+        with page.expect_download() as event:
+            page.get_by_text("Download these rows (CSV)").click()
+        assert len(event.value.path().read_text().splitlines()) == 2
+        page.goto(url + "contributors.html?measure=findings&show=retire")
+        expect(page.locator("#m-view details")).to_have_count(3)
     if path == "calibration/":
         import json, subprocess
         expect(page.locator("#headline")).to_contain_text("0.5000%")

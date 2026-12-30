@@ -44,6 +44,10 @@ jobs:
           node --check docs/calibration/desk.js
           node scripts/calibration.test.cjs
           node --check docs/review.js
+          python3 -B observatory/ledger/build.py --check
+          python3 -B observatory/ledger/test_ledger.py
+          node --check docs/measures.js
+          node --test observatory/ledger/page.test.cjs contributors/test.cjs
           node --check docs/board.js
           node --check docs/sim2/view.js
           python3 -B evidence/sim2/replay.py
@@ -134,11 +138,19 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           python3 -m pip install --quiet playwright==1.62.0
-          python3 scripts/mobile_site_test.py docs
+          mkdir -p "$RUNNER_TEMP/shots" && SHOTS="$RUNNER_TEMP/shots" python3 scripts/mobile_site_test.py docs
           python3 observatory/timelines/browser.py
           python3 observatory/followup/counts/ui_check.py
           python3 evidence/reconstruction/browser.py
           python3 -B evidence/trails/browser.py
+      - name: Keep pictures of the measures page for review
+        if: github.event_name == 'pull_request' && !cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: measures-page-${{ github.run_id }}
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3

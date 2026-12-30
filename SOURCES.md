@@ -1,4 +1,7 @@
 # Source reconnaissance
+
+Two lists live here. The inventory of data FraudLib reads today is [observatory/ledger/sources.json](observatory/ledger/sources.json), shown on [the measures page](https://svyable.github.io/FraudLib/contributors.html?measure=sources) with terms, limits and the sources that could not be used. The table below is the founding survey of methods and libraries.
+
 Public sources inspected at founding. This is a selective survey, not proof that no similar library exists.
 
 | Source | Relevant contribution | FraudLib opportunity |
