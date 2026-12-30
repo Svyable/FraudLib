@@ -1,0 +1,23 @@
+name: Survival discovery and replay
+on:
+  pull_request:
+    paths: ['evidence/survival-scale/**', '.github/workflows/survival-scale.yml', 'docs/survival-scale.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - run: |
+          python3 -m pip install requests
+          python3 -u evidence/survival-scale/scan.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survival-screen
+          path: screen.json
