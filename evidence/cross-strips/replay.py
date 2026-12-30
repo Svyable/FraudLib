@@ -45,4 +45,13 @@ def replay(d):
         print('FIXED',p['id'],json.dumps(stats))
         assert abs(raw-independent)<.025
         if 'stats' in p:assert np.allclose(p['stats'],stats,rtol=0,atol=.00005)
-if __name__=='__main__':replay(json.load(open('docs/cross-strips.json')))
+if __name__=='__main__':
+    d=json.load(open('docs/cross-strips.json'))
+    awards={r[0]:r for r in d['awards']}
+    assert len(awards)==len(d['awards'])==25
+    assert len(set(map(tuple,d['grants'])))==len(d['grants'])==36
+    assert {s['pmid'] for s in d['sources'].values()}=={str(p) for p,c,a in d['grants']}
+    assert all(awards[a][2]==c for p,c,a in d['grants'])
+    assert all(not row['openalexRetracted'] and 'Retracted Publication' not in row['types'] for row in d['status'])
+    assert all(p['stats'][:2]==[p['r'],p['hp']] for p in d['pairs'])
+    replay(d)
