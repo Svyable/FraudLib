@@ -8,7 +8,7 @@ FraudLib is an open Lean library for reproducible statistical and data-integrity
 
 [Test how many people the evidence represents](https://svyable.github.io/FraudLib/lineage/) · [Check rounded scores and baseline p-values](https://svyable.github.io/FraudLib/lineage/#scores) · [Trace a reported estimate](https://svyable.github.io/FraudLib/lineage/#path) · [Methods and proofs](evidence/lineage/)
 
-(https://svyable.github.io/FraudLib/citation-audit/) · [15 credited methods](https://svyable.github.io/FraudLib/citation-audit/#methods) · [Data, computation and Lean](evidence/citation-audit/)
+[Trace a retraction through a meta-analysis](https://svyable.github.io/FraudLib/citation-audit/) · [15 credited methods](https://svyable.github.io/FraudLib/citation-audit/#methods) · [Data, computation and Lean](evidence/citation-audit/)
 
 [Audit a survey](https://svyable.github.io/FraudLib/measurement/) · [Measurement methods, source replay and Lean proofs](evidence/measurement/)
 
