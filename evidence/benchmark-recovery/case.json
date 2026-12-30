@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "record_type": "exploratory_aggregate_implication",
+  "evidence_status": "reproduced_computation",
+  "scope": "ICML 2023 leave-one-domain-out benchmark aggregate values only, not a shared deployed classifier or raw example data",
+  "source": {
+    "title": "CLIPood: Generalizing CLIP to Out-of-Distributions",
+    "venue": "Proceedings of the 40th International Conference on Machine Learning, PMLR 202:31716–31731, 2023",
+    "url": "https://proceedings.mlr.press/v202/shu23a.html",
+    "locator": "Appendix B.1, Table 7, PDF page 14",
+    "pdf": "https://proceedings.mlr.press/v202/shu23a/shu23a.pdf#page=14",
+    "version": "published 2023; matching arXiv:2302.00864v2 (13 July 2023)",
+    "version_url": "https://arxiv.org/html/2302.00864v2",
+    "prior_version_url": "https://arxiv.org/pdf/2302.00864v1",
+    "license": "CC BY 4.0 (PMLR publication agreement)",
+    "license_url": "https://proceedings.mlr.press/pmlr-license-agreement.html",
+    "pin_note": "Canonical transcription below is the frozen input; full-file PDF hash not obtained. v1 does not contain this expanded comparator table."
+  },
+  "estimand": "regret in expected aggregate accuracy versus the best of the listed rows separately for each held-out domain; domain weights unconstrained on the simplex; choose a row independently of domain",
+  "unit": "one tenth of a percentage point",
+  "rounding_sensitivity": "Independent closed ±0.05 percentage point intervals around printed means; rounding sensitivity only, NOT sampling uncertainty.",
+  "domains": [
+    "Clipart",
+    "Infograph",
+    "Painting",
+    "Quickdraw",
+    "Real",
+    "Sketch"
+  ],
+  "methods": [
+    "ERM",
+    "WiSE-FT",
+    "FLYP+WiSE-FT",
+    "LP-FT",
+    "MIRO",
+    "MIRO+SWAD",
+    "CLIPood"
+  ],
+  "scores": [
+    [
+      763,
+      478,
+      681,
+      197,
+      809,
+      665
+    ],
+    [
+      768,
+      495,
+      694,
+      201,
+      817,
+      672
+    ],
+    [
+      781,
+      519,
+      698,
+      200,
+      843,
+      676
+    ],
+    [
+      751,
+      517,
+      707,
+      162,
+      850,
+      671
+    ],
+    [
+      766,
+      510,
+      709,
+      188,
+      823,
+      685
+    ],
+    [
+      759,
+      516,
+      713,
+      200,
+      825,
+      684
+    ],
+    [
+      776,
+      547,
+      725,
+      207,
+      857,
+      699
+    ]
+  ],
+  "selection": {
+    "status": "post_hoc_exploratory",
+    "alternative_objectives": [
+      "equal-domain mean accuracy",
+      "minimum absolute accuracy over domains"
+    ],
+    "confirmatory_status": "none",
+    "multiplicity": "No p-values or significance claims. Each searched domain/method and each tested objective is disclosed. A confirmatory extension must freeze the decision objective and policy before evaluating future held-out domains/seeds."
+  },
+  "interpretation": {
+    "reported_conclusion": "The paper reports a general average performance gain in a unified comparator experiment. It already publishes the domain rows; minimax regret is a different, supplementary objective, not an omitted required result.",
+    "alternative_explanations": [
+      "The authors' average-accuracy objective remains appropriate; absolute worst-domain accuracy prefers the pure CLIPood row.",
+      "Different random seeds, protocol changes and true sampling uncertainty can change the matrix; the rounding intervals do not cover sampling uncertainty.",
+      "The DomainBed evaluation trains separately for held-out domains; abstract row randomization is not a tested deployable classifier."
+    ],
+    "not_established": [
+      "novelty or priority",
+      "misconduct",
+      "reporting bias",
+      "scientific invalidity",
+      "clinical efficacy",
+      "a validated new model"
+    ]
+  }
+}
