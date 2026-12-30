@@ -51,6 +51,17 @@ def check_page(page, url, path, width):
             expect(page.locator(f'[data-measure="{view}"]')).to_have_attribute("aria-pressed", "true")
             assert f"measure={view}" in page.url
             assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (view, width)
+            layout = page.evaluate("""() => {
+              const seen = n => n.offsetWidth && getComputedStyle(n).display !== 'inline'
+              const all = [...document.querySelectorAll('#measures *')].filter(seen)
+              return {
+                cut: all.filter(n => !n.closest('.mscroll') && !n.matches('select,input') && n.scrollWidth > n.clientWidth + 1).map(n => n.tagName + '.' + n.className).slice(0, 5),
+                small: [...document.querySelectorAll('#measures button, #measures select, #measures input')].filter(n => seen(n) && n.offsetHeight < 30).length,
+                sideways: Math.max(0, ...[...document.querySelectorAll('.mscroll')].map(n => n.scrollWidth - n.clientWidth)),
+                tall: document.querySelector('#m-view').offsetHeight
+              }}""")
+            print(view, width, layout)
+            assert not layout["cut"] and not layout["small"], (view, width, layout)
             if view in ("official", "speed", "findings"):
                 page.screenshot(path=f"{SHOTS}/{view}-{width}.png", full_page=False) if SHOTS else None
         page.click('[data-measure="speed"]')
@@ -64,6 +75,9 @@ def check_page(page, url, path, width):
         assert len(event.value.path().read_text().splitlines()) == 2
         page.goto(url + "contributors.html?measure=findings&show=retire")
         expect(page.locator("#m-view details")).to_have_count(3)
+        assert not errors, errors
+        print(f"PASS: six measures at {width}px")
+        return
     if path == "calibration/":
         import json, subprocess
         expect(page.locator("#headline")).to_contain_text("0.5000%")
