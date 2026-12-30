@@ -7,7 +7,7 @@ permissions:
   contents: read
   actions: read
 jobs:
-  inventory:
+  source:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -15,15 +15,6 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: trial-risk
-          run-id: 52651607364
-          github-token: ${{ github.token }}
       - run: |
           python3 -m pip install requests
-          python3 -u evidence/recovery/scan.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: longitudinal
-          path: longitudinal.json
+          python3 -u evidence/recovery/source.py
