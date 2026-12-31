@@ -48,29 +48,126 @@ def extract(s):
             yield [m.start(), a, b, pct, check(a, b, pct)]
 
 
-def article(node, source):
+def normalized(text):
+    return " ".join(text.split())
+
+
+SCRIPT_MARK = "\x1d"  # XML 1.0 forbids this private protocol delimiter.
+
+
+def marked_text(node):
+    """Preserve inline styling, but explicitly mark outermost sub/sup content."""
+    parts = [node.text or ""]
+    for child in node:
+        if child.tag in ("sub", "sup"):
+            # itertext excludes the child's own tail; append it below.
+            parts.extend((SCRIPT_MARK, "".join(child.itertext()), SCRIPT_MARK))
+        else:
+            parts.append(marked_text(child))
+        parts.append(child.tail or "")
+    return "".join(parts)
+
+
+def section_text(payload):
+    """Normalize display text and retain exact script spans in character coordinates."""
+    if SCRIPT_MARK not in payload:
+        return {"text": normalized(payload)}
+    parts = payload.split(SCRIPT_MARK)
+    if len(parts) % 2 != 1:
+        raise ValueError("unbalanced script frame")
+    raw = "".join(parts)
+    mask = [marked for i, part in enumerate(parts)
+            for marked in [bool(i % 2)] * len(part)]
+    words, spans, pos = [], [], 0
+    for m in re.finditer(r"\S+", raw):
+        if words:
+            pos += 1
+        words.append(m.group())
+        for i in range(m.start(), m.end()):
+            if mask[i]:
+                if spans and spans[-1][1] == pos:
+                    spans[-1][1] += 1
+                else:
+                    spans.append([pos, pos + 1])
+            pos += 1
+    result = {"text": " ".join(words)}
+    if spans:
+        result["script_spans"] = spans
+    return result
+
+
+def abstract_sections(art):
+    """Keep primary AbstractText elements distinct, including empty sections."""
+    return [dict(ordinal=i, label=t.get("Label", ""), category=t.get("NlmCategory", ""),
+                 **section_text(marked_text(t)))
+            for i, t in enumerate(art.findall("Abstract/AbstractText"), 1)]
+
+
+def extract_sections(sections):
+    """Keep literal hit provenance, but classify script-dependent pairs as ambiguous."""
+    for section in sections:
+        display = section["text"]
+        spans = section.get("script_spans", [])
+        masked = list(display)
+        for start, end in spans:
+            masked[start:end] = "X" * (end - start)
+        ordinary = {tuple(h) for h in extract("".join(masked))} if spans else None
+        for hit in extract(display):
+            if ordinary is not None and tuple(hit) not in ordinary:
+                # Numeric superscripts/subscripts are not ordinary denominator
+                # digits. This is a parser-context exclusion, not a finding.
+                hit[-1] = "markup_context"
+            yield [section["ordinal"], *hit]
+
+
+def projection_sections(payload):
+    """Decode the section-aware transient C++ protocol. XML 1.0 excludes both delimiters."""
+    marker, *parts = payload.split(b"\x1f")
+    if marker != b"S2M":
+        raise ValueError("section protocol mismatch")
+    sections = []
+    for ordinal, part in enumerate(parts, 1):
+        fields = part.split(b"\x1e")
+        if len(fields) != 4 or fields[0] != str(ordinal).encode("ascii"):
+            raise ValueError("invalid section frame")
+        label, category, text = (f.decode("utf8") for f in fields[1:])
+        sections.append(dict(ordinal=ordinal, label=label, category=category,
+                             **section_text(text)))
+    return sections
+
+
+def article(node, source, *, section_aware=False):
     c = node.find("MedlineCitation")
     pid = c.findtext("PMID")
     art = c.find("Article")
-    abstract = " ".join("".join(t.itertext()) for t in art.findall("Abstract/AbstractText"))
-    abstract = " ".join(abstract.split())
+    sections = abstract_sections(art) if section_aware else []
+    abstract = "" if section_aware else normalized(
+        " ".join("".join(t.itertext()) for t in art.findall("Abstract/AbstractText")))
+    has_abstract = any(section["text"] for section in sections) if section_aware else bool(abstract)
     types = {t.text for t in art.findall("PublicationTypeList/PublicationType")}
     links = [[REL[t.get("RefType")], t.findtext("PMID", "")]
              for t in c.findall("CommentsCorrectionsList/CommentsCorrections")
              if t.get("RefType") in REL]
     flags = sorted({f for f, _ in links} | {PT[t] for t in types if t in PT})
-    hits = list(extract(abstract)) if "%" in abstract else []
+    hits = (list(extract_sections(sections)) if section_aware else
+            list(extract(abstract)) if "%" in abstract else [])
     ids = node.find("PubmedData/ArticleIdList")
     def ident(k):
         return ids.findtext(f"ArticleId[@IdType='{k}']", "") if ids is not None else ""
-    return dict(pmid=pid, source=source, journal=c.findtext("MedlineJournalInfo/MedlineTA", ""),
+    result = dict(pmid=pid, source=source, journal=c.findtext("MedlineJournalInfo/MedlineTA", ""),
                 year=art.findtext("Journal/JournalIssue/PubDate/Year", ""),
                 doi=ident("doi"), pmc=ident("pmc"), flags=flags, links=links,
-                abstract=bool(abstract), hits=hits,
-                text=abstract if any(h[-1] != "within" for h in hits) else "")
+                abstract=has_abstract, hits=hits,
+                text=abstract if not section_aware and any(h[-1] != "within" for h in hits) else "")
+    if section_aware:
+        flagged = {h[0] for h in hits if h[-1] != "within"}
+        result["screen_format"] = 2
+        result["sections"] = [dict(section, text=section["text"] if section["ordinal"] in flagged else "")
+                              for section in sections]
+    return result
 
 
-def events(path):
+def events(path, *, section_aware=False):
     with gzip.open(path) as stream:
         parser = ET.iterparse(stream, events=("start", "end"))
         _, root = next(parser)
@@ -82,7 +179,7 @@ def events(path):
             if depth != 0 or action != "end":
                 continue
             if node.tag == "PubmedArticle":
-                yield article(node, path.name)
+                yield article(node, path.name, section_aware=section_aware)
             elif node.tag == "DeleteCitation":
                 for child in node.findall("PMID"):
                     yield dict(pmid=child.text, deleted=True)
@@ -149,20 +246,24 @@ def report(records):
                 journals=len(journals.keys()-{""}), notices=notices)
 
 
-def run(folder, prefix, start, end, fetch):
+def run(folder, prefix, start, end, fetch, section_aware=False):
     if end < start:
         raise ValueError("empty window")
+    if section_aware and fetch:
+        raise ValueError("section-aware tests require pre-fetched isolated data")
     rows, receipts = {}, []
     for no in range(start, end+1):
         name = f"pubmed{prefix:02}n{no:04}.xml.gz"
         receipt = capture(folder, name, fetch)
-        receipt.update(reduce_file(rows, events(folder/name)))
+        receipt.update(reduce_file(rows, events(folder/name, section_aware=section_aware)))
         receipts.append(receipt)
         print(receipt, flush=True)
-    out = folder/f"{prefix}-{start}-{end}"
+    out = folder/(f"{prefix}-{start}-{end}" + ("-section-v2" if section_aware else ""))
     out.mkdir(exist_ok=False, mode=0o700)
     result = report(rows.values())
     result["sources"] = receipts
+    if section_aware:
+        result["screen_format"] = 2
     print({k:v for k,v in result.items() if k not in ("notices","sources")})
     with gzip.open(out/"private.jsonl.gz", "wt") as f:
         for row in rows.values():
@@ -176,4 +277,5 @@ if __name__ == "__main__":
     for k in ("prefix", "start", "end"):
         p.add_argument(k, type=int)
     p.add_argument("--fetch", action="store_true")
+    p.add_argument("--section-aware", action="store_true", help="isolated v2; never mix with released v1")
     run(**vars(p.parse_args()))
