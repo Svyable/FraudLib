@@ -1,0 +1,8 @@
+{
+  "rw.csv": {
+    "url": "https://gitlab.com/crossref/retraction-watch-data/-/raw/main/retraction_watch.csv?ref_type=heads&inline=false",
+    "sha256": "a01457d707c8f0a3ecc4fdc20f29b95be491003132adfc5ddf53005290ccf1b5",
+    "retrieved": "2026-12-31",
+    "note": "Crossref / Retraction Watch database snapshot. The upstream file is updated once per working day; this pin is the 2026-12-31 retrieval. A new retrieval is a new pin, never an edit of this one."
+  }
+}
