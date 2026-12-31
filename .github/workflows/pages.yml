@@ -89,6 +89,9 @@ jobs:
           node --check docs/semantics.js
           (cd observatory/followup/counts && python3 -B semantics.py && python3 -B summaries.py && python3 -B sem.py --build && python3 -B inventory.py --build)
           git diff --exit-code -- docs/modelsize.html docs/ratio.html
+          node --check docs/reference.js
+          node --test scripts/reference.test.cjs
+          python3 -B reference/build.py --check
       - name: Verify funding projections, replay safety and snapshot
         run: |
           node --check docs/network.js
@@ -130,6 +133,8 @@ jobs:
           path: docs/network.gz
           if-no-files-found: error
           retention-days: 90
+      - name: Record the size and hash of each published data file
+        run: python3 -B reference/build.py --manifest
       - name: Check mobile and desktop Pages controls
         if: github.event_name == 'pull_request'
         run: |

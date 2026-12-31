@@ -1,0 +1,50 @@
+<div class="note"><p>There is no tagged release or DOI yet. Until there is, cite the commit you used and the date you looked. Your access date today is <span data-today>the day you read this</span>.</p></div>
+
+<h2 id="project">Cite the project</h2>
+<pre data-copy="citation">Benson, S. (2026). FraudLib: exact consistency checks for published evidence [Computer software]. Commit {{revision}}. https://github.com/Svyable/FraudLib</pre>
+<pre data-copy="BibTeX">@software{benson_fraudlib_2026,
+  author  = {Benson, Sven},
+  title   = {{FraudLib}: exact consistency checks for published evidence},
+  year    = {2026},
+  version = {commit {{revision}}},
+  url     = {https://github.com/Svyable/FraudLib}
+}</pre>
+<p>GitHub offers the same details under <em>Cite this repository</em>. Software deserves the same credit as an article {{cite:smith2016}}. If you use the rounded-mean check, please cite Brown and Heathers {{cite:brown2017}} as well, since the idea is theirs.</p>
+
+<h2 id="part">Cite one claim, figure or data set</h2>
+<p>Each entry for a theorem, figure, comparison or data set has an ID that will not change or be reused. Add the ID to the address to link straight to it.</p>
+<pre data-copy="example">Benson, S. (2026). Rounded mean feasibility (FL-T01). In FraudLib, commit {{revision}}. {{site}}claims.html#FL-T01</pre>
+<div class="scroll" tabindex="0" role="region" aria-label="Kinds of permanent ID"><table><thead><tr><th scope="col">ID</th><th scope="col">What it names</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><td>FL-T01 to {{last_theorem}}</td><td>Proved statements</td><td><a href="claims.html#theorems">Claims</a></td></tr>
+<tr><td>FL-N01 to {{last_figure}}</td><td>Published figures</td><td><a href="claims.html#figures">Claims</a></td></tr>
+<tr><td>FL-C01 to {{last_case}}</td><td>Checks that name a paper or record</td><td><a href="corrections.html#status">Corrections and replies</a></td></tr>
+<tr><td>FL-R01 to {{last_record}}</td><td>Public records that name papers</td><td><a href="corrections.html#official">Corrections and replies</a></td></tr>
+<tr><td>FL-D01 to {{last_dataset}}</td><td>Data sets</td><td><a href="#data">This page</a></td></tr>
+</tbody></table></div>
+<p>A theorem and a figure deserve different wording. Write “FL-T01 proves that” for the first and “according to OpenAlex, retrieved on 29 December 2026, as reported by FraudLib FL-N01” for the second. Cite the original source of any count alongside this site.</p>
+
+<h2 id="data">Data sets</h2>
+<p>Files ending in .gz are compressed JSON. Each fixed snapshot below has a SHA-256 hash. To check a download, run <code>sha256sum</code> on Linux or <code>shasum -a 256</code> on a Mac and compare.</p>
+{{datasets}}
+
+<h2 id="live-title">Files on the site right now</h2>
+<div id="live" hidden><p id="live-from"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Current files and hashes"><table><thead><tr><th scope="col">ID</th><th scope="col">File</th><th scope="col">Bytes</th><th scope="col">SHA-256</th></tr></thead><tbody></tbody></table></div></div>
+<p>Each build of the site writes the size and hash of every data file, and the commit it came from, to <a href="data/manifest.json">data/manifest.json</a>. Save that file with your copy of the data.</p>
+
+<h2 id="licences">Licences</h2>
+<p>Code is 0BSD. Text, the register and the original selection of data are CC0. Data from other sources keep their own terms:</p>
+<ul>
+<li>OpenAlex: CC0.</li>
+<li>Retraction Watch data: maintained by Crossref. Please credit both.</li>
+<li>UK Research and Innovation: Open Government Licence v3.0.</li>
+<li>Canadian Institutes of Health Research: Open Government Licence, Canada.</li>
+<li>Historical country comparison: adapted from Sebo and Sebo {{cite:sebo2025}}, CC BY 4.0.</li>
+</ul>
+<p>The <a href="https://github.com/Svyable/FraudLib/blob/main/observatory/README.md">observatory guide</a> has the terms for the remaining sources.</p>
+
+<h2 id="translate">Translate or adapt</h2>
+<p>The text of these pages is CC0, so you may translate it without asking. The wording lives in the <a href="https://github.com/Svyable/FraudLib/tree/main/reference">reference folder</a>, apart from the page design. Please keep the IDs, and ask a second fluent reader to check the parts about what a result does and does not mean. A small change there can turn a question into an accusation.</p>
+
+<h2 id="references">References</h2>
+{{references}}

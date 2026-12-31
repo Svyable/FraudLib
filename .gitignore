@@ -1,3 +1,6 @@
+/docs/data/manifest.json
+/docs/sitemap.xml
+__pycache__/
 /.lake/
 *.olean
 *.ilean

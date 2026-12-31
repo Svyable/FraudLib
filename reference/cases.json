@@ -1,0 +1,1033 @@
+{
+ "asOf": "2026-12-30",
+ "cases": [
+  {
+   "id": "FL-C01",
+   "state": "open",
+   "doi": "10.1172/jci.insight.98921",
+   "pmc": "PMC6124398",
+   "topic": "Lung cancer · JCI Insight",
+   "item": "Figure 3C",
+   "where": "record.html#fl-c01",
+   "method": "evidence/PMC6124398/README.md",
+   "observed": "Two condition labels show very similar windows. They ranked first among 55 pairs in each of two renderings, with green-channel correlations of 0.9947 and 0.9945.",
+   "explanations": "The same field may have been placed twice during figure assembly, or a label may be wrong or incomplete. The windows were chosen after looking at the figure, and image compression affects the comparison.",
+   "settles": "Original fluorescence frames, condition keys and the figure assembly history.",
+   "notice": "No matching correction or notice found in the publisher record, Crossref or Retraction Watch data checked.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C02",
+   "state": "open",
+   "doi": "10.3390/ijms18030529",
+   "pmc": "PMC5372545",
+   "topic": "Prostate cancer · IJMS",
+   "item": "Figure 7A and 7C",
+   "where": "record.html#fl-c02",
+   "method": "evidence/paired-panels/README.md",
+   "observed": "All 32 matching positions in the two panels were each other's best match in both renderings.",
+   "explanations": "One image series may have been placed in both panels by mistake during assembly. The check cannot tell which panel, if either, is the intended one.",
+   "settles": "Original time series with cell line and well identifiers, the measurements and the assembly record.",
+   "notice": "No linked correction found in the Crossref or Europe PMC records checked.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C03",
+   "state": "open",
+   "doi": "10.1186/s13058-017-0853-2",
+   "pmc": "PMC5450112",
+   "topic": "Breast cancer · Breast Cancer Research",
+   "item": "Figure 3c",
+   "where": "record.html#fl-c03",
+   "method": "evidence/paired-panels/README.md",
+   "observed": "Three positions in two groups look alike at week 0 (correlation 0.988) and do not at week 6 (0.462). No pixel-identical windows were found.",
+   "explanations": "Positions in a figure do not identify animals. Similar baseline scans, or a baseline image reused by mistake or as a shared reference, are possible.",
+   "settles": "The animal-to-image mapping, imaging exports, exclusions and the normalization calculation.",
+   "notice": "No linked correction found in the Crossref or Europe PMC records checked.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C04",
+   "state": "open",
+   "doi": "10.1016/j.celrep.2018.10.101",
+   "pmc": "PMC6345402",
+   "topic": "Glioma · Cell Reports",
+   "item": "Figure 1B",
+   "where": "record.html#fl-c04",
+   "method": "evidence/PMC6345402/README.md",
+   "observed": "Two drug conditions show similar kymograph windows, first among ten comparisons, with correlations of 0.933 and 0.960 in two renderings. The interiors differ.",
+   "explanations": "Shared structure, resampling, compression or an assembly error could each produce this. The data plotted in panel C were not evaluated.",
+   "settles": "Original movies, kymograph exports, the condition mapping and the assembly history.",
+   "notice": "No linked correction found in the records checked.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C05",
+   "state": "open",
+   "doi": "10.1097/MS9.0000000000001185",
+   "pmc": "PMC10553200",
+   "topic": "Annals of Medicine and Surgery",
+   "item": "Table 1",
+   "where": "observatory.html#checks",
+   "method": "observatory/tables/README.md",
+   "observed": "Remissions (267 and 232) outnumber responses (222 and 176), although remission as defined there implies response at the same visit.",
+   "explanations": "The rows may describe different visits, populations or definitions, or a label may be wrong. The text mentions both 8 and 16 weeks.",
+   "settles": "The visit, population and definition behind each row.",
+   "notice": "No matching earlier report or correction found in the web searches recorded.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C06",
+   "state": "open",
+   "doi": "10.1001/jamapsychiatry.2022.3679",
+   "pmc": "PMC9647561",
+   "topic": "JAMA Psychiatry",
+   "item": "Table 1, completed protocol",
+   "where": "observatory.html#checks",
+   "method": "observatory/tables/README.md",
+   "observed": "Site, severity and sex counts in one column each add to 107, and the header says 106.",
+   "explanations": "The article describes one missed endpoint assessment, which could separate those who finished treatment from those analyzed.",
+   "settles": "Which 106 or 107 participants each row counts.",
+   "notice": "No matching earlier report or correction found in the web searches recorded.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C07",
+   "state": "open",
+   "doi": "10.1542/peds.2016-3943",
+   "pmc": "PMC5495528",
+   "topic": "Pediatrics",
+   "item": "Table 5, month 8",
+   "where": "observatory.html#checks",
+   "method": "observatory/tables/README.md",
+   "observed": "Counts of 17, 19, 18 and 124 are printed with 10, 11, 10 and 79 percent. No single denominator gives both the first and the last.",
+   "explanations": "A typing error in one percentage, or different denominators for different rows.",
+   "settles": "The denominator behind each percentage.",
+   "notice": "No matching earlier report or correction found in the web searches recorded.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C08",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0042895",
+   "pmid": 22952619,
+   "topic": "Breast cancer · PLOS ONE",
+   "item": "WAVE3 cutoff, Tables 5, S1 and S2",
+   "where": "index.html#wave3",
+   "method": "evidence/wave3/replay.py",
+   "observed": "The described rule gives a cutoff of 170, and the paper reports 212. One tumor-size hazard ratio of 1.18 is printed with an interval of 2.02 to 65.52.",
+   "explanations": "A table assembly error, separate analyses or a misstated input could each produce this.",
+   "settles": "The cutoff calculation, the event definitions and the original model output for each endpoint.",
+   "notice": "No indexed retraction found in PubMed or the Retraction Watch snapshot.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C09",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0026615",
+   "pmid": 22039516,
+   "topic": "Prostate cancer · PLOS ONE",
+   "item": "Figure 1, actin strips",
+   "where": "index.html#actin",
+   "method": "evidence/actin/check.py",
+   "observed": "Ten pairs of actin strips closely match within the same cell line. None of the 30 matching comparisons of target proteins did.",
+   "explanations": "The caption describes re-probing. One membrane can be a valid control for several targets, so shared controls may be exactly what the authors did.",
+   "settles": "The full blots and a map linking each target to its membrane.",
+   "notice": "No linked retraction found in the publisher and index checks.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C10",
+   "state": "open",
+   "doi": "10.1186/s12943-021-01418-3",
+   "pmc": "PMC8439062",
+   "pmid": 34521423,
+   "topic": "Lung cancer · Molecular Cancer",
+   "item": "Results text and Figure 1A",
+   "where": "index.html#cancer-review",
+   "method": "evidence/cancer-review/README.md",
+   "observed": "The text counts high staining in 10 of 18 mice, and Figure 1A counts abnormal growth in 8 of 20 lung tissues.",
+   "explanations": "The two counts may use different scoring rules, specimens or groups of animals. A caption error is also possible.",
+   "settles": "A map from mouse to specimen, the scoring rules and the counts behind Figure 1A.",
+   "notice": "No linked retraction found in Europe PMC or the Crossref records examined.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C11",
+   "state": "corrected",
+   "doi": "10.18632/oncotarget.2840",
+   "pmc": "PMC4359229",
+   "pmid": 25483102,
+   "also": [
+    "PMC6859923"
+   ],
+   "topic": "Pancreatic cancer",
+   "item": "Figures 5D and 7D",
+   "where": "index.html#cancer-review",
+   "method": "evidence/cancer-review/README.md",
+   "observed": "Two colony images with different labels matched closely in the original. After the journal replaced them, the correlation fell from 0.946 to 0.336.",
+   "explanations": "The authors attribute the errors to image processing and report unchanged conclusions.",
+   "settles": "Settled by the 2019 correction, which replaces both images. Read the paper with its correction.",
+   "notice": "Corrected in 2019 (PMC6859923). Credit for the disclosure belongs to that notice.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C12",
+   "state": "explained",
+   "doi": "10.1016/j.oraloncology.2012.03.012",
+   "pmc": "PMC3408797",
+   "pmid": 22503699,
+   "topic": "BRCA1 study, 2012",
+   "item": "Table 5, one of 12 rows",
+   "where": "index.html#rounding-sensitivity",
+   "method": "evidence/salivary/replay.cjs",
+   "observed": "One of 12 rows did not fit direct rounding of its false-positive report probabilities.",
+   "explanations": "Rounding to four places and then to three reproduces all four entries in that row.",
+   "settles": "Nothing further is needed from this check. It shows how an apparent error can disappear.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C13",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0041171",
+   "pmid": 22911754,
+   "topic": "Breast cancer · PLOS ONE",
+   "item": "Figures 1D, 7A and 7B",
+   "where": "colonies/",
+   "method": "evidence/figure-review/README.md",
+   "observed": "Two colony photographs appear in both figures under the same labels. The charts beside them give 28.6 and 37.7 percent of control for the same comparison.",
+   "explanations": "Sharing the photographs may be appropriate. Different replicates or averaging by plate could explain the difference between the charts.",
+   "settles": "The image IDs matched to the plate map, and the replicate counts behind both charts.",
+   "notice": "No linked editorial notice in the PubMed snapshot.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C14",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0028837",
+   "pmc": "PMC3235151",
+   "pmid": 22174909,
+   "topic": "Prostate cancer · PLOS ONE",
+   "item": "Figures 5 and 6",
+   "where": "sim2/",
+   "method": "evidence/sim2/README.md",
+   "observed": "Two charts for different conditions have the same measured height at all 26 bars.",
+   "explanations": "One chart may have been placed twice by mistake in production or assembly. The images cannot show which condition the chart belongs to.",
+   "settles": "The measurements behind each figure.",
+   "notice": "No indexed retraction found in the PLOS, Europe PMC and Retraction Watch records checked.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C15",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0224137",
+   "pmid": 31765385,
+   "topic": "Melanoma, secondary analysis · PLOS ONE",
+   "item": "Figures 8 and 9 and the R supplement",
+   "where": "survival.html",
+   "method": "evidence/citation-review/README.md",
+   "observed": "The combination curves fall below 50 percent by month 9, and the original trial reports medians of 11.5 and 11.2 months. The published code uses the share still at risk and treats every departure as an event.",
+   "explanations": "The code is consistent with a transcription and method error. A different estimand or data cutoff would change the comparison.",
+   "settles": "Event and censoring times, and the intended estimand.",
+   "notice": "No linked retraction found in the publication and index checks. The question concerns the secondary analysis, not the original trial.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C16",
+   "state": "open",
+   "doi": "10.1007/s10260-026-00861-0",
+   "topic": "Statistical methods, simulated data",
+   "item": "Table 1, Scenario C",
+   "where": "counts.html",
+   "method": "docs/counts.html",
+   "observed": "Two of 36 mean and standard deviation pairs cannot come from 100 whole-number estimates under nearest rounding.",
+   "explanations": "A copying error, a different estimator or a different denominator. With 99 observations one of the two pairs fits.",
+   "settles": "The original 100 estimates for Scenario C, the inclusion rule and the table script.",
+   "notice": "Not yet searched for in this review. Check the journal page before relying on this entry.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C17",
+   "state": "open",
+   "doi": "10.1186/s12859-020-03718-9",
+   "pmc": "PMC7456085",
+   "pmid": 32859146,
+   "topic": "Feature selection methods · BMC Bioinformatics",
+   "item": "Table 3",
+   "where": "modelsize.html",
+   "method": "docs/modelsize.html",
+   "observed": "The public simulation files reproduce all 30 precision, recall and error summaries. None of the ten printed model sizes matches its row, and nine match another method’s.",
+   "explanations": "Rows may have been sorted separately when the table was assembled. The authors’ own public files made this check possible.",
+   "settles": "The final table script and its missing-data rule.",
+   "notice": "A 2020 correction addresses references only (10.1186/s12859-020-03822-w).",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C18",
+   "state": "open",
+   "doi": "10.1016/j.xhgg.2025.100449",
+   "pmc": "PMC12145707",
+   "pmid": 40336198,
+   "topic": "Variable selection methods, 2025",
+   "item": "Tables 4, 5, 9 and 10",
+   "where": "ratio.html",
+   "method": "docs/ratio.html",
+   "observed": "Twelve of 16 printed rates cannot be pooled fractions of the printed counts, which is how the text defines them.",
+   "explanations": "All 16 fit if each simulation gets equal weight, so the wording and the calculation may simply differ.",
+   "settles": "The code that combines the runs, including runs with no selections.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C19",
+   "state": "open",
+   "doi": "10.1016/j.isci.2020.101382",
+   "pmc": "PMC7399191",
+   "pmid": 32739837,
+   "topic": "Simulation study · iScience",
+   "item": "Tables 1 and 2",
+   "where": "simulations.html",
+   "method": "docs/simulations.html",
+   "observed": "Six of 40 summaries have a smaller spread than single whole-number counts allow.",
+   "explanations": "The values may be averages over time or several sites, in which case the test does not apply. The site withholds a conclusion for that reason.",
+   "settles": "Run-level values and the table script.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C20",
+   "state": "open",
+   "doi": "10.1038/s41598-021-82332-y",
+   "pmc": "PMC7865037",
+   "pmid": 33547332,
+   "topic": "Cox-TOTEM, feature screening",
+   "item": "Table 1",
+   "where": "sem.html",
+   "method": "docs/sem.html",
+   "observed": "A printed standard error is larger than 100 runs of a proportion allow.",
+   "explanations": "The column may show a standard deviation rather than a standard error. A constructed example fits that reading.",
+   "settles": "The definition of the spread column.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C21",
+   "state": "open",
+   "doi": "10.1002/mc.22760",
+   "pmc": "PMC5796850",
+   "pmid": 29073727,
+   "topic": "Oropharyngeal cancer, MDM4",
+   "item": "Tables 2 to 4",
+   "where": "oropharynx.html",
+   "method": "docs/oropharynx.js",
+   "observed": "One risk genotype covers 704 patients, and the group defined as having at least one of three lists 224.",
+   "explanations": "The groups may use a different rule, or a genotype category may have been defined more narrowly than the text says.",
+   "settles": "The rule and the genotype categories used to form the groups.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C22",
+   "state": "open",
+   "doi": "10.1002/mc.22595",
+   "pmc": "PMC6036627",
+   "pmid": 27864908,
+   "topic": "Oropharyngeal cancer, E2F2",
+   "item": "Tables 2 and 4",
+   "where": "oropharynx.html",
+   "method": "docs/oropharynx.js",
+   "observed": "The marker counts need at least 202 high-risk patients without recurrence, and Table 4 leaves room for 174.",
+   "explanations": "A narrower genotype definition inside a printed category could account for it.",
+   "settles": "Which genotype categories were counted.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C23",
+   "state": "open",
+   "doi": "10.1002/ijc.30849",
+   "pmc": "PMC5749237",
+   "pmid": 28646528,
+   "topic": "Oropharyngeal cancer, LIG3",
+   "item": "Tables 2 and 3",
+   "where": "oropharynx.html",
+   "method": "docs/oropharynx.html",
+   "observed": "One category lists 3 recurrences among 727 patients. Part of the same category lists 33 among 248.",
+   "explanations": "A dropped digit in the first count. The other rows suggest it should be 136. The check used the author manuscript, so the journal version may differ.",
+   "settles": "The unedited frequency table, and the same row in the journal version.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C24",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0046684",
+   "pmc": "PMC3463512",
+   "pmid": 23056401,
+   "topic": "Colorectal cancer · PLOS ONE",
+   "item": "Table 2",
+   "where": "survival-scale.html",
+   "method": "evidence/survival-scale/README.md",
+   "observed": "The table lists 92 patients under 60 in stage III and 58 in stages II and III together.",
+   "explanations": "The two stage III age counts may be swapped. Swapping them makes the table consistent. The handling of age 60 may also differ.",
+   "settles": "The source counts by age and stage.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C25",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0149886",
+   "topic": "Head and neck cancer · PLOS ONE",
+   "item": "Tables 3 to 5",
+   "where": "survival-scale.html",
+   "method": "evidence/survival-scale/README.md",
+   "observed": "One interval is printed in descending order, and two estimates fall below their lower limits.",
+   "explanations": "Typing or typesetting errors, or an unusual interval method.",
+   "settles": "The original model output.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30",
+   "pmid": 26930647,
+   "pmc": "PMC4773190"
+  },
+  {
+   "id": "FL-C26",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0195149",
+   "pmid": 29649281,
+   "topic": "Cancer with few metastases · PLOS ONE",
+   "item": "Tables 2 and 3",
+   "where": "survival-scale.html",
+   "method": "evidence/survival-scale/README.md",
+   "observed": "One interval excludes its own estimate and one is printed in descending order. In the figures, all 21 risk counts add up correctly.",
+   "explanations": "Typing or typesetting errors, or an unusual interval method.",
+   "settles": "The original model output.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C27",
+   "state": "open",
+   "doi": "10.1371/journal.pone.0025806",
+   "pmid": 22039425,
+   "topic": "Advanced cancer, BRAF · PLOS ONE",
+   "item": "Tables 4 and 5",
+   "where": "survival-scale.html",
+   "method": "evidence/survival-scale/README.md",
+   "observed": "One hazard ratio lies below its lower limit, and two survival medians have limits in descending order.",
+   "explanations": "Typing or typesetting errors, or an unusual interval method.",
+   "settles": "The original model output.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C28",
+   "state": "open",
+   "doi": "10.1001/jamaoncol.2026.0042",
+   "pmc": "PMC12947078",
+   "pmid": 41746629,
+   "topic": "Lymphoma trial S0016 · JAMA Oncology",
+   "item": "Long-term follow-up percentages",
+   "where": "evidence-map.html",
+   "method": "evidence/recovery/README.md",
+   "observed": "Two follow-up percentages disagree with the counts beside them, in opposite directions.",
+   "explanations": "A copying error in a count or a percentage, or a change of denominator. The survival curves are not questioned.",
+   "settles": "The analysis output behind the two sentences.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C29",
+   "state": "open",
+   "doi": "10.1186/s12913-025-12438-w",
+   "pmc": "PMC11869421",
+   "pmid": 40016779,
+   "topic": "Clinician survey · BMC Health Services Research",
+   "item": "Appendix 1, Table 6",
+   "where": "measurement/",
+   "method": "evidence/measurement/README.md",
+   "observed": "One reliability value and its matching variance value each fit alone but narrowly fail together.",
+   "explanations": "The gap is small. Allowing one full unit in the last digit removes it, so rounding in stages could explain it.",
+   "settles": "The rounding steps and the formula used.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C30",
+   "state": "open",
+   "doi": "10.3389/fpubh.2025.1508716",
+   "topic": "Technology adoption survey · Frontiers in Public Health",
+   "item": "Tables 4 to 6",
+   "where": "measurement/",
+   "method": "evidence/measurement/README.md",
+   "observed": "Six pairs of values need at least ten questions under the usual formula, and the scales have three. Two diagonal values match one table and not the other.",
+   "explanations": "The tables may come from different models, or the reliability formula may differ from the one tested.",
+   "settles": "The final model file and its fitted matrix.",
+   "notice": "Not yet searched for in this review. Check the journal page before relying on this entry.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C31",
+   "state": "open",
+   "doi": "10.3389/fenvs.2022.979728",
+   "topic": "Environmental behavior survey · Frontiers in Environmental Science",
+   "item": "Table 2",
+   "where": "measurement/",
+   "method": "evidence/measurement/README.md",
+   "observed": "The printed item values imply a variance figure above 0.50, and the paper reports 0.43. The printed result understates the authors’ own case.",
+   "explanations": "A sixth item may have been included in the calculation.",
+   "settles": "The list of items behind that row.",
+   "notice": "Not yet searched for in this review. Check the journal page before relying on this entry.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C32",
+   "state": "open",
+   "doi": "10.3390/ijerph18031080",
+   "pmc": "PMC7908233",
+   "pmid": 33530442,
+   "topic": "Nursing self-efficacy scale, Korea · IJERPH",
+   "item": "Tables 2 and 3",
+   "where": "measurement/",
+   "method": "evidence/measurement/README.md",
+   "observed": "Two variance figures are higher than the printed item values allow under the standardized model.",
+   "explanations": "A different convention for the residual variance reproduces the reliability values.",
+   "settles": "The variance convention used.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C33",
+   "state": "open",
+   "doi": "10.7326/M14-2221",
+   "pmid": 25867111,
+   "topic": "Diabetes screening review · Annals of Internal Medicine",
+   "item": "Page 768 and Appendix Table 4",
+   "where": "trails/",
+   "method": "evidence/trails/README.md",
+   "observed": "The text gives one trial a risk ratio of 0.33. The review’s own table gives that trial 0.82, and 0.33 belongs to the next row.",
+   "explanations": "A row slip while writing the sentence. The review’s table and its longer report are correct.",
+   "settles": "The editorial record for that sentence.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C34",
+   "state": "open",
+   "url": "https://arxiv.org/abs/2005.14165",
+   "topic": "GPT-3 benchmark · NeurIPS 2020",
+   "item": "Table C.2, MultiRC",
+   "where": "trails/gpt3/",
+   "method": "evidence/trails/README.md",
+   "observed": "Two subgroup accuracies cannot come from a whole number of correct answers out of 558 and 395.",
+   "explanations": "The metric may be mislabeled, several runs may be averaged, or answers may be scored one option at a time.",
+   "settles": "The metric, the scoring unit and the number of runs.",
+   "notice": "Not yet searched for in this review. Check the journal page before relying on this entry.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C35",
+   "state": "open",
+   "doi": "10.1038/s41598-025-05648-z",
+   "topic": "Image segmentation benchmark · Scientific Reports",
+   "item": "Tables 1 and 2",
+   "where": "trails/vision/",
+   "method": "evidence/trails/README.md",
+   "observed": "Two earlier methods change order depending on whether the printed mean or the class scores are used. One baseline name refers to two versions.",
+   "explanations": "The rows match an earlier paper, so the difference may have been carried over. The study’s own method stays ahead either way.",
+   "settles": "Per-class evaluation logs and the intended baseline.",
+   "notice": "Errata Hunt had already reported the underlying difference.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C36",
+   "state": "open",
+   "url": "https://arxiv.org/abs/2108.11249",
+   "topic": "Image segmentation, Generalize then Adapt · ICCV 2021",
+   "item": "Supplement, Tables 11 and 12",
+   "where": "trails/vision/",
+   "method": "evidence/trails/README.md",
+   "observed": "Seven of 54 printed means fall below the average of their class scores.",
+   "explanations": "Class scores and means may come from different runs or checkpoints.",
+   "settles": "Per-class evaluation logs.",
+   "notice": "Errata Hunt had already reported one of these.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C37",
+   "state": "open",
+   "doi": "10.1016/j.bbi.2020.04.028",
+   "pmc": "PMC7153528",
+   "pmid": 32298802,
+   "topic": "Mental health survey · Brain, Behavior, and Immunity",
+   "item": "Table 4",
+   "where": "reconstruction.html",
+   "method": "evidence/reconstruction/README.md",
+   "observed": "Ten coefficients have the opposite sign to their t statistics. The other rows of the paper imply three of them should be negative.",
+   "explanations": "Minus signs lost in typing or typesetting.",
+   "settles": "The original regression output.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026. PubBug had already reported all ten.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C38",
+   "state": "open",
+   "doi": "10.3390/ijerph17051729",
+   "pmc": "PMC7084952",
+   "pmid": 32155789,
+   "topic": "Mental health survey · IJERPH",
+   "item": "Table 5",
+   "where": "reconstruction.html",
+   "method": "evidence/reconstruction/README.md",
+   "observed": "One coefficient printed as +0.24 conflicts with its own interval, which centers on −0.24.",
+   "explanations": "A minus sign lost in typing or typesetting.",
+   "settles": "The original regression output.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026. PubBug had already discussed the direction of these results.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C39",
+   "state": "open",
+   "doi": "10.1183/13993003.00547-2020",
+   "pmid": 32217650,
+   "topic": "COVID-19 cohort · European Respiratory Journal",
+   "item": "Tables 1 to 3",
+   "where": "reconstruction.html",
+   "method": "evidence/reconstruction/README.md",
+   "observed": "Invasive ventilation is printed as 31 of 399 (1.6 percent), and 31 of 399 is 7.8 percent. The text gives 30 diabetes cases where Table 3 gives 130.",
+   "explanations": "Typing errors. The 1.6 percent matches the group without other conditions, and 130 fits the printed percentage.",
+   "settles": "The underlying frequency table.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C40",
+   "state": "open",
+   "url": "https://openaccess.thecvf.com/content_CVPR_2019/papers/Li_Bidirectional_Learning_for_Domain_Adaptation_of_Semantic_Segmentation_CVPR_2019_paper.pdf",
+   "topic": "Image segmentation, bidirectional learning · CVPR 2019",
+   "item": "Table 2",
+   "where": "reconstruction.html",
+   "method": "evidence/reconstruction/README.md",
+   "observed": "The gain between two rows is larger in the printed means than in the class scores.",
+   "explanations": "Different runs, or one class score typed incorrectly. Five other rows pass.",
+   "settles": "The evaluation logs for the two rows.",
+   "notice": "Not yet searched for in this review. Check the journal page before relying on this entry.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C41",
+   "state": "open",
+   "doi": "10.1182/blood-2016-03-707547",
+   "pmc": "PMC5034739",
+   "pmid": 27418644,
+   "topic": "Osteoclasts in myeloma · Blood",
+   "item": "Figure 1F",
+   "where": "blood.html",
+   "method": "evidence/blood/README.md",
+   "observed": "The strips labeled Galectin-9 and CD200 line up almost exactly across 12 lanes. The next closest of 15 row pairs is much weaker.",
+   "explanations": "A panel may have been placed twice, or a label may be wrong. The published image cannot tell these apart.",
+   "settles": "The uncropped blot for each target, a lane map and the layered figure file.",
+   "notice": "No linked correction found. The paper is also in FL-R01, and that settlement does not name image pairs.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C42",
+   "state": "explained",
+   "doi": "10.1182/blood-2013-10-535088",
+   "pmc": "PMC4023420",
+   "pmid": 24569262,
+   "topic": "GSK2857916 in myeloma · Blood",
+   "item": "Closest figure comparison",
+   "where": "blood.html",
+   "method": "evidence/blood/README.md",
+   "observed": "The strongest similarity found joins two panels that share a zero-dose condition.",
+   "explanations": "It is compatible with one shared control.",
+   "settles": "Nothing further is needed from this comparison. Other panels were not cleared.",
+   "notice": "No linked correction found. The paper is also in FL-R01.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "FL-C43",
+   "state": "open",
+   "url": "https://clinicaltrials.gov/study/NCT00931528",
+   "also": [
+    "PMC4669050"
+   ],
+   "topic": "Registry record, prostate cancer trial",
+   "item": "Primary endpoint interval",
+   "where": "trial-risk.html",
+   "method": "evidence/trial-risk/README.md",
+   "observed": "The registry interval runs from +1 to +9, and the paper’s runs from −9 to +19. Rebuilding it from the arm sizes gives the paper’s interval.",
+   "explanations": "A data entry error in the registry is the simplest reading. The paper’s conclusion stands.",
+   "settles": "A corrected registry entry.",
+   "notice": "This is a registry record, read once. A newer version may have fixed it.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C44",
+   "state": "open",
+   "url": "https://clinicaltrials.gov/study/NCT00566852",
+   "also": [
+    "23956241",
+    "PMC11701468"
+   ],
+   "topic": "Registry record, brain radiotherapy trial",
+   "item": "Overall survival p-value",
+   "where": "trial-risk.html",
+   "method": "evidence/trial-risk/README.md",
+   "observed": "The registry gives p = .025 for a result whose interval implies about .29.",
+   "explanations": "The significance threshold may have been typed in place of the result.",
+   "settles": "The original test output.",
+   "notice": "This is a registry record, read once. A newer version may have fixed it.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C45",
+   "state": "open",
+   "url": "https://clinicaltrials.gov/study/NCT00486525",
+   "also": [
+    "24470004"
+   ],
+   "topic": "Registry record, breast cancer survivors",
+   "item": "IL-6 comparison",
+   "where": "trial-risk.html",
+   "method": "evidence/trial-risk/README.md",
+   "observed": "An interval that should be roughly symmetric ends at −0.042 instead of about +0.043.",
+   "explanations": "A plus sign lost, or typed as a minus.",
+   "settles": "The fitted contrast.",
+   "notice": "This is a registry record, read once. A newer version may have fixed it.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C46",
+   "state": "open",
+   "papers": [
+    28747430,
+    24386484,
+    26101856,
+    23472066,
+    36631448,
+    26673620,
+    24980823,
+    26689992,
+    25682877,
+    32098629
+   ],
+   "topic": "Ten cancer papers compared in pairs",
+   "item": "Eight pairs of image strips",
+   "where": "cross-strips.html",
+   "method": "evidence/cross-strips/README.md",
+   "observed": "Eight pairs of strips from different papers looked alike to the software. Five short band patterns remain inconclusive, and three comparisons only matched the edges of a panel.",
+   "explanations": "Regular bands look alike by chance, most of all in short strips. None of the pairs establishes that an image was reused.",
+   "settles": "Uncropped exposures, lane maps and acquisition records.",
+   "notice": "One paper has a 2025 correction for a different duplication within the same paper (10.1101/gad.353221.125). No notice is linked to the other nine in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C47",
+   "state": "open",
+   "papers": [
+    39007107,
+    39007826
+   ],
+   "topic": "Two survey reports",
+   "item": "Item tables",
+   "where": "measurement/",
+   "method": "evidence/measurement/README.md",
+   "observed": "Four blocks of item values are identical in two reports. Both describe 505 participants and the same survey dates in January 2021.",
+   "explanations": "Two papers can report the same survey. Repeated numbers are then expected.",
+   "settles": "A statement in either paper that the sample is shared. Until then, do not count them as independent studies.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C48",
+   "state": "open",
+   "doi": "10.1186/s40001-024-01838-z",
+   "pmc": "PMC11025279",
+   "pmid": 38637853,
+   "topic": "Review of trials, dexmedetomidine and cognition after surgery",
+   "item": "Figure 4, one subgroup sentence",
+   "where": "citation-audit/",
+   "method": "evidence/citation-audit/README.md",
+   "observed": "One of the seven pooled rows comes from a trial retracted in March 2024. Without that row, the random-effects interval for this outcome includes 1. The estimate stays on the same side. Separately, the text prints p = .03 beside a risk ratio of 0.84 (0.60–1.19).",
+   "explanations": "The notice is dated after the review was submitted and 22 days before it was accepted, so the analysis may already have been fixed. The p-value matches the test for differences between the trials, not the test of the effect.",
+   "settles": "A note from the authors or journal on whether the pooled result was updated, and which test the p-value belongs to.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C49",
+   "state": "corrected",
+   "doi": "10.1001/jama.2013.430",
+   "pmid": 23423413,
+   "topic": "Review of trials, hydroxyethyl starch and mortality",
+   "item": "Figure 2",
+   "where": "citation-audit/",
+   "method": "evidence/citation-audit/benchmark.md",
+   "observed": "The mortality estimates in the abstract and in the retrieved figure differ slightly. The page uses the review as a worked example of a sensitivity analysis.",
+   "explanations": "The retrieved image may come from a different version than the text. The review itself planned and reported the analysis without seven earlier trials.",
+   "settles": "Settled by the 2013 correction, which covers Figure 2. Read the paper with its correction.",
+   "notice": "Corrected in March 2013 (10.1001/jama.2013.2529).",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C50",
+   "state": "open",
+   "pmcids": [
+    "PMC8110441",
+    "PMC8457728"
+   ],
+   "topic": "Two trial reports, dexmedetomidine and cognition after spine surgery",
+   "item": "Tables 1 to 3",
+   "where": "lineage/",
+   "method": "evidence/lineage/downstream.md",
+   "observed": "All 24 baseline entries and all 12 event counts match between the two reports. The spreads of the cognitive scores differ in all 16 comparisons. In one group at baseline, one report prints 27.6 ± 0.4 and the other 27.6 ± 3.2. Whole-number scores from 30 people cannot give the first. The second is possible unless every score was at least 24.",
+   "explanations": "One trial can be reported twice, for example in two languages. Matching numbers are then expected. Fractional or averaged scores, a different meaning of ±, eligibility tested at another time, or a copying error could explain the spreads.",
+   "settles": "A trial identifier, a statement on whether the participants are shared, and what ± means in each table. Until then, do not count the reports as independent trials.",
+   "notice": "The PubMed Central page of each report showed no correction, retraction or expression of concern when read on 30 December 2026. The PubMed snapshot was not checked for these two.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C51",
+   "state": "open",
+   "doi": "10.3389/fneur.2024.1422049",
+   "pmc": "PMC11346340",
+   "pmid": 39188709,
+   "topic": "Network review, drugs and cognition after surgery",
+   "item": "Table 1 and participant totals",
+   "where": "lineage/#pair",
+   "method": "evidence/lineage/downstream.md",
+   "observed": "The total for the day-seven score needs at least 195 people from the two reports in FL-C50. If those reports describe one group of 120 people, 75 are unaccounted for. Three other totals have the same difficulty.",
+   "explanations": "The total may add up report entries instead of people, or use other group sizes. If the two reports are separate trials, the totals fit. The review itself tested leaving both reports out.",
+   "settles": "The extraction sheet, with the group sizes used for each outcome and which reports share a trial. The effect on the review’s rankings has not been calculated.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C52",
+   "state": "open",
+   "doi": "10.1186/s40001-024-01838-z",
+   "pmc": "PMC11025279",
+   "pmid": 38637853,
+   "topic": "Review of trials, dexmedetomidine and delirium after surgery",
+   "item": "Figure 3 and the delirium paragraph",
+   "where": "lineage/#path",
+   "method": "evidence/lineage/delirium.md",
+   "observed": "The text gives 4,304 participants, and Figure 3 adds up to 4,670. The difference is exactly one row of 366. The text says 19 trials beside a risk ratio of 0.54, and the figure shows 20 trials and 0.55. Every version tested stays below 1.",
+   "explanations": "The March 2023 preprint already had both counts, so text and figure may come from different versions of the analysis. Nothing shows that the row was left out on purpose.",
+   "settles": "The dated analysis files, or a note from the authors on which trials the stated estimate includes.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  },
+  {
+   "id": "FL-C53",
+   "state": "open",
+   "doi": "10.3389/fphar.2025.1702862",
+   "pmc": "PMC12549641",
+   "pmid": 41142229,
+   "topic": "Mini-review, dexmedetomidine",
+   "item": "Table 1 and section 4.1, one citation",
+   "where": "lineage/#path",
+   "method": "evidence/lineage/downstream.md",
+   "observed": "The text cites one review for a risk ratio of 0.48 (0.37–0.63). That review gives 0.53 (0.38–0.73) for its nearest subgroup. A different review in the same reference list gives 0.48 (0.37–0.63).",
+   "explanations": "Two reference numbers may have been swapped. The estimate itself matches a published review.",
+   "settles": "A check of the reference list by the authors.",
+   "notice": "No correction, retraction or expression of concern is linked in the PubMed snapshot of 29 December 2026.",
+   "checked": "2026-12-30"
+  }
+ ],
+ "states": {
+  "open": [
+   "Open question",
+   "The check found something the paper alone does not explain. Every one has at least one ordinary explanation."
+  ],
+  "explained": [
+   "Explained",
+   "An ordinary explanation fits, so the check leaves no question."
+  ],
+  "corrected": [
+   "Corrected",
+   "The journal has corrected the item. Read the paper with its correction."
+  ],
+  "official": [
+   "In an official record",
+   "A public authority named the paper. FraudLib repeats what the record says and nothing more."
+  ]
+ },
+ "records": [
+  {
+   "id": "FL-R01",
+   "state": "official",
+   "name": "Dana-Farber settlement, Attachment A",
+   "source": "https://www.justice.gov/d9/2025-12/usa_v._dana-farber_cancer_institute_-_settlement_agreement.pdf",
+   "sourceName": "Signed settlement agreement, U.S. Department of Justice, December 2025",
+   "says": "The agreement lists 14 papers in Attachment A and discusses one more article in grant applications. The institute admitted image and data misrepresentation or duplication in the conduct described.",
+   "limit": "It does not say which images are concerned, and FraudLib assigns no responsibility to any person. The government’s broader allegations were settled civilly.",
+   "where": "grant-outcomes.html",
+   "papers": [
+    {
+     "pmid": "29487385",
+     "topic": "ACY241"
+    },
+    {
+     "pmid": "27668268",
+     "topic": "Lenalidomide Polarizes Th1"
+    },
+    {
+     "pmid": "37890146",
+     "topic": "Differentiation of BCMA-specific induced"
+    },
+    {
+     "pmid": "36780189",
+     "topic": "BRD9 Degradation Disrupts Ribosome"
+    },
+    {
+     "pmid": "31427721",
+     "topic": "BCMA peptide-engineered nanoparticles"
+    },
+    {
+     "pmid": "32898244",
+     "topic": "potency of AMG 701"
+    },
+    {
+     "pmid": "32060401",
+     "topic": "A novel BCMA PBD-ADC"
+    },
+    {
+     "pmid": "30135465",
+     "topic": "APRIL signaling via TACI"
+    },
+    {
+     "pmid": "30872779",
+     "topic": "Selective targeting of multiple myeloma by B cell maturation"
+    },
+    {
+     "pmid": "26338273",
+     "topic": "SAR650984 directly induces"
+    },
+    {
+     "pmid": "28270494",
+     "topic": "Blockade of deubiquitylating enzyme USP1"
+    },
+    {
+     "pmid": "27287071",
+     "topic": "Dual NAMPT and BTK"
+    },
+    {
+     "pmid": "27418644",
+     "topic": "Osteoclasts promote immune suppressive"
+    },
+    {
+     "pmid": "24569262",
+     "topic": "GSK2857916 selectively induces killing"
+    },
+    {
+     "doi": "10.1038/nm.3867",
+     "topic": "Cyclophilin A and CD147, discussed in recital D.3.b"
+    }
+   ]
+  },
+  {
+   "id": "FL-R02",
+   "state": "official",
+   "name": "Three federal notices, nine papers",
+   "source": "https://www.govinfo.gov/content/pkg/FR-2021-09-20/html/2021-20268.htm",
+   "sourceName": "Federal Register, 20 September 2021. The 2022 notices are linked on the board",
+   "says": "Three U.S. research misconduct findings, each with an agreement to ask journals to correct or retract listed papers.",
+   "limit": "The respondents neither admitted nor denied the findings. A finding about one person does not extend to coauthors. Four editorial outcomes remain unverified here.",
+   "where": "index.html#board",
+   "papers": [
+    {
+     "doi": "10.1038/cddis.2013.563",
+     "topic": "OCT4 and cell transformation",
+     "pmid": "24457968"
+    },
+    {
+     "doi": "10.1158/0008-5472.can-12-0639",
+     "topic": "MicroRNA-21 and oxidative stress",
+     "pmid": "22836756"
+    },
+    {
+     "doi": "10.1158/0008-5472.can-11-2785",
+     "topic": "RNA interference and DNA repair",
+     "pmid": "22237628"
+    },
+    {
+     "doi": "10.1016/j.dnarep.2010.08.007",
+     "topic": "MicroRNA-100 and ATM expression",
+     "pmid": "20869334"
+    },
+    {
+     "doi": "10.1371/journal.pone.0071518",
+     "topic": "HER3 transactivation domains",
+     "pmid": "23951180"
+    },
+    {
+     "doi": "10.1158/0008-5472.can-14-0294",
+     "topic": "AXL and cetuximab resistance",
+     "pmid": "25136066"
+    },
+    {
+     "doi": "10.1158/0008-5472.can-17-1672",
+     "topic": "HER3 and HPV16 signaling",
+     "pmid": "29440171"
+    },
+    {
+     "doi": "10.1158/0008-5472.can-14-3076",
+     "topic": "Leptin signaling and breast cancer",
+     "pmid": "25840984"
+    },
+    {
+     "doi": "10.1038/onc.2016.467",
+     "topic": "Retinoic acid and breast cancer",
+     "pmid": "28218902"
+    }
+   ]
+  },
+  {
+   "id": "FL-R03",
+   "state": "official",
+   "name": "Salivary gland cancer samples",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5959822/",
+   "sourceName": "Office of Research Integrity notice, 2018",
+   "says": "A research interviewer supplied their own blood under labels for 98 subjects. Two papers and two progress reports are named, and both papers now have retraction notices.",
+   "limit": "The journal says the contributor was not a listed author and credits the authors with discovering the problem.",
+   "where": "index.html#salivary",
+   "papers": [
+    {
+     "pmid": "26035306",
+     "topic": "PLOS ONE paper, retracted"
+    },
+    {
+     "pmid": "29406587",
+     "topic": "Cancer, retraction notice"
+    }
+   ]
+  },
+  {
+   "id": "FL-R04",
+   "state": "official",
+   "name": "Reused micrographs, June 2024 notice",
+   "source": "https://www.govinfo.gov/content/pkg/FR-2024-06-04/html/2024-12167.htm",
+   "sourceName": "Federal Register, 4 June 2024",
+   "says": "The Office of Research Integrity describes reused micrographs in two papers. Both are now retracted.",
+   "limit": "FraudLib’s point here is about indexing: each retraction is missing from one of the two databases checked.",
+   "where": "index.html#trace",
+   "papers": [
+    {
+     "pmid": "16116342",
+     "topic": "Thyroid hormone analogue, 2005"
+    },
+    {
+     "pmid": "23448245",
+     "topic": "Breast cancer nanomedicine, 2013"
+    }
+   ]
+  }
+ ],
+ "context": {
+  "note": "Papers and records linked as sources, comparisons or controls. FraudLib raises no question about them."
+ }
+}
