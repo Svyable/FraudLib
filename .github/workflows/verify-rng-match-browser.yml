@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: 0BSD
+name: Scoped synthetic RNG match browser verification
+on:
+  push:
+    branches: ['verify/rng-match-browser-05139a3']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pin exact held instrument blobs
+        run: |
+          test "$(git hash-object 'docs/rng-match/model.test.mjs')" = '54c2ef799ce528f506da0cf6d6b6dd0c3aafb539'
+          test "$(git hash-object 'docs/rng-match/app.mjs')" = 'f742246f515de5dc7e0089f64c75d7490aa800e3'
+          test "$(git hash-object 'docs/rng-match/model.mjs')" = '1cfe27bf4a691008a60b4dbda5c4ef48efc1c505'
+          test "$(git hash-object 'docs/rng-match/README.md')" = '97ba546766dfafd4c1e42e944257e06baf45e286'
+          test "$(git hash-object 'docs/rng-match/browser.test.mjs')" = '672794cb0f6a8cde27d649a855075e449dbb0795'
+          test "$(git hash-object 'docs/rng-match/style.css')" = '93ca960054a4308e38500f0413d2e2e70c0b8291'
+          test "$(git hash-object 'docs/rng-match/index.html')" = '8c313c649be44f1de25fa3c0781ed52a436525f2'
+          git rev-parse HEAD
+      - name: Verify exact rational model and syntax
+        run: |
+          node --check docs/rng-match/app.mjs
+          node --check docs/rng-match/browser.test.mjs
+          node --test docs/rng-match/model.test.mjs
+      - name: Install pinned browser test dependency
+        run: |
+          npm install --no-save --ignore-scripts --package-lock=false playwright@1.62.0
+          npx playwright install --with-deps chromium
+      - name: Verify local-only synthetic browser controls at three widths
+        run: |
+          python3 -m http.server 4178 --bind 127.0.0.1 --directory docs >/tmp/rng-static.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..15}; do
+            if curl --fail --silent http://127.0.0.1:4178/rng-match/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4178/rng-match/ >/dev/null
+          BASE_URL=http://127.0.0.1:4178 node docs/rng-match/browser.test.mjs
