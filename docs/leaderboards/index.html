@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Review leaderboards · FraudLib</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="style.css">
+<script src="board.js" defer></script>
+</head>
+<body>
+<header>
+  <nav><a class="brand" href="../"><img src="../mark.svg" alt="">Fraud<span>Lib</span></a>
+    <a href="../actions.html">Federal actions</a><a href="../contributors.html">Contributors</a><a href="#history">History</a><a href="#method">Method</a>
+  </nav>
+  <div class="hero">
+    <div class="row"><div class="eyebrow">Research records &nbsp; / &nbsp; Daily review</div><span id="asof"></span></div>
+    <h1>Review leaderboards</h1>
+    <p>Find missing identifiers, compare editorial labels and follow the links between papers and notices. Rankings measure review workload. They cannot measure misconduct or journal quality.</p>
+    <div id="stats"></div>
+  </div>
+</header>
+<main>
+  <p id="loading" role="status">Verifying the review queue…</p>
+  <div id="board" hidden>
+    <div id="alerts"></div>
+    <div class="layout">
+      <section class="panel" id="ranking">
+        <div class="row"><h2>Workload</h2><button id="exportRanks" class="text">Export ranks ↓</button></div>
+        <div id="modes" class="row" aria-label="Group by">
+          <button data-by="bucket" aria-pressed="true">Task</button><button data-by="kind">Notice</button><button data-by="journal">Journal</button><button data-by="publisher">Publisher</button>
+        </div>
+        <div class="row"><label for="metric">Rank by</label>
+          <select id="metric"><option value="records">All records</option><option value="gaps">Role gaps</option><option value="held">Held or missing IDs</option><option value="different">DOI differences</option><option value="alternate">Other link types</option><option value="both">Expected links</option><option value="changed">Role changes</option></select>
+        </div>
+        <div id="bars"></div>
+        <div class="row pager"><button id="backRank">←</button><span id="rankLabel"></span><button id="moreRank">→</button></div>
+        <p class="note">Select a row to open its records. Counts use the entire catalog. A journal or publisher label can have spelling variants.</p>
+      </section>
+      <section class="panel" id="queue">
+        <div class="row"><h2>Review queue</h2><button class="solid" id="export">Export queue ↓</button></div>
+        <div class="filters">
+          <input type="search" id="search" aria-label="Search records" placeholder="DOI, PMID, RW number, journal or publisher">
+          <select id="filter" aria-label="Filter queue">
+            <option value="all">All records</option><option value="gaps">Role gaps</option><option value="held">Held or missing IDs</option><option value="changed">Role changes</option><option value="different">DOI differences</option><option value="alternate">Other link types</option><option value="both">Expected links</option><option value="checked">EFetch responses</option><option value="todo">Unchecked here</option><option value="follow">Follow up here</option><option value="done">Reviewed here</option>
+          </select>
+        </div>
+        <div class="row"><strong id="count" aria-live="polite"></strong><button id="reset" class="text">Clear filters</button></div>
+        <p id="local" class="note"></p>
+        <div id="items"></div>
+        <div class="row pager"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+      </section>
+    </div>
+    <section id="history" class="panel">
+      <div class="row"><h2>Release history</h2><a href="today.json">First 25 checks · JSON ↗</a></div>
+      <p id="comparison"></p>
+      <div class="scroll"><table><thead><tr><th>UTC day</th><th>Records</th><th>Tested</th><th>Both roles</th><th>Expected links</th></tr></thead><tbody id="days"></tbody></table></div>
+      <p class="note">Last build per UTC day, up to 90 observed days. Coverage changes as sources refresh and links are checked. A drop in a count cannot establish resolution.</p>
+    </section>
+  </div>
+  <section id="method" class="panel">
+    <h2>How to read these numbers</h2>
+    <p>One row represents one Crossref / Retraction Watch record. Multiple records may refer to the same publication. Held records, reinstatements and incomplete PMID pairs stay outside the role test.</p>
+    <p>A role gap means both records are indexed but at least one expected PubMed label is absent. A reciprocal link requires two exact, directed references for the same PMID pair and notice type. Other link types count records with a reciprocal pair under another relationship, such as an update. Compare identifiers before drawing conclusions. A PubMed relationship concerns the PMID pair and can refer to a different DOI.</p>
+    <p>Review changes first, then DOI differences, incomplete EFetch links and role or coverage gaps. Recent dated notices come first within each priority. Check the current publisher record before using any result.</p>
+    <p id="provenance"></p>
+    <p><a href="summary.json">Summary</a> · <a href="queue.gz">Full queue</a> · <a href="state.gz">Link receipts</a> · <a href="https://github.com/Svyable/FraudLib/tree/main/observatory/leaderboards">Reproduce the analysis</a> · <a href="../monitor.html">Watch updates</a></p>
+    <p class="note">Crossref / Retraction Watch data from The Center For Scientific Integrity. PubMed data from the National Library of Medicine may be incomplete or out of date. No NLM, NIH or HHS endorsement is implied.</p>
+  </section>
+</main>
+</body>
+</html>
