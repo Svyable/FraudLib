@@ -1,0 +1,25 @@
+{
+  "article_candidates": 322,
+  "catalog_retractions": 69523,
+  "catalog_retractions_screened": 574,
+  "catalog_rows": 75022,
+  "comment_edges": 356,
+  "cycles": 3,
+  "distinct_targets": 340,
+  "findings_titles": 166,
+  "linked_titles": 97,
+  "opposed": 31,
+  "original_as_notice": 590,
+  "pubmed_notice_ids": 35100,
+  "retraction_no_catalog_key": 13,
+  "retraction_with_reverse": 226,
+  "target_types": {
+    "concern": 5,
+    "correction": 45,
+    "no_selected_link": 42,
+    "notice": 18,
+    "republished": 1,
+    "retraction": 229
+  },
+  "two_distinct_dois": 23
+}

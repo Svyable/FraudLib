@@ -68,6 +68,7 @@ jobs:
           python3 -B observatory/recovery/build.py
           node --check docs/recovery.js
           python3 observatory/validate.py
+          python3 -B -m unittest discover -s observatory/notices -v
           node --check docs/research.js
           node --check docs/research-data.js
           python3 -B observatory/registry/audit.py
