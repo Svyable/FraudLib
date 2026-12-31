@@ -208,6 +208,7 @@ theorem cuts_iff (C : List (Rat × Rat)) (b : Rat) :
       simpa only [hz, Rat.mul_zero] using e
     · intro l hl
       obtain ⟨p, hp, e⟩ := List.mem_filterMap.mp hl
+      change (if 0 < p.1 then some (p.2/p.1) else none) = some l at e
       split at e
       · rename_i hd
         have eq : p.2/p.1 = l := Option.some.inj e
@@ -216,6 +217,7 @@ theorem cuts_iff (C : List (Rat × Rat)) (b : Rat) :
       · contradiction
     · intro u hu
       obtain ⟨p, hp, e⟩ := List.mem_filterMap.mp hu
+      change (if p.1 < 0 then some ((-p.2)/(-p.1)) else none) = some u at e
       split at e
       · rename_i hd
         have eq : (-p.2)/(-p.1) = u := Option.some.inj e
@@ -231,10 +233,7 @@ theorem cuts_iff (C : List (Rat × Rat)) (b : Rat) :
       · apply (negative_cut neg).mp
         apply hu
         exact List.mem_filterMap.mpr ⟨p, hp, by simp [neg]⟩
-      · have z : p.1 = 0 :=
-          Rat.le_antisymm (Rat.le_of_lt (Rat.not_le.mp (fun k => neg
-            (Rat.lt_of_le_of_ne k (fun e => pos (e ▸ (by decide : (0:Rat) < 1))))))) ?_
-        -- The equality follows from both failed strict signs.
+      · have z : p.1 = 0 := Rat.le_antisymm (Rat.not_lt.mp pos) (Rat.not_lt.mp neg)
         have hz' := hz p hp z
         simpa only [z, Rat.mul_zero] using hz'
 
@@ -258,13 +257,12 @@ theorem attain_lower (rs : List Observation) (h : ∃ a b, Fits rs a b)
     ∃ b ∈ lowerCuts (constraints rs), (∀ l ∈ lowerCuts (constraints rs), l ≤ b) ∧
       ∃ a, Fits rs a b := by
   have hf := (feasible_iff rs).mp h
-  generalize he : lowerCuts (constraints rs) = L at *
-  cases L with
-  | nil => contradiction
-  | cons l ls =>
-    obtain ⟨b,hb,hm⟩ := greatest l ls
-    exact ⟨b,hb,hm,(slope_constraints_iff rs b).mpr
-      ((cuts_iff _ b).mpr ⟨hf.1,by rw [he]; exact hm,fun u hu => hf.2 b hb u hu⟩)⟩
+  obtain ⟨l,ls,he⟩ := List.exists_cons_of_ne_nil hne
+  obtain ⟨b,hb,hm⟩ := greatest l ls
+  have hb' : b ∈ lowerCuts (constraints rs) := by rw [he]; exact hb
+  have hm' : ∀ l ∈ lowerCuts (constraints rs), l ≤ b := by rw [he]; exact hm
+  exact ⟨b,hb',hm',(slope_constraints_iff rs b).mpr
+    ((cuts_iff _ b).mpr ⟨hf.1,hm',fun u hu => hf.2 b hb' u hu⟩)⟩
 
 /-- Upper-endpoint attainment whenever an upper cut exists. -/
 theorem attain_upper (rs : List Observation) (h : ∃ a b, Fits rs a b)
@@ -272,13 +270,12 @@ theorem attain_upper (rs : List Observation) (h : ∃ a b, Fits rs a b)
     ∃ b ∈ upperCuts (constraints rs), (∀ u ∈ upperCuts (constraints rs), b ≤ u) ∧
       ∃ a, Fits rs a b := by
   have hf := (feasible_iff rs).mp h
-  generalize he : upperCuts (constraints rs) = U at *
-  cases U with
-  | nil => contradiction
-  | cons u us =>
-    obtain ⟨b,hb,hm⟩ := least u us
-    exact ⟨b,hb,hm,(slope_constraints_iff rs b).mpr
-      ((cuts_iff _ b).mpr ⟨hf.1,fun l hl => hf.2 l hl b hb,by rw [he]; exact hm⟩)⟩
+  obtain ⟨u,us,he⟩ := List.exists_cons_of_ne_nil hne
+  obtain ⟨b,hb,hm⟩ := least u us
+  have hb' : b ∈ upperCuts (constraints rs) := by rw [he]; exact hb
+  have hm' : ∀ u ∈ upperCuts (constraints rs), b ≤ u := by rw [he]; exact hm
+  exact ⟨b,hb',hm',(slope_constraints_iff rs b).mpr
+    ((cuts_iff _ b).mpr ⟨hf.1,fun l hl => hf.2 l hl b hb',hm'⟩)⟩
 
 /-- An executable exact match bit; dependent statistical screening is a
 separate layer, and no statistical false-alarm cap follows from this bit. -/
