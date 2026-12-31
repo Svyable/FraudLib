@@ -1,0 +1,19 @@
+{
+  "selected": 1443,
+  "available": 1087,
+  "missing": 356,
+  "with_cells": 363,
+  "parsed": 12402,
+  "outside": 310,
+  "tables": 550,
+  "outside_reports": 70,
+  "cells_sha256": "a2355b7c6dd2221d1c90aafe939295f5771893bdfdb7b81e1b0fbe8f12627589",
+  "review": {
+    "version": 1,
+    "reviewed": 1,
+    "unclassified": 302,
+    "person-time": 4,
+    "corrected": 1,
+    "prior": 1
+  }
+}
