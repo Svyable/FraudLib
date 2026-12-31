@@ -14,3 +14,15 @@ Public sources inspected at founding. This is a selective survey, not proof that
 | [LibLib](https://github.com/Svyable/LibLib) | Typed federated evidence and public registry | Link exact-source receipt identity rather than duplicate registry. |
 
 No donor source code was copied; licenses and provenance must be respected. Search results did not establish a like-for-like Lean library. No clinical or misconduct claim is made about any person or publication.
+
+## Comparator benchmark
+
+[COMPARATORS.md](COMPARATORS.md) (2026-12-31) benchmarks FraudLib against
+PubPeer, the Crossref / Retraction Watch database, the Problematic Paper
+Screener, Scite, the commercial image-integrity tools, the STM Integrity
+Hub, sleuth journalism, ORI case summaries and downstream alerting
+(Zotero, OpenAlex) across coverage, taxonomy, evidence standard,
+denominators, exoneration handling, openness, due process and latency —
+with the adopt/reject decisions and the costed backlog that follow from
+the comparison. The Crossref / Retraction Watch snapshot adopted there is
+pinned at [observatory/retraction-watch/](observatory/retraction-watch/).
