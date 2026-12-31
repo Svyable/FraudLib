@@ -1,0 +1,25 @@
+name: Review published contrast calculations
+on:
+  pull_request:
+    paths:
+      - 'evidence/synergy-contrast/**'
+      - '.github/workflows/synergy-contrast.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          python -u evidence/synergy-contrast/replay.py
