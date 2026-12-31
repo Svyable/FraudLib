@@ -1,0 +1,222 @@
+{
+  "observed": "2026-12-30",
+  "doi": "10.1158/2159-8290.CD-24-0435",
+  "pmcid": "PMC11803397",
+  "pmid": 39540840,
+  "extraction": "Publisher images are the embedded page-6 objects of the publisher PDF (pdfimages -f 6 -l 6 -all, no resampling). PDF sha256 cdda9699f0f2faf4906c3365b0ce3d6927d61d9be04d57613c3d16827a94f9c9, https://rcastoragev2.blob.core.windows.net/8f9db4da693c82fabbe833b3b2d1f6db/cd-24-0435.pdf",
+  "images": {
+    "fig2.jpg": {
+      "sha256": "6f615ec431bfdf3a98a46382adef21ae871754bd4f49f77b10f03349a9ca5ac3",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e45b/11803397/7a91174a1988/cd-24-0435fig2.jpg",
+      "size": [
+        768,
+        1092
+      ],
+      "windows": {
+        "F_ubiq_MycCaP": [
+          81,
+          149,
+          712,
+          915
+        ],
+        "F_ubiq_B16BL6": [
+          157,
+          225,
+          712,
+          915
+        ],
+        "F_UBA1_MycCaP": [
+          81,
+          149,
+          584,
+          606
+        ],
+        "F_UBA1_B16BL6": [
+          157,
+          225,
+          584,
+          606
+        ],
+        "F_GAPDH_MycCaP": [
+          81,
+          149,
+          652,
+          672
+        ],
+        "F_GAPDH_B16BL6": [
+          157,
+          225,
+          652,
+          672
+        ],
+        "A_ubiq_MycCaP": [
+          66,
+          113,
+          281,
+          543
+        ],
+        "A_ubiq_B16BL6": [
+          124,
+          171,
+          281,
+          543
+        ]
+      },
+      "pairs": [
+        [
+          "F_ubiq_MycCaP",
+          "F_ubiq_B16BL6"
+        ],
+        [
+          "F_UBA1_MycCaP",
+          "F_UBA1_B16BL6"
+        ],
+        [
+          "F_GAPDH_MycCaP",
+          "F_GAPDH_B16BL6"
+        ],
+        [
+          "A_ubiq_MycCaP",
+          "A_ubiq_B16BL6"
+        ]
+      ],
+      "lane_pair": [
+        "F_ubiq_MycCaP",
+        "F_ubiq_B16BL6"
+      ]
+    },
+    "figF.jpg": {
+      "sha256": "42a3adca1f226ad66bf3532224a8fec2cfd7107b56722e5c8409a880d69c20b1",
+      "url": "publisher PDF page 6, embedded image 14 (320x684)",
+      "size": [
+        320,
+        684
+      ],
+      "windows": {
+        "F_ubiq_MycCaP": [
+          26,
+          163,
+          214,
+          680
+        ],
+        "F_ubiq_B16BL6": [
+          179,
+          316,
+          214,
+          680
+        ],
+        "F_UBA1_MycCaP": [
+          26,
+          163,
+          3,
+          66
+        ],
+        "F_UBA1_B16BL6": [
+          179,
+          316,
+          3,
+          66
+        ],
+        "F_GAPDH_MycCaP": [
+          26,
+          163,
+          140,
+          198
+        ],
+        "F_GAPDH_B16BL6": [
+          179,
+          316,
+          140,
+          198
+        ]
+      },
+      "pairs": [
+        [
+          "F_ubiq_MycCaP",
+          "F_ubiq_B16BL6"
+        ],
+        [
+          "F_UBA1_MycCaP",
+          "F_UBA1_B16BL6"
+        ],
+        [
+          "F_GAPDH_MycCaP",
+          "F_GAPDH_B16BL6"
+        ]
+      ],
+      "lane_pair": [
+        "F_ubiq_MycCaP",
+        "F_ubiq_B16BL6"
+      ]
+    },
+    "figA.png": {
+      "sha256": "e6bda0429cfb719dceed15e12e3191ead384a201464c002d6063dcad4e7e0f7b",
+      "url": "publisher PDF page 6, embedded image 13 (232x674)",
+      "size": [
+        232,
+        674
+      ],
+      "windows": {
+        "A_ubiq_MycCaP": [
+          21,
+          117,
+          161,
+          669
+        ],
+        "A_ubiq_B16BL6": [
+          127,
+          223,
+          161,
+          669
+        ],
+        "A_UBA1_MycCaP": [
+          21,
+          117,
+          3,
+          76
+        ],
+        "A_UBA1_B16BL6": [
+          127,
+          223,
+          3,
+          76
+        ],
+        "A_GAPDH_MycCaP": [
+          21,
+          117,
+          80,
+          152
+        ],
+        "A_GAPDH_B16BL6": [
+          127,
+          223,
+          80,
+          152
+        ]
+      },
+      "pairs": [
+        [
+          "A_ubiq_MycCaP",
+          "A_ubiq_B16BL6"
+        ],
+        [
+          "A_UBA1_MycCaP",
+          "A_UBA1_B16BL6"
+        ],
+        [
+          "A_GAPDH_MycCaP",
+          "A_GAPDH_B16BL6"
+        ]
+      ]
+    }
+  },
+  "cross_pairs": [
+    {
+      "name": "F_ubiq_MycCaP vs A_ubiq_MycCaP (cross-panel)",
+      "a_image": "figF.jpg",
+      "a_window": "F_ubiq_MycCaP",
+      "b_image": "figA.png",
+      "b_window": "A_ubiq_MycCaP"
+    }
+  ]
+}

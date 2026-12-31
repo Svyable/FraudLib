@@ -1,0 +1,248 @@
+{
+  "fig2.jpg": {
+    "F_ubiq_MycCaP vs F_ubiq_B16BL6": {
+      "pearson_r": 0.782849,
+      "ssim": 0.689705,
+      "equal_fraction": 0.0956,
+      "best_shift_r": 0.922922,
+      "best_shift": [
+        1,
+        -1
+      ],
+      "highpass_r": 0.488462,
+      "gradient_r": 0.476861,
+      "signal_mask_r": 0.684979,
+      "pixels": 13804
+    },
+    "F_UBA1_MycCaP vs F_UBA1_B16BL6": {
+      "pearson_r": 0.518622,
+      "ssim": 0.634376,
+      "equal_fraction": 0.0468,
+      "best_shift_r": 0.865754,
+      "best_shift": [
+        1,
+        1
+      ],
+      "highpass_r": 0.48194,
+      "gradient_r": 0.374909,
+      "signal_mask_r": 0.413881,
+      "pixels": 1496
+    },
+    "F_GAPDH_MycCaP vs F_GAPDH_B16BL6": {
+      "pearson_r": 0.80827,
+      "ssim": 0.710629,
+      "equal_fraction": 0.075,
+      "best_shift_r": 0.931421,
+      "best_shift": [
+        1,
+        -1
+      ],
+      "highpass_r": 0.748095,
+      "gradient_r": 0.546747,
+      "signal_mask_r": 0.73927,
+      "pixels": 1360
+    },
+    "A_ubiq_MycCaP vs A_ubiq_B16BL6": {
+      "pearson_r": 0.534311,
+      "ssim": 0.686438,
+      "equal_fraction": 0.2504,
+      "best_shift_r": 0.625058,
+      "best_shift": [
+        -1,
+        0
+      ],
+      "highpass_r": 0.089769,
+      "gradient_r": 0.212495,
+      "signal_mask_r": -0.207165,
+      "pixels": 12314
+    },
+    "ubiq lane 1": {
+      "pearson_r": 0.966747,
+      "ssim": 0.866429,
+      "equal_fraction": 0.0945,
+      "best_shift_r": 0.990612,
+      "best_shift": [
+        1,
+        -1
+      ],
+      "highpass_r": 0.770938,
+      "gradient_r": 0.791649,
+      "signal_mask_r": 0.941697,
+      "pixels": 4466
+    },
+    "ubiq lane 2": {
+      "pearson_r": 0.939022,
+      "ssim": 0.820684,
+      "equal_fraction": 0.087,
+      "best_shift_r": 0.982577,
+      "best_shift": [
+        1,
+        -1
+      ],
+      "highpass_r": 0.630252,
+      "gradient_r": 0.67679,
+      "signal_mask_r": 0.884174,
+      "pixels": 4669
+    },
+    "ubiq lane 3": {
+      "pearson_r": 0.387741,
+      "ssim": 0.401602,
+      "equal_fraction": 0.1052,
+      "best_shift_r": 0.71362,
+      "best_shift": [
+        1,
+        6
+      ],
+      "highpass_r": 0.392592,
+      "gradient_r": 0.354848,
+      "signal_mask_r": 0.118394,
+      "pixels": 4669
+    }
+  },
+  "figF.jpg": {
+    "F_ubiq_MycCaP vs F_ubiq_B16BL6": {
+      "pearson_r": 0.964235,
+      "ssim": 0.635134,
+      "equal_fraction": 0.0681,
+      "best_shift_r": 0.974872,
+      "best_shift": [
+        1,
+        -1
+      ],
+      "highpass_r": 0.338834,
+      "gradient_r": 0.530538,
+      "signal_mask_r": 0.945981,
+      "pixels": 63842
+    },
+    "F_UBA1_MycCaP vs F_UBA1_B16BL6": {
+      "pearson_r": 0.874223,
+      "ssim": 0.612969,
+      "equal_fraction": 0.0334,
+      "best_shift_r": 0.962407,
+      "best_shift": [
+        1,
+        2
+      ],
+      "highpass_r": 0.52746,
+      "gradient_r": 0.624583,
+      "signal_mask_r": 0.870947,
+      "pixels": 8631
+    },
+    "F_GAPDH_MycCaP vs F_GAPDH_B16BL6": {
+      "pearson_r": 0.95952,
+      "ssim": 0.826793,
+      "equal_fraction": 0.1961,
+      "best_shift_r": 0.988187,
+      "best_shift": [
+        -1,
+        -2
+      ],
+      "highpass_r": 0.666219,
+      "gradient_r": 0.773585,
+      "signal_mask_r": 0.925633,
+      "pixels": 7946
+    },
+    "ubiq lane 1": {
+      "pearson_r": 0.968,
+      "ssim": 0.633141,
+      "equal_fraction": 0.0916,
+      "best_shift_r": 0.984452,
+      "best_shift": [
+        2,
+        0
+      ],
+      "highpass_r": 0.444163,
+      "gradient_r": 0.591846,
+      "signal_mask_r": 0.95167,
+      "pixels": 20970
+    },
+    "ubiq lane 2": {
+      "pearson_r": 0.969033,
+      "ssim": 0.641726,
+      "equal_fraction": 0.0539,
+      "best_shift_r": 0.979082,
+      "best_shift": [
+        1,
+        -2
+      ],
+      "highpass_r": 0.361383,
+      "gradient_r": 0.460302,
+      "signal_mask_r": 0.954846,
+      "pixels": 21436
+    },
+    "ubiq lane 3": {
+      "pearson_r": 0.952814,
+      "ssim": 0.632262,
+      "equal_fraction": 0.0593,
+      "best_shift_r": 0.964944,
+      "best_shift": [
+        1,
+        -1
+      ],
+      "highpass_r": 0.226319,
+      "gradient_r": 0.415447,
+      "signal_mask_r": 0.921876,
+      "pixels": 21436
+    }
+  },
+  "figA.png": {
+    "A_ubiq_MycCaP vs A_ubiq_B16BL6": {
+      "pearson_r": 0.781062,
+      "ssim": 0.525322,
+      "equal_fraction": 0.0602,
+      "best_shift_r": 0.96486,
+      "best_shift": [
+        6,
+        6
+      ],
+      "highpass_r": -0.005432,
+      "gradient_r": 0.047931,
+      "signal_mask_r": 0.643166,
+      "pixels": 48768
+    },
+    "A_UBA1_MycCaP vs A_UBA1_B16BL6": {
+      "pearson_r": 0.801244,
+      "ssim": 0.53259,
+      "equal_fraction": 0.0444,
+      "best_shift_r": 0.944616,
+      "best_shift": [
+        6,
+        -1
+      ],
+      "highpass_r": 0.639729,
+      "gradient_r": 0.673417,
+      "signal_mask_r": 0.572432,
+      "pixels": 7008
+    },
+    "A_GAPDH_MycCaP vs A_GAPDH_B16BL6": {
+      "pearson_r": 0.936126,
+      "ssim": 0.819693,
+      "equal_fraction": 0.1474,
+      "best_shift_r": 0.981373,
+      "best_shift": [
+        6,
+        0
+      ],
+      "highpass_r": 0.92944,
+      "gradient_r": 0.958168,
+      "signal_mask_r": 0.91617,
+      "pixels": 6912
+    }
+  },
+  "cross": {
+    "F_ubiq_MycCaP vs A_ubiq_MycCaP (cross-panel)": {
+      "pearson_r": 0.578403,
+      "ssim": 0.474523,
+      "equal_fraction": 0.0221,
+      "best_shift_r": 0.624163,
+      "best_shift": [
+        6,
+        5
+      ],
+      "highpass_r": -0.024945,
+      "gradient_r": 0.090663,
+      "signal_mask_r": 0.368452,
+      "pixels": 63842
+    }
+  }
+}
