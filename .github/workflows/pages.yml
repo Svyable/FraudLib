@@ -92,6 +92,8 @@ jobs:
       - name: Verify funding projections, replay safety and snapshot
         run: |
           node --check docs/network.js
+          node --check docs/snapshot.js
+          python3 -B scripts/snapshot_check.py
           node --test scripts/journals.test.cjs
           python3 -B observatory/ingest/test_daily.py
           for feed in cihr ukri nhmrc snsf eu kaken; do
