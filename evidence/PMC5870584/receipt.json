@@ -1,0 +1,57 @@
+{
+  "observed": "2026-12-30",
+  "doi": "10.1038/s41419-017-0004-9",
+  "pmcid": "PMC5870584",
+  "pmid": 29238067,
+  "extraction": "Publisher PDF (Nature, version of record) sha256 cc12d397fdd79329df3cd5b88dcb2d9acab7a94500a46ff5fc700d927c702683, https://www.nature.com/articles/s41419-017-0004-9.pdf. fig2.jpg and fig6.jpg are the embedded images of PDF pages 5 and 10 (Figure 2 and Figure 6), extracted without resampling with `pdfimages -f 4 -l 12 -all` (page 5 image is file pg-001, page 10 is pg-005 in extraction order). bao_fig2.jpg is the PMC rendering of Figure 2 of PMC11803397, identical in bytes to the input of evidence/PMC11803397 (same sha256). Windows are zero-based inclusive [x0, y0, x1, y1] pixel boxes located by projection profiles of the page images (white gutters) and recorded here. Signal channel per crop: the RGB channel with the highest mean intensity (G for the green MYCN photos, R for the red p75 photos).",
+  "images": {
+    "fig2.jpg": {
+      "sha256": "6795cfa458717dd858a90fe35623b6d9388b4b5d04036735955a45fc1a8b81d2",
+      "url": "publisher PDF page 5, embedded image (1503x1926)",
+      "size": [1503, 1926],
+      "windows": {
+        "2a_Minus": [99, 67, 388, 354],
+        "2a_Plus": [99, 366, 388, 656],
+        "2c_Minus": [347, 785, 635, 1074],
+        "2c_Plus": [347, 1092, 635, 1379]
+      }
+    },
+    "fig6.jpg": {
+      "sha256": "931195c3033a8f8ea7bf09c78ad5e1841f3087cd0765e9edf348a0162b6c2f0d",
+      "url": "publisher PDF page 10, embedded image (1603x2098)",
+      "size": [1603, 2098],
+      "windows": {
+        "6c_p75_siCtrl": [191, 992, 493, 1299],
+        "6c_p75_siLig3": [501, 992, 805, 1299],
+        "6c_p75_siLig1": [816, 992, 1120, 1299],
+        "6c_p75_siPARP1": [1130, 992, 1434, 1299],
+        "6c_MYCN_siCtrl": [191, 1309, 493, 1611],
+        "6c_MYCN_siLig3": [501, 1309, 805, 1611],
+        "6c_MYCN_siLig1": [816, 1309, 1120, 1611],
+        "6c_MYCN_siPARP1": [1130, 1309, 1434, 1611]
+      }
+    },
+    "bao_fig2.jpg": {
+      "sha256": "6f615ec431bfdf3a98a46382adef21ae871754bd4f49f77b10f03349a9ca5ac3",
+      "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e45b/11803397/7a91174a1988/cd-24-0435fig2.jpg",
+      "size": [768, 1092],
+      "windows": {
+        "whole": [0, 0, 767, 1091]
+      }
+    }
+  },
+  "comparisons": [
+    {"name": "6c_MYCN_siCtrl vs 2a_Plus", "panel_image": "fig6.jpg", "panel": "6c_MYCN_siCtrl", "source_image": "fig2.jpg", "source": "2a_Plus", "angle_cw_deg": 0, "scale_panel_to_source": 0.35, "loc_xy": [183, 5]},
+    {"name": "6c_MYCN_siLig3 vs 2a_Plus", "panel_image": "fig6.jpg", "panel": "6c_MYCN_siLig3", "source_image": "fig2.jpg", "source": "2a_Plus", "angle_cw_deg": 180, "scale_panel_to_source": 0.39, "loc_xy": [32, 16]},
+    {"name": "6c_MYCN_siLig1 vs 2a_Plus", "panel_image": "fig6.jpg", "panel": "6c_MYCN_siLig1", "source_image": "fig2.jpg", "source": "2a_Plus", "angle_cw_deg": 90, "scale_panel_to_source": 0.395, "loc_xy": [83, 125]},
+    {"name": "6c_MYCN_siPARP1 vs 2a_Plus (family best)", "panel_image": "fig6.jpg", "panel": "6c_MYCN_siPARP1", "source_image": "fig2.jpg", "source": "2a_Plus", "angle_cw_deg": 90, "scale_panel_to_source": 0.285, "loc_xy": [54, 137]},
+    {"name": "6c_p75_siCtrl vs 2c_Plus (family best)", "panel_image": "fig6.jpg", "panel": "6c_p75_siCtrl", "source_image": "fig2.jpg", "source": "2c_Plus", "angle_cw_deg": 90, "scale_panel_to_source": 0.295, "loc_xy": [133, 103]},
+    {"name": "6c_p75_siLig3 vs 2c_Plus (family best)", "panel_image": "fig6.jpg", "panel": "6c_p75_siLig3", "source_image": "fig2.jpg", "source": "2c_Plus", "angle_cw_deg": 270, "scale_panel_to_source": 0.305, "loc_xy": [0, 0]},
+    {"name": "6c_p75_siLig1 vs 2c_Plus (family best)", "panel_image": "fig6.jpg", "panel": "6c_p75_siLig1", "source_image": "fig2.jpg", "source": "2c_Plus", "angle_cw_deg": 180, "scale_panel_to_source": 0.27, "loc_xy": [0, 0]},
+    {"name": "6c_p75_siPARP1 vs 2c_Plus (family best)", "panel_image": "fig6.jpg", "panel": "6c_p75_siPARP1", "source_image": "fig2.jpg", "source": "2c_Plus", "angle_cw_deg": 90, "scale_panel_to_source": 0.27, "loc_xy": [0, 37]},
+    {"name": "control 6c_MYCN_siCtrl vs 2a_Minus (family best)", "panel_image": "fig6.jpg", "panel": "6c_MYCN_siCtrl", "source_image": "fig2.jpg", "source": "2a_Minus", "angle_cw_deg": 180, "scale_panel_to_source": 0.315, "loc_xy": [195, 19]},
+    {"name": "control 6c_MYCN_siCtrl vs 2c_Minus (family best)", "panel_image": "fig6.jpg", "panel": "6c_MYCN_siCtrl", "source_image": "fig2.jpg", "source": "2c_Minus", "angle_cw_deg": 180, "scale_panel_to_source": 0.36, "loc_xy": [180, 133]},
+    {"name": "control 6c_MYCN_siCtrl vs 2c_Plus (family best)", "panel_image": "fig6.jpg", "panel": "6c_MYCN_siCtrl", "source_image": "fig2.jpg", "source": "2c_Plus", "angle_cw_deg": 0, "scale_panel_to_source": 0.345, "loc_xy": [0, 16]},
+    {"name": "control 6c_MYCN_siCtrl vs bao_fig2 whole (cross-paper, family best)", "panel_image": "fig6.jpg", "panel": "6c_MYCN_siCtrl", "source_image": "bao_fig2.jpg", "source": "whole", "angle_cw_deg": 180, "scale_panel_to_source": 0.27, "loc_xy": [668, 603]}
+  ]
+}
