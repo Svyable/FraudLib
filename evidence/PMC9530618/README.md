@@ -1,6 +1,12 @@
 # Figures 6B / 9B · collagen I panel comparison
 
-**Proposed · reported partial overlap not reproduced · 2026-12-30**
+**Current status: reported overlap not reproduced by this method; comparison unresolved · 2026-12-31**
+
+> Dated correction and scope note. The originating lead is an [external community report by @intrinsicvalyou](https://x.com/intrinsicvalyou/status/2138281867195404599), not an original observatory-owner scan. A prior source check located that public report. The frozen exhaustive search recorded below did not reproduce the reported overlap under its stated crops and statistic. Another descriptive alignment analysis has not been reconciled with this method. The appropriate scope is **nonreproduction under the recorded method**, not a confirmed discrepancy, a comprehensive clearance, or a finding about conduct. Keep the original negative controls and comparison receipt. Hold positive case promotion and referrals pending common exact source, crop, transform, independent controls and contextual review.
+>
+> [Corrections and replies](https://svyable.github.io/FraudLib/corrections.html) · [Machine-readable release hold](../review-status-20261231.json). No author response is represented as admission or clearance. This note supersedes the earlier interpretation; the earlier record and numerical data are preserved below for audit.
+
+Historical evidence label (as published before this note): **Proposed · reported partial overlap not reproduced · 2026-12-30**
 [Article](https://doi.org/10.1016/j.redox.2022.102474) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/36183542/) · [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC9530618/) · [Crossref](https://api.crossref.org/works/10.1016/j.redox.2022.102474)
 
 Observed 2026-12-30. The article reports a mouse model of diastolic

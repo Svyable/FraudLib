@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "updatedAt": "2026-12-31T16:47:05.739Z",
+  "scope": "Dated interim interpretation and source-provenance correction, separate from article editorial status. A case not eligible for positive promotion is neither a finding of misconduct nor a comprehensive clearance. Original receipts remain unchanged; do not use rows as misconduct counts or automated referrals. These explicit false eligibility values are the required conservative input for consumers; this dated ledger does not itself change the existing release automation or generated site.",
+  "rows": [
+    {
+      "record": "PMC11803397",
+      "priorPR": 91,
+      "priorMerge": "7fd80f85d9792a3a9b4b1f2e795125fd94332640",
+      "previousReadmeBlob": "c1d22177ca250302e8ec472c0c302c5ce48a0429",
+      "provenanceKind": "community-report",
+      "source": "https://x.com/intrinsicvalyou/status/2137965956508815764",
+      "sourceVerification": "previously observed community-report withdrawal, current direct retrieval unconfirmed",
+      "currentInterpretation": "community-report-withdrawn",
+      "positiveReleaseEligible": false,
+      "editorialStatus": "not reassessed",
+      "history": "Pinned prior merge and original numerical receipts retained"
+    },
+    {
+      "record": "PMC5870584",
+      "priorPR": 93,
+      "priorMerge": "b4829db30e53a94a9e1be99153ceebef383177c6",
+      "previousReadmeBlob": "d6d3d256d3ac50b74f36e17a404dedd4e1ecfd82",
+      "provenanceKind": "community-report",
+      "source": "https://x.com/intrinsicvalyou/status/2138281867195404599",
+      "sourceVerification": "previously observed public community report; not an owner scan",
+      "currentInterpretation": "source-provenance-corrected",
+      "positiveReleaseEligible": false,
+      "editorialStatus": "not reassessed",
+      "history": "Pinned prior merge and original numerical receipts retained"
+    },
+    {
+      "record": "PMC8289871",
+      "priorPR": 94,
+      "priorMerge": "780fd8947df00a162fa476d91b9e5ff2866603b5",
+      "previousReadmeBlob": "f35e5c51e422b33d3fccf92cb6ffd4567f3350a6",
+      "provenanceKind": "community-report",
+      "source": "https://x.com/intrinsicvalyou/status/2138281867195404599",
+      "sourceVerification": "previously observed external report; different comparison procedures remain unreconciled",
+      "currentInterpretation": "pipeline-disagreement",
+      "positiveReleaseEligible": false,
+      "editorialStatus": "not reassessed",
+      "history": "Pinned prior merge and original numerical receipts retained"
+    },
+    {
+      "record": "PMC9530618",
+      "priorPR": 95,
+      "priorMerge": "da206e1757bcfd2d4aefa643da69e07c8a10f3dc",
+      "previousReadmeBlob": "c045b636e340c9a1cb412d0d0d2797bb300cb755",
+      "provenanceKind": "community-report",
+      "source": "https://x.com/intrinsicvalyou/status/2138281867195404599",
+      "sourceVerification": "previously observed external report; nonreproduction bounded to recorded procedure",
+      "currentInterpretation": "not-reproduced-by-recorded-method",
+      "positiveReleaseEligible": false,
+      "editorialStatus": "not reassessed",
+      "history": "Pinned prior merge and original numerical receipts retained"
+    }
+  ]
+}
