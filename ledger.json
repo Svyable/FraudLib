@@ -32092,5 +32092,23 @@
   "within": 604,
   "replaced": 9877,
   "removed": 18
+ },
+ {
+  "articles": 12377,
+  "books": 0,
+  "context": 0,
+  "date": "2026-12-31",
+  "deletes": 10,
+  "events_sha256": "8bcd4bc4213424bdb225440f6bfcf6b6f2fcb50257ab4c73d44e935aeedfd4cd",
+  "file": "pubmed26n1784.xml.gz",
+  "format": 1,
+  "md5": "3a08fd4dbb06986b6cf8dfd7a58ae872",
+  "outside": 13,
+  "revision": "0dbeb99ef6e81cdd9c662338f987b1b11981d18f",
+  "sha256": "a6e554246bc0c2f9702ccb278a6a27c3dfbfd480417a89197a4f1d2df481bf02",
+  "size": 30680427,
+  "within": 488,
+  "replaced": 7765,
+  "removed": 1
  }
 ]
