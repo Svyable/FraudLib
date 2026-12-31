@@ -39,6 +39,8 @@ jobs:
           "$RUNNER_TEMP/imaging/bin/python" -B evidence/figure-review/colonies.py
           "$RUNNER_TEMP/imaging/bin/python" -B evidence/figure-review/reverse.py
       - name: Verify exact arithmetic controls
+        env:
+          FRAUDLIB_ROLE_DIR: ${{ runner.temp }}/verified-roles
         run: |
           node --test scripts/audit.test.cjs scripts/tables.test.cjs scripts/review.test.cjs
           node --check docs/calibration/desk.js
@@ -95,6 +97,8 @@ jobs:
       - name: Verify funding projections, replay safety and snapshot
         run: |
           node --check docs/network.js
+          node --check docs/snapshot.js
+          python3 -B scripts/snapshot_check.py
           node --test scripts/journals.test.cjs
           python3 -B observatory/ingest/test_daily.py
           for feed in cihr ukri nhmrc snsf eu kaken; do
@@ -113,6 +117,11 @@ jobs:
           python3 -B observatory/ingest/daily.py "${args[@]}"
       - name: Build institutional subscriptions after the funding refresh
         run: node observatory/monitor/build.cjs
+      - name: Reconcile notice records and publish the review queues
+        run: |
+          node --check docs/leaderboards/board.js
+          python3 -B -m unittest discover -s observatory/leaderboards
+          python3 -B observatory/leaderboards/build.py --roles "$RUNNER_TEMP/verified-roles"
       - name: Archive monitored releases and public lookup receipts
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
@@ -123,6 +132,7 @@ jobs:
             docs/grant-references.gz
             docs/identities.json
             docs/accountability.json
+            docs/leaderboards/
           if-no-files-found: error
           retention-days: 90
       - name: Archive the projected snapshot and source receipts
@@ -143,6 +153,7 @@ jobs:
           python3 observatory/timelines/browser.py
           python3 observatory/followup/counts/ui_check.py
           python3 evidence/reconstruction/browser.py
+          python3 -B observatory/leaderboards/browser.py
           python3 -B evidence/trails/browser.py
       - uses: actions/configure-pages@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

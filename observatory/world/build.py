@@ -322,6 +322,15 @@ def ledger(orgs):
             warning = 'Latest replay unavailable. Only the pinned comparison is shown.'
             print('::warning::' + warning, type(exc).__name__)
     save('editorial-changes.gz', dict(roles=ROLES, frames=frames, intervals=steps, warning=warning))
+    # Preserve the last two verified block sets for the post-refresh notice join.
+    # Runner scratch only. The refreshed catalog can contain entirely new PMIDs.
+    if os.getenv('FRAUDLIB_ROLE_DIR'):
+        root = Path(os.environ['FRAUDLIB_ROLE_DIR'])
+        for label, blocks in zip(('before', 'after'), releases[-2:], strict=True):
+            folder = root / label
+            folder.mkdir(parents=True, exist_ok=False)
+            for key, block in blocks.items():
+                (folder / str(key)).write_bytes(block)
     article_changes(steps[0], orgs)
     return frames, releases
 

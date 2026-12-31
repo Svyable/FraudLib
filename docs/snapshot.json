@@ -1,0 +1,190 @@
+{
+  "aggregates": {
+    "marks_partition": {
+      "cells": [
+        {
+          "count": 28,
+          "key": "both",
+          "percent": "37.8378"
+        },
+        {
+          "count": 11,
+          "key": "first_only",
+          "percent": "14.8649"
+        },
+        {
+          "count": 2,
+          "key": "second_only",
+          "percent": "2.7027"
+        },
+        {
+          "count": 33,
+          "key": "neither",
+          "percent": "44.5946"
+        }
+      ],
+      "theorem": "noticePartition",
+      "total": 74
+    },
+    "money_sums": [
+      {
+        "components": [
+          112500000,
+          10000000,
+          15000000
+        ],
+        "name": "settlements",
+        "sum": 137500000,
+        "theorem": "settlements",
+        "unit": "USD"
+      },
+      {
+        "components": [
+          20000,
+          20000,
+          16500
+        ],
+        "name": "returns",
+        "sum": 56500,
+        "theorem": "returns",
+        "unit": "USD"
+      },
+      {
+        "components": [
+          536796,
+          263914
+        ],
+        "name": "funding",
+        "sum": 800710,
+        "theorem": "funding",
+        "unit": "USD"
+      }
+    ],
+    "pair_lists": [
+      {
+        "all_pairs_valid": true,
+        "denominator_sum": 5716263,
+        "name": "medicine",
+        "numerator_sum": 4987,
+        "rate_fraction": "4987/5716263",
+        "rate_percent": "0.0872",
+        "ratio_max": {
+          "pair": [
+            186,
+            77436
+          ],
+          "theorem": "medicineMax"
+        },
+        "strata": 42,
+        "sum_theorem": "worldSum",
+        "valid_theorem": "medicineValid",
+        "volume_max": {
+          "pair": [
+            650,
+            348221
+          ],
+          "theorem": "volumeMax"
+        }
+      },
+      {
+        "all_pairs_valid": true,
+        "denominator_sum": 790119,
+        "name": "selectedUS",
+        "numerator_sum": 389,
+        "rate_fraction": "389/790119",
+        "rate_percent": "0.0492",
+        "ratio_max": {
+          "pair": [
+            9,
+            5785
+          ],
+          "theorem": "selectedUSMax"
+        },
+        "strata": 64,
+        "valid_theorem": "selectedUSValid"
+      },
+      {
+        "all_pairs_valid": true,
+        "denominator_sum": 129109,
+        "name": "selectedCA",
+        "numerator_sum": 55,
+        "rate_fraction": "55/129109",
+        "rate_percent": "0.0426",
+        "ratio_max": {
+          "pair": [
+            6,
+            8074
+          ],
+          "theorem": "selectedCAMax"
+        },
+        "strata": 11,
+        "valid_theorem": "selectedCAValid"
+      },
+      {
+        "all_pairs_valid": true,
+        "denominator_sum": 92801,
+        "name": "selectedAU",
+        "numerator_sum": 43,
+        "rate_fraction": "43/92801",
+        "rate_percent": "0.0463",
+        "ratio_max": {
+          "pair": [
+            8,
+            7662
+          ],
+          "theorem": "selectedAUMax"
+        },
+        "strata": 7,
+        "valid_theorem": "selectedAUValid"
+      },
+      {
+        "all_pairs_valid": true,
+        "denominator_sum": 162928,
+        "name": "selectedGB",
+        "numerator_sum": 86,
+        "rate_fraction": "43/81464",
+        "rate_percent": "0.0528",
+        "ratio_max": {
+          "pair": [
+            10,
+            5563
+          ],
+          "theorem": "selectedGBMax"
+        },
+        "strata": 17,
+        "valid_theorem": "selectedGBValid"
+      }
+    ]
+  },
+  "content_hash": "450ee258f9dd559c8a50c6b352ce5f2b5f50b4e600e1d7c0761d36df82f217d0",
+  "schema": "fraudlib.snapshot/v1",
+  "source": {
+    "commit": "f674d726fe224fb29b91a14f225a359675048ad0",
+    "file": "bridge/Snapshot.lean",
+    "repository": "Svyable/FraudLib",
+    "sha256": "a4ab777a9ec2c61a50b9047828fe6676f3535914ed3856c1040a264c8c4b165e"
+  },
+  "title": "FraudLib kernel-verified snapshot aggregates",
+  "verification": {
+    "method": "Aggregates recomputed from the data lists in the pinned Lean source; the same values are stated by theorems proved with `decide +kernel` in that source, which carries 16 `#print axioms` audits. scripts/snapshot_check.py recomputes everything through an independent code path.",
+    "status": "Kernel-verified implication",
+    "theorems": [
+      "medicineValid",
+      "selectedUSValid",
+      "selectedCAValid",
+      "selectedAUValid",
+      "selectedGBValid",
+      "medicineMax",
+      "selectedUSMax",
+      "selectedCAMax",
+      "selectedAUMax",
+      "selectedGBMax",
+      "worldSum",
+      "volumeMax",
+      "noticePartition",
+      "settlements",
+      "returns",
+      "funding"
+    ]
+  }
+}

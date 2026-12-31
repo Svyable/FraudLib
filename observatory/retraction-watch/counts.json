@@ -1,0 +1,20 @@
+{
+  "source": "rw.csv (see sources.json for the pinned URL and SHA-256)",
+  "retrieved": "2026-12-31",
+  "recomputed_by": "count.py in this directory, run on the pinned file",
+  "rows": 75108,
+  "distinct_record_ids": 75108,
+  "distinct_original_paper_dois": 66039,
+  "distinct_notice_dois": 63585,
+  "by_retraction_nature": {
+    "Retraction": 69602,
+    "Expression of concern": 3752,
+    "Correction": 1587,
+    "Reinstatement": 167
+  },
+  "paywalled_values": {
+    "No": 73236,
+    "Yes": 1645,
+    "Unknown": 227
+  }
+}
