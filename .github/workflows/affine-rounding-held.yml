@@ -1,0 +1,67 @@
+name: Held affine rounding compatibility
+on:
+  push:
+    branches: [research/affine-rounding-held]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact candidate and native donor integrity
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = ebe5fa1900eea36f0ecee0a44bc7ce19b044d534
+          test "$(git hash-object FraudLib/AffineRounding.lean)" = 76dc8640191ed4c7a7f3d5a97eeb1ef883496206
+          test "$(git hash-object FraudLib/Simultaneous.lean)" = 6e556f210db8a8a89551f7c706dbf6ebdbd54945
+          test "$(git hash-object lake-manifest.json)" = df0ab8a173037319925b62f9818c7350ce59d27e
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Native focused Std-only build
+        run: lake build FraudLib.AffineRounding
+      - name: Warning-fatal actual source and all embedded synthetic controls
+        run: lake env lean -DautoImplicit=false -DwarningAsError=true FraudLib/AffineRounding.lean
+      - name: All sixteen named standard-only theorem audits
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/Audit.lean" <<'LEAN'
+          import FraudLib.AffineRounding
+          #print axioms FraudLib.AffineRounding.between_iff
+          #print axioms FraudLib.AffineRounding.fixed_slope_iff
+          #print axioms FraudLib.AffineRounding.slope_constraints_iff
+          #print axioms FraudLib.AffineRounding.cuts_iff
+          #print axioms FraudLib.AffineRounding.feasible_iff
+          #print axioms FraudLib.AffineRounding.attain_lower
+          #print axioms FraudLib.AffineRounding.attain_upper
+          #print axioms FraudLib.AffineRounding.compatible_iff
+          #print axioms FraudLib.AffineRounding.empty_fit
+          #print axioms FraudLib.AffineRounding.singleton_fit_iff
+          #print axioms FraudLib.AffineRounding.toy_exact_fit
+          #print axioms FraudLib.AffineRounding.toy_ls_failure
+          #print axioms FraudLib.AffineRounding.toy_ls_normal_equations
+          #print axioms FraudLib.AffineRounding.incompatible_exact
+          #print axioms FraudLib.AffineRounding.repeated_x_failure
+          #print axioms FraudLib.AffineRounding.calibrated_add
+          LEAN
+          lake env lean -DwarningAsError=true "$RUNNER_TEMP/Audit.lean" | tee audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected={'FraudLib.AffineRounding.'+n for n in ["between_iff","fixed_slope_iff","slope_constraints_iff","cuts_iff","feasible_iff","attain_lower","attain_upper","compatible_iff","empty_fit","singleton_fit_iff","toy_exact_fit","toy_ls_failure","toy_ls_normal_equations","incompatible_exact","repeated_x_failure","calibrated_add"]}
+          rows=re.findall(r"'([\w.]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",Path('audit.log').read_text())
+          assert len(rows)==16 and {n for n,_ in rows}==expected,rows
+          assert all({x.strip() for x in a.split(',') if x.strip()}<={'propext','Classical.choice','Quot.sound'} for _,a in rows),rows
+          print('16 exact standard-only named audits')
+          PY
+      - name: Independent fresh native kernel replay
+        run: lake env leanchecker --fresh --verbose FraudLib.AffineRounding
