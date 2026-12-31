@@ -1,0 +1,85 @@
+{
+  "schema": "registry-label-followup/v1",
+  "observed_date": "2026-12-29",
+  "rxponder": {
+    "id": "NCT01272037",
+    "archived_url": "https://web.archive.org/web/20250202064600id_/https://clinicaltrials.gov/api/v2/studies/NCT01272037",
+    "archived_capture_utc": "2025-02-02T06:46:00Z",
+    "archived_raw_bytes": 346356,
+    "archived_raw_sha256": "98cad67837917342e5aa065bafb5a4d0f168163fae57cc74618d44db7e3425b9",
+    "archived_record_update": "2025-01-20",
+    "archived_record_update_type": "ESTIMATED",
+    "first_results_posted": "2023-06-27",
+    "current_raw_sha256": "6fd8233f944100ab6aeeb6c908a9a7cae1ec1aa228b2e307e66c609d1d058110",
+    "primary_title": "Invasive Disease-Free Survival (IDFS)",
+    "historical_and_current_withdrawals": {
+      "chemo": 10,
+      "endocrine": 24
+    },
+    "historical_and_current_analyzed": {
+      "chemo": 2487,
+      "endocrine": 2497
+    },
+    "days_between_dated_observations": 695,
+    "current_repeated_label_count": 1,
+    "pre_results_archive": {
+      "url": "https://web.archive.org/web/20230330054729id_/https://clinicaltrials.gov/ct2/show/results/NCT01272037",
+      "captured_utc": "2023-03-30T05:47:29Z",
+      "bytes": 36053,
+      "sha256": "02cf65b40bc5d107dfa756df8d73ee83a4ec3c4334d9b4ceaf8e913cc3820aaf",
+      "status": "No Results Posted"
+    },
+    "history_limit": "Official history interface and internal endpoint inaccessible; first erroneous version and continuous persistence not established."
+  },
+  "calgb": {
+    "id": "NCT01150045",
+    "doi": "10.1001/jama.2021.2454",
+    "pmid": "33821899",
+    "publisher": "https://cdn.jamanetwork.com/article-minimal/2778113",
+    "registry_url": "https://clinicaltrials.gov/api/v2/studies/NCT01150045",
+    "raw_bytes": 411441,
+    "raw_sha256": "14370e69bbd1b2eab312bb9ef274cc141e6b9fbb941ba328064c7ced38336c9c",
+    "last_update": "2026-05-19",
+    "first_results_posted": "2021-08-06",
+    "primary_title": "Disease-free Survival",
+    "secondary_title": "Overall Survival",
+    "secondary_index": 1,
+    "registry_time_frame": "up to 3 years from registration",
+    "registry_os_description_horizon_years": 3,
+    "registry_os_description_treatment_years": 5,
+    "article_os_horizon_years": 5,
+    "article_treatment_years": 3,
+    "groups": {
+      "OG000": "FOLFOX and Placebo (Arms A +C)",
+      "OG001": "FOLFOX Plus Celecoxib Daily (Arms B + D)"
+    },
+    "os_values": {
+      "OG000": {
+        "value": "81.6",
+        "lowerLimit": "79.4",
+        "upperLimit": "83.9"
+      },
+      "OG001": {
+        "value": "84.3",
+        "lowerLimit": "82.2",
+        "upperLimit": "86.5"
+      }
+    },
+    "dfs_values": {
+      "OG000": "73.4",
+      "OG001": "76.3"
+    },
+    "citation_count": 118,
+    "citation_source": "Europe PMC REST MED",
+    "registry_grant": "U10CA031946",
+    "nih_project_example": {
+      "id": 8461702,
+      "project": "5U10CA031946-32",
+      "year": 2013,
+      "title": "Cancer and Leukemia Group B",
+      "url": "https://reporter.nih.gov/project-details/8461702"
+    },
+    "nih_retrieved_records": 10,
+    "classification": "registry timing-label inconsistency; numeric rates and interval limits match paper, no evidence of altered outcomes or misconduct"
+  }
+}

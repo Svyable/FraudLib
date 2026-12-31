@@ -1,0 +1,150 @@
+{
+  "schema": "registry-reporting-label-audit/v1",
+  "status": "registry prose/figure arm-label inconsistency; outcome estimates match; no misconduct finding",
+  "registry": {
+    "id": "NCT01272037",
+    "source": "https://clinicaltrials.gov/api/v2/studies/NCT01272037",
+    "retrieved_at_utc": "2026-12-29T20:30:01Z",
+    "record_last_updated": "2026-12-29",
+    "first_results_posted": "2023-06-27",
+    "etag": "\"7ab72e0/0.34.1/my8jbuyw\"",
+    "raw_bytes": 344153,
+    "raw_sha256": "6fd8233f944100ab6aeeb6c908a9a7cae1ec1aa228b2e307e66c609d1d058110",
+    "populationDescription_path": "resultsSection.outcomeMeasuresModule.outcomeMeasures[0].populationDescription",
+    "first_outcome_title": "Invasive Disease-Free Survival (IDFS)",
+    "population_description_excerpt": "10 in the chemo and endocrine arm, and 24 in the endocrine alone arm",
+    "other_population_note": "Outcome description notes changes in eligibility for three participants after primary analysis; this is not an attribution of cause.",
+    "flow_group_ids": {
+      "chemo": "FG000",
+      "endocrine": "FG001"
+    },
+    "outcome_group_ids": {
+      "chemo": "OG000",
+      "endocrine": "OG001"
+    },
+    "eligible": {
+      "chemo": 2511,
+      "endocrine": 2507
+    },
+    "withdrawal_prose": {
+      "chemo": 10,
+      "endocrine": 24
+    },
+    "analyzed": {
+      "chemo": 2487,
+      "endocrine": 2497
+    }
+  },
+  "article": {
+    "doi": "10.1056/NEJMoa2108873",
+    "pmid": "34914339",
+    "pmcid": "PMC9096864",
+    "figure": 1,
+    "primary_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+    "publisher": "https://www.nejm.org/doi/full/10.1056/NEJMoa2108873",
+    "figure_url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/ca67/9096864/48a636969fc3/nihms-1804078-f0001.jpg",
+    "figure_raw_bytes": 557891,
+    "figure_raw_sha256": "56ec7b929fff79af3b79c84e852301ee3be58e3a043ae8546f77a39fc3303176",
+    "figure_response_date": "2026-12-29T20:29:07Z",
+    "figure_read_methods": [
+      "direct inspection",
+      "independent image OCR with tesseract; no figure republished"
+    ],
+    "eligible": {
+      "chemo": 2511,
+      "endocrine": 2507
+    },
+    "withdrawals": {
+      "chemo": 24,
+      "endocrine": 10
+    },
+    "analyzed": {
+      "chemo": 2487,
+      "endocrine": 2497
+    }
+  },
+  "outcomes_match": {
+    "pre": {
+      "survival5yr_percent_chemo": "93.9",
+      "survival5yr_percent_endocrine": "89.0",
+      "hazard_ratio": "0.60",
+      "ci95": [
+        "0.43",
+        "0.83"
+      ],
+      "p": "0.002"
+    },
+    "post": {
+      "survival5yr_percent_chemo": "91.3",
+      "survival5yr_percent_endocrine": "91.9",
+      "hazard_ratio": "1.02",
+      "ci95": [
+        "0.82",
+        "1.26"
+      ],
+      "p": "0.89"
+    },
+    "interaction_recurrence_score_p": "0.35",
+    "interaction_menopausal_status_p": "0.008"
+  },
+  "citation_context": {
+    "source": "Europe PMC REST MED records",
+    "observed_date": "2026-12-29",
+    "count": 798,
+    "selection": "predeclared public registry cohort, not ranked by citations"
+  },
+  "funding": {
+    "source": "https://api.reporter.nih.gov/v2/projects/search",
+    "criteria": {
+      "project_nums": [
+        "U10CA032102",
+        "U10CA180830",
+        "U10CA180888"
+      ],
+      "fiscal_years": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ]
+    },
+    "checked_date": "2026-12-29",
+    "records_returned": 59,
+    "examples": [
+      {
+        "core": "U10CA032102",
+        "project": "5U10CA032102-32",
+        "fiscal_year": 2011,
+        "appl_id": 8051574,
+        "award_amount_usd": 8893886,
+        "title": "Southwest Oncology Group Treatment Grant"
+      },
+      {
+        "core": "U10CA180830",
+        "project": "1U10CA180830-01",
+        "fiscal_year": 2014,
+        "appl_id": 8605629,
+        "award_amount_usd": 629001,
+        "title": "NCI NCTN- Network Lead Academic Participating Site: USC"
+      },
+      {
+        "core": "U10CA180888",
+        "project": "1U10CA180888-01",
+        "fiscal_year": 2014,
+        "appl_id": 8605343,
+        "award_amount_usd": 13829118,
+        "title": "SWOG Network Group Operations Center of the NCTN"
+      }
+    ],
+    "interpretation": "Representative official project-year award rows for registry-linked cooperative/group infrastructure awards; not allocated trial expenditures or losses. Do not total across network projects, supplements, or subprojects."
+  }
+}
