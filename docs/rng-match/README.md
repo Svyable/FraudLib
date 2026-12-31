@@ -1,0 +1,13 @@
+# RNG match laboratory — synthetic affine interval feasibility
+
+This browser instrument implements a small original exact-rational client, not a trained detector, a Lean extraction, a probability calibration procedure, or an investigation. All examples are synthetic. It collects no input, uploads, telemetry, names or paper data. No result issues a finding or assertion of misconduct. 
+   
+For nonempty finite rows, test if there are rational a,b such that lᵢ ≤ a+b×xᵢ ≤ uᵢ. All row pairs give necessary inequalities lᵢ−uⱼ ≤ b(xᵢ−xⱼ), also sufficient because a=maxᵢ(lᵢ−b×xᵢ) then satisfies every upper bound. When xᵢ=xⱼ, lᵢ≤uⱼ must hold. An empty slope interval gives an explicit contradictory pair of ordered row bounds. The chosen rational witness is rechecked directly against every original row. Closed intervals are conservative when real publication rounding has asymmetric or open endpoints. The method is conditional on an affine relationship and correctly specified intervals, not a generator search or empirical claim.
+
+Synthetic false negative of a midpoint least-squares fitting rule: x=(0,1,2), y=(0,0,20), closed tolerance 6. Midpoint LS a=−10/3,b=10 has maximal absolute center residual 20/3>6, but the exact interval witness a=−2,b=8 yields predictions −2,6,14, all in the allowed intervals. This is not an estimated detector false-negative rate.
+
+Alarm budget: if each supplied upper bound pᵢ is a valid conditional upper probability in the same fixed context, P(any alarm | context) ≤ min(1,Σpᵢ). No independence assumption, no Poisson approximation required. Overlap control: two identical events each probability 1/10 have union probability 1/10 and sum bound 1/5; disjoint events attain 1/5. The user-provided bounds are hypothetical; the instrument cannot verify or calibrate them or convert compatibility into statistical evidence.
+
+Source inspiration and provenance: [MetaScience Observatory false-positive control](https://metascienceobservatory.org/docs/rng-false-positive-control); [exact Apache-2.0 donor snapshot](https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector/tree/ad37d5738fd808af2409326741f5bb43f1b09da0), including `rngdetect/match/affine.py`, `rngdetect/match/ordered.py`, `rngdetect/match/evidence.py`. This implementation is independently authored; no donor code/data copied. 
+   
+Run `node --test docs/rng-match/model.test.mjs` from repository root. For optional browser regression, serve docs with a local static HTTP server and run `BASE_URL=http://127.0.0.1:4178 node docs/rng-match/browser.test.mjs` with a local Playwright installation and Chromium available. Neither test is a Lean kernel receipt.
