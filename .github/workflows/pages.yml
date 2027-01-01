@@ -47,6 +47,10 @@ jobs:
           node --check docs/calibration/desk.js
           node scripts/calibration.test.cjs
           node --check docs/review.js
+          python3 -B observatory/ledger/build.py --check
+          python3 -B observatory/ledger/test_ledger.py
+          node --check docs/measures.js
+          node --test observatory/ledger/page.test.cjs contributors/test.cjs
           node --check docs/board.js
           node --check docs/sim2/view.js
           python3 -B evidence/sim2/replay.py
