@@ -69,6 +69,14 @@ Choose an unclaimed task. Read existing Mathlib, MathEconLib, LibLib and public 
 
 Three individually valid binary pair tables need not be jointly compatible. With a fixed, exact common population and fixed one-way margins, Lean proves an exact feasible triple-intersection interval, integer histogram witness, four triangle consistency inequalities, and an attaining minimum absolute pair-summary discrepancy. At most one global violation is positive under local feasibility. This is a diagnostic distance under assumptions, not a proposal to change observations. [Focused proof receipt](https://github.com/Svyable/FraudLib/actions/runs/52405772777); see [F004 verification](F004-VERIFICATION.md).
 
+## Nested totals
+
+Patients sit inside sites, sites inside arms and arms inside a trial. [NestedTotals](FraudLib/NestedTotals.lean) decides exactly whether every reported figure in such a hierarchy can hold at once. When they cannot, it names one total and one set of disjoint parts that contradict it. Lean proves that such a pair always exists, at any depth.
+
+For example, suppose a report gives 37% of 30 participants overall, and 30%, 40% and 50% in three arms of 10. Each figure is possible alone. Together they require 11 people and 12 people. These numbers are invented.
+
+Checking each total only against the level below it can miss a contradiction, and for every number of groups there is a case in which every figure is needed to see it. Both facts are proved. The underlying theory of nested interval constraints is classical (Hoffman, 1960); no priority is claimed. A contradiction does not show its cause.
+
 ## F011 · Publication provenance
 
 [Figure and archive comparison](evidence/PMC6345402/README.md) includes a reproducible pixel comparison, Wayback CDX checks and source-linked publication, affiliation and funding records using paper-local author slots.
