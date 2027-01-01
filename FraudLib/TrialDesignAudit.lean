@@ -53,11 +53,13 @@ theorem rejection_boundary_shift (d : Design) (x y : Nat) :
   have h₁ : d.efficacy < x ↔ d.efficacy + 1 ≤ x := by omega
   have h₂ : d.final < x+y ↔ d.final + 1 ≤ x+y := by omega
   simp only [strictRejectAt, rejectAt, shiftStrict, h₁, h₂]
+  rfl
 
 theorem early_boundary_shift (d : Design) (x : Nat) :
     strictEarlyAt d x = earlyAt (shiftStrict d) x := by
   have h : d.efficacy < x ↔ d.efficacy + 1 ≤ x := by omega
   simp only [strictEarlyAt, earlyAt, shiftStrict, h]
+  rfl
 
 /-- A supplied cap is a separate eligibility predicate, not an objective. -/
 abbrev Eligible (N : Nat) (d : Design) : Prop := d.total ≤ N

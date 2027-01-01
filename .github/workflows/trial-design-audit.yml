@@ -47,7 +47,7 @@ jobs:
           lake env leanchecker --fresh FraudLib.TrialDesignAudit
           lake env leanchecker --fresh FraudLibTest.TrialDesignAudit
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
