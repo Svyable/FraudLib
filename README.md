@@ -77,6 +77,12 @@ For example, suppose a report gives 37% of 30 participants overall, and 30%, 40%
 
 Checking each total only against the level below it can miss a contradiction, and for every number of groups there is a case in which every figure is needed to see it. Both facts are proved. The underlying theory of nested interval constraints is classical (Hoffman, 1960); no priority is claimed. A contradiction does not show its cause.
 
+### Withheld figures
+
+[WithheldFigure](FraudLib/WithheldFigure.lean) computes exactly which values a missing or suppressed figure can take, given every other figure in the hierarchy. A reviewer can use it to recover a lost number. A data custodian can use it to check whether hiding a number protected it.
+
+In an invented trial of 100 people, arm A reports 60, arm B is withheld, and one of arm B's two sites reports 25. The other site is also withheld, yet it must be 15. Withhold both sites and every value from 0 to 40 remains possible. Bounding suppressed cells is a classical problem (Cox, 1980); no priority is claimed.
+
 ## F011 · Publication provenance
 
 [Figure and archive comparison](evidence/PMC6345402/README.md) includes a reproducible pixel comparison, Wayback CDX checks and source-linked publication, affiliation and funding records using paper-local author slots.
