@@ -1,0 +1,58 @@
+{
+  "pdf_sha256": "25d091a89906b0248f69d4599291627555397e1370a4d04e119906426d4d35e5",
+  "panels": {
+    "1B": {
+      "page": 4,
+      "number": 18,
+      "width": 200,
+      "height": 199,
+      "encoding": "jpeg",
+      "object_id": [
+        121,
+        0
+      ],
+      "sha256": "ba3813b32c12ae456047d93b23d3c7981b6a51d0fb136a9f1a9f255d6e0b810b"
+    },
+    "2B": {
+      "page": 4,
+      "number": 6,
+      "width": 200,
+      "height": 197,
+      "encoding": "jpeg",
+      "object_id": [
+        117,
+        0
+      ],
+      "sha256": "e9cc969d82dee568c2226ffb7e4a18c8cf25e01f94568ff829f2a86e15e1c853"
+    },
+    "3B": {
+      "page": 4,
+      "number": 12,
+      "width": 200,
+      "height": 199,
+      "encoding": "jpeg",
+      "object_id": [
+        121,
+        0
+      ],
+      "sha256": "ba3813b32c12ae456047d93b23d3c7981b6a51d0fb136a9f1a9f255d6e0b810b"
+    }
+  },
+  "comparisons": [
+    [
+      "1B",
+      "3B",
+      true
+    ],
+    [
+      "1B",
+      "2B",
+      false
+    ],
+    [
+      "2B",
+      "3B",
+      false
+    ]
+  ]
+}
