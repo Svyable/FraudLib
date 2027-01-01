@@ -1,6 +1,12 @@
 # Figure 2F · ubiquitinated-protein panel comparison
 
-**Reproduced computation · source context incomplete · 2026-12-30**
+**Current status: community report withdrawn; positive case promotion suspended · 2026-12-31**
+
+> Dated correction and scope note. A prior source check on 31 December 2026 recorded an explicit withdrawal of the originating community report by @intrinsicvalyou in [the reporter’s 29 December follow-up](https://x.com/intrinsicvalyou/status/2137965956508815764). This is the withdrawal of a third-party report, **not a journal withdrawal, retraction or finding about the article**. The current source check could not independently retrieve that post again. The historical fixed-window metrics below are retained as descriptive computations only. They do not establish that the panels come from the same source: broad smear-shape correlation can be high even for separate images, and comparison pipelines give materially different fine-detail statistics. The initial positive identity interpretation is not supported by the source withdrawal and available controls. Do not use this record as a reproduced shared-source discrepancy, a misconduct claim, or funding-loss evidence. Original uncropped data, common-window comparison and qualified contextual review would be needed before revisiting it. No new author contact or editorial action is asserted.
+>
+> [Corrections and replies](https://svyable.github.io/FraudLib/corrections.html) · [Machine-readable release hold](../review-status-20261231.json). No author response is represented as admission or clearance. This note supersedes the earlier interpretation; the earlier record and numerical data are preserved below for audit.
+
+Historical evidence label (as published before this note): **Reproduced computation · source context incomplete · 2026-12-30**
 [Article](https://doi.org/10.1158/2159-8290.CD-24-0435) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/39540840/) · [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC11803397/) · [Crossref](https://api.crossref.org/works/10.1158/2159-8290.CD-24-0435)
 
 Observed 2026-12-30. The article reports preclinical experiments in two mouse

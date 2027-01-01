@@ -1,6 +1,12 @@
 # Histology panel comparisons · Figures 1, 3, 4 and Supplementary Figure 3
 
-**Reproduced computation · source context incomplete · 2026-12-30**
+**Current status: source attribution corrected; pipeline disagreement unresolved · 2026-12-31**
+
+> Dated correction and scope note. The originating lead is an [external community report by @intrinsicvalyou](https://x.com/intrinsicvalyou/status/2138281867195404599), not an original observatory-owner scan. A prior source check located that public report. The historical record below contains both reproduced and nonreproduced comparisons. A separate descriptive analysis reached a different result for the reported rotation comparison using a different rendering/alignment procedure. Without a common pinned source crop, transform, exact statistic and independent fine-detail controls, neither pipeline resolves that comparison; do not label it conclusively cleared or confirmed. Preserve the historical receipts; do not promote a positive finding or referral while interpretation, scope and fair response remain unresolved.
+>
+> [Corrections and replies](https://svyable.github.io/FraudLib/corrections.html) · [Machine-readable release hold](../review-status-20261231.json). No author response is represented as admission or clearance. This note supersedes the earlier interpretation; the earlier record and numerical data are preserved below for audit.
+
+Historical evidence label (as published before this note): **Reproduced computation · source context incomplete · 2026-12-30**
 [Article](https://doi.org/10.1038/s41467-021-24506-w) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/34282152/) · [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8289871/) · [Crossref](https://api.crossref.org/works/10.1038/s41467-021-24506-w)
 
 Observed 2026-12-30. The article reports mouse experiments in two

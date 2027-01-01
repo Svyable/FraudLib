@@ -4,6 +4,8 @@
 
 FraudLib is an open Lean library for reproducible statistical and data-integrity checks. It is not a list of alleged wrongdoers, a clinical advice system, or an automated misconduct adjudicator. A kernel can certify a contradiction in a specified mathematical model; it cannot establish intent, data provenance, or clinical truth from arithmetic alone.
 
+[Check a paper from a PDF or link](https://svyable.github.io/FraudLib/paper/) · [How the check works](evidence/paper/)
+
 [Recover a missing result](https://svyable.github.io/FraudLib/reconstruction.html) · [Reproduction notes](evidence/reconstruction/)
 
 [Test how many people the evidence represents](https://svyable.github.io/FraudLib/lineage/) · [Check rounded scores and baseline p-values](https://svyable.github.io/FraudLib/lineage/#scores) · [Trace a reported estimate](https://svyable.github.io/FraudLib/lineage/#path) · [Methods and proofs](evidence/lineage/)
@@ -68,6 +70,20 @@ Choose an unclaimed task. Read existing Mathlib, MathEconLib, LibLib and public 
 ## F004 — joint evidence and distance
 
 Three individually valid binary pair tables need not be jointly compatible. With a fixed, exact common population and fixed one-way margins, Lean proves an exact feasible triple-intersection interval, integer histogram witness, four triangle consistency inequalities, and an attaining minimum absolute pair-summary discrepancy. At most one global violation is positive under local feasibility. This is a diagnostic distance under assumptions, not a proposal to change observations. [Focused proof receipt](https://github.com/Svyable/FraudLib/actions/runs/52405772777); see [F004 verification](F004-VERIFICATION.md).
+
+## Nested totals
+
+Patients sit inside sites, sites inside arms and arms inside a trial. [NestedTotals](FraudLib/NestedTotals.lean) decides exactly whether every reported figure in such a hierarchy can hold at once. When they cannot, it names one total and one set of disjoint parts that contradict it. Lean proves that such a pair always exists, at any depth.
+
+For example, suppose a report gives 37% of 30 participants overall, and 30%, 40% and 50% in three arms of 10. Each figure is possible alone. Together they require 11 people and 12 people. These numbers are invented.
+
+Checking each total only against the level below it can miss a contradiction, and for every number of groups there is a case in which every figure is needed to see it. Both facts are proved. The underlying theory of nested interval constraints is classical (Hoffman, 1960); no priority is claimed. A contradiction does not show its cause.
+
+### Withheld figures
+
+[WithheldFigure](FraudLib/WithheldFigure.lean) computes exactly which values a missing or suppressed figure can take, given every other figure in the hierarchy. A reviewer can use it to recover a lost number. A data custodian can use it to check whether hiding a number protected it.
+
+In an invented trial of 100 people, arm A reports 60, arm B is withheld, and one of arm B's two sites reports 25. The other site is also withheld, yet it must be 15. Withhold both sites and every value from 0 to 40 remains possible. Bounding suppressed cells is a classical problem (Cox, 1980); no priority is claimed.
 
 ## F011 · Publication provenance
 

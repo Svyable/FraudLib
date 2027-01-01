@@ -12,3 +12,5 @@ import FraudLib.AuditPortfolio
 import FraudLib.Simultaneous
 import FraudLib.Voting
 import FraudLib.AffineRounding
+import FraudLib.NestedTotals
+import FraudLib.WithheldFigure

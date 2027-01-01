@@ -1,6 +1,12 @@
 # Figure 6c · MYCN-row panel comparison with the Figure 2a photo
 
-**Reproduced computation (in part) · 2026-12-30**
+**Current status: source attribution corrected; interpretation unresolved · 2026-12-31**
+
+> Dated correction and scope note. The originating lead is an [external community report by @intrinsicvalyou](https://x.com/intrinsicvalyou/status/2138281867195404599), not an original observatory-owner scan. A prior source check located that public report. The independent comparison recorded below reproduces only three of the four claimed comparisons under its own selected windows; the fourth does not reproduce. This is a descriptive computation, not evidence of intent, originality, an authoritative finding, or validation of the study’s broader claims. Preserve the historic numerical receipt and distinguish the reporter from the reproducing analysis. Hold positive case promotion and any referral pending common source evidence, original records, qualified contextual review, and fair response opportunity.
+>
+> [Corrections and replies](https://svyable.github.io/FraudLib/corrections.html) · [Machine-readable release hold](../review-status-20261231.json). No author response is represented as admission or clearance. This note supersedes the earlier interpretation; the earlier record and numerical data are preserved below for audit.
+
+Historical evidence label (as published before this note): **Reproduced computation (in part) · 2026-12-30**
 [Article](https://doi.org/10.1038/s41419-017-0004-9) · [PubMed](https://pubmed.ncbi.nlm.nih.gov/29238067/) · [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC5870584/) · [Crossref](https://api.crossref.org/works/10.1038/s41419-017-0004-9)
 
 Observed 2026-12-30. The article (Newman et al., Cell Death & Disease

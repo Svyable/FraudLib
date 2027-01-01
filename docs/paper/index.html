@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Check a paper · FraudLib</title><meta name="description" content="Choose a PDF or paste a link. FraudLib finds printed results it can recalculate and shows the ones that do not add up."><link rel="canonical" href="https://svyable.github.io/FraudLib/paper/"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../reference.css"><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<style>
+#drop{border:1px solid #7d8a90;border-radius:12px;background:var(--panel);padding:24px;margin:26px 0}
+#drop.over{border-color:var(--gold)}
+#drop label.primary:focus-within{outline:3px solid var(--paper);outline-offset:3px}
+#file{position:absolute;width:1px;height:1px;opacity:0}
+.field{margin-top:24px}.field label{display:block;font-weight:600;margin-bottom:6px}
+.pair{display:flex;gap:10px;flex-wrap:wrap}.pair input{flex:1 1 15em;min-width:0}
+.pair input,textarea{min-height:46px;padding:9px 12px;font:inherit;color:var(--paper);background:#0c1216;border:1px solid #7d8a90;border-radius:7px}
+textarea{display:block;width:100%;min-height:150px;margin-bottom:10px}
+.pair input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.quiet-button{font:inherit;font-weight:600;min-height:46px;padding:9px 15px;color:var(--gold);background:transparent;border:1px solid #7d8a90;border-radius:7px;cursor:pointer}
+.hint{color:var(--muted);font-size:15px;margin:8px 0 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0}#drop details{margin-top:16px}
+#status{min-height:1.6em;font-weight:600}#status.problem{color:var(--red)}
+#results h2{margin-top:20px;outline:0}.paper{color:var(--muted)}
+.finding{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 20px;margin:16px 0}
+.finding[data-status=mismatch]{border-color:var(--red)}
+.ref .finding h3{margin:2px 0 10px}.where{color:var(--muted);font-size:14px;margin:0}
+.finding blockquote{margin:0 0 12px;font-family:Georgia,serif;font-size:17px;overflow-wrap:anywhere}
+.finding mark{background:#5b4a1f;color:#fff;padding:1px 3px;border-radius:3px}.finding p{margin:8px 0 0}.ref .group{margin-top:34px}
+#results q{font-family:Georgia,serif}
+</style></head><body class="ref">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="../"><img src="../mark.svg" alt="">Fraud<span>Lib</span></a><nav aria-label="Tools"><a href="./" aria-current="page">Check a paper</a><a href="../tables.html">Tables</a><a href="../methods.html">Methods</a><a href="../corrections.html">Corrections</a></nav></header>
+<main id="main" tabindex="-1"><h1>Check a paper</h1>
+<p class="lead">Choose a PDF or paste a link. This page finds printed results it can recalculate and shows the ones that do not add up.</p>
+<section id="drop" aria-label="Choose a paper">
+<label class="primary">Choose a PDF<input id="file" type="file" accept="application/pdf,.pdf"></label>
+<p class="hint">Your PDF stays on this device.</p>
+<form id="link-form" class="field"><label for="link">Or paste a link, DOI or PubMed number</label><div class="pair"><input id="link" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="10.1371/journal.pone.0114876"><button class="primary">Check</button></div><p class="hint">Open-access papers come from Europe PMC, which receives the number you enter. Any other link is opened directly.</p></form>
+<details><summary>Paste the results instead</summary><form id="text-form"><label for="text">Text from the paper</label><textarea id="text"></textarea><button class="primary">Check this text</button></form></details>
+<p><button id="example" type="button" class="quiet-button">Try an invented example</button></p>
+</section>
+<p id="status" role="status"></p>
+<section id="results" aria-label="Results"></section>
+
+<h2 id="checks">What it checks</h2>
+<ul>
+<li><strong>Counts and percentages.</strong> For “12 of 34 (35.3%)”, it divides and rounds exactly.</li>
+<li><strong>Test statistics and p-values.</strong> For t, F, r, z and χ² results, it recalculates the p-value and allows for rounding. This method follows <a href="https://doi.org/10.3758/s13428-015-0664-2">statcheck</a> by Nuijten and colleagues. The code here is separate.</li>
+<li><strong>Estimates and confidence intervals.</strong> It checks that an estimate lies inside its own interval.</li>
+</ul>
+<h2 id="limits">What it cannot tell you</h2>
+<p>It cannot detect fraud. It does not read images, judge a study’s design or check whether the data are real. It misses results printed in other formats, and PDF text can lose a symbol or join two columns, so compare every finding with the page itself.</p>
+<p>Mismatches are common. A study of more than 250,000 p-values found at least one inconsistent value in about half of the psychology papers it examined (<a href="https://doi.org/10.3758/s13428-015-0664-2">Nuijten et al., 2016</a>).</p>
+<p>To test a reported mean, use the <a href="../#desk">audit desk</a>. To test linked tables, use the <a href="../tables.html">table desk</a>.</p>
+</main>
+<footer><p>PDF reading uses <a href="../vendor/pdfjs/LICENSE">PDF.js</a> (Apache 2.0). <a href="https://github.com/Svyable/FraudLib/tree/main/docs/paper">Source code</a> · <a href="https://github.com/Svyable/FraudLib/issues/new">Report a wrong result</a></p></footer>
+<script src="engine.js"></script><script type="module" src="app.mjs"></script></body></html>
