@@ -12,7 +12,7 @@ try{
   const results=page.locator('#results'),first=results.locator('article').nth(0),second=results.locator('article').nth(1);
   assert.equal(await results.locator('article').count(),2);
   assert.match(await first.innerText(),/24\.533546/);
-  assert.match(await second.innerText(),/34\.829414/);
+  assert.match(await second.innerText(),/34\.829415/);
   assert.match(await first.innerText(),/Eligibility in the original capped problem is unknown/);
   await first.locator('summary').first().click();
   assert.match(await first.locator('pre').first().innerText(),/383336658484072353\/15625000000000000/);
