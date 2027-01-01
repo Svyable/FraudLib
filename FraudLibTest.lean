@@ -1,4 +1,5 @@
 import FraudLib
+import FraudLibTest.TrialDesignAudit
 
 /-! Synthetic arithmetic regression controls only. No real records. -/
 

@@ -13,6 +13,7 @@
    ["measurement/", "Survey check", "Test whether a variance and a reliability value can both be right."],
    ["sem.html", "Standard error check", "Find the largest standard error that bounded values allow."],
    ["semantics.html", "Measurement check", "Work out what a table measured before testing it."],
+   ["trial-design-audit/", "Two-stage trial tables", "Replay a published trial design table and see which readings fit."],
    ["rng-match/", "Straight line check", "Test whether one straight line can fit every rounded value you enter."],
    ["calibration/", "False alarm calculator", "See how often many checks at once would flag honest work."],
    ["review.html", "Review planner", "Choose what to read first with limited time."]]},
