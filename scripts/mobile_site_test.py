@@ -475,11 +475,24 @@ def check_page(page, url, path, width):
         assert not errors, errors
         assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "overflow after controls")
         return
-    footer = page.locator("footer a.liblib-link")
-    expect(footer).to_be_visible()
-    expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
-    expect(footer).to_have_text("Explore LibLib ↗")
-    assert footer.bounding_box()["height"] >= 43
+    if path == "":
+        footer_links = page.locator("footer .project-links a")
+        assert footer_links.all_text_contents() == ["Source", "Sven Hardy Benson", "Explore the Svyable galaxy"]
+        assert footer_links.evaluate_all("nodes => nodes.map(a => a.href)") == [
+            "https://github.com/Svyable/FraudLib",
+            "https://github.com/Svyable",
+            "https://svyable.github.io/LibLib/galaxy/",
+        ]
+        for link in footer_links.all():
+            expect(link).to_be_visible()
+            assert link.bounding_box()["height"] >= 43
+        expect(page.locator('footer a[href="corrections.html"]')).to_be_visible()
+    else:
+        footer = page.locator("footer a.liblib-link")
+        expect(footer).to_be_visible()
+        expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
+        expect(footer).to_have_text("Explore LibLib ↗")
+        assert footer.bounding_box()["height"] >= 43
     links = page.locator("header nav a, .nav nav a")
     assert links.count() >= 3
     for link in links.all():

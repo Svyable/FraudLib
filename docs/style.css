@@ -58,3 +58,8 @@ footer .liblib-link{display:inline-flex;align-items:center;min-height:44px;paddi
 .paircheck span,.paircheck strong,.paircheck b:not(:first-child){justify-content:center;text-align:center}
 .paircheck span{background:#253139;color:#c3d1d8}.paircheck strong{background:#1b473b;color:#a9f0c8}
 @media(max-width:520px){.paircheck>div{grid-template-columns:1.35fr 1fr 1fr;gap:4px;font-size:13px}.paircheck>div>*{padding:10px 4px}}
+
+/* Compact footer navigation, using FraudLib's native gold links. */
+footer .project-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;max-width:100%;min-width:0}
+footer .project-links a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem 0;text-decoration:underline;text-underline-offset:.18em}
+footer .project-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
