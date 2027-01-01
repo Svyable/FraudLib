@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: 0BSD
+name: Two-stage table audit
+on:
+  push:
+    branches: [main, 'research/two-stage-table-audit']
+    paths: ['FraudLib/TrialDesignAudit.lean', 'FraudLibTest/TrialDesignAudit.lean', 'docs/trial-design-audit/**', '.github/workflows/trial-design-audit.yml', 'FraudLib.lean', 'FraudLibTest.lean']
+  pull_request:
+    paths: ['FraudLib/TrialDesignAudit.lean', 'FraudLibTest/TrialDesignAudit.lean', 'docs/trial-design-audit/**', '.github/workflows/trial-design-audit.yml', 'FraudLib.lean', 'FraudLibTest.lean']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: false
+      - name: Native source and fixture, warning-fatal and independent replay
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          grep -Fx 'leanprover/lean4:v4.36.0' lean-toolchain
+          if grep -Enw 'sorry|admit|native_decide|axiom' FraudLib/TrialDesignAudit.lean FraudLibTest/TrialDesignAudit.lean; then exit 1; fi
+          lake build FraudLib.TrialDesignAudit FraudLibTest.TrialDesignAudit
+          lake env lean -DautoImplicit=false -DwarningAsError=true FraudLib/TrialDesignAudit.lean
+          lake env lean -DautoImplicit=false -DwarningAsError=true FraudLibTest/TrialDesignAudit.lean | tee /tmp/trial-audit.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          names=re.findall(r'^#print axioms (.+)$',Path('FraudLibTest/TrialDesignAudit.lean').read_text(),re.M)
+          if len(names)!=9 or len(set(names))!=9: raise SystemExit('wrong audit inventory')
+          log=Path('/tmp/trial-audit.log').read_text()
+          for n in names:
+              m=re.search("'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",log)
+              if m is None: raise SystemExit('missing '+n)
+              if m[1] and set(a.strip() for a in m[1].split(',') if a.strip()) - {'propext','Classical.choice','Quot.sound'}: raise SystemExit('unexpected axiom '+n)
+          print('PASS: 9 named standard-only targets')
+          PY
+          lake env leanchecker --fresh FraudLib.TrialDesignAudit
+          lake env leanchecker --fresh FraudLibTest.TrialDesignAudit
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact arithmetic and three viewport checks
+        run: |
+          set -euxo pipefail
+          node --test docs/trial-design-audit/model.test.mjs
+          npm install --no-save --ignore-scripts playwright@1.58.2
+          npx playwright install --with-deps chromium
+          python3 -m http.server 4178 --bind 127.0.0.1 --directory docs >/tmp/trial-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for n in $(seq 1 20); do curl -fsS http://127.0.0.1:4178/trial-design-audit/ >/dev/null && break; sleep 1; done
+          node docs/trial-design-audit/browser.test.mjs

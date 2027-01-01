@@ -13,3 +13,4 @@ import FraudLib.Voting
 import FraudLib.AffineRounding
 import FraudLib.NestedTotals
 import FraudLib.WithheldFigure
+import FraudLib.TrialDesignAudit
