@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snapshot &amp; reproducibility · FraudLib</title>
+<style>
+body{max-width:780px;padding:4vw;margin:auto;background:#f7f6f1;color:#18332e;font:17px/1.55 system-ui}a{color:#11655c}h1{font:clamp(34px,6vw,56px)/1.05 Georgia;margin:.55em 0}h2{font-size:22px;margin-top:2em}small{letter-spacing:.06em}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{text-align:left;border-bottom:1px solid #c8d1c9;padding:10px 5px}summary{cursor:pointer;color:#11655c;font-weight:600}details{padding:14px 0;border-bottom:1px solid #c8d1c9}strong{color:#843f17}header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}code{font-size:13px;word-break:break-all} @media(max-width:480px){table{font-size:14px}}
+</style>
+<header><a href="./">← FraudLib</a><small>SNAPSHOT / REPRODUCIBILITY</small></header>
+<h1>Snapshot &amp; reproducibility</h1>
+<p>Every number on this page is rendered from <a href="snapshot.json">one manifest</a> whose values are recomputed from the data lists pinned in the Lean source <a href="https://github.com/Svyable/FraudLib/blob/main/bridge/Snapshot.lean"><code>bridge/Snapshot.lean</code></a>. The same values are stated by theorems proved with <code>decide +kernel</code> in that source, which carries 16 <code>#print axioms</code> audits. Continuous integration recomputes every value through an independent code path and fails on any mismatch, so a number here is reproducible from the pinned snapshot or it does not ship.</p>
+<p>Source file <code id="src-file">bridge/Snapshot.lean</code><br>
+Source commit <code id="src-commit">…</code><br>
+Source SHA-256 <code id="src-sha">…</code><br>
+Manifest content hash <code id="content-hash">…</code></p>
+<p id="load-error" hidden><strong>The manifest could not be loaded, so no numbers are shown.</strong> A missing manifest is a failed check, not a zero.</p>
+
+<h2>What this page never claims</h2>
+<ul>
+<li>A discrepancy is not fraud. An inconsistency under stated assumptions is not a finding of intent.</li>
+<li>Unreviewed is not “clean”. Absence of a flag is absence of a review, not a verdict.</li>
+<li>Associated funding is exposure, not loss. A grant linked to a record is context, not a damage figure.</li>
+</ul>
+<p>The U.S. Office of Research Integrity distinguishes fabrication, falsification and plagiarism from honest error and disagreement. FraudLib uses that distinction as a methodological boundary, not as an adjudication. See the <a href="https://github.com/Svyable/FraudLib/blob/main/EVIDENCE.md">evidence standard</a>.</p>
+
+<h2>Evidence states</h2>
+<table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>Proposed</td><td>Question, source lead, or unverified implementation.</td></tr>
+<tr><td>Reproduced computation</td><td>Independent arithmetic/scripts reproduce the specified output.</td></tr>
+<tr><td>Kernel-verified implication</td><td>Pinned Lean statement, exact hypotheses, standard-only axiom audit, independent replay.</td></tr>
+<tr><td>Compatible</td><td>At least one mathematical input satisfies the report under the stated assumptions. Not authentication.</td></tr>
+<tr><td>Inconsistent under assumptions</td><td>No mathematical input satisfies those constraints. Not a finding of intent.</td></tr>
+<tr><td>Missing context</td><td>Required source/assumption absent; not scored as inconsistency or compatibility.</td></tr>
+<tr><td>Corrected / superseded</td><td>Preserve earlier observation and correction provenance.</td></tr>
+</tbody></table>
+<p>The aggregates below carry the state <strong id="verif-status">Kernel-verified implication</strong>: the underlying sums, maxima and partition are theorems in the pinned source, and this page's copies are checked against that source.</p>
+
+<h2>Pair lists: counts with their denominators</h2>
+<p>Each list holds (count, denominator) pairs per stratum. A rate is only ever shown together with the sums it divides.</p>
+<table><thead><tr><th>List</th><th>Strata</th><th>Count sum</th><th>Denominator sum</th><th>Rate</th><th>Largest ratio pair</th></tr></thead><tbody id="pair-lists"></tbody></table>
+
+<h2>Notice marks partition</h2>
+<table><thead><tr><th>Marks</th><th>Count</th><th>Of total</th></tr></thead><tbody id="marks"></tbody></table>
+
+<h2>Money sums (USD)</h2>
+<p>Settlements and returns are recorded outcomes. Funding is associated exposure, not loss.</p>
+<table><thead><tr><th>Sum</th><th>Components</th><th>Total</th></tr></thead><tbody id="money"></tbody></table>
+
+<h2>Reproduce it</h2>
+<p>From a checkout of the repository:</p>
+<p><code>python3 -B scripts/snapshot_manifest.py</code> — regenerate <code>docs/snapshot.json</code> from <code>bridge/Snapshot.lean</code>.<br>
+<code>python3 -B scripts/snapshot_check.py</code> — independently recompute every value, the theorem pins and the content hash; exits nonzero on any mismatch. This check runs in the Pages workflow on every pull request.</p>
+<script src="snapshot.js"></script>
+</html>

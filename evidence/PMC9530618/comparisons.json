@@ -1,0 +1,653 @@
+{
+  "6B WT mouse vs 9B Control human, partial-overlap band best": {
+    "pearson_r": 0.6161,
+    "highpass_r": 0.3638,
+    "gradient_r": 0.2996,
+    "ssim": 0.3679,
+    "equal_fraction": 0.0416,
+    "chan_r": [
+      0.6444,
+      0.6145,
+      0.5406
+    ],
+    "signal_mask_r": 0.0668,
+    "overlap": [
+      140,
+      155
+    ],
+    "frac_a": 0.432,
+    "frac_b": 0.68,
+    "a_window": [
+      119,
+      259,
+      3,
+      158
+    ],
+    "b_window": [
+      0,
+      140,
+      0,
+      155
+    ]
+  },
+  "6B WT mouse vs 9B Control human, full-overlap best": {
+    "pearson_r": 0.855,
+    "highpass_r": 0.5243,
+    "gradient_r": 0.4677,
+    "ssim": 0.3906,
+    "equal_fraction": 0.056,
+    "chan_r": [
+      0.8802,
+      0.87,
+      0.7507
+    ],
+    "signal_mask_r": 0.2751,
+    "overlap": [
+      206,
+      155
+    ],
+    "frac_a": 0.635,
+    "frac_b": 1.0,
+    "a_window": [
+      1,
+      207,
+      3,
+      158
+    ],
+    "b_window": [
+      0,
+      206,
+      0,
+      155
+    ]
+  },
+  "6B WT mouse vs 9B Control human, B rescaled 1.26, best": {
+    "pearson_r": 0.8605,
+    "highpass_r": 0.5914,
+    "gradient_r": 0.6295,
+    "ssim": 0.448,
+    "equal_fraction": 0.0514,
+    "chan_r": [
+      0.891,
+      0.8707,
+      0.7684
+    ],
+    "signal_mask_r": 0.431,
+    "overlap": [
+      259,
+      193
+    ],
+    "frac_a": 0.995,
+    "frac_b": 0.986,
+    "a_window": [
+      0,
+      259,
+      1,
+      194
+    ],
+    "b_window": [
+      1,
+      260,
+      0,
+      193
+    ]
+  },
+  "6B WT mouse vs 9B Control human, B rotated 90, partial-overlap band best": {
+    "pearson_r": 0.746,
+    "highpass_r": 0.3875,
+    "gradient_r": 0.2666,
+    "ssim": 0.3672,
+    "equal_fraction": 0.0334,
+    "chan_r": [
+      0.7848,
+      0.7728,
+      0.6041
+    ],
+    "signal_mask_r": 0.2064,
+    "overlap": [
+      155,
+      144
+    ],
+    "frac_a": 0.444,
+    "frac_b": 0.699,
+    "a_window": [
+      2,
+      157,
+      50,
+      194
+    ],
+    "b_window": [
+      0,
+      155,
+      0,
+      144
+    ]
+  },
+  "6B WT mouse vs 9B Control human, B rotated 180, best": {
+    "pearson_r": 0.4044,
+    "highpass_r": 0.2836,
+    "gradient_r": 0.1287,
+    "ssim": 0.4092,
+    "equal_fraction": 0.0219,
+    "chan_r": [
+      0.4303,
+      0.4099,
+      0.339
+    ],
+    "signal_mask_r": 0.074,
+    "overlap": [
+      84,
+      155
+    ],
+    "frac_a": 0.259,
+    "frac_b": 0.408,
+    "a_window": [
+      175,
+      259,
+      32,
+      187
+    ],
+    "b_window": [
+      0,
+      84,
+      0,
+      155
+    ]
+  },
+  "6B WT mouse vs 9B Control human, B rotated 270, partial-overlap band best": {
+    "pearson_r": 0.665,
+    "highpass_r": 0.1971,
+    "gradient_r": 0.1424,
+    "ssim": 0.3667,
+    "equal_fraction": 0.031,
+    "chan_r": [
+      0.6798,
+      0.7113,
+      0.5407
+    ],
+    "signal_mask_r": 0.2235,
+    "overlap": [
+      103,
+      193
+    ],
+    "frac_a": 0.396,
+    "frac_b": 0.623,
+    "a_window": [
+      156,
+      259,
+      1,
+      194
+    ],
+    "b_window": [
+      0,
+      103,
+      0,
+      193
+    ]
+  },
+  "6B TG mouse vs 9B Control human, partial-overlap band best": {
+    "pearson_r": 0.7411,
+    "highpass_r": 0.3765,
+    "gradient_r": 0.2335,
+    "ssim": 0.3187,
+    "equal_fraction": 0.0392,
+    "chan_r": [
+      0.8059,
+      0.6706,
+      0.5989
+    ],
+    "signal_mask_r": -0.0072,
+    "overlap": [
+      144,
+      155
+    ],
+    "frac_a": 0.46,
+    "frac_b": 0.699,
+    "a_window": [
+      0,
+      144,
+      2,
+      157
+    ],
+    "b_window": [
+      62,
+      206,
+      0,
+      155
+    ]
+  },
+  "6B TG mouse vs 9B Control human, full-overlap best": {
+    "pearson_r": 0.7958,
+    "highpass_r": 0.6072,
+    "gradient_r": 0.5903,
+    "ssim": 0.3523,
+    "equal_fraction": 0.0399,
+    "chan_r": [
+      0.8716,
+      0.714,
+      0.6585
+    ],
+    "signal_mask_r": 0.1994,
+    "overlap": [
+      199,
+      155
+    ],
+    "frac_a": 0.636,
+    "frac_b": 0.966,
+    "a_window": [
+      0,
+      199,
+      2,
+      157
+    ],
+    "b_window": [
+      7,
+      206,
+      0,
+      155
+    ]
+  },
+  "6B TG mouse vs 9B DD human, partial-overlap band best": {
+    "pearson_r": 0.7127,
+    "highpass_r": 0.3891,
+    "gradient_r": 0.245,
+    "ssim": 0.258,
+    "equal_fraction": 0.0299,
+    "chan_r": [
+      0.7903,
+      0.5631,
+      0.5923
+    ],
+    "signal_mask_r": 0.081,
+    "overlap": [
+      65,
+      153
+    ],
+    "frac_a": 0.205,
+    "frac_b": 0.328,
+    "a_window": [
+      0,
+      65,
+      4,
+      157
+    ],
+    "b_window": [
+      133,
+      198,
+      0,
+      153
+    ]
+  },
+  "6B TG mouse vs 9B DD human, full-overlap best": {
+    "pearson_r": 0.7744,
+    "highpass_r": 0.6256,
+    "gradient_r": 0.6803,
+    "ssim": 0.2878,
+    "equal_fraction": 0.0274,
+    "chan_r": [
+      0.8531,
+      0.6123,
+      0.6535
+    ],
+    "signal_mask_r": 0.3114,
+    "overlap": [
+      198,
+      153
+    ],
+    "frac_a": 0.625,
+    "frac_b": 1.0,
+    "a_window": [
+      0,
+      198,
+      4,
+      157
+    ],
+    "b_window": [
+      0,
+      198,
+      0,
+      153
+    ]
+  },
+  "6B WT mouse vs 9B DD human, partial-overlap band best": {
+    "pearson_r": 0.6978,
+    "highpass_r": 0.4194,
+    "gradient_r": 0.3048,
+    "ssim": 0.2664,
+    "equal_fraction": 0.0285,
+    "chan_r": [
+      0.781,
+      0.4943,
+      0.6351
+    ],
+    "signal_mask_r": 0.0801,
+    "overlap": [
+      126,
+      153
+    ],
+    "frac_a": 0.384,
+    "frac_b": 0.636,
+    "a_window": [
+      133,
+      259,
+      5,
+      158
+    ],
+    "b_window": [
+      0,
+      126,
+      0,
+      153
+    ]
+  },
+  "6B WT mouse vs 9B DD human, full-overlap best": {
+    "pearson_r": 0.742,
+    "highpass_r": 0.592,
+    "gradient_r": 0.6251,
+    "ssim": 0.2639,
+    "equal_fraction": 0.0281,
+    "chan_r": [
+      0.8498,
+      0.5348,
+      0.6568
+    ],
+    "signal_mask_r": 0.1518,
+    "overlap": [
+      198,
+      153
+    ],
+    "frac_a": 0.603,
+    "frac_b": 1.0,
+    "a_window": [
+      61,
+      259,
+      5,
+      158
+    ],
+    "b_window": [
+      0,
+      198,
+      0,
+      153
+    ]
+  },
+  "6A WT mouse vs 9A Control human, best": {
+    "pearson_r": 0.3887,
+    "highpass_r": 0.1051,
+    "gradient_r": 0.1467,
+    "ssim": 0.4802,
+    "equal_fraction": 0.0447,
+    "chan_r": [
+      0.4687,
+      0.2639,
+      0.3246
+    ],
+    "signal_mask_r": -0.0024,
+    "overlap": [
+      82,
+      148
+    ],
+    "frac_a": 0.253,
+    "frac_b": 0.402,
+    "a_window": [
+      175,
+      257,
+      2,
+      150
+    ],
+    "b_window": [
+      0,
+      82,
+      0,
+      148
+    ]
+  },
+  "6C WT mouse vs 9C Control human, partial-overlap band best": {
+    "pearson_r": 0.5625,
+    "highpass_r": 0.2249,
+    "gradient_r": 0.1399,
+    "ssim": 0.1714,
+    "equal_fraction": 0.029,
+    "chan_r": [
+      0.5472,
+      0.288,
+      0.4999
+    ],
+    "signal_mask_r": 0.165,
+    "overlap": [
+      142,
+      157
+    ],
+    "frac_a": 0.437,
+    "frac_b": 0.693,
+    "a_window": [
+      117,
+      259,
+      1,
+      158
+    ],
+    "b_window": [
+      0,
+      142,
+      0,
+      157
+    ]
+  },
+  "6C WT mouse vs 9C Control human, full-overlap best": {
+    "pearson_r": 0.7313,
+    "highpass_r": 0.4123,
+    "gradient_r": 0.3957,
+    "ssim": 0.2061,
+    "equal_fraction": 0.0415,
+    "chan_r": [
+      0.7767,
+      0.3504,
+      0.6777
+    ],
+    "signal_mask_r": 0.1524,
+    "overlap": [
+      205,
+      157
+    ],
+    "frac_a": 0.631,
+    "frac_b": 1.0,
+    "a_window": [
+      2,
+      207,
+      1,
+      158
+    ],
+    "b_window": [
+      0,
+      205,
+      0,
+      157
+    ]
+  },
+  "6D WT mouse vs 9D Control human, partial-overlap band best": {
+    "pearson_r": 0.5955,
+    "highpass_r": 0.233,
+    "gradient_r": 0.2176,
+    "ssim": 0.2163,
+    "equal_fraction": 0.0432,
+    "chan_r": [
+      0.5874,
+      0.4218,
+      0.5174
+    ],
+    "signal_mask_r": 0.1146,
+    "overlap": [
+      96,
+      157
+    ],
+    "frac_a": 0.295,
+    "frac_b": 0.468,
+    "a_window": [
+      162,
+      258,
+      1,
+      158
+    ],
+    "b_window": [
+      0,
+      96,
+      0,
+      157
+    ]
+  },
+  "6D WT mouse vs 9D Control human, full-overlap best": {
+    "pearson_r": 0.8224,
+    "highpass_r": 0.4379,
+    "gradient_r": 0.4028,
+    "ssim": 0.2468,
+    "equal_fraction": 0.048,
+    "chan_r": [
+      0.8439,
+      0.5048,
+      0.7438
+    ],
+    "signal_mask_r": 0.1865,
+    "overlap": [
+      205,
+      157
+    ],
+    "frac_a": 0.63,
+    "frac_b": 1.0,
+    "a_window": [
+      2,
+      207,
+      1,
+      158
+    ],
+    "b_window": [
+      0,
+      205,
+      0,
+      157
+    ]
+  },
+  "CONTROL 6B WT vs 6B TG (same figure, different animals), partial-overlap band best": {
+    "pearson_r": 0.7284,
+    "highpass_r": 0.3157,
+    "gradient_r": 0.1969,
+    "ssim": 0.3152,
+    "equal_fraction": 0.0373,
+    "chan_r": [
+      0.7936,
+      0.6332,
+      0.6331
+    ],
+    "signal_mask_r": 0.0226,
+    "overlap": [
+      175,
+      193
+    ],
+    "frac_a": 0.672,
+    "frac_b": 0.696,
+    "a_window": [
+      84,
+      259,
+      1,
+      194
+    ],
+    "b_window": [
+      0,
+      175,
+      0,
+      193
+    ]
+  },
+  "CONTROL 6B WT vs 6B TG (same figure, different animals), full-overlap best": {
+    "pearson_r": 0.7978,
+    "highpass_r": 0.5055,
+    "gradient_r": 0.5327,
+    "ssim": 0.3538,
+    "equal_fraction": 0.0413,
+    "chan_r": [
+      0.8594,
+      0.7122,
+      0.6932
+    ],
+    "signal_mask_r": 0.2043,
+    "overlap": [
+      250,
+      193
+    ],
+    "frac_a": 0.96,
+    "frac_b": 0.995,
+    "a_window": [
+      9,
+      259,
+      1,
+      194
+    ],
+    "b_window": [
+      0,
+      250,
+      0,
+      193
+    ]
+  },
+  "CONTROL 9B Control vs 9B DD (same figure, different subjects), partial-overlap band best": {
+    "pearson_r": 0.6201,
+    "highpass_r": 0.3781,
+    "gradient_r": 0.3114,
+    "ssim": 0.2495,
+    "equal_fraction": 0.0515,
+    "chan_r": [
+      0.7152,
+      0.4287,
+      0.5462
+    ],
+    "signal_mask_r": 0.0098,
+    "overlap": [
+      138,
+      153
+    ],
+    "frac_a": 0.661,
+    "frac_b": 0.697,
+    "a_window": [
+      68,
+      206,
+      2,
+      155
+    ],
+    "b_window": [
+      0,
+      138,
+      0,
+      153
+    ]
+  },
+  "CONTROL 9B Control vs 9B DD (same figure, different subjects), full-overlap best": {
+    "pearson_r": 0.6976,
+    "highpass_r": 0.6213,
+    "gradient_r": 0.7065,
+    "ssim": 0.261,
+    "equal_fraction": 0.0545,
+    "chan_r": [
+      0.8252,
+      0.4949,
+      0.5946
+    ],
+    "signal_mask_r": 0.1346,
+    "overlap": [
+      198,
+      153
+    ],
+    "frac_a": 0.949,
+    "frac_b": 1.0,
+    "a_window": [
+      8,
+      206,
+      2,
+      155
+    ],
+    "b_window": [
+      0,
+      198,
+      0,
+      153
+    ]
+  }
+}

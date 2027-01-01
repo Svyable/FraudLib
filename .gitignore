@@ -7,3 +7,7 @@ __pycache__/
 /.lake/
 *.olean
 *.ilean
+
+# Review leaderboards generated at deployment
+/docs/leaderboards/*.gz
+/docs/leaderboards/*.json

@@ -8,10 +8,12 @@
    ["sources.html", "Source registry", "Which public records the site reads, how fresh they are and what each can settle."],
    ["pages.html", "All pages", "This list."]]},
   {"title": "Check a number yourself", "pages": [
+   ["paper/", "Check a paper", "Choose a PDF or paste a link, and see which printed results do not add up."],
    ["tables.html", "Table check", "Test whether three yes or no tables can describe the same people."],
    ["measurement/", "Survey check", "Test whether a variance and a reliability value can both be right."],
    ["sem.html", "Standard error check", "Find the largest standard error that bounded values allow."],
    ["semantics.html", "Measurement check", "Work out what a table measured before testing it."],
+   ["rng-match/", "Straight line check", "Test whether one straight line can fit every rounded value you enter."],
    ["calibration/", "False alarm calculator", "See how often many checks at once would flag honest work."],
    ["review.html", "Review planner", "Choose what to read first with limited time."]]},
   {"title": "Look up a record", "pages": [
@@ -61,6 +63,7 @@
    ["methods.html", "Methods and limits", "What is proved, what is counted and what none of it can show."],
    ["claims.html", "Claims with permanent IDs", "The main theorems and figures, each with its assumptions."],
    ["corrections.html", "Corrections and replies", "Report an error, reply as an author or read a paper's status."],
+   ["snapshot.html", "Recomputed snapshot", "The figures that are recalculated from proved source lists on every build."],
    ["cite.html", "Cite and download", "Citation text, data files, a dictionary and licences."]]}
  ]
 }

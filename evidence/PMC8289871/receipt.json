@@ -1,0 +1,769 @@
+{
+ "observed": "2026-12-30",
+ "doi": "10.1038/s41467-021-24506-w",
+ "pmcid": "PMC8289871",
+ "pmid": 34282152,
+ "extraction": "Publisher figure PNGs at full size from media.springernature.com (URLs in images). Supplementary figures are the TIF members of the Supplementary Information DOCX (MOESM1), extracted without resampling. Tiles are figure-coordinate bounding boxes of the photo panels (segmentation: connected non-white components with bounding-box fill >= 0.72, plus Fig1 panel l recovered at fill 0.652 and the FigS1 panels delimited by their blue borders). Interiors are re-derived in check.py by trimming border rows/columns that are >92% white (label and scale-bar strips).",
+ "images": {
+  "Fig1.png": {
+   "sha256": "00eb52aa9ed5e9f5786c7e2ce3752ecb65aeeb2661dfa1e9b59ca238088b4f16",
+   "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-24506-w/MediaObjects/41467_2021_24506_Fig1_HTML.png",
+   "size": [
+    1491,
+    1971
+   ],
+   "tiles": {
+    "Fig1-t3": {
+     "bbox": [
+      0,
+      932,
+      376,
+      344
+     ],
+     "panel": "e",
+     "label": "WT PBS H&E"
+    },
+    "Fig1-t1": {
+     "bbox": [
+      385,
+      925,
+      364,
+      348
+     ],
+     "panel": "f",
+     "label": "WT Caer H&E"
+    },
+    "Fig1-t2": {
+     "bbox": [
+      756,
+      927,
+      368,
+      348
+     ],
+     "panel": "g",
+     "label": "WT PBS CD45"
+    },
+    "Fig1-t4": {
+     "bbox": [
+      1133,
+      961,
+      358,
+      315
+     ],
+     "panel": "h",
+     "label": "WT Caer CD45"
+    },
+    "Fig1-t7": {
+     "bbox": [
+      0,
+      1279,
+      376,
+      347
+     ],
+     "panel": "i",
+     "label": "Ins2Akita PBS H&E"
+    },
+    "Fig1-t5": {
+     "bbox": [
+      385,
+      1277,
+      363,
+      348
+     ],
+     "panel": "j",
+     "label": "Ins2Akita Caer H&E"
+    },
+    "Fig1-t6": {
+     "bbox": [
+      757,
+      1278,
+      368,
+      348
+     ],
+     "panel": "k",
+     "label": "Ins2Akita PBS CD45"
+    },
+    "Fig1-t8": {
+     "bbox": [
+      1134,
+      1285,
+      357,
+      335
+     ],
+     "panel": "l",
+     "label": "Ins2Akita Caer CD45"
+    }
+   }
+  },
+  "Fig3.png": {
+   "sha256": "12e7d101d61eb5828782907d7898b3bf68e2c1fbcbf222ec292b028e15eea7be",
+   "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-24506-w/MediaObjects/41467_2021_24506_Fig3_HTML.png",
+   "size": [
+    1490,
+    1979
+   ],
+   "tiles": {
+    "Fig3-t1": {
+     "bbox": [
+      0,
+      894,
+      365,
+      344
+     ],
+     "panel": "f",
+     "label": "IRlox/lox PBS H&E"
+    },
+    "Fig3-t2": {
+     "bbox": [
+      383,
+      899,
+      358,
+      341
+     ],
+     "panel": "g",
+     "label": "IRlox/lox Caer H&E"
+    },
+    "Fig3-t3": {
+     "bbox": [
+      758,
+      899,
+      354,
+      337
+     ],
+     "panel": "h",
+     "label": "IRlox/lox PBS CD45"
+    },
+    "Fig3-t4": {
+     "bbox": [
+      1129,
+      928,
+      356,
+      310
+     ],
+     "panel": "i",
+     "label": "IRlox/lox Caer CD45"
+    },
+    "Fig3-t5": {
+     "bbox": [
+      0,
+      1234,
+      365,
+      348
+     ],
+     "panel": "j",
+     "label": "PACIRKO PBS H&E"
+    },
+    "Fig3-t6": {
+     "bbox": [
+      384,
+      1276,
+      356,
+      306
+     ],
+     "panel": "k",
+     "label": "PACIRKO Caer H&E"
+    },
+    "Fig3-t7": {
+     "bbox": [
+      758,
+      1276,
+      355,
+      306
+     ],
+     "panel": "l",
+     "label": "PACIRKO PBS CD45"
+    },
+    "Fig3-t8": {
+     "bbox": [
+      1130,
+      1276,
+      355,
+      306
+     ],
+     "panel": "m",
+     "label": "PACIRKO Caer CD45"
+    }
+   }
+  },
+  "Fig4.png": {
+   "sha256": "921ce44c651ac5dec28a43e69c0fdb838e66f22cb5db831ef190eb7ea7f785f8",
+   "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-021-24506-w/MediaObjects/41467_2021_24506_Fig4_HTML.png",
+   "size": [
+    1491,
+    1964
+   ],
+   "tiles": {
+    "Fig4-t2": {
+     "bbox": [
+      0,
+      872,
+      370,
+      342
+     ],
+     "panel": "f",
+     "label": "IRlox/lox PBS H&E"
+    },
+    "Fig4-t4": {
+     "bbox": [
+      383,
+      880,
+      363,
+      338
+     ],
+     "panel": "g",
+     "label": "IRlox/lox POA H&E"
+    },
+    "Fig4-t3": {
+     "bbox": [
+      758,
+      872,
+      360,
+      346
+     ],
+     "panel": "h",
+     "label": "IRlox/lox PBS CD45"
+    },
+    "Fig4-t1": {
+     "bbox": [
+      1129,
+      870,
+      362,
+      348
+     ],
+     "panel": "i",
+     "label": "IRlox/lox POA CD45"
+    },
+    "Fig4-t5": {
+     "bbox": [
+      0,
+      1209,
+      371,
+      347
+     ],
+     "panel": "j",
+     "label": "PACIRKO PBS H&E"
+    },
+    "Fig4-t6": {
+     "bbox": [
+      384,
+      1209,
+      362,
+      347
+     ],
+     "panel": "k",
+     "label": "PACIRKO POA H&E"
+    },
+    "Fig4-t7": {
+     "bbox": [
+      758,
+      1209,
+      360,
+      348
+     ],
+     "panel": "l",
+     "label": "PACIRKO PBS CD45"
+    },
+    "Fig4-t8": {
+     "bbox": [
+      1129,
+      1219,
+      362,
+      337
+     ],
+     "panel": "m",
+     "label": "PACIRKO POA CD45"
+    }
+   }
+  },
+  "image1.TIF": {
+   "sha256": "47f3fbb17ba8a0bdc4ed5888ae33ab1eafeb80e3b7e2c194b4e4633f5e3685a0",
+   "url": "word/media/image1.TIF in the Supplementary Information DOCX (MOESM1), https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-24506-w/MediaObjects/41467_2021_24506_MOESM1_ESM.docx (DOCX sha256 b3a8d487fd9b6e6df9394a201f6dfb8e7ad206a971352cd3c86d4ec59c618c65)",
+   "size": [
+    1040,
+    720
+   ],
+   "tiles": {
+    "FigS1-t1": {
+     "bbox": [
+      8,
+      85,
+      318,
+      228
+     ],
+     "panel": "a",
+     "label": "PBS"
+    },
+    "FigS1-t2": {
+     "bbox": [
+      342,
+      85,
+      316,
+      228
+     ],
+     "panel": "b",
+     "label": "1.35 g/kg ETOH (100%)"
+    },
+    "FigS1-t3": {
+     "bbox": [
+      674,
+      85,
+      317,
+      228
+     ],
+     "panel": "c",
+     "label": "0.8 g/kg ETOH (60%)"
+    },
+    "FigS1-t4": {
+     "bbox": [
+      8,
+      376,
+      318,
+      228
+     ],
+     "panel": "d",
+     "label": "POA/ETOH (60%)"
+    },
+    "FigS1-t5": {
+     "bbox": [
+      342,
+      376,
+      316,
+      228
+     ],
+     "panel": "e",
+     "label": "POA/ETOH (100%)"
+    }
+   }
+  },
+  "image3.tif": {
+   "sha256": "f5054626d8ffd00077dbb53d07dcfffd4267764b7379f85e91d630d76edf071a",
+   "url": "word/media/image3.tif in the Supplementary Information DOCX (MOESM1), https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-021-24506-w/MediaObjects/41467_2021_24506_MOESM1_ESM.docx (DOCX sha256 b3a8d487fd9b6e6df9394a201f6dfb8e7ad206a971352cd3c86d4ec59c618c65)",
+   "size": [
+    1040,
+    720
+   ],
+   "tiles": {
+    "FigS3-t2": {
+     "bbox": [
+      181,
+      40,
+      347,
+      321
+     ],
+     "panel": "a",
+     "label": "C57 BL/6 (Ela-CreER-/-) +Tam"
+    },
+    "FigS3-t1": {
+     "bbox": [
+      575,
+      36,
+      295,
+      324
+     ],
+     "panel": "b",
+     "label": "Ela-CreER/+ +Tam"
+    },
+    "FigS3-t4": {
+     "bbox": [
+      178,
+      380,
+      344,
+      321
+     ],
+     "panel": "c",
+     "label": "C57 BL/6 (Ela-CreER-/-) -Tam"
+    },
+    "FigS3-t3": {
+     "bbox": [
+      575,
+      374,
+      295,
+      327
+     ],
+     "panel": "d",
+     "label": "Ela-CreER/+ -Tam"
+    }
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": "Fig3-t4",
+   "b": "Fig4-t1",
+   "group": "reported-pair-drugs",
+   "panel_a": "Fig3 panel i (IRlox/lox Caer CD45)",
+   "panel_b": "Fig4 panel i (IRlox/lox POA CD45)",
+   "sift_inliers": 1469,
+   "warp_B_to_A": [
+    [
+     1.000191,
+     -5.5e-05,
+     -2.924037
+    ],
+    [
+     5.5e-05,
+     1.000191,
+     -28.919056
+    ]
+   ],
+   "warp_scale": 1.0002,
+   "warp_angle_deg": -0.0,
+   "window_A": [
+    0,
+    0,
+    350,
+    282
+   ]
+  },
+  {
+   "a": "Fig1-t6",
+   "b": "Fig4-t7",
+   "group": "reported-pair-zoom",
+   "panel_a": "Fig1 panel k (Ins2Akita PBS CD45)",
+   "panel_b": "Fig4 panel l (PACIRKO PBS CD45)",
+   "sift_inliers": 410,
+   "warp_B_to_A": [
+    [
+     1.261471,
+     0.000202,
+     -35.658854
+    ],
+    [
+     -0.000202,
+     1.261471,
+     -24.179967
+    ]
+   ],
+   "warp_scale": 1.2615,
+   "warp_angle_deg": 0.01,
+   "window_A": [
+    0,
+    24,
+    355,
+    298
+   ]
+  },
+  {
+   "a": "Fig3-t3",
+   "b": "Fig3-t7",
+   "group": "reported-pair-rotation-candidate",
+   "panel_a": "Fig3 panel h (IRlox/lox PBS CD45)",
+   "panel_b": "Fig3 panel l (PACIRKO PBS CD45)",
+   "sift_inliers": 173,
+   "warp_B_to_A": [
+    [
+     0.02969,
+     -1.030803,
+     375.73011
+    ],
+    [
+     1.030803,
+     0.02969,
+     15.510101
+    ]
+   ],
+   "warp_scale": 1.0312,
+   "warp_angle_deg": -88.35,
+   "window_A": [
+    111,
+    36,
+    348,
+    298
+   ]
+  },
+  {
+   "a": "Fig3-t7",
+   "b": "Fig4-t3",
+   "group": "reported-pair-rotation-candidate",
+   "panel_a": "Fig3 panel l (PACIRKO PBS CD45)",
+   "panel_b": "Fig4 panel h (IRlox/lox PBS CD45)",
+   "sift_inliers": 305,
+   "warp_B_to_A": [
+    [
+     -0.004331,
+     1.417508,
+     -36.245375
+    ],
+    [
+     -1.417508,
+     -0.004331,
+     369.195528
+    ]
+   ],
+   "warp_scale": 1.4175,
+   "warp_angle_deg": 90.18,
+   "window_A": [
+    4,
+    37,
+    349,
+    264
+   ]
+  },
+  {
+   "a": "FigS3-t2",
+   "b": "FigS3-t4",
+   "group": "additional-pair",
+   "panel_a": "FigS3 panel a (C57 BL/6 (Ela-CreER-/-) +Tam)",
+   "panel_b": "FigS3 panel c (C57 BL/6 (Ela-CreER-/-) -Tam)",
+   "sift_inliers": 85,
+   "warp_B_to_A": [
+    [
+     1.000009,
+     -1.4e-05,
+     -2.999132
+    ],
+    [
+     1.4e-05,
+     1.000009,
+     -0.012996
+    ]
+   ],
+   "warp_scale": 1.0,
+   "warp_angle_deg": -0.0,
+   "window_A": [
+    40,
+    0,
+    307,
+    312
+   ]
+  },
+  {
+   "a": "Fig3-t4",
+   "b": "Fig3-t8",
+   "group": "additional-pair-partial",
+   "panel_a": "Fig3 panel i (IRlox/lox Caer CD45)",
+   "panel_b": "Fig3 panel m (PACIRKO Caer CD45)",
+   "sift_inliers": 134,
+   "warp_B_to_A": [
+    [
+     0.884398,
+     -0.000791,
+     -135.027947
+    ],
+    [
+     0.000791,
+     0.884398,
+     200.736191
+    ]
+   ],
+   "warp_scale": 0.8844,
+   "warp_angle_deg": -0.05,
+   "window_A": [
+    0,
+    197,
+    174,
+    272
+   ]
+  },
+  {
+   "a": "Fig3-t8",
+   "b": "Fig4-t1",
+   "group": "additional-pair-partial",
+   "panel_a": "Fig3 panel m (PACIRKO Caer CD45)",
+   "panel_b": "Fig4 panel i (IRlox/lox POA CD45)",
+   "sift_inliers": 147,
+   "warp_B_to_A": [
+    [
+     1.125131,
+     -7.8e-05,
+     150.434738
+    ],
+    [
+     7.8e-05,
+     1.125131,
+     -258.846074
+    ]
+   ],
+   "warp_scale": 1.1251,
+   "warp_angle_deg": -0.0,
+   "window_A": [
+    148,
+    0,
+    348,
+    79
+   ]
+  },
+  {
+   "a": "Fig3-t3",
+   "b": "Fig4-t3",
+   "group": "reuse-pair-labels-agree",
+   "panel_a": "Fig3 panel h (IRlox/lox PBS CD45)",
+   "panel_b": "Fig4 panel h (IRlox/lox PBS CD45)",
+   "sift_inliers": 541,
+   "warp_B_to_A": [
+    [
+     1.442608,
+     0.002694,
+     1.583829
+    ],
+    [
+     -0.002694,
+     1.442608,
+     -14.516748
+    ]
+   ],
+   "warp_scale": 1.4426,
+   "warp_angle_deg": 0.11,
+   "window_A": [
+    0,
+    26,
+    348,
+    297
+   ]
+  },
+  {
+   "a": "Fig3-t5",
+   "b": "Fig4-t5",
+   "group": "reuse-pair-labels-agree",
+   "panel_a": "Fig3 panel j (PACIRKO PBS H&E)",
+   "panel_b": "Fig4 panel j (PACIRKO PBS H&E)",
+   "sift_inliers": 75,
+   "warp_B_to_A": [
+    [
+     0.997411,
+     -0.006782,
+     -2.151594
+    ],
+    [
+     0.006782,
+     0.997411,
+     -14.393121
+    ]
+   ],
+   "warp_scale": 0.9974,
+   "warp_angle_deg": -0.39,
+   "window_A": [
+    0,
+    0,
+    362,
+    327
+   ]
+  },
+  {
+   "a": "Fig3-t1",
+   "b": "Fig4-t2",
+   "group": "reuse-pair-labels-agree",
+   "panel_a": "Fig3 panel f (IRlox/lox PBS H&E)",
+   "panel_b": "Fig4 panel f (IRlox/lox PBS H&E)",
+   "sift_inliers": 93,
+   "warp_B_to_A": [
+    [
+     0.988276,
+     -0.016009,
+     1.335761
+    ],
+    [
+     0.016009,
+     0.988276,
+     -2.974462
+    ]
+   ],
+   "warp_scale": 0.9884,
+   "warp_angle_deg": -0.93,
+   "window_A": [
+    0,
+    0,
+    362,
+    324
+   ]
+  },
+  {
+   "a": "Fig1-t3",
+   "b": "Fig3-t6",
+   "group": "control",
+   "panel_a": "Fig1 panel e (WT PBS H&E)",
+   "panel_b": "Fig3 panel k (PACIRKO Caer H&E)",
+   "sift_inliers": 25,
+   "warp_B_to_A": [
+    [
+     1.016454,
+     0.00054,
+     19.418717
+    ],
+    [
+     -0.00054,
+     1.016454,
+     31.648625
+    ]
+   ],
+   "warp_scale": 1.0165,
+   "warp_angle_deg": 0.03,
+   "window_A": [
+    0,
+    0,
+    371,
+    331
+   ]
+  },
+  {
+   "a": "Fig1-t4",
+   "b": "Fig4-t8",
+   "group": "control",
+   "panel_a": "Fig1 panel h (WT Caer CD45)",
+   "panel_b": "Fig4 panel m (PACIRKO POA CD45)",
+   "sift_inliers": 21,
+   "warp_B_to_A": [
+    [
+     1.014037,
+     0.002494,
+     -16.88707
+    ],
+    [
+     -0.002494,
+     1.014037,
+     -25.365321
+    ]
+   ],
+   "warp_scale": 1.014,
+   "warp_angle_deg": 0.14,
+   "window_A": [
+    0,
+    0,
+    353,
+    304
+   ]
+  },
+  {
+   "a": "Fig3-t2",
+   "b": "Fig4-t6",
+   "group": "control",
+   "panel_a": "Fig3 panel g (IRlox/lox Caer H&E)",
+   "panel_b": "Fig4 panel k (PACIRKO POA H&E)",
+   "sift_inliers": 32,
+   "warp_B_to_A": [
+    [
+     0.970395,
+     0.110892,
+     -36.559511
+    ],
+    [
+     -0.110892,
+     0.970395,
+     22.206208
+    ]
+   ],
+   "warp_scale": 0.9767,
+   "warp_angle_deg": 6.52,
+   "window_A": [
+    0,
+    0,
+    351,
+    328
+   ]
+  }
+ ],
+ "cross_paper_control": {
+  "a": "Fig1-t3",
+  "panel_a": "Fig1 panel e (WT PBS H&E)",
+  "image": "bao-fig2.jpg",
+  "sha256": "6f615ec431bfdf3a98a46382adef21ae871754bd4f49f77b10f03349a9ca5ac3",
+  "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e45b/11803397/7a91174a1988/cd-24-0435fig2.jpg",
+  "window": [
+   81,
+   712,
+   149,
+   915
+  ],
+  "note": "Window is [x0, y0, x1, y1] in the PMC JPEG of Bao et al. (Cancer Discovery 2025) Figure 2: the Myc-CaP ubiquitinated-protein panel, as pinned in evidence/PMC11803397. Both images are resized to 300x300 and compared at identity alignment."
+ }
+}

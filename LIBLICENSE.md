@@ -10,9 +10,9 @@ rights over facts or mathematical truths.
 ## Applicable legal grants
 
 - New source code, including Lean, configuration, workflows and site code: [0BSD](LICENSE), the
-  unmodified [OSI Zero-Clause BSD license](https://opensource.org/license/0bsd).
+  [OSI Zero-Clause BSD license](https://opensource.org/license/0bsd).
 - Newly authored documentation, educational prose, original example data and SVG artwork:
-  [CC0-1.0](LICENSE-CC0.md), with its official
+  [CC0-1.0](CC0-DOCUMENTATION.md), with its official
   [legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode).
 - Mathlib and other third-party dependencies retain their existing licenses.
 This covenant is a statement of purpose, not a new legal restriction or a substitute for the
