@@ -15,6 +15,43 @@ from playwright.sync_api import sync_playwright, expect
 
 PAGES = ['calibration/', 'monitor.html', 'world.html', 'portfolio.html', 'colonies/', 'sim2/', 'recovery.html', 'review.html', 'pubmed-index.html', 'pubmed.html', 'network.html', '', 'tables.html', 'observatory.html']
 
+
+def check_once(locator, name):
+    style = locator.evaluate("""e => {
+        const c = getComputedStyle(e);
+        return [c.animationName, c.animationDuration, c.animationIterationCount];
+    }""")
+    assert style[0] == name and style[2] == "1", style
+    assert style[1].endswith("s") and 0 < float(style[1][:-1]) < 5, style
+
+def check_off(locator):
+    assert locator.evaluate("e => getComputedStyle(e).animationName") == "none"
+
+def check_home_motion(page, width):
+    mark = page.locator("header .brand img")
+    expect(mark).to_be_visible()
+    assert mark.evaluate("e => e.complete && e.naturalWidth > 0")
+    expect(page.locator(".evidence-motif")).to_be_visible()
+    trace = page.locator(".evidence-trace")
+    check_once(trace, "evidence-trace")
+    page.emulate_media(reduced_motion="reduce")
+    check_off(trace)
+    expect(page.locator(".evidence-motif")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+    page.emulate_media(reduced_motion="no-preference")
+
+def check_mark_motion(browser, url):
+    page = browser.new_page(reduced_motion="no-preference")
+    try:
+        page.goto(url + "mark.svg")
+        trace = page.locator(".lens-trace")
+        check_once(trace, "lens-scan")
+        page.emulate_media(reduced_motion="reduce")
+        check_off(trace)
+        assert page.locator("svg").count() == 1
+    finally:
+        page.close()
+
 def check_page(page, url, path, width):
     errors = []
     page.on("pageerror", lambda error: errors.append(error))
@@ -40,6 +77,8 @@ def check_page(page, url, path, width):
     if page.evaluate("document.documentElement.scrollWidth") > width + 1:
         print(page.evaluate("""[...document.querySelectorAll('body *')].filter(n=>!n.closest('.scroll')&&(n.getBoundingClientRect().right>innerWidth+1||n.scrollWidth>n.clientWidth+1)).slice(0,12).map(n=>[n.tagName,n.id,n.className,n.getBoundingClientRect().right])"""))
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "":
+        check_home_motion(page, width)
     if path == "calibration/":
         import json, subprocess
         expect(page.locator("#headline")).to_contain_text("0.5000%")
@@ -561,8 +600,9 @@ def main():
         with sync_playwright() as playwright:
             chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
             browser = playwright.chromium.launch(executable_path=chrome) if chrome else playwright.chromium.launch()
+            check_mark_motion(browser, f"http://127.0.0.1:{server.server_port}/")
             for width in (320, 390, 1280):
-                context = browser.new_context(viewport={"width":width,"height":850}, is_mobile=width<500, has_touch=width<500)
+                context = browser.new_context(viewport={"width":width,"height":850}, is_mobile=width<500, has_touch=width<500, reduced_motion="no-preference")
                 for path in PAGES + REFERENCE_PAGES:
                     page = context.new_page()
                     check_page(page, f"http://127.0.0.1:{server.server_port}/", path, width)
