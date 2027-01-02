@@ -21,5 +21,6 @@ The check fails when a page is out of date, a theorem name is missing from its L
 
 1. Set the same version in `CITATION.cff`, `codemeta.json` and `lakefile.toml`, and add `date-released` to `CITATION.cff`.
 2. The maintainer turns on the repository in their own archive account, such as Zenodo. Zenodo reads `.zenodo.json`.
-3. The maintainer publishes a GitHub release. The archive then stores a copy and registers a DOI.
-4. Add the DOI to `CITATION.cff` and `pages/cite.html`, and replace the note that says there is none.
+3. Write the notes in `releases/`, with a list of every paper the release would name. An archive is meant to be permanent, so decide what belongs in it first. Zenodo lets an owner delete a record for 30 days; after that only in cases such as copyright or personal data.
+4. The maintainer publishes a GitHub release. The archive then stores a copy and registers a DOI.
+5. Add the DOI to `CITATION.cff` and `pages/cite.html`, and replace the note that says there is none.

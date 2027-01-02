@@ -4,6 +4,7 @@
   "description": "<p>A Lean library, browser tools and open data for checking whether published numbers can fit together under stated assumptions. A failed check is a reason to ask a question. It is not a finding about intent, and a passed check does not show that a result is true.</p>",
   "creators": [{"name": "Benson, Sven"}],
   "license": "0bsd",
+  "notes": "<p>Code is 0BSD. Original text, the register and the original selection of data are CC0. Data and figures from other sources keep their own terms, which are listed on the project's Cite page and in observatory/README.md. This is a dated snapshot: register entries and editorial status can change later, so check the live site and the publisher before relying on an entry about a paper.</p>",
   "access_right": "open",
   "language": "eng",
   "keywords": ["research integrity", "statistical reporting", "GRIM test", "retractions", "formal verification", "Lean 4"],
