@@ -1,5 +1,8 @@
 /docs/data/manifest.json
 /docs/sitemap.xml
+/docs/atlas.json
+/docs/sources.html
+/docs/pages.html
 __pycache__/
 /.lake/
 *.olean

@@ -9,6 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import json
+import os
 import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
@@ -164,7 +165,7 @@ def check_page(page, url, path, width):
         assert not errors, errors
         return
     if path == "world.html":
-        import json, os
+        import json
         probe = width == 1280 and os.environ.get("GITHUB_ACTIONS") == "true"
         expect(page.locator("#q")).to_be_visible(timeout=30000)
         expect(page.locator("#coverage")).to_contain_text("153,858")
@@ -541,6 +542,23 @@ def check_page(page, url, path, width):
     if path in REFERENCE_PAGES:
         check_reference(page, path, width)
     elif path == "":
+        expect(page.locator("#front-map svg")).to_be_visible(timeout=30000)
+        expect(page.locator("#front-map [data-say]")).to_contain_text("retraction notices recorded by")
+        # The map sits beside the opening text on a wide screen and under it on a phone. The case panel follows both.
+        text, map_, cases = (page.locator(q).bounding_box() for q in (".lead h1", "#front-map .map", ".lead .ledger"))
+        if width > 800:
+            assert map_["x"] > text["x"] + text["width"] / 2 and map_["y"] < 850, (text, map_)
+        else:
+            assert map_["y"] >= text["y"] + text["height"], (text, map_)
+        assert map_["width"] >= min(width * .85, 420) and cases["y"] >= map_["y"] + map_["height"], (map_, cases)
+        print("Home layout", width, *({k: round(v) for k, v in b.items()} for b in (text, map_, cases)))
+        page.locator(".more summary").click()
+        expect(page.locator(".more a").first).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, "home map overflow"
+        page.locator(".more summary").click()
+        if os.environ.get("SHOTS"):
+            Path(os.environ["SHOTS"]).mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=f"{os.environ['SHOTS']}/home-{width}.png")
         page.locator('[data-jump="Open"]').click()
         expect(page.locator(".paper:visible")).to_have_count(4)
         page.locator('[data-view="Correction"]').click()
@@ -564,7 +582,7 @@ def check_page(page, url, path, width):
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "overflow after controls")
 
 REFERENCE = json.loads((Path(__file__).parents[1] / 'docs/data/register.json').read_text(encoding='utf-8'))
-REFERENCE_PAGES = ['guides.html', 'methods.html', 'claims.html', 'corrections.html', 'cite.html', 'record.html']
+REFERENCE_PAGES = ['guides.html', 'methods.html', 'claims.html', 'corrections.html', 'cite.html', 'record.html', 'atlas.html', 'sources.html', 'pages.html']
 
 def check_reference(page, path, width):
     if path == "record.html":
@@ -577,6 +595,20 @@ def check_reference(page, path, width):
     page.keyboard.press("Tab")
     expect(page.locator(".skip")).to_be_focused()
     expect(page.locator("h1")).to_have_count(1)
+    if path == "atlas.html":
+        check_atlas(page, width)
+    if path == "sources.html":
+        shown = page.locator(".entry:visible")
+        every = shown.count()
+        assert every >= 30, every
+        page.locator("#q").fill("orcid")
+        expect(page.locator("#found")).to_contain_text(f"of {every}")
+        assert 0 < shown.count() < every
+    if path == "pages.html":
+        links = page.locator("main .group a")
+        assert links.count() >= 50, links.count()
+        for href in links.evaluate_all("n => n.map(a => a.href)"):
+            assert page.request.head(href).ok, href
     if path == "guides.html":
         expect(page.locator("#answers")).to_be_hidden()
         page.locator("summary").click()
@@ -592,6 +624,33 @@ def check_reference(page, path, width):
         expect(page.locator(".entry:visible")).to_have_count(1)
         page.locator("#q").fill("")
         expect(page.locator(".entry:visible")).to_have_count(len(named))
+
+def check_atlas(page, width):
+    """The map draws, answers a place, zooms, and opens the records behind a number."""
+    atlas = page.locator("#atlas")
+    expect(atlas.locator(".map svg")).to_be_visible(timeout=30000)
+    assert atlas.locator(".map .dot").count() > 100
+    assert atlas.locator(".map svg").bounding_box()["width"] >= width * .6
+    expect(atlas.locator("figure svg")).to_have_count(4)
+    page.select_option("#country", "India")
+    expect(page.locator("#place-name")).to_have_text("India")
+    assert "place=India" in page.url
+    page.reload()
+    expect(page.locator("#place-name")).to_have_text("India", timeout=30000)
+    page.locator('.regions button', has_text="Asia").click()
+    expect(page.locator('.regions button[aria-pressed="true"]')).to_have_text("Asia")
+    page.select_option("#show", "rate")
+    expect(atlas.locator(".key")).to_contain_text("interval too wide")
+    page.select_option("#show", "0")
+    page.locator("#open").click()
+    expect(page.locator("#records-say")).to_contain_text("Page 1 of", timeout=30000)
+    assert page.locator("#records tbody tr").count() == 20
+    folder = os.environ.get("SHOTS")
+    if folder:
+        Path(folder).mkdir(parents=True, exist_ok=True)
+        page.goto(page.url.split("?")[0])
+        expect(atlas.locator(".map svg")).to_be_visible(timeout=30000)
+        page.screenshot(path=f"{folder}/map-{width}.png", full_page=True)
 
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "docs").resolve()
