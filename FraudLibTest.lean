@@ -240,4 +240,21 @@ theorem overlap_strict_max :
     change (x = 1 ∨ 3 ≤ x) ∧ (x = 2 ∨ 3 ≤ x) at hx
     omega
 
+/-- Eight answers from 0 to 5 with total 17 have mean 2.125. Half up prints
+2.13 and half to even prints 2.12, so half up alone rejects a correct 2.12. -/
+theorem correct_report_needs_its_own_rule :
+    halfUpRound 8 100 17 = 213 ∧ halfEvenRound 8 100 17 = 212 ∧
+      checkReport 8 100 212 0 5 = false ∧ checkNearest 8 100 212 0 5 = true := by
+  decide
+
+/-- The same report is attained by an explicit sample under half to even. -/
+theorem half_even_attains :
+    PossibleUnder halfEvenRound 8 100 212 0 5 :=
+  ⟨by decide, by decide, [5, 5, 5, 2, 0, 0, 0, 0], ⟨rfl, by decide⟩, by decide⟩
+
+/-- Three answers from 0 to 5 cannot print as 1.1 under any nearest rule. -/
+theorem one_point_one_impossible_under_every_rule :
+    ∀ r : Nat → Nat → Nat → Nat, NearestRule r → ¬ PossibleUnder r 3 10 11 0 5 :=
+  rejected_under_every_nearest_rule 3 10 11 0 5 (by decide)
+
 end FraudLibTest
