@@ -11,6 +11,7 @@ authors:
     given-names: Sven
     alias: Svyable
 version: 0.1.0
+date-released: "2027-01-02"
 license: 0BSD
 repository-code: https://github.com/Svyable/FraudLib
 url: https://svyable.github.io/FraudLib/

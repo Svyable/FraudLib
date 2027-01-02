@@ -4,6 +4,7 @@
   "name": "FraudLib",
   "description": "A Lean library, browser tools and open data for checking whether published numbers can fit together under stated assumptions.",
   "version": "0.1.0",
+  "datePublished": "2027-01-02",
   "author": [{"@type": "Person", "givenName": "Sven", "familyName": "Benson"}],
   "codeRepository": "https://github.com/Svyable/FraudLib",
   "url": "https://svyable.github.io/FraudLib/",
